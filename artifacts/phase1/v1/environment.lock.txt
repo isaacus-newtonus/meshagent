@@ -1,0 +1,8 @@
+gmsh==4.15.2
+markdown-it-py==4.3.0
+mdurl==0.1.2
+meshio==5.3.5
+numpy==2.4.4
+pip==26.0.1
+Pygments==2.21.0
+rich==15.0.0

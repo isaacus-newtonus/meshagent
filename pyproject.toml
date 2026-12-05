@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "meshagent"
+version = "0.1.0"
+description = "Deterministic, physics-aware CAD mesh generation and validation tools"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "gmsh==4.15.2",
+  "gymnasium==1.2.1",
+  "meshio==5.3.5",
+  "numpy==2.4.4",
+  "scikit-fem==12.0.2",
+  "scipy==1.18.1",
+]
+
+[project.optional-dependencies]
+dev = [
+  "build==1.3.0",
+  "pytest==9.0.1",
+]
+
+[project.scripts]
+meshagent = "mesh_agent.step_mesher:main"
+mesh2d = "mesh_agent.planar_mesher:main"
+mesh2d-evaluate = "mesh_agent.planar_evaluator:main"
+mesh-view = "mesh_agent.viewer:main"
+mesh-skill = "mesh_agent.cli.skill:main"
+mesh-agent-run = "mesh_agent.cli.agent:main"
+mesh-benchmark = "mesh_agent.cli.benchmark:main"
+mesh-train-rl = "mesh_agent.cli.train_rl:main"
+mesh-physics = "mesh_agent.cli.physics:main"
+mesh-industrial = "mesh_agent.cli.industrial:main"
+mesh-phase1-archive = "mesh_agent.archive:main"
+mesh-phase2-archive = "mesh_agent.phase2_archive:main"
+mesh-phase3-archive = "mesh_agent.phase3_archive:main"
+mesh-phase4-archive = "mesh_agent.phase4_archive:main"
+mesh-phase5-archive = "mesh_agent.phase5_archive:main"
+mesh-phase6-archive = "mesh_agent.phase6_archive:main"
+mesh-phase7-archive = "mesh_agent.phase7_archive:main"
+
+[tool.setuptools.packages.find]
+include = ["mesh_agent*"]
+
+[tool.setuptools.package-data]
+mesh_agent = ["assets/*.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

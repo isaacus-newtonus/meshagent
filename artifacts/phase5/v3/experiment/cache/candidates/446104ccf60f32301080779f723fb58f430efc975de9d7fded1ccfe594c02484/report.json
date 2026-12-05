@@ -1,0 +1,305 @@
+{
+  "task": {
+    "task_id": "single-hole-easy",
+    "case": "single-hole",
+    "refine": null,
+    "constraints": {
+      "global_size_mm": 3.5,
+      "local_size_mm": 0.6,
+      "transition_distance_mm": 5.0,
+      "max_triangles": 800,
+      "min_shape_quality": 0.1,
+      "max_low_quality_fraction": null,
+      "timeout_s": 30.0,
+      "algorithm": "frontal-delaunay",
+      "random_seed": 1
+    },
+    "hard_constraints": [
+      "valid_mesh",
+      "boundary_labels"
+    ],
+    "soft_goals": [],
+    "missing_info": [],
+    "assumptions": [],
+    "source_text": "benchmark:single-hole-easy"
+  },
+  "status": "passed",
+  "attempts": [
+    {
+      "number": 1,
+      "algorithm": "frontal-delaunay",
+      "generation": {
+        "status": "passed",
+        "data": {
+          "candidate": "work/attempt-1/candidate.msh"
+        },
+        "error": null,
+        "artifacts": {
+          "candidate": "work/attempt-1/candidate.msh"
+        },
+        "metrics": {
+          "bytes": 17878,
+          "sha256": "a95242af8d6751fd08349149a3f6caa0326df1a09e3994da9f540414d8aa8410"
+        }
+      },
+      "evaluation": {
+        "status": "passed",
+        "data": {
+          "report": {
+            "status": "passed",
+            "case": "single-hole",
+            "mesh_file": "candidate.msh",
+            "evaluator": {
+              "meshio": "5.3.5",
+              "numpy": "2.4.4"
+            },
+            "low_shape_quality_threshold": 0.2,
+            "tolerances": {
+              "boundary_coordinate_mm": 1e-07,
+              "minimum_triangle_area_mm2": 1e-12,
+              "analytic_area_mm2": 0.5,
+              "polygon_area_mm2": 1e-08,
+              "hole_perimeter_mm": 0.15
+            },
+            "failures": [],
+            "mesh_sha256": "a95242af8d6751fd08349149a3f6caa0326df1a09e3994da9f540414d8aa8410",
+            "metrics": {
+              "triangles": 415,
+              "mesh_area_mm2": 909.9310429573511,
+              "minimum_signed_area_mm2": 0.14092659139422617,
+              "inverted_triangles": 0,
+              "degenerate_triangles": 0,
+              "min_shape_quality": 0.6658383279419586,
+              "shape_quality_p05": 0.8446457219784642,
+              "low_shape_quality_fraction": 0.0,
+              "min_angle_deg": 27.92983711707417,
+              "nodes": 247,
+              "euler_characteristic": 0,
+              "boundaries": {
+                "left": {
+                  "segments": 7,
+                  "length_mm": 24.0,
+                  "median_segment_length_mm": 3.4285714285714306
+                },
+                "right": {
+                  "segments": 7,
+                  "length_mm": 24.0,
+                  "median_segment_length_mm": 3.42857142857143
+                },
+                "bottom": {
+                  "segments": 12,
+                  "length_mm": 40.0,
+                  "median_segment_length_mm": 3.3333333333333273
+                },
+                "top": {
+                  "segments": 12,
+                  "length_mm": 40.0,
+                  "median_segment_length_mm": 3.3333333333333286
+                },
+                "hole": {
+                  "segments": 41,
+                  "length_mm": 25.10815390470745,
+                  "median_segment_length_mm": 0.6124606782785961
+                }
+              },
+              "analytic_area_mm2": 909.7345175425633,
+              "analytic_area_error_mm2": 0.1965254147878568,
+              "polygon_area_mm2": 909.931042957351,
+              "polygon_area_error_mm2": 1.1368683772161603e-13
+            }
+          }
+        },
+        "error": null,
+        "artifacts": {
+          "mesh": "work/attempt-1/candidate.msh"
+        },
+        "metrics": {
+          "triangles": 415,
+          "mesh_area_mm2": 909.9310429573511,
+          "minimum_signed_area_mm2": 0.14092659139422617,
+          "inverted_triangles": 0,
+          "degenerate_triangles": 0,
+          "min_shape_quality": 0.6658383279419586,
+          "shape_quality_p05": 0.8446457219784642,
+          "low_shape_quality_fraction": 0.0,
+          "min_angle_deg": 27.92983711707417,
+          "nodes": 247,
+          "euler_characteristic": 0,
+          "boundaries": {
+            "left": {
+              "segments": 7,
+              "length_mm": 24.0,
+              "median_segment_length_mm": 3.4285714285714306
+            },
+            "right": {
+              "segments": 7,
+              "length_mm": 24.0,
+              "median_segment_length_mm": 3.42857142857143
+            },
+            "bottom": {
+              "segments": 12,
+              "length_mm": 40.0,
+              "median_segment_length_mm": 3.3333333333333273
+            },
+            "top": {
+              "segments": 12,
+              "length_mm": 40.0,
+              "median_segment_length_mm": 3.3333333333333286
+            },
+            "hole": {
+              "segments": 41,
+              "length_mm": 25.10815390470745,
+              "median_segment_length_mm": 0.6124606782785961
+            }
+          },
+          "analytic_area_mm2": 909.7345175425633,
+          "analytic_area_error_mm2": 0.1965254147878568,
+          "polygon_area_mm2": 909.931042957351,
+          "polygon_area_error_mm2": 1.1368683772161603e-13
+        }
+      },
+      "diagnosis": {
+        "status": "passed",
+        "data": {
+          "count": 0,
+          "elements": []
+        },
+        "error": null,
+        "artifacts": {
+          "mesh": "work/attempt-1/candidate.msh"
+        },
+        "metrics": {
+          "domain_triangles": 415,
+          "bad_triangles": 0
+        }
+      },
+      "candidate_id": "candidate-0001"
+    }
+  ],
+  "trajectory": "trajectory.jsonl",
+  "geometry": {
+    "case": "single-hole",
+    "width_mm": 40.0,
+    "height_mm": 24.0,
+    "bounding_box_mm": [
+      0.0,
+      0.0,
+      40.0,
+      24.0
+    ],
+    "boundaries": [
+      "left",
+      "right",
+      "bottom",
+      "top",
+      "hole"
+    ],
+    "holes": [
+      {
+        "name": "hole",
+        "center": [
+          20.0,
+          12.0
+        ],
+        "radius_mm": 4.0
+      }
+    ],
+    "cutouts": [],
+    "analytic_area_mm2": 909.7345175425633,
+    "features": {
+      "hole_count": 1,
+      "has_concave_corner": false,
+      "has_narrow_gap": false,
+      "narrow_gap_width_mm": null,
+      "boundary_count": 5,
+      "minimum_feature_scale_mm": 4.0
+    }
+  },
+  "features": {
+    "hole_count": 1,
+    "has_concave_corner": false,
+    "has_narrow_gap": false,
+    "narrow_gap_width_mm": null,
+    "boundary_count": 5,
+    "minimum_feature_scale_mm": 4.0
+  },
+  "mesh": "mesh.msh",
+  "candidate_id": "candidate-0001",
+  "metrics": {
+    "triangles": 415,
+    "mesh_area_mm2": 909.9310429573511,
+    "minimum_signed_area_mm2": 0.14092659139422617,
+    "inverted_triangles": 0,
+    "degenerate_triangles": 0,
+    "min_shape_quality": 0.6658383279419586,
+    "shape_quality_p05": 0.8446457219784642,
+    "low_shape_quality_fraction": 0.0,
+    "min_angle_deg": 27.92983711707417,
+    "nodes": 247,
+    "euler_characteristic": 0,
+    "boundaries": {
+      "left": {
+        "segments": 7,
+        "length_mm": 24.0,
+        "median_segment_length_mm": 3.4285714285714306
+      },
+      "right": {
+        "segments": 7,
+        "length_mm": 24.0,
+        "median_segment_length_mm": 3.42857142857143
+      },
+      "bottom": {
+        "segments": 12,
+        "length_mm": 40.0,
+        "median_segment_length_mm": 3.3333333333333273
+      },
+      "top": {
+        "segments": 12,
+        "length_mm": 40.0,
+        "median_segment_length_mm": 3.3333333333333286
+      },
+      "hole": {
+        "segments": 41,
+        "length_mm": 25.10815390470745,
+        "median_segment_length_mm": 0.6124606782785961
+      }
+    },
+    "analytic_area_mm2": 909.7345175425633,
+    "analytic_area_error_mm2": 0.1965254147878568,
+    "polygon_area_mm2": 909.931042957351,
+    "polygon_area_error_mm2": 1.1368683772161603e-13
+  },
+  "state": "committed",
+  "state_history": [
+    {
+      "from": "created",
+      "to": "geometry_analyzed",
+      "reason": "",
+      "timestamp": 1796442121.70133
+    },
+    {
+      "from": "geometry_analyzed",
+      "to": "configured",
+      "reason": "",
+      "timestamp": 1796442121.701725
+    },
+    {
+      "from": "configured",
+      "to": "candidate_generated",
+      "reason": "",
+      "timestamp": 1796442121.860693
+    },
+    {
+      "from": "candidate_generated",
+      "to": "evaluated",
+      "reason": "",
+      "timestamp": 1796442121.8635252
+    },
+    {
+      "from": "evaluated",
+      "to": "committed",
+      "reason": "",
+      "timestamp": 1796442121.866417
+    }
+  ]
+}

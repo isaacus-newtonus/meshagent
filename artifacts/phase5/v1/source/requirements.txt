@@ -1,0 +1,4 @@
+gmsh==4.15.2
+gymnasium==1.2.1
+meshio==5.3.5
+numpy==2.4.4

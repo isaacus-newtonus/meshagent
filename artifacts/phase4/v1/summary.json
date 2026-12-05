@@ -1,0 +1,35 @@
+{
+  "scope": "Phase 4 frozen planar benchmark and trajectory dataset",
+  "status": "passed",
+  "gates": {
+    "G1": "PASS",
+    "G2": "PASS",
+    "G3": "PASS",
+    "G4": "PASS",
+    "G5": "PASS"
+  },
+  "tests": {
+    "return_code": 0
+  },
+  "benchmark": {
+    "return_code": 0,
+    "dataset_records": 148,
+    "sampled_replay": {
+      "status": "passed",
+      "event_count": 8,
+      "mismatches": []
+    },
+    "parameter_response": {
+      "global_size_vs_triangles": {
+        "count": 148,
+        "pearson": -0.3822734752063733
+      },
+      "local_size_vs_min_shape_quality": {
+        "count": 148,
+        "pearson": 0.29168049489759257
+      },
+      "candidate_count": 148
+    }
+  },
+  "real_llm_only": "NOT RUN"
+}

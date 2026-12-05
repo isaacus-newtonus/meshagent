@@ -1,0 +1,116 @@
+{
+  "candidate_id": "candidate-0001",
+  "sha256": "1a478ad8a981a332a2aec628deee77f7f33d453db45181f4a8402b195f0d5e62",
+  "validation_status": "passed",
+  "evaluation": {
+    "status": "passed",
+    "case": "l-shape",
+    "mesh_file": "candidate.msh",
+    "evaluator": {
+      "meshio": "5.3.5",
+      "numpy": "2.4.4"
+    },
+    "low_shape_quality_threshold": 0.2,
+    "tolerances": {
+      "boundary_coordinate_mm": 1e-07,
+      "minimum_triangle_area_mm2": 1e-12,
+      "analytic_area_mm2": 1e-08,
+      "polygon_area_mm2": 1e-08,
+      "corner_near_radius_mm": 2.0,
+      "corner_far_distance_mm": 8.0,
+      "max_corner_near_to_far_edge_ratio": 0.5
+    },
+    "failures": [],
+    "mesh_sha256": "1a478ad8a981a332a2aec628deee77f7f33d453db45181f4a8402b195f0d5e62",
+    "metrics": {
+      "triangles": 135,
+      "mesh_area_mm2": 624.0,
+      "minimum_signed_area_mm2": 0.26776514257641837,
+      "inverted_triangles": 0,
+      "degenerate_triangles": 0,
+      "min_shape_quality": 0.569820801708598,
+      "shape_quality_p05": 0.8157329651910135,
+      "low_shape_quality_fraction": 0.0,
+      "min_angle_deg": 23.879673053110388,
+      "nodes": 88,
+      "euler_characteristic": 1,
+      "boundaries": {
+        "left": {
+          "segments": 6,
+          "length_mm": 24.0,
+          "median_segment_length_mm": 4.0
+        },
+        "right": {
+          "segments": 3,
+          "length_mm": 10.0,
+          "median_segment_length_mm": 3.333333333333332
+        },
+        "bottom": {
+          "segments": 10,
+          "length_mm": 40.0,
+          "median_segment_length_mm": 4.0
+        },
+        "top": {
+          "segments": 4,
+          "length_mm": 16.0,
+          "median_segment_length_mm": 4.0
+        },
+        "notch_vertical": {
+          "segments": 7,
+          "length_mm": 14.0,
+          "median_segment_length_mm": 1.7261433368260999
+        },
+        "notch_horizontal": {
+          "segments": 9,
+          "length_mm": 24.0,
+          "median_segment_length_mm": 2.75820678430987
+        }
+      },
+      "excluded_region_overlap_mm2": {
+        "notch": 0.0
+      },
+      "concave_corner": {
+        "point_mm": [
+          16.0,
+          10.0
+        ],
+        "near_triangles": 14,
+        "far_triangles": 77,
+        "near_median_longest_edge_mm": 1.2912249034889318,
+        "far_median_longest_edge_mm": 4.099360140467148,
+        "near_to_far_edge_ratio": 0.314982060429994
+      },
+      "analytic_area_mm2": 624.0,
+      "analytic_area_error_mm2": 0.0,
+      "polygon_area_mm2": 624.0,
+      "polygon_area_error_mm2": 0.0
+    }
+  },
+  "extra": {
+    "task": {
+      "task_id": "l-shape-notch",
+      "case": "l-shape",
+      "refine": null,
+      "constraints": {
+        "global_size_mm": 4.235850537342263,
+        "local_size_mm": 0.6407804767241507,
+        "transition_distance_mm": 5.0,
+        "max_triangles": 250,
+        "min_shape_quality": 0.1,
+        "max_low_quality_fraction": null,
+        "timeout_s": 30.0,
+        "algorithm": "frontal-delaunay",
+        "random_seed": 1
+      },
+      "hard_constraints": [
+        "valid_mesh",
+        "boundary_labels"
+      ],
+      "soft_goals": [],
+      "missing_info": [],
+      "assumptions": [],
+      "source_text": "benchmark:l-shape-notch"
+    },
+    "attempt": 1
+  }
+}

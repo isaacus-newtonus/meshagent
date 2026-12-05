@@ -1,0 +1,2097 @@
+{
+  "scope": "Phase 4 frozen planar benchmark",
+  "status": "passed",
+  "catalog_sha256": "bf1e45b92b14eb933ca434c5fd40c809b82f59d376aaec21aeff693f8ef273c1",
+  "run_config": {
+    "baselines": [
+      "fixed",
+      "expert",
+      "random",
+      "bayesian",
+      "scripted-llm"
+    ],
+    "repeats": 2,
+    "seed": 1,
+    "max_generations": 3,
+    "max_tool_calls": 40,
+    "max_time_s": 120.0
+  },
+  "metrics": {
+    "bayesian": {
+      "runs": 16,
+      "success_rate": 1.0,
+      "metrics": {
+        "min_shape_quality": {
+          "mean": 0.8093629850235389,
+          "std": 0.08216336476250369,
+          "min": 0.6892760878096713,
+          "max": 0.931887339877935
+        },
+        "shape_quality_p05": {
+          "mean": 0.8927596154316912,
+          "std": 0.035881386705965676,
+          "min": 0.8287413232663751,
+          "max": 0.9373264894401409
+        },
+        "low_quality_fraction": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "triangles": {
+          "mean": 302.0,
+          "std": 139.27131793732693,
+          "min": 118.0,
+          "max": 515.0
+        },
+        "analytic_area_error_mm2": {
+          "mean": 1.619931764330957,
+          "std": 2.588529590511373,
+          "min": 0.0,
+          "max": 6.711655522259207
+        }
+      },
+      "generations": {
+        "mean": 3.0,
+        "std": 0.0,
+        "min": 3.0,
+        "max": 3.0
+      },
+      "tool_calls": {
+        "mean": 24.0,
+        "std": 0.0,
+        "min": 24.0,
+        "max": 24.0
+      },
+      "elapsed_s": {
+        "mean": 0.37330581249999994,
+        "std": 0.015041551350420729,
+        "min": 0.352319,
+        "max": 0.398898
+      },
+      "cpu_s": {
+        "mean": 0.0234385625,
+        "std": 0.00254813380164656,
+        "min": 0.019985,
+        "max": 0.027864
+      },
+      "model_calls": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "failure_types": {},
+      "by_split": {
+        "train": {
+          "tasks": 8,
+          "success_rate": 1.0,
+          "metrics": {
+            "min_shape_quality": {
+              "mean": 0.8503943793888634,
+              "std": 0.0830698082712715,
+              "min": 0.7461202671750691,
+              "max": 0.931887339877935
+            },
+            "shape_quality_p05": {
+              "mean": 0.916246900307472,
+              "std": 0.023284976035870805,
+              "min": 0.8811786707127034,
+              "max": 0.9373264894401409
+            },
+            "low_quality_fraction": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "triangles": {
+              "mean": 257.0,
+              "std": 139.1456071890162,
+              "min": 118.0,
+              "max": 405.0
+            },
+            "analytic_area_error_mm2": {
+              "mean": 0.21120123331994023,
+              "std": 0.21226794545244998,
+              "min": 0.0,
+              "max": 0.4524597356688673
+            }
+          }
+        },
+        "validation": {
+          "tasks": 4,
+          "success_rate": 1.0,
+          "metrics": {
+            "min_shape_quality": {
+              "mean": 0.7696931459679214,
+              "std": 0.0206816222717654,
+              "min": 0.749011523696156,
+              "max": 0.7903747682396868
+            },
+            "shape_quality_p05": {
+              "mean": 0.8635185892756112,
+              "std": 0.03477726600923614,
+              "min": 0.8287413232663751,
+              "max": 0.8982958552848473
+            },
+            "low_quality_fraction": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "triangles": {
+              "mean": 464.0,
+              "std": 51.0,
+              "min": 413.0,
+              "max": 515.0
+            },
+            "analytic_area_error_mm2": {
+              "mean": 6.0573245906839475,
+              "std": 0.6543309315752595,
+              "min": 5.402993659108688,
+              "max": 6.711655522259207
+            }
+          }
+        },
+        "test": {
+          "tasks": 4,
+          "success_rate": 1.0,
+          "metrics": {
+            "min_shape_quality": {
+              "mean": 0.7669700353485074,
+              "std": 0.07769394753883613,
+              "min": 0.6892760878096713,
+              "max": 0.8446639828873436
+            },
+            "shape_quality_p05": {
+              "mean": 0.8750260718362095,
+              "std": 0.02415027780228013,
+              "min": 0.8508757940339293,
+              "max": 0.8991763496384896
+            },
+            "low_quality_fraction": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "triangles": {
+              "mean": 230.0,
+              "std": 28.0,
+              "min": 202.0,
+              "max": 258.0
+            },
+            "analytic_area_error_mm2": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            }
+          }
+        }
+      },
+      "by_difficulty": {
+        "easy": {
+          "tasks": 4,
+          "success_rate": 1.0
+        },
+        "tight": {
+          "tasks": 4,
+          "success_rate": 1.0
+        },
+        "medium": {
+          "tasks": 6,
+          "success_rate": 1.0
+        },
+        "hard": {
+          "tasks": 2,
+          "success_rate": 1.0
+        }
+      }
+    },
+    "expert": {
+      "runs": 16,
+      "success_rate": 1.0,
+      "metrics": {
+        "min_shape_quality": {
+          "mean": 0.7767106051801146,
+          "std": 0.07803339131672204,
+          "min": 0.6894030424922358,
+          "max": 0.9085172978141891
+        },
+        "shape_quality_p05": {
+          "mean": 0.8803653655152318,
+          "std": 0.036237630613452254,
+          "min": 0.8451704798096062,
+          "max": 0.9432816509170657
+        },
+        "low_quality_fraction": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "triangles": {
+          "mean": 309.0,
+          "std": 125.92855117089213,
+          "min": 138.0,
+          "max": 485.0
+        },
+        "analytic_area_error_mm2": {
+          "mean": 1.4042410172302198,
+          "std": 2.2605790375610044,
+          "min": 0.0,
+          "max": 5.313806265209223
+        }
+      },
+      "generations": {
+        "mean": 1.125,
+        "std": 0.33071891388307384,
+        "min": 1.0,
+        "max": 2.0
+      },
+      "tool_calls": {
+        "mean": 8.375,
+        "std": 0.9921567416492215,
+        "min": 8.0,
+        "max": 11.0
+      },
+      "elapsed_s": {
+        "mean": 0.1394884375,
+        "std": 0.03667206117395221,
+        "min": 0.117423,
+        "max": 0.236804
+      },
+      "cpu_s": {
+        "mean": 0.0090174375,
+        "std": 0.0017004555628106692,
+        "min": 0.007213,
+        "max": 0.012962
+      },
+      "model_calls": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "failure_types": {},
+      "by_split": {
+        "train": {
+          "tasks": 8,
+          "success_rate": 1.0,
+          "metrics": {
+            "min_shape_quality": {
+              "mean": 0.7860688427285116,
+              "std": 0.09836996279790525,
+              "min": 0.6894030424922358,
+              "max": 0.9085172978141891
+            },
+            "shape_quality_p05": {
+              "mean": 0.8918032896737815,
+              "std": 0.04675851409007902,
+              "min": 0.8451704798096062,
+              "max": 0.9432816509170657
+            },
+            "low_quality_fraction": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "triangles": {
+              "mean": 265.5,
+              "std": 99.78101021737552,
+              "min": 138.0,
+              "max": 363.0
+            },
+            "analytic_area_error_mm2": {
+              "mean": 0.15157890185577116,
+              "std": 0.15157890185577116,
+              "min": 0.0,
+              "max": 0.30315780371154233
+            }
+          }
+        },
+        "validation": {
+          "tasks": 4,
+          "success_rate": 1.0,
+          "metrics": {
+            "min_shape_quality": {
+              "mean": 0.7735195001923558,
+              "std": 0.04754588624128603,
+              "min": 0.7259736139510699,
+              "max": 0.8210653864336419
+            },
+            "shape_quality_p05": {
+              "mean": 0.8713704227225558,
+              "std": 0.008055746226403093,
+              "min": 0.8633146764961527,
+              "max": 0.8794261689489589
+            },
+            "low_quality_fraction": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "triangles": {
+              "mean": 482.0,
+              "std": 3.0,
+              "min": 479.0,
+              "max": 485.0
+            },
+            "analytic_area_error_mm2": {
+              "mean": 5.313806265209223,
+              "std": 0.0,
+              "min": 5.313806265209223,
+              "max": 5.313806265209223
+            }
+          }
+        },
+        "test": {
+          "tasks": 4,
+          "success_rate": 1.0,
+          "metrics": {
+            "min_shape_quality": {
+              "mean": 0.7611852350710793,
+              "std": 0.04813062116026523,
+              "min": 0.713054613910814,
+              "max": 0.8093158562313445
+            },
+            "shape_quality_p05": {
+              "mean": 0.8664844599908084,
+              "std": 0.016727534507052888,
+              "min": 0.8497569254837554,
+              "max": 0.8832119944978611
+            },
+            "low_quality_fraction": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "triangles": {
+              "mean": 223.0,
+              "std": 49.0,
+              "min": 174.0,
+              "max": 272.0
+            },
+            "analytic_area_error_mm2": {
+              "mean": 1.1368683772161603e-13,
+              "std": 0.0,
+              "min": 1.1368683772161603e-13,
+              "max": 1.1368683772161603e-13
+            }
+          }
+        }
+      },
+      "by_difficulty": {
+        "easy": {
+          "tasks": 4,
+          "success_rate": 1.0
+        },
+        "tight": {
+          "tasks": 4,
+          "success_rate": 1.0
+        },
+        "medium": {
+          "tasks": 6,
+          "success_rate": 1.0
+        },
+        "hard": {
+          "tasks": 2,
+          "success_rate": 1.0
+        }
+      }
+    },
+    "fixed": {
+      "runs": 16,
+      "success_rate": 0.875,
+      "metrics": {
+        "min_shape_quality": {
+          "mean": 0.7702649414677641,
+          "std": 0.06841690575965043,
+          "min": 0.6894030424922358,
+          "max": 0.8569519881153856
+        },
+        "shape_quality_p05": {
+          "mean": 0.8791539776704547,
+          "std": 0.0342199656531344,
+          "min": 0.8451704798096062,
+          "max": 0.933590548158848
+        },
+        "low_quality_fraction": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "triangles": {
+          "mean": 316.5,
+          "std": 116.99038422024265,
+          "min": 174.0,
+          "max": 485.0
+        },
+        "analytic_area_error_mm2": {
+          "mean": 1.4042410172302198,
+          "std": 2.2605790375610044,
+          "min": 0.0,
+          "max": 5.313806265209223
+        }
+      },
+      "generations": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "tool_calls": {
+        "mean": 8.0,
+        "std": 0.0,
+        "min": 8.0,
+        "max": 8.0
+      },
+      "elapsed_s": {
+        "mean": 0.12459281250000001,
+        "std": 0.004658874652461018,
+        "min": 0.117061,
+        "max": 0.130143
+      },
+      "cpu_s": {
+        "mean": 0.0078601875,
+        "std": 0.0009574419838004546,
+        "min": 0.006257,
+        "max": 0.009534
+      },
+      "model_calls": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "failure_types": {
+        "No candidate satisfied the task constraints": 2
+      },
+      "by_split": {
+        "train": {
+          "tasks": 8,
+          "success_rate": 0.75,
+          "metrics": {
+            "min_shape_quality": {
+              "mean": 0.7731775153038107,
+              "std": 0.08377447281157491,
+              "min": 0.6894030424922358,
+              "max": 0.8569519881153856
+            },
+            "shape_quality_p05": {
+              "mean": 0.8893805139842271,
+              "std": 0.04421003417462088,
+              "min": 0.8451704798096062,
+              "max": 0.933590548158848
+            },
+            "low_quality_fraction": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "triangles": {
+              "mean": 280.5,
+              "std": 82.5,
+              "min": 198.0,
+              "max": 363.0
+            },
+            "analytic_area_error_mm2": {
+              "mean": 0.15157890185577116,
+              "std": 0.15157890185577116,
+              "min": 0.0,
+              "max": 0.30315780371154233
+            }
+          }
+        },
+        "validation": {
+          "tasks": 4,
+          "success_rate": 1.0,
+          "metrics": {
+            "min_shape_quality": {
+              "mean": 0.7735195001923558,
+              "std": 0.04754588624128603,
+              "min": 0.7259736139510699,
+              "max": 0.8210653864336419
+            },
+            "shape_quality_p05": {
+              "mean": 0.8713704227225558,
+              "std": 0.008055746226403093,
+              "min": 0.8633146764961527,
+              "max": 0.8794261689489589
+            },
+            "low_quality_fraction": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "triangles": {
+              "mean": 482.0,
+              "std": 3.0,
+              "min": 479.0,
+              "max": 485.0
+            },
+            "analytic_area_error_mm2": {
+              "mean": 5.313806265209223,
+              "std": 0.0,
+              "min": 5.313806265209223,
+              "max": 5.313806265209223
+            }
+          }
+        },
+        "test": {
+          "tasks": 4,
+          "success_rate": 1.0,
+          "metrics": {
+            "min_shape_quality": {
+              "mean": 0.7611852350710793,
+              "std": 0.04813062116026523,
+              "min": 0.713054613910814,
+              "max": 0.8093158562313445
+            },
+            "shape_quality_p05": {
+              "mean": 0.8664844599908084,
+              "std": 0.016727534507052888,
+              "min": 0.8497569254837554,
+              "max": 0.8832119944978611
+            },
+            "low_quality_fraction": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "triangles": {
+              "mean": 223.0,
+              "std": 49.0,
+              "min": 174.0,
+              "max": 272.0
+            },
+            "analytic_area_error_mm2": {
+              "mean": 1.1368683772161603e-13,
+              "std": 0.0,
+              "min": 1.1368683772161603e-13,
+              "max": 1.1368683772161603e-13
+            }
+          }
+        }
+      },
+      "by_difficulty": {
+        "easy": {
+          "tasks": 4,
+          "success_rate": 1.0
+        },
+        "tight": {
+          "tasks": 4,
+          "success_rate": 0.5
+        },
+        "medium": {
+          "tasks": 6,
+          "success_rate": 1.0
+        },
+        "hard": {
+          "tasks": 2,
+          "success_rate": 1.0
+        }
+      }
+    },
+    "random": {
+      "runs": 16,
+      "success_rate": 1.0,
+      "metrics": {
+        "min_shape_quality": {
+          "mean": 0.8105087719701272,
+          "std": 0.08842417838582732,
+          "min": 0.705343850752979,
+          "max": 0.9352739775474254
+        },
+        "shape_quality_p05": {
+          "mean": 0.8965466796621784,
+          "std": 0.0373636752756444,
+          "min": 0.8225290965584704,
+          "max": 0.9467286095078379
+        },
+        "low_quality_fraction": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "triangles": {
+          "mean": 303.75,
+          "std": 126.90030535818265,
+          "min": 142.0,
+          "max": 512.0
+        },
+        "analytic_area_error_mm2": {
+          "mean": 1.6301979822989807,
+          "std": 2.6078609284448353,
+          "min": 0.0,
+          "max": 6.7685379174486116
+        }
+      },
+      "generations": {
+        "mean": 3.0,
+        "std": 0.0,
+        "min": 3.0,
+        "max": 3.0
+      },
+      "tool_calls": {
+        "mean": 24.0,
+        "std": 0.0,
+        "min": 24.0,
+        "max": 24.0
+      },
+      "elapsed_s": {
+        "mean": 0.37205175,
+        "std": 0.01352695688015232,
+        "min": 0.352245,
+        "max": 0.389979
+      },
+      "cpu_s": {
+        "mean": 0.022860687499999997,
+        "std": 0.002445322185284334,
+        "min": 0.019162,
+        "max": 0.027175
+      },
+      "model_calls": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "failure_types": {},
+      "by_split": {
+        "train": {
+          "tasks": 8,
+          "success_rate": 1.0,
+          "metrics": {
+            "min_shape_quality": {
+              "mean": 0.8297404378189465,
+              "std": 0.1055335397284789,
+              "min": 0.7242068980904676,
+              "max": 0.9352739775474254
+            },
+            "shape_quality_p05": {
+              "mean": 0.918000925339514,
+              "std": 0.02872768416832383,
+              "min": 0.8892732411711902,
+              "max": 0.9467286095078379
+            },
+            "low_quality_fraction": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "triangles": {
+              "mean": 260.0,
+              "std": 118.0,
+              "min": 142.0,
+              "max": 378.0
+            },
+            "analytic_area_error_mm2": {
+              "mean": 0.2103995799075733,
+              "std": 0.2103995799075733,
+              "min": 0.0,
+              "max": 0.4207991598151466
+            }
+          }
+        },
+        "validation": {
+          "tasks": 4,
+          "success_rate": 1.0,
+          "metrics": {
+            "min_shape_quality": {
+              "mean": 0.7441445547480958,
+              "std": 0.038800703995116814,
+              "min": 0.705343850752979,
+              "max": 0.7829452587432126
+            },
+            "shape_quality_p05": {
+              "mean": 0.8629634163598849,
+              "std": 0.0404343198014146,
+              "min": 0.8225290965584704,
+              "max": 0.9033977361612996
+            },
+            "low_quality_fraction": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "triangles": {
+              "mean": 458.5,
+              "std": 53.5,
+              "min": 405.0,
+              "max": 512.0
+            },
+            "analytic_area_error_mm2": {
+              "mean": 6.099992769380719,
+              "std": 0.6685451480678921,
+              "min": 5.431447621312827,
+              "max": 6.7685379174486116
+            }
+          }
+        },
+        "test": {
+          "tasks": 4,
+          "success_rate": 1.0,
+          "metrics": {
+            "min_shape_quality": {
+              "mean": 0.8384096574945197,
+              "std": 0.03965864299107319,
+              "min": 0.7987510145034465,
+              "max": 0.8780683004855929
+            },
+            "shape_quality_p05": {
+              "mean": 0.8872214516098003,
+              "std": 0.01277960327378086,
+              "min": 0.8744418483360195,
+              "max": 0.9000010548835812
+            },
+            "low_quality_fraction": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "triangles": {
+              "mean": 236.5,
+              "std": 37.5,
+              "min": 199.0,
+              "max": 274.0
+            },
+            "analytic_area_error_mm2": {
+              "mean": 5.684341886080802e-14,
+              "std": 5.684341886080802e-14,
+              "min": 0.0,
+              "max": 1.1368683772161603e-13
+            }
+          }
+        }
+      },
+      "by_difficulty": {
+        "easy": {
+          "tasks": 4,
+          "success_rate": 1.0
+        },
+        "tight": {
+          "tasks": 4,
+          "success_rate": 1.0
+        },
+        "medium": {
+          "tasks": 6,
+          "success_rate": 1.0
+        },
+        "hard": {
+          "tasks": 2,
+          "success_rate": 1.0
+        }
+      }
+    },
+    "scripted-llm": {
+      "runs": 16,
+      "success_rate": 1.0,
+      "metrics": {
+        "min_shape_quality": {
+          "mean": 0.7767106051801146,
+          "std": 0.07803339131672204,
+          "min": 0.6894030424922358,
+          "max": 0.9085172978141891
+        },
+        "shape_quality_p05": {
+          "mean": 0.8803653655152318,
+          "std": 0.036237630613452254,
+          "min": 0.8451704798096062,
+          "max": 0.9432816509170657
+        },
+        "low_quality_fraction": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "triangles": {
+          "mean": 309.0,
+          "std": 125.92855117089213,
+          "min": 138.0,
+          "max": 485.0
+        },
+        "analytic_area_error_mm2": {
+          "mean": 1.4042410172302198,
+          "std": 2.2605790375610044,
+          "min": 0.0,
+          "max": 5.313806265209223
+        }
+      },
+      "generations": {
+        "mean": 1.125,
+        "std": 0.33071891388307384,
+        "min": 1.0,
+        "max": 2.0
+      },
+      "tool_calls": {
+        "mean": 8.375,
+        "std": 0.9921567416492215,
+        "min": 8.0,
+        "max": 11.0
+      },
+      "elapsed_s": {
+        "mean": 0.1396318125,
+        "std": 0.03616228830947156,
+        "min": 0.119072,
+        "max": 0.235638
+      },
+      "cpu_s": {
+        "mean": 0.008971312500000002,
+        "std": 0.0016695314357159465,
+        "min": 0.007173,
+        "max": 0.012923
+      },
+      "model_calls": {
+        "mean": 1.125,
+        "std": 0.33071891388307384,
+        "min": 1.0,
+        "max": 2.0
+      },
+      "failure_types": {},
+      "by_split": {
+        "train": {
+          "tasks": 8,
+          "success_rate": 1.0,
+          "metrics": {
+            "min_shape_quality": {
+              "mean": 0.7860688427285116,
+              "std": 0.09836996279790525,
+              "min": 0.6894030424922358,
+              "max": 0.9085172978141891
+            },
+            "shape_quality_p05": {
+              "mean": 0.8918032896737815,
+              "std": 0.04675851409007902,
+              "min": 0.8451704798096062,
+              "max": 0.9432816509170657
+            },
+            "low_quality_fraction": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "triangles": {
+              "mean": 265.5,
+              "std": 99.78101021737552,
+              "min": 138.0,
+              "max": 363.0
+            },
+            "analytic_area_error_mm2": {
+              "mean": 0.15157890185577116,
+              "std": 0.15157890185577116,
+              "min": 0.0,
+              "max": 0.30315780371154233
+            }
+          }
+        },
+        "validation": {
+          "tasks": 4,
+          "success_rate": 1.0,
+          "metrics": {
+            "min_shape_quality": {
+              "mean": 0.7735195001923558,
+              "std": 0.04754588624128603,
+              "min": 0.7259736139510699,
+              "max": 0.8210653864336419
+            },
+            "shape_quality_p05": {
+              "mean": 0.8713704227225558,
+              "std": 0.008055746226403093,
+              "min": 0.8633146764961527,
+              "max": 0.8794261689489589
+            },
+            "low_quality_fraction": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "triangles": {
+              "mean": 482.0,
+              "std": 3.0,
+              "min": 479.0,
+              "max": 485.0
+            },
+            "analytic_area_error_mm2": {
+              "mean": 5.313806265209223,
+              "std": 0.0,
+              "min": 5.313806265209223,
+              "max": 5.313806265209223
+            }
+          }
+        },
+        "test": {
+          "tasks": 4,
+          "success_rate": 1.0,
+          "metrics": {
+            "min_shape_quality": {
+              "mean": 0.7611852350710793,
+              "std": 0.04813062116026523,
+              "min": 0.713054613910814,
+              "max": 0.8093158562313445
+            },
+            "shape_quality_p05": {
+              "mean": 0.8664844599908084,
+              "std": 0.016727534507052888,
+              "min": 0.8497569254837554,
+              "max": 0.8832119944978611
+            },
+            "low_quality_fraction": {
+              "mean": 0.0,
+              "std": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "triangles": {
+              "mean": 223.0,
+              "std": 49.0,
+              "min": 174.0,
+              "max": 272.0
+            },
+            "analytic_area_error_mm2": {
+              "mean": 1.1368683772161603e-13,
+              "std": 0.0,
+              "min": 1.1368683772161603e-13,
+              "max": 1.1368683772161603e-13
+            }
+          }
+        }
+      },
+      "by_difficulty": {
+        "easy": {
+          "tasks": 4,
+          "success_rate": 1.0
+        },
+        "tight": {
+          "tasks": 4,
+          "success_rate": 1.0
+        },
+        "medium": {
+          "tasks": 6,
+          "success_rate": 1.0
+        },
+        "hard": {
+          "tasks": 2,
+          "success_rate": 1.0
+        }
+      }
+    }
+  },
+  "repeatability": {
+    "bayesian:double-hole-left": {
+      "runs": 2,
+      "success_rate": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "min_shape_quality": {
+        "mean": 0.749011523696156,
+        "std": 0.0,
+        "min": 0.749011523696156,
+        "max": 0.749011523696156
+      },
+      "generations": {
+        "mean": 3.0,
+        "std": 0.0,
+        "min": 3.0,
+        "max": 3.0
+      },
+      "elapsed_s": {
+        "mean": 0.38949849999999997,
+        "std": 0.0017295000000000227,
+        "min": 0.387769,
+        "max": 0.391228
+      }
+    },
+    "bayesian:double-hole-right": {
+      "runs": 2,
+      "success_rate": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "min_shape_quality": {
+        "mean": 0.7903747682396868,
+        "std": 0.0,
+        "min": 0.7903747682396868,
+        "max": 0.7903747682396868
+      },
+      "generations": {
+        "mean": 3.0,
+        "std": 0.0,
+        "min": 3.0,
+        "max": 3.0
+      },
+      "elapsed_s": {
+        "mean": 0.380061,
+        "std": 0.00048699999999998744,
+        "min": 0.379574,
+        "max": 0.380548
+      }
+    },
+    "bayesian:l-shape-notch": {
+      "runs": 2,
+      "success_rate": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "min_shape_quality": {
+        "mean": 0.8446639828873436,
+        "std": 0.0,
+        "min": 0.8446639828873436,
+        "max": 0.8446639828873436
+      },
+      "generations": {
+        "mean": 3.0,
+        "std": 0.0,
+        "min": 3.0,
+        "max": 3.0
+      },
+      "elapsed_s": {
+        "mean": 0.3578745,
+        "std": 0.00025249999999998884,
+        "min": 0.357622,
+        "max": 0.358127
+      }
+    },
+    "bayesian:narrow-gap": {
+      "runs": 2,
+      "success_rate": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "min_shape_quality": {
+        "mean": 0.6892760878096713,
+        "std": 0.0,
+        "min": 0.6892760878096713,
+        "max": 0.6892760878096713
+      },
+      "generations": {
+        "mean": 3.0,
+        "std": 0.0,
+        "min": 3.0,
+        "max": 3.0
+      },
+      "elapsed_s": {
+        "mean": 0.3973865,
+        "std": 0.001511499999999999,
+        "min": 0.395875,
+        "max": 0.398898
+      }
+    },
+    "bayesian:rectangle-easy": {
+      "runs": 2,
+      "success_rate": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "min_shape_quality": {
+        "mean": 0.931887339877935,
+        "std": 0.0,
+        "min": 0.931887339877935,
+        "max": 0.931887339877935
+      },
+      "generations": {
+        "mean": 3.0,
+        "std": 0.0,
+        "min": 3.0,
+        "max": 3.0
+      },
+      "elapsed_s": {
+        "mean": 0.35537399999999997,
+        "std": 0.0006339999999999957,
+        "min": 0.35474,
+        "max": 0.356008
+      }
+    },
+    "bayesian:rectangle-tight": {
+      "runs": 2,
+      "success_rate": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "min_shape_quality": {
+        "mean": 0.931887339877935,
+        "std": 0.0,
+        "min": 0.931887339877935,
+        "max": 0.931887339877935
+      },
+      "generations": {
+        "mean": 3.0,
+        "std": 0.0,
+        "min": 3.0,
+        "max": 3.0
+      },
+      "elapsed_s": {
+        "mean": 0.35495750000000004,
+        "std": 0.002638500000000016,
+        "min": 0.352319,
+        "max": 0.357596
+      }
+    },
+    "bayesian:single-hole-easy": {
+      "runs": 2,
+      "success_rate": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "min_shape_quality": {
+        "mean": 0.7916825706245145,
+        "std": 0.0,
+        "min": 0.7916825706245145,
+        "max": 0.7916825706245145
+      },
+      "generations": {
+        "mean": 3.0,
+        "std": 0.0,
+        "min": 3.0,
+        "max": 3.0
+      },
+      "elapsed_s": {
+        "mean": 0.37544900000000003,
+        "std": 0.00044099999999999695,
+        "min": 0.375008,
+        "max": 0.37589
+      }
+    },
+    "bayesian:single-hole-tight": {
+      "runs": 2,
+      "success_rate": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "min_shape_quality": {
+        "mean": 0.7461202671750691,
+        "std": 0.0,
+        "min": 0.7461202671750691,
+        "max": 0.7461202671750691
+      },
+      "generations": {
+        "mean": 3.0,
+        "std": 0.0,
+        "min": 3.0,
+        "max": 3.0
+      },
+      "elapsed_s": {
+        "mean": 0.3758455,
+        "std": 0.0013254999999999795,
+        "min": 0.37452,
+        "max": 0.377171
+      }
+    },
+    "expert:double-hole-left": {
+      "runs": 2,
+      "success_rate": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "min_shape_quality": {
+        "mean": 0.7259736139510699,
+        "std": 0.0,
+        "min": 0.7259736139510699,
+        "max": 0.7259736139510699
+      },
+      "generations": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "elapsed_s": {
+        "mean": 0.128828,
+        "std": 0.001459999999999989,
+        "min": 0.127368,
+        "max": 0.130288
+      }
+    },
+    "expert:double-hole-right": {
+      "runs": 2,
+      "success_rate": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "min_shape_quality": {
+        "mean": 0.8210653864336419,
+        "std": 0.0,
+        "min": 0.8210653864336419,
+        "max": 0.8210653864336419
+      },
+      "generations": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "elapsed_s": {
+        "mean": 0.129471,
+        "std": 0.0007409999999999917,
+        "min": 0.12873,
+        "max": 0.130212
+      }
+    },
+    "expert:l-shape-notch": {
+      "runs": 2,
+      "success_rate": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "min_shape_quality": {
+        "mean": 0.8093158562313445,
+        "std": 0.0,
+        "min": 0.8093158562313445,
+        "max": 0.8093158562313445
+      },
+      "generations": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "elapsed_s": {
+        "mean": 0.120585,
+        "std": 0.0010649999999999965,
+        "min": 0.11952,
+        "max": 0.12165
+      }
+    },
+    "expert:narrow-gap": {
+      "runs": 2,
+      "success_rate": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "min_shape_quality": {
+        "mean": 0.713054613910814,
+        "std": 0.0,
+        "min": 0.713054613910814,
+        "max": 0.713054613910814
+      },
+      "generations": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "elapsed_s": {
+        "mean": 0.1293015,
+        "std": 0.0007114999999999899,
+        "min": 0.12859,
+        "max": 0.130013
+      }
+    },
+    "expert:rectangle-easy": {
+      "runs": 2,
+      "success_rate": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "min_shape_quality": {
+        "mean": 0.8569519881153856,
+        "std": 0.0,
+        "min": 0.8569519881153856,
+        "max": 0.8569519881153856
+      },
+      "generations": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "elapsed_s": {
+        "mean": 0.1179395,
+        "std": 0.0005165000000000031,
+        "min": 0.117423,
+        "max": 0.118456
+      }
+    },
+    "expert:rectangle-tight": {
+      "runs": 2,
+      "success_rate": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "min_shape_quality": {
+        "mean": 0.9085172978141891,
+        "std": 0.0,
+        "min": 0.9085172978141891,
+        "max": 0.9085172978141891
+      },
+      "generations": {
+        "mean": 2.0,
+        "std": 0.0,
+        "min": 2.0,
+        "max": 2.0
+      },
+      "elapsed_s": {
+        "mean": 0.235906,
+        "std": 0.000897999999999996,
+        "min": 0.235008,
+        "max": 0.236804
+      }
+    },
+    "expert:single-hole-easy": {
+      "runs": 2,
+      "success_rate": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "min_shape_quality": {
+        "mean": 0.6894030424922358,
+        "std": 0.0,
+        "min": 0.6894030424922358,
+        "max": 0.6894030424922358
+      },
+      "generations": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "elapsed_s": {
+        "mean": 0.127049,
+        "std": 0.0013029999999999986,
+        "min": 0.125746,
+        "max": 0.128352
+      }
+    },
+    "expert:single-hole-tight": {
+      "runs": 2,
+      "success_rate": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "min_shape_quality": {
+        "mean": 0.6894030424922358,
+        "std": 0.0,
+        "min": 0.6894030424922358,
+        "max": 0.6894030424922358
+      },
+      "generations": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "elapsed_s": {
+        "mean": 0.12682749999999998,
+        "std": 0.0008824999999999944,
+        "min": 0.125945,
+        "max": 0.12771
+      }
+    },
+    "fixed:double-hole-left": {
+      "runs": 2,
+      "success_rate": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "min_shape_quality": {
+        "mean": 0.7259736139510699,
+        "std": 0.0,
+        "min": 0.7259736139510699,
+        "max": 0.7259736139510699
+      },
+      "generations": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "elapsed_s": {
+        "mean": 0.12845,
+        "std": 0.0008679999999999939,
+        "min": 0.127582,
+        "max": 0.129318
+      }
+    },
+    "fixed:double-hole-right": {
+      "runs": 2,
+      "success_rate": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "min_shape_quality": {
+        "mean": 0.8210653864336419,
+        "std": 0.0,
+        "min": 0.8210653864336419,
+        "max": 0.8210653864336419
+      },
+      "generations": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "elapsed_s": {
+        "mean": 0.1292395,
+        "std": 0.0009035000000000015,
+        "min": 0.128336,
+        "max": 0.130143
+      }
+    },
+    "fixed:l-shape-notch": {
+      "runs": 2,
+      "success_rate": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "min_shape_quality": {
+        "mean": 0.8093158562313445,
+        "std": 0.0,
+        "min": 0.8093158562313445,
+        "max": 0.8093158562313445
+      },
+      "generations": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "elapsed_s": {
+        "mean": 0.118491,
+        "std": 0.00032200000000000284,
+        "min": 0.118169,
+        "max": 0.118813
+      }
+    },
+    "fixed:narrow-gap": {
+      "runs": 2,
+      "success_rate": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "min_shape_quality": {
+        "mean": 0.713054613910814,
+        "std": 0.0,
+        "min": 0.713054613910814,
+        "max": 0.713054613910814
+      },
+      "generations": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "elapsed_s": {
+        "mean": 0.12905250000000001,
+        "std": 0.0006185000000000079,
+        "min": 0.128434,
+        "max": 0.129671
+      }
+    },
+    "fixed:rectangle-easy": {
+      "runs": 2,
+      "success_rate": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "min_shape_quality": {
+        "mean": 0.8569519881153856,
+        "std": 0.0,
+        "min": 0.8569519881153856,
+        "max": 0.8569519881153856
+      },
+      "generations": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "elapsed_s": {
+        "mean": 0.120653,
+        "std": 0.00014999999999999736,
+        "min": 0.120503,
+        "max": 0.120803
+      }
+    },
+    "fixed:rectangle-tight": {
+      "runs": 2,
+      "success_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "min_shape_quality": {
+        "mean": 0.8569519881153856,
+        "std": 0.0,
+        "min": 0.8569519881153856,
+        "max": 0.8569519881153856
+      },
+      "generations": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "elapsed_s": {
+        "mean": 0.117476,
+        "std": 0.0004149999999999987,
+        "min": 0.117061,
+        "max": 0.117891
+      }
+    },
+    "fixed:single-hole-easy": {
+      "runs": 2,
+      "success_rate": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "min_shape_quality": {
+        "mean": 0.6894030424922358,
+        "std": 0.0,
+        "min": 0.6894030424922358,
+        "max": 0.6894030424922358
+      },
+      "generations": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "elapsed_s": {
+        "mean": 0.12707200000000002,
+        "std": 0.00014699999999999436,
+        "min": 0.126925,
+        "max": 0.127219
+      }
+    },
+    "fixed:single-hole-tight": {
+      "runs": 2,
+      "success_rate": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "min_shape_quality": {
+        "mean": 0.6894030424922358,
+        "std": 0.0,
+        "min": 0.6894030424922358,
+        "max": 0.6894030424922358
+      },
+      "generations": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "elapsed_s": {
+        "mean": 0.1263085,
+        "std": 0.0015865000000000046,
+        "min": 0.124722,
+        "max": 0.127895
+      }
+    },
+    "random:double-hole-left": {
+      "runs": 2,
+      "success_rate": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "min_shape_quality": {
+        "mean": 0.705343850752979,
+        "std": 0.0,
+        "min": 0.705343850752979,
+        "max": 0.705343850752979
+      },
+      "generations": {
+        "mean": 3.0,
+        "std": 0.0,
+        "min": 3.0,
+        "max": 3.0
+      },
+      "elapsed_s": {
+        "mean": 0.38102,
+        "std": 0.0008800000000000197,
+        "min": 0.38014,
+        "max": 0.3819
+      }
+    },
+    "random:double-hole-right": {
+      "runs": 2,
+      "success_rate": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "min_shape_quality": {
+        "mean": 0.7829452587432126,
+        "std": 0.0,
+        "min": 0.7829452587432126,
+        "max": 0.7829452587432126
+      },
+      "generations": {
+        "mean": 3.0,
+        "std": 0.0,
+        "min": 3.0,
+        "max": 3.0
+      },
+      "elapsed_s": {
+        "mean": 0.3834875,
+        "std": 0.0036245000000000027,
+        "min": 0.379863,
+        "max": 0.387112
+      }
+    },
+    "random:l-shape-notch": {
+      "runs": 2,
+      "success_rate": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "min_shape_quality": {
+        "mean": 0.8780683004855929,
+        "std": 0.0,
+        "min": 0.8780683004855929,
+        "max": 0.8780683004855929
+      },
+      "generations": {
+        "mean": 3.0,
+        "std": 0.0,
+        "min": 3.0,
+        "max": 3.0
+      },
+      "elapsed_s": {
+        "mean": 0.3574295,
+        "std": 0.0015545000000000142,
+        "min": 0.355875,
+        "max": 0.358984
+      }
+    },
+    "random:narrow-gap": {
+      "runs": 2,
+      "success_rate": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "min_shape_quality": {
+        "mean": 0.7987510145034465,
+        "std": 0.0,
+        "min": 0.7987510145034465,
+        "max": 0.7987510145034465
+      },
+      "generations": {
+        "mean": 3.0,
+        "std": 0.0,
+        "min": 3.0,
+        "max": 3.0
+      },
+      "elapsed_s": {
+        "mean": 0.389312,
+        "std": 0.0006670000000000009,
+        "min": 0.388645,
+        "max": 0.389979
+      }
+    },
+    "random:rectangle-easy": {
+      "runs": 2,
+      "success_rate": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "min_shape_quality": {
+        "mean": 0.9352739775474254,
+        "std": 0.0,
+        "min": 0.9352739775474254,
+        "max": 0.9352739775474254
+      },
+      "generations": {
+        "mean": 3.0,
+        "std": 0.0,
+        "min": 3.0,
+        "max": 3.0
+      },
+      "elapsed_s": {
+        "mean": 0.35617750000000004,
+        "std": 0.00036749999999999283,
+        "min": 0.35581,
+        "max": 0.356545
+      }
+    },
+    "random:rectangle-tight": {
+      "runs": 2,
+      "success_rate": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "min_shape_quality": {
+        "mean": 0.9352739775474254,
+        "std": 0.0,
+        "min": 0.9352739775474254,
+        "max": 0.9352739775474254
+      },
+      "generations": {
+        "mean": 3.0,
+        "std": 0.0,
+        "min": 3.0,
+        "max": 3.0
+      },
+      "elapsed_s": {
+        "mean": 0.3523185,
+        "std": 7.350000000000412e-05,
+        "min": 0.352245,
+        "max": 0.352392
+      }
+    },
+    "random:single-hole-easy": {
+      "runs": 2,
+      "success_rate": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "min_shape_quality": {
+        "mean": 0.7242068980904676,
+        "std": 0.0,
+        "min": 0.7242068980904676,
+        "max": 0.7242068980904676
+      },
+      "generations": {
+        "mean": 3.0,
+        "std": 0.0,
+        "min": 3.0,
+        "max": 3.0
+      },
+      "elapsed_s": {
+        "mean": 0.3790555,
+        "std": 0.0012614999999999987,
+        "min": 0.377794,
+        "max": 0.380317
+      }
+    },
+    "random:single-hole-tight": {
+      "runs": 2,
+      "success_rate": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "min_shape_quality": {
+        "mean": 0.7242068980904676,
+        "std": 0.0,
+        "min": 0.7242068980904676,
+        "max": 0.7242068980904676
+      },
+      "generations": {
+        "mean": 3.0,
+        "std": 0.0,
+        "min": 3.0,
+        "max": 3.0
+      },
+      "elapsed_s": {
+        "mean": 0.37761350000000005,
+        "std": 0.0010064999999999935,
+        "min": 0.376607,
+        "max": 0.37862
+      }
+    },
+    "scripted-llm:double-hole-left": {
+      "runs": 2,
+      "success_rate": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "min_shape_quality": {
+        "mean": 0.7259736139510699,
+        "std": 0.0,
+        "min": 0.7259736139510699,
+        "max": 0.7259736139510699
+      },
+      "generations": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "elapsed_s": {
+        "mean": 0.1288585,
+        "std": 0.00022250000000000048,
+        "min": 0.128636,
+        "max": 0.129081
+      }
+    },
+    "scripted-llm:double-hole-right": {
+      "runs": 2,
+      "success_rate": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "min_shape_quality": {
+        "mean": 0.8210653864336419,
+        "std": 0.0,
+        "min": 0.8210653864336419,
+        "max": 0.8210653864336419
+      },
+      "generations": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "elapsed_s": {
+        "mean": 0.129433,
+        "std": 5.3999999999998494e-05,
+        "min": 0.129379,
+        "max": 0.129487
+      }
+    },
+    "scripted-llm:l-shape-notch": {
+      "runs": 2,
+      "success_rate": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "min_shape_quality": {
+        "mean": 0.8093158562313445,
+        "std": 0.0,
+        "min": 0.8093158562313445,
+        "max": 0.8093158562313445
+      },
+      "generations": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "elapsed_s": {
+        "mean": 0.1194025,
+        "std": 0.0003305000000000044,
+        "min": 0.119072,
+        "max": 0.119733
+      }
+    },
+    "scripted-llm:narrow-gap": {
+      "runs": 2,
+      "success_rate": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "min_shape_quality": {
+        "mean": 0.713054613910814,
+        "std": 0.0,
+        "min": 0.713054613910814,
+        "max": 0.713054613910814
+      },
+      "generations": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "elapsed_s": {
+        "mean": 0.1294885,
+        "std": 0.0006675000000000014,
+        "min": 0.128821,
+        "max": 0.130156
+      }
+    },
+    "scripted-llm:rectangle-easy": {
+      "runs": 2,
+      "success_rate": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "min_shape_quality": {
+        "mean": 0.8569519881153856,
+        "std": 0.0,
+        "min": 0.8569519881153856,
+        "max": 0.8569519881153856
+      },
+      "generations": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "elapsed_s": {
+        "mean": 0.1206865,
+        "std": 7.949999999999624e-05,
+        "min": 0.120607,
+        "max": 0.120766
+      }
+    },
+    "scripted-llm:rectangle-tight": {
+      "runs": 2,
+      "success_rate": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "min_shape_quality": {
+        "mean": 0.9085172978141891,
+        "std": 0.0,
+        "min": 0.9085172978141891,
+        "max": 0.9085172978141891
+      },
+      "generations": {
+        "mean": 2.0,
+        "std": 0.0,
+        "min": 2.0,
+        "max": 2.0
+      },
+      "elapsed_s": {
+        "mean": 0.23481,
+        "std": 0.0008279999999999954,
+        "min": 0.233982,
+        "max": 0.235638
+      }
+    },
+    "scripted-llm:single-hole-easy": {
+      "runs": 2,
+      "success_rate": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "min_shape_quality": {
+        "mean": 0.6894030424922358,
+        "std": 0.0,
+        "min": 0.6894030424922358,
+        "max": 0.6894030424922358
+      },
+      "generations": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "elapsed_s": {
+        "mean": 0.1270795,
+        "std": 0.00028750000000000997,
+        "min": 0.126792,
+        "max": 0.127367
+      }
+    },
+    "scripted-llm:single-hole-tight": {
+      "runs": 2,
+      "success_rate": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "min_shape_quality": {
+        "mean": 0.6894030424922358,
+        "std": 0.0,
+        "min": 0.6894030424922358,
+        "max": 0.6894030424922358
+      },
+      "generations": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "elapsed_s": {
+        "mean": 0.127296,
+        "std": 0.0007550000000000057,
+        "min": 0.126541,
+        "max": 0.128051
+      }
+    }
+  },
+  "parameter_response": {
+    "global_size_vs_triangles": {
+      "count": 148,
+      "pearson": -0.3822734752063733
+    },
+    "local_size_vs_min_shape_quality": {
+      "count": 148,
+      "pearson": 0.29168049489759257
+    },
+    "candidate_count": 148
+  },
+  "sampled_replay": {
+    "status": "passed",
+    "event_count": 8,
+    "mismatches": []
+  },
+  "real_llm_only": "NOT RUN"
+}

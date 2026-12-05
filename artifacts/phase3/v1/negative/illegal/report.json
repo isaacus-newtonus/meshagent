@@ -1,0 +1,59 @@
+{
+  "task": {
+    "task_id": "phase3-illegal",
+    "case": "rectangle",
+    "refine": null,
+    "constraints": {
+      "global_size_mm": 3.5,
+      "local_size_mm": 0.75,
+      "transition_distance_mm": 5.0,
+      "max_triangles": null,
+      "min_shape_quality": null,
+      "max_low_quality_fraction": null,
+      "timeout_s": 30.0,
+      "algorithm": "frontal-delaunay",
+      "random_seed": 1
+    },
+    "hard_constraints": [
+      "valid_mesh",
+      "boundary_labels"
+    ],
+    "soft_goals": [],
+    "missing_info": [],
+    "assumptions": [
+      "global_size_mm uses the default 3.5 mm",
+      "local_size_mm uses the default 0.75 mm",
+      "transition_distance_mm uses the default 5.0 mm",
+      "no minimum shape quality was specified",
+      "no triangle budget was specified"
+    ],
+    "source_text": "\u751f\u6210\u77e9\u5f62\u7f51\u683c"
+  },
+  "budget": {
+    "max_tool_calls": 40,
+    "max_generations": 3,
+    "max_time_s": 120.0,
+    "max_triangles": null
+  },
+  "status": "failed",
+  "attempts": [],
+  "trajectory": "trajectory.jsonl",
+  "agent_trace": "agent_trace.jsonl",
+  "state": "failed",
+  "state_history": [
+    {
+      "from": "created",
+      "to": "failed",
+      "reason": "Planner returned an unsupported strategy",
+      "timestamp": 1796439823.1239092
+    }
+  ],
+  "tool_calls": 0,
+  "generations": 0,
+  "elapsed_s": 8.1e-05,
+  "error": {
+    "code": "model_output_error",
+    "message": "Planner returned an unsupported strategy",
+    "details": {}
+  }
+}

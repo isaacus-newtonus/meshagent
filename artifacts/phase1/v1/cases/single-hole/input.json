@@ -1,0 +1,35 @@
+{
+  "geometry": {
+    "width_mm": 40.0,
+    "height_mm": 24.0,
+    "holes": [
+      {
+        "name": "hole",
+        "center": [
+          20.0,
+          12.0
+        ],
+        "radius_mm": 4.0
+      }
+    ],
+    "notch": null,
+    "obstacles": []
+  },
+  "geometry_sha256": "03e0185de86f4886aef87580700792fd3b6e63dd9afa4b333929318ff0111af6",
+  "configuration": {
+    "case": "single-hole",
+    "refine": null,
+    "generation_timeout_s": 30.0,
+    "generator_settings": {
+      "algorithm": "Frontal-Delaunay",
+      "threads": 1,
+      "seed": 1,
+      "timeout_s": 30.0,
+      "global_size_mm": 3.5,
+      "hole_size_mm": 0.75,
+      "transition_mm": 5.0
+    }
+  },
+  "configuration_sha256": "cffd9b81b585827bcc1ff9c121a665cc28e7aaeb88d1fac493f2740c44a4d08f",
+  "reference_area_mm2": 909.7345175425633
+}

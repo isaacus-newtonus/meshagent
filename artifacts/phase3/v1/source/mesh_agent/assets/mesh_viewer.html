@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MeshAgent 网格预览</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --page: #f0f3f7;
+      --surface: #ffffff;
+      --stage: #f7f9fc;
+      --text: #172538;
+      --muted: #4e6278;
+      --border: #ccd7e3;
+      --mesh: #d8e3ee;
+      --wire: #54708a;
+      --accent: #075dce;
+      --deep-accent: #267ae3;
+      --palette: #16856d #8a50ad #ae5227 #267eb0 #927125 #b34e78;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --page: #101720;
+        --surface: #17212d;
+        --stage: #131b25;
+        --text: #e7edf5;
+        --muted: #a4b6cb;
+        --border: #334358;
+        --mesh: #34495e;
+        --wire: #83a4bf;
+        --accent: #70b5ff;
+        --deep-accent: #509deb;
+        --palette: #5bbf9b #bc92ed #e69b73 #6dcbe4 #d0bb79 #ec8eaf;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--text);
+      font: 15px/1.5 system-ui, sans-serif;
+    }
+    main { max-width: 1440px; margin: auto; padding: clamp(16px, 3vw, 44px); }
+    h1, h2, p, figure { margin: 0; }
+    h1 { font-size: clamp(1.5rem, 3vw, 2.15rem); letter-spacing: -.035em; font-weight: 650; }
+    h2 { overflow-wrap: anywhere; font-family: ui-monospace, monospace; font-size: .95rem; font-weight: 600; }
+    .toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1.5rem;
+      margin: 1rem 0; padding: .65rem .9rem;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    }
+    .toolbar label { display: inline-flex; align-items: center; gap: .5rem; }
+    .zoom { flex-wrap: wrap; }
+    input { accent-color: var(--accent); }
+    button {
+      padding: .45rem .8rem; border: 1px solid var(--border); border-radius: 6px;
+      color: var(--text); background: var(--stage); font: inherit; cursor: pointer;
+    }
+    button:hover { border-color: var(--accent); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    #zoom-value { min-width: 4.1ch; font-variant-numeric: tabular-nums; }
+    #panels { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); }
+    #panels.compare { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    figure { min-width: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+    figcaption { padding: .8rem 1rem; display: grid; gap: .2rem; }
+    .summary, .legend, #help { color: var(--muted); font-size: .86rem; }
+    .viewport {
+      display: block; width: 100%; height: clamp(260px, 40vw, 540px);
+      touch-action: none; background: var(--stage); cursor: grab;
+    }
+    .viewport:active { cursor: grabbing; }
+    .legend {
+      padding: .65rem 1rem; margin: 0; list-style: none;
+      display: flex; flex-wrap: wrap; gap: .25rem 1rem;
+    }
+    .legend[hidden] { display: none; }
+    .legend li { display: inline-flex; align-items: center; gap: .4rem; min-width: 0; overflow-wrap: anywhere; }
+    .swatch { width: .75rem; height: .75rem; border-radius: 3px; flex: none; }
+    #help { margin-top: .65rem; }
+    .error { padding: 1rem; }
+    @media (max-width: 700px) { #panels.compare { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>网格预览</h1>
+    <div class="toolbar" role="group" aria-label="视图控制">
+      <label><input id="wire-toggle" type="checkbox" checked> 显示网格线</label>
+      <label class="zoom">缩放
+        <input id="zoom" type="range" min="-2" max="4" step="0.05" value="0">
+        <output id="zoom-value" for="zoom">100%</output>
+      </label>
+      <button id="reset" type="button">恢复视图</button>
+    </div>
+    <div id="panels"></div>
+    <p id="help"></p>
+  </main>
+
+  <template id="mesh-panel">
+    <figure>
+      <figcaption><h2></h2><p class="summary"></p></figcaption>
+      <canvas class="viewport" tabindex="0" aria-describedby="help" role="img"></canvas>
+      <ul class="legend" aria-label="物理组"></ul>
+    </figure>
+  </template>
+  <script id="mesh-data" type="application/json">MESH_PREVIEW_PAYLOAD</script>
+  <script>
+    'use strict';
+    const meshes = JSON.parse(document.getElementById('mesh-data').textContent);
+    const panels = document.getElementById('panels');
+    const wireToggle = document.getElementById('wire-toggle');
+    const zoomControl = document.getElementById('zoom');
+    const zoomValue = document.getElementById('zoom-value');
+    const number = new Intl.NumberFormat('zh-CN');
+    const anyOrbit = meshes.some(mesh => !mesh.planar);
+    const flatNames = new Set(['', 'domain', 'solid', 'other_boundary']);
+    const accentNames = new Set(['hole', 'refined_boundary']);
+    const ordinaryEdges = new Set(['left', 'right', 'top', 'bottom']);
+    const customNames = [...new Set(meshes.flatMap(mesh => [...mesh.faces, ...mesh.borders].map(group => group.name)))].sort();
+    const paletteIndex = new Map(customNames.filter(name =>
+      !flatNames.has(name) && !accentNames.has(name) && !ordinaryEdges.has(name)
+    ).map((name, index) => [name, index]));
+    const largestSpan = Math.max(...meshes.map(mesh => Math.max(...mesh.spans)));
+    const defaultView = { yaw: -0.36, pitch: 0.85, panX: 0, panY: 0, zoom: 0 };
+    const view = { ...defaultView };
+    let frame = 0;
+
+    const vertexSource = `#version 300 es
+      in vec3 aPosition;
+      uniform mat3 uOrientation;
+      uniform vec2 uScale;
+      uniform vec2 uOffset;
+      out vec3 vView;
+      void main() {
+        vView = uOrientation * aPosition;
+        gl_Position = vec4(vView.xy * uScale + uOffset, -vView.z, 1.0);
+      }`;
+    const fragmentSource = `#version 300 es
+      precision highp float;
+      in vec3 vView;
+      uniform vec3 uColor;
+      uniform bool uLit;
+      out vec4 outputColor;
+      void main() {
+        float shade = 1.0;
+        if (uLit) {
+          vec3 normal = normalize(cross(dFdx(vView), dFdy(vView)));
+          shade = 0.76 + 0.24 * abs(dot(normal, normalize(vec3(-0.35, 0.5, 1.0))));
+        }
+        outputColor = vec4(uColor * shade, 1.0);
+      }`;
+
+    function createProgram(gl) {
+      const program = gl.createProgram();
+      for (const [kind, source] of [[gl.VERTEX_SHADER, vertexSource], [gl.FRAGMENT_SHADER, fragmentSource]]) {
+        const shader = gl.createShader(kind);
+        gl.shaderSource(shader, source);
+        gl.compileShader(shader);
+        if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(shader));
+        gl.attachShader(program, shader);
+        gl.deleteShader(shader);
+      }
+      gl.linkProgram(program);
+      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
+      return program;
+    }
+
+    function graphics(canvas, mesh) {
+      const gl = canvas.getContext('webgl2', { alpha: false, antialias: true });
+      if (!gl) throw new Error('当前浏览器无法启用 WebGL 2。');
+      const program = createProgram(gl);
+      gl.useProgram(program);
+      const uniform = Object.fromEntries(['Orientation', 'Scale', 'Offset', 'Color', 'Lit'].map(name =>
+        [name, gl.getUniformLocation(program, `u${name}`)]));
+
+      const vertexBuffer = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, vertexBuffer);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(mesh.positions), gl.STATIC_DRAW);
+      const position = gl.getAttribLocation(program, 'aPosition');
+      gl.enableVertexAttribArray(position);
+      gl.vertexAttribPointer(position, 3, gl.FLOAT, false, 0, 0);
+
+      function indexGroup({ name, indices }) {
+        const buffer = gl.createBuffer();
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, buffer);
+        gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint32Array(indices), gl.STATIC_DRAW);
+        return { name, buffer, count: indices.length };
+      }
+
+      return {
+        gl, uniform,
+        surfaces: mesh.faces.map(indexGroup),
+        borders: mesh.borders.map(indexGroup),
+        wire: indexGroup({ name: '', indices: mesh.edges }),
+      };
+    }
+
+    function colors() {
+      const style = getComputedStyle(document.documentElement);
+      const token = name => style.getPropertyValue(name).trim();
+      return { stage: token('--stage'), mesh: token('--mesh'), wire: token('--wire'), accent: token('--accent'),
+        deepAccent: token('--deep-accent'), palette: token('--palette').split(/\s+/) };
+    }
+
+    function groupColor(name, theme, boundary) {
+      if (accentNames.has(name)) return boundary ? theme.accent : theme.deepAccent;
+      if (flatNames.has(name) || ordinaryEdges.has(name)) return boundary ? theme.wire : theme.mesh;
+      return theme.palette[paletteIndex.get(name) % theme.palette.length];
+    }
+
+    function rgb(hex) {
+      return [1, 3, 5].map(start => parseInt(hex.slice(start, start + 2), 16) / 255);
+    }
+
+    function describe(mesh) {
+      const geometry = mesh.tetrahedra ? `${number.format(mesh.tetrahedra)} 个四面体 · ${number.format(mesh.triangles)} 个外表面三角形`
+        : `${number.format(mesh.triangles)} 个三角形`;
+      return `${geometry} · ${number.format(mesh.nodes)} 个节点`;
+    }
+
+    function makePanel(mesh) {
+      const figure = document.getElementById('mesh-panel').content.firstElementChild.cloneNode(true);
+      const canvas = figure.querySelector('canvas');
+      figure.querySelector('h2').textContent = mesh.name;
+      figure.querySelector('.summary').textContent = describe(mesh);
+      canvas.setAttribute('aria-label', mesh.name);
+      panels.append(figure);
+      const legend = figure.querySelector('.legend');
+      const seen = new Set();
+      const swatches = [];
+      for (const [boundary, groups] of [[false, mesh.faces], [true, mesh.borders]]) {
+        for (const group of groups) {
+          if (!group.name || seen.has(group.name)) continue;
+          seen.add(group.name);
+          const item = document.createElement('li');
+          const swatch = document.createElement('span');
+          swatch.className = 'swatch';
+          swatch.setAttribute('aria-hidden', 'true');
+          item.append(swatch, document.createTextNode(group.name));
+          legend.append(item);
+          swatches.push({ name: group.name, boundary, swatch });
+        }
+      }
+      legend.hidden = !swatches.length;
+
+      try {
+        const renderer = graphics(canvas, mesh);
+        bindNavigation(canvas, mesh.planar);
+        return { mesh, canvas, swatches, ...renderer };
+      } catch (error) {
+        const message = document.createElement('p');
+        message.className = 'error';
+        message.setAttribute('role', 'alert');
+        message.textContent = error.message;
+        canvas.replaceWith(message);
+        return null;
+      }
+    }
+
+    function orientation(planar) {
+      if (planar) return [1, 0, 0, 0, 1, 0, 0, 0, 1];
+      const x = Math.cos(view.yaw), y = Math.sin(view.yaw);
+      const c = Math.cos(view.pitch), s = Math.sin(view.pitch);
+      return [x, s * y, -c * y, y, -s * x, c * x, 0, c, s];
+    }
+
+    function render(scene, width, height, pixelsPerUnit, theme) {
+      const { canvas, gl, uniform, mesh } = scene;
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      const pixelWidth = Math.min(Math.round(width * ratio), gl.getParameter(gl.MAX_VIEWPORT_DIMS)[0]);
+      const pixelHeight = Math.min(Math.round(height * ratio), gl.getParameter(gl.MAX_VIEWPORT_DIMS)[1]);
+      if (canvas.width !== pixelWidth) canvas.width = pixelWidth;
+      if (canvas.height !== pixelHeight) canvas.height = pixelHeight;
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.clearColor(...rgb(theme.stage), 1);
+      gl.enable(gl.DEPTH_TEST);
+      gl.depthFunc(gl.LEQUAL);
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+
+      const units = pixelsPerUnit * Math.max(...mesh.spans) / largestSpan;
+      gl.uniformMatrix3fv(uniform.Orientation, false, orientation(mesh.planar));
+      gl.uniform2f(uniform.Scale, 2 * units / width, 2 * units / height);
+      gl.uniform2f(uniform.Offset, 2 * view.panX / width, -2 * view.panY / height);
+
+      function draw(group, color, primitive) {
+        gl.uniform3fv(uniform.Color, rgb(color));
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, group.buffer);
+        gl.drawElements(primitive, group.count, gl.UNSIGNED_INT, 0);
+      }
+
+      gl.enable(gl.POLYGON_OFFSET_FILL);
+      gl.polygonOffset(1, 1);
+      gl.uniform1i(uniform.Lit, Number(!mesh.planar));
+      for (const group of scene.surfaces) draw(group, groupColor(group.name, theme, false), gl.TRIANGLES);
+      gl.disable(gl.POLYGON_OFFSET_FILL);
+      gl.uniform1i(uniform.Lit, 0);
+      if (wireToggle.checked) draw(scene.wire, theme.wire, gl.LINES);
+      for (const group of scene.borders) draw(group, groupColor(group.name, theme, true), gl.LINES);
+      for (const { name, boundary, swatch } of scene.swatches) {
+        swatch.style.backgroundColor = groupColor(name, theme, boundary);
+      }
+    }
+
+    function drawAll() {
+      frame = 0;
+      const theme = colors();
+      const sizes = scenes.map(({ canvas }) => canvas.getBoundingClientRect());
+      const fitted = sizes.flatMap(({ width, height }) => width && height
+        ? [Math.min(width / spanX, height / spanY)] : []);
+      if (!fitted.length) return;
+      const magnification = 2 ** view.zoom;
+      const pixelsPerUnit = .88 * Math.min(...fitted) * magnification;
+      zoomValue.textContent = `${Math.round(magnification * 100)}%`;
+      zoomControl.setAttribute('aria-valuetext', zoomValue.textContent);
+      scenes.forEach((scene, index) => {
+        const { width, height } = sizes[index];
+        if (width && height) render(scene, width, height, pixelsPerUnit, theme);
+      });
+    }
+
+    function scheduleDraw() {
+      if (!frame) frame = requestAnimationFrame(drawAll);
+    }
+
+    function changeZoom(steps) {
+      view.zoom = Math.max(Number(zoomControl.min), Math.min(Number(zoomControl.max), Number(steps)));
+      zoomControl.value = view.zoom;
+      scheduleDraw();
+    }
+
+    function move(dx, dy, pan) {
+      if (pan) {
+        view.panX += dx;
+        view.panY += dy;
+      } else {
+        view.yaw += dx * .009;
+        view.pitch = Math.max(-Math.PI / 2, Math.min(Math.PI / 2, view.pitch + dy * .009));
+      }
+      scheduleDraw();
+    }
+
+    function bindNavigation(canvas, planar) {
+      let drag = null;
+      canvas.addEventListener('pointerdown', event => {
+        if (event.button !== 0 || drag) return;
+        drag = { id: event.pointerId, x: event.clientX, y: event.clientY };
+        canvas.setPointerCapture(drag.id);
+        canvas.focus({ preventScroll: true });
+      });
+      canvas.addEventListener('pointermove', event => {
+        if (drag?.id !== event.pointerId) return;
+        move(event.clientX - drag.x, event.clientY - drag.y, planar || event.shiftKey);
+        drag.x = event.clientX;
+        drag.y = event.clientY;
+      });
+      for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+        canvas.addEventListener(type, event => { if (drag?.id === event.pointerId) drag = null; });
+      }
+      canvas.addEventListener('wheel', event => {
+        event.preventDefault();
+        const unit = event.deltaMode === 0 ? 1 : event.deltaMode === 1 ? 16 : 120;
+        changeZoom(view.zoom - event.deltaY * unit * .003);
+      }, { passive: false });
+      canvas.addEventListener('keydown', event => {
+        const direction = { ArrowLeft: [-14, 0], ArrowRight: [14, 0], ArrowUp: [0, -14], ArrowDown: [0, 14] }[event.key];
+        if (!direction) return;
+        event.preventDefault();
+        move(...direction, planar || event.shiftKey);
+      });
+    }
+
+    panels.classList.toggle('compare', meshes.length === 2);
+    const scenes = meshes.map(makePanel).filter(Boolean);
+    const sphere = Math.max(...meshes.map(mesh => Math.hypot(...mesh.spans.map(span => span / largestSpan))));
+    const spanX = anyOrbit ? sphere : Math.max(...meshes.map(mesh => mesh.spans[0])) / largestSpan;
+    const spanY = anyOrbit ? sphere : Math.max(...meshes.map(mesh => mesh.spans[1])) / largestSpan;
+    const help = anyOrbit ? '三维视图显示外表面 · 拖动旋转 · Shift 加拖动平移 · 滚轮缩放'
+      : '拖动平移 · 滚轮缩放';
+    document.getElementById('help').textContent = meshes.length > 1 ? `${help} · 两个视图同步` : help;
+    wireToggle.addEventListener('change', scheduleDraw);
+    zoomControl.addEventListener('input', () => changeZoom(zoomControl.value));
+    document.getElementById('reset').addEventListener('click', () => {
+      Object.assign(view, defaultView);
+      changeZoom(0);
+    });
+    const resizing = new ResizeObserver(scheduleDraw);
+    scenes.forEach(({ canvas }) => resizing.observe(canvas));
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', scheduleDraw);
+    scheduleDraw();
+  </script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+[
+  {
+    "argv": [
+      "/Users/isac/PycharmProjects/MeshAgent/.venv/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "cwd": "source",
+    "environment_overrides": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "exit_code": 0,
+    "elapsed_s": 3.310492,
+    "stdout": "\u001b[32;1m\n*******************************************************************\n******        Statistics on Transfer (Write)                 ******\u001b[0m\n\u001b[32;1m\n*******************************************************************\n******        Transfer Mode = 0  I.E.  As Is       ******\u001b[0m\n\u001b[32;1m******        Transferring Shape, ShapeType = 0                      ******\u001b[0m\n\u001b[32;1m** WorkSession : Sending all data\u001b[0m\n\u001b[32;1m Step File Name : /var/folders/h0/d02wcl0j6b53mcgzj7t0sxyh0000gn/T/meshagent-step-450h04tp/plate.step(434 ents)  Write  Done\u001b[0m\n",
+    "stderr": "test_corrupt_meshes_fail_independent_readback (test_mesh2d.PlanarMeshTests.test_corrupt_meshes_fail_independent_readback) ... ok\ntest_double_hole_selective_refinement_and_wrong_target (test_mesh2d.PlanarMeshTests.test_double_hole_selective_refinement_and_wrong_target) ... ok\ntest_exported_cases_and_reproducibility (test_mesh2d.PlanarMeshTests.test_exported_cases_and_reproducibility) ... ok\ntest_gap_rejects_coarse_mesh_and_retains_failed_candidate (test_mesh2d.PlanarMeshTests.test_gap_rejects_coarse_mesh_and_retains_failed_candidate) ... ok\ntest_generation_timeout_cleans_partial_export (test_mesh2d.PlanarMeshTests.test_generation_timeout_cleans_partial_export) ... ok\ntest_invalid_timeout_and_empty_mesh (test_mesh2d.PlanarMeshTests.test_invalid_timeout_and_empty_mesh) ... ok\ntest_l_shape_detects_triangles_intruding_into_notch (test_mesh2d.PlanarMeshTests.test_l_shape_detects_triangles_intruding_into_notch) ... ok\ntest_triangle_metrics_against_equilateral_reference (test_mesh2d.PlanarMeshTests.test_triangle_metrics_against_equilateral_reference) ... ok\ntest_preview_preserves_planar_tags_and_extracts_tetra_exterior (test_mesh_view.MeshViewTests.test_preview_preserves_planar_tags_and_extracts_tetra_exterior) ... ok\ntest_candidate_commit_rollback_and_validation_gate (test_phase2_runtime.Phase2RuntimeTests.test_candidate_commit_rollback_and_validation_gate) ... ok\ntest_state_machine_rejects_invalid_transition (test_phase2_runtime.Phase2RuntimeTests.test_state_machine_rejects_invalid_transition) ... ok\ntest_trajectory_replay_matches_result_hashes (test_phase2_runtime.Phase2RuntimeTests.test_trajectory_replay_matches_result_hashes) ... ok\ntest_invalid_constraints_are_rejected (test_phase2_schemas.Phase2SchemaTests.test_invalid_constraints_are_rejected) ... ok\ntest_schema_documents_are_serializable (test_phase2_schemas.Phase2SchemaTests.test_schema_documents_are_serializable) ... ok\ntest_task_defaults_and_round_trip (test_phase2_schemas.Phase2SchemaTests.test_task_defaults_and_round_trip) ... ok\ntest_task_rejects_unknown_fields_and_bad_refinement (test_phase2_schemas.Phase2SchemaTests.test_task_rejects_unknown_fields_and_bad_refinement) ... ok\ntest_failed_task_retains_candidates_but_does_not_commit (test_phase2_skill.Phase2SkillTests.test_failed_task_retains_candidates_but_does_not_commit) ... ok\ntest_skill_commits_mesh_and_replays_trajectory (test_phase2_skill.Phase2SkillTests.test_skill_commits_mesh_and_replays_trajectory) ... ok\ntest_evaluation_enforces_extra_hard_constraints (test_phase2_tools.Phase2ToolTests.test_evaluation_enforces_extra_hard_constraints) ... ok\ntest_generate_evaluate_locate_and_export (test_phase2_tools.Phase2ToolTests.test_generate_evaluate_locate_and_export) ... ok\ntest_invalid_inputs_and_timeout_do_not_publish (test_phase2_tools.Phase2ToolTests.test_invalid_inputs_and_timeout_do_not_publish) ... ok\ntest_registry_geometry_and_configuration (test_phase2_tools.Phase2ToolTests.test_registry_geometry_and_configuration) ... ok\ntest_agent_commits_valid_mesh_with_rule_based_policy (test_phase3_agent.Phase3AgentTests.test_agent_commits_valid_mesh_with_rule_based_policy) ... ok\ntest_agent_recovers_from_triangle_budget_failure (test_phase3_agent.Phase3AgentTests.test_agent_recovers_from_triangle_budget_failure) ... ok\ntest_ambiguous_task_requires_clarification (test_phase3_agent.Phase3AgentTests.test_ambiguous_task_requires_clarification) ... ok\ntest_budget_exhaustion_retains_best_candidate_without_commit (test_phase3_agent.Phase3AgentTests.test_budget_exhaustion_retains_best_candidate_without_commit) ... ok\ntest_illegal_model_output_never_reaches_tools (test_phase3_agent.Phase3AgentTests.test_illegal_model_output_never_reaches_tools) ... ok\ntest_natural_language_maps_constraints_and_assumptions (test_phase3_agent.Phase3AgentTests.test_natural_language_maps_constraints_and_assumptions) ... ok\ntest_planner_rejects_unknown_fields (test_phase3_agent.Phase3AgentTests.test_planner_rejects_unknown_fields) ... ok\ntest_generation_runs_independent_exported_mesh_audit (test_step_mesh.StepMeshTests.test_generation_runs_independent_exported_mesh_audit) ... ok\ntest_inverted_tetrahedron_is_rejected (test_step_mesh.StepMeshTests.test_inverted_tetrahedron_is_rejected) ... ok\ntest_missing_boundary_triangle_is_rejected (test_step_mesh.StepMeshTests.test_missing_boundary_triangle_is_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 32 tests in 3.137s\n\nOK\n"
+  },
+  {
+    "argv": [
+      "/Users/isac/PycharmProjects/MeshAgent/.venv/bin/python",
+      "-m",
+      "scripts.mesh_agent_run",
+      "parse",
+      "--text-file",
+      "examples/phase3/single-hole.txt",
+      "--task-id",
+      "phase3-success"
+    ],
+    "cwd": "source",
+    "environment_overrides": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "exit_code": 0,
+    "elapsed_s": 0.115278,
+    "stdout": "{\n  \"task_id\": \"phase3-success\",\n  \"case\": \"single-hole\",\n  \"refine\": null,\n  \"constraints\": {\n    \"global_size_mm\": 3.5,\n    \"local_size_mm\": 0.75,\n    \"transition_distance_mm\": 5.0,\n    \"max_triangles\": 20000,\n    \"min_shape_quality\": 0.15,\n    \"max_low_quality_fraction\": null,\n    \"timeout_s\": 30.0,\n    \"algorithm\": \"frontal-delaunay\",\n    \"random_seed\": 1\n  },\n  \"hard_constraints\": [\n    \"valid_mesh\",\n    \"boundary_labels\"\n  ],\n  \"soft_goals\": [],\n  \"missing_info\": [],\n  \"assumptions\": [\n    \"global_size_mm uses the default 3.5 mm\",\n    \"local_size_mm uses the default 0.75 mm\",\n    \"transition_distance_mm uses the default 5.0 mm\"\n  ],\n  \"source_text\": \"\u5bf9\u5e26\u5b54\u5e73\u677f\u751f\u6210\u4e8c\u7ef4\u4e09\u89d2\u5f62\u6709\u9650\u5143\u7f51\u683c\uff0c\u5728\u5b54\u7f18\u8fdb\u884c\u5c40\u90e8\u52a0\u5bc6\uff0c\u4fdd\u6301\u8fb9\u754c\u6807\u7b7e\uff0c\u5355\u5143\u6570\u4e0d\u8d85\u8fc7 20000\uff0c\u5e76\u6ee1\u8db3\u6700\u5c0f\u8d28\u91cf 0.15\u3002\\n\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/Users/isac/PycharmProjects/MeshAgent/.venv/bin/python",
+      "-m",
+      "scripts.mesh_agent_run",
+      "run",
+      "--text-file",
+      "examples/phase3/single-hole.txt",
+      "--task-id",
+      "phase3-success",
+      "--output",
+      "../cases/success"
+    ],
+    "cwd": "source",
+    "environment_overrides": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "exit_code": 0,
+    "elapsed_s": 0.252787,
+    "stdout": "Report: ../cases/success/report.json\nTrajectory: ../cases/success/trajectory.jsonl\nAgent trace: ../cases/success/agent_trace.jsonl\nMesh: ../cases/success/mesh.msh\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/Users/isac/PycharmProjects/MeshAgent/.venv/bin/python",
+      "-m",
+      "scripts.mesh_agent_run",
+      "run",
+      "--text",
+      "\u751f\u6210\u5355\u5b54\u677f\u7f51\u683c\uff0c\u5355\u5143\u6570\u4e0d\u8d85\u8fc7 300\uff0c\u6700\u5c0f\u8d28\u91cf\u81f3\u5c11 0.15",
+      "--task-id",
+      "phase3-recovery",
+      "--model",
+      "scripted",
+      "--responses",
+      "../models/recovery.json",
+      "--max-generations",
+      "3",
+      "--output",
+      "../cases/recovery"
+    ],
+    "cwd": "source",
+    "environment_overrides": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "exit_code": 0,
+    "elapsed_s": 0.387951,
+    "stdout": "Report: ../cases/recovery/report.json\nTrajectory: ../cases/recovery/trajectory.jsonl\nAgent trace: ../cases/recovery/agent_trace.jsonl\nMesh: ../cases/recovery/mesh.msh\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/Users/isac/PycharmProjects/MeshAgent/.venv/bin/python",
+      "-m",
+      "scripts.mesh_agent_run",
+      "run",
+      "--text",
+      "\u751f\u6210\u77e9\u5f62\u7f51\u683c\uff0c\u5355\u5143\u6570\u4e0d\u8d85\u8fc7 1",
+      "--task-id",
+      "phase3-budget",
+      "--max-generations",
+      "1",
+      "--output",
+      "../negative/budget"
+    ],
+    "cwd": "source",
+    "environment_overrides": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "exit_code": 1,
+    "elapsed_s": 0.244508,
+    "stdout": "Report: ../negative/budget/report.json\nTrajectory: ../negative/budget/trajectory.jsonl\nAgent trace: ../negative/budget/agent_trace.jsonl\n",
+    "stderr": "Agent stopped after exhausting its generation budget\n"
+  },
+  {
+    "argv": [
+      "/Users/isac/PycharmProjects/MeshAgent/.venv/bin/python",
+      "-m",
+      "scripts.mesh_agent_run",
+      "run",
+      "--text",
+      "\u751f\u6210\u77e9\u5f62\u7f51\u683c",
+      "--task-id",
+      "phase3-illegal",
+      "--model",
+      "scripted",
+      "--responses",
+      "../models/illegal.json",
+      "--output",
+      "../negative/illegal"
+    ],
+    "cwd": "source",
+    "environment_overrides": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "exit_code": 1,
+    "elapsed_s": 0.114147,
+    "stdout": "Report: ../negative/illegal/report.json\nTrajectory: ../negative/illegal/trajectory.jsonl\nAgent trace: ../negative/illegal/agent_trace.jsonl\n",
+    "stderr": "Planner returned an unsupported strategy\n"
+  }
+]

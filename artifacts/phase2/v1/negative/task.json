@@ -1,0 +1,9 @@
+{
+  "task_id": "phase2-negative",
+  "case": "rectangle",
+  "refine": null,
+  "constraints": {
+    "max_triangles": 1,
+    "timeout_s": 30.0
+  }
+}

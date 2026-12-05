@@ -1,0 +1,116 @@
+{
+  "candidate_id": "candidate-0001",
+  "sha256": "6631011f4d8501d9ff8d94605dcf83e84539403abf24253e6c90ccf4fece1454",
+  "validation_status": "passed",
+  "evaluation": {
+    "status": "passed",
+    "case": "double-hole",
+    "mesh_file": "candidate.msh",
+    "evaluator": {
+      "meshio": "5.3.5",
+      "numpy": "2.4.4"
+    },
+    "low_shape_quality_threshold": 0.2,
+    "tolerances": {
+      "boundary_coordinate_mm": 1e-07,
+      "minimum_triangle_area_mm2": 1e-12,
+      "analytic_area_mm2": 7.5,
+      "polygon_area_mm2": 1e-08,
+      "holes": {
+        "hole_left": {
+          "area_mm2": 0.5,
+          "perimeter_mm": 0.15
+        },
+        "hole_right": {
+          "area_mm2": 7.0,
+          "perimeter_mm": 1.0
+        }
+      },
+      "max_refined_to_coarse_edge_ratio": 0.5
+    },
+    "failures": [],
+    "refined_boundary": "hole_left",
+    "mesh_sha256": "6631011f4d8501d9ff8d94605dcf83e84539403abf24253e6c90ccf4fece1454",
+    "metrics": {
+      "triangles": 405,
+      "mesh_area_mm2": 1466.2375730025751,
+      "minimum_signed_area_mm2": 0.16878982441646623,
+      "inverted_triangles": 0,
+      "degenerate_triangles": 0,
+      "min_shape_quality": 0.705343850752979,
+      "shape_quality_p05": 0.8225290965584704,
+      "low_shape_quality_fraction": 0.0,
+      "min_angle_deg": 27.5708721894043,
+      "nodes": 245,
+      "euler_characteristic": -1,
+      "boundaries": {
+        "left": {
+          "segments": 7,
+          "length_mm": 26.0,
+          "median_segment_length_mm": 3.714285714285719
+        },
+        "right": {
+          "segments": 7,
+          "length_mm": 26.0,
+          "median_segment_length_mm": 3.714285714285719
+        },
+        "bottom": {
+          "segments": 16,
+          "length_mm": 60.0,
+          "median_segment_length_mm": 3.75
+        },
+        "top": {
+          "segments": 16,
+          "length_mm": 60.0,
+          "median_segment_length_mm": 3.75
+        },
+        "hole_left": {
+          "segments": 34,
+          "length_mm": 25.096993163035762,
+          "median_segment_length_mm": 0.7377097272265168,
+          "polygon_area_mm2": 49.97986397921528,
+          "analytic_area_error_mm2": 0.2856184782214086
+        },
+        "hole_right": {
+          "segments": 7,
+          "length_mm": 24.297489390583262,
+          "median_segment_length_mm": 3.471069912940466,
+          "polygon_area_mm2": 43.782563018209686,
+          "analytic_area_error_mm2": 6.482919439227004
+        }
+      },
+      "refined_to_coarse_edge_ratio": 0.21253093303487422,
+      "analytic_area_mm2": 1459.4690350851265,
+      "analytic_area_error_mm2": 6.7685379174486116,
+      "polygon_area_mm2": 1466.2375730025751,
+      "polygon_area_error_mm2": 0.0
+    }
+  },
+  "extra": {
+    "task": {
+      "task_id": "double-hole-left",
+      "case": "double-hole",
+      "refine": "left",
+      "constraints": {
+        "global_size_mm": 3.842011402410897,
+        "local_size_mm": 0.7310591492957768,
+        "transition_distance_mm": 5.0,
+        "max_triangles": 700,
+        "min_shape_quality": 0.1,
+        "max_low_quality_fraction": null,
+        "timeout_s": 30.0,
+        "algorithm": "frontal-delaunay",
+        "random_seed": 1
+      },
+      "hard_constraints": [
+        "valid_mesh",
+        "boundary_labels"
+      ],
+      "soft_goals": [],
+      "missing_info": [],
+      "assumptions": [],
+      "source_text": "benchmark:double-hole-left"
+    },
+    "attempt": 1
+  }
+}

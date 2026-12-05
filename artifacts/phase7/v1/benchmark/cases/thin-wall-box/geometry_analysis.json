@@ -1,0 +1,538 @@
+{
+  "file": "../benchmark/geometry/thin-wall-box.step",
+  "sha256": "92f332ea35d2b34c736991f5d8d99d306b891401a33f7c11caa5657741319554",
+  "entity_counts": {
+    "solids": 1,
+    "surfaces": 12,
+    "curves": 24,
+    "points": 16
+  },
+  "solids": [
+    {
+      "tag": 1,
+      "volume_mm3": 255.9999999999999
+    }
+  ],
+  "surfaces": [
+    {
+      "tag": 1,
+      "type": "Plane",
+      "area_mm2": 20.0,
+      "center_mm": [
+        0.0,
+        5.0,
+        1.0
+      ],
+      "bounding_box_mm": [
+        -1e-07,
+        -1e-07,
+        -1e-07,
+        1e-07,
+        10.0000001,
+        2.0000001
+      ],
+      "span_mm": [
+        2e-07,
+        10.000000199999999,
+        2.0000001999999997
+      ],
+      "curvature_min_per_mm": null,
+      "curvature_max_per_mm": null
+    },
+    {
+      "tag": 2,
+      "type": "Plane",
+      "area_mm2": 40.0,
+      "center_mm": [
+        10.0,
+        0.0,
+        1.0
+      ],
+      "bounding_box_mm": [
+        -1e-07,
+        -1e-07,
+        -1e-07,
+        20.0000001,
+        1e-07,
+        2.0000001
+      ],
+      "span_mm": [
+        20.000000200000002,
+        2e-07,
+        2.0000001999999997
+      ],
+      "curvature_min_per_mm": null,
+      "curvature_max_per_mm": null
+    },
+    {
+      "tag": 3,
+      "type": "Plane",
+      "area_mm2": 199.99999999999997,
+      "center_mm": [
+        10.0,
+        5.0,
+        2.0
+      ],
+      "bounding_box_mm": [
+        -1e-07,
+        -1e-07,
+        1.9999999,
+        20.0000001,
+        10.0000001,
+        2.0000001
+      ],
+      "span_mm": [
+        20.000000200000002,
+        10.000000199999999,
+        1.9999999989472883e-07
+      ],
+      "curvature_min_per_mm": null,
+      "curvature_max_per_mm": null
+    },
+    {
+      "tag": 4,
+      "type": "Plane",
+      "area_mm2": 40.0,
+      "center_mm": [
+        10.0,
+        10.0,
+        1.0
+      ],
+      "bounding_box_mm": [
+        -1e-07,
+        9.9999999,
+        -1e-07,
+        20.0000001,
+        10.0000001,
+        2.0000001
+      ],
+      "span_mm": [
+        20.000000200000002,
+        1.999999987845058e-07,
+        2.0000001999999997
+      ],
+      "curvature_min_per_mm": null,
+      "curvature_max_per_mm": null
+    },
+    {
+      "tag": 5,
+      "type": "Plane",
+      "area_mm2": 199.99999999999997,
+      "center_mm": [
+        10.0,
+        5.0,
+        0.0
+      ],
+      "bounding_box_mm": [
+        -1e-07,
+        -1e-07,
+        -1e-07,
+        20.0000001,
+        10.0000001,
+        1e-07
+      ],
+      "span_mm": [
+        20.000000200000002,
+        10.000000199999999,
+        2e-07
+      ],
+      "curvature_min_per_mm": null,
+      "curvature_max_per_mm": null
+    },
+    {
+      "tag": 6,
+      "type": "Plane",
+      "area_mm2": 20.0,
+      "center_mm": [
+        20.0,
+        5.0,
+        1.0
+      ],
+      "bounding_box_mm": [
+        19.9999999,
+        -1e-07,
+        -1e-07,
+        20.0000001,
+        10.0000001,
+        2.0000001
+      ],
+      "span_mm": [
+        2.0000000233721948e-07,
+        10.000000199999999,
+        2.0000001999999997
+      ],
+      "curvature_min_per_mm": null,
+      "curvature_max_per_mm": null
+    },
+    {
+      "tag": 7,
+      "type": "Plane",
+      "area_mm2": 8.0,
+      "center_mm": [
+        1.0,
+        5.000000000000001,
+        1.0
+      ],
+      "bounding_box_mm": [
+        0.9999999,
+        0.9999999,
+        0.4999999,
+        1.0000001,
+        9.0000001,
+        1.5000001
+      ],
+      "span_mm": [
+        2.0000000000575113e-07,
+        8.000000199999999,
+        1.0000002000000001
+      ],
+      "curvature_min_per_mm": null,
+      "curvature_max_per_mm": null
+    },
+    {
+      "tag": 8,
+      "type": "Plane",
+      "area_mm2": 18.0,
+      "center_mm": [
+        10.0,
+        1.0,
+        1.0
+      ],
+      "bounding_box_mm": [
+        0.9999999,
+        0.9999999,
+        0.4999999,
+        19.0000001,
+        1.0000001,
+        1.5000001
+      ],
+      "span_mm": [
+        18.000000200000002,
+        2.0000000000575113e-07,
+        1.0000002000000001
+      ],
+      "curvature_min_per_mm": null,
+      "curvature_max_per_mm": null
+    },
+    {
+      "tag": 9,
+      "type": "Plane",
+      "area_mm2": 144.0,
+      "center_mm": [
+        10.0,
+        5.0,
+        1.5
+      ],
+      "bounding_box_mm": [
+        0.9999999,
+        0.9999999,
+        1.4999999,
+        19.0000001,
+        9.0000001,
+        1.5000001
+      ],
+      "span_mm": [
+        18.000000200000002,
+        8.000000199999999,
+        2.0000000011677344e-07
+      ],
+      "curvature_min_per_mm": null,
+      "curvature_max_per_mm": null
+    },
+    {
+      "tag": 10,
+      "type": "Plane",
+      "area_mm2": 18.0,
+      "center_mm": [
+        10.0,
+        9.0,
+        1.0
+      ],
+      "bounding_box_mm": [
+        0.9999999,
+        8.9999999,
+        0.4999999,
+        19.0000001,
+        9.0000001,
+        1.5000001
+      ],
+      "span_mm": [
+        18.000000200000002,
+        1.999999987845058e-07,
+        1.0000002000000001
+      ],
+      "curvature_min_per_mm": null,
+      "curvature_max_per_mm": null
+    },
+    {
+      "tag": 11,
+      "type": "Plane",
+      "area_mm2": 144.0,
+      "center_mm": [
+        10.0,
+        5.0,
+        0.5
+      ],
+      "bounding_box_mm": [
+        0.9999999,
+        0.9999999,
+        0.4999999,
+        19.0000001,
+        9.0000001,
+        0.5000001
+      ],
+      "span_mm": [
+        18.000000200000002,
+        8.000000199999999,
+        1.9999999995023998e-07
+      ],
+      "curvature_min_per_mm": null,
+      "curvature_max_per_mm": null
+    },
+    {
+      "tag": 12,
+      "type": "Plane",
+      "area_mm2": 8.0,
+      "center_mm": [
+        19.0,
+        5.000000000000001,
+        1.0
+      ],
+      "bounding_box_mm": [
+        18.9999999,
+        0.9999999,
+        0.4999999,
+        19.0000001,
+        9.0000001,
+        1.5000001
+      ],
+      "span_mm": [
+        2.0000000233721948e-07,
+        8.000000199999999,
+        1.0000002000000001
+      ],
+      "curvature_min_per_mm": null,
+      "curvature_max_per_mm": null
+    }
+  ],
+  "surface_adjacency": {
+    "1": [],
+    "2": [],
+    "3": [],
+    "4": [],
+    "5": [],
+    "6": [],
+    "7": [],
+    "8": [],
+    "9": [],
+    "10": [],
+    "11": [],
+    "12": []
+  },
+  "features": {
+    "hole_candidates": [],
+    "thin_wall_candidates": [
+      {
+        "tag": 1,
+        "type": "Plane",
+        "area_mm2": 20.0,
+        "center_mm": [
+          0.0,
+          5.0,
+          1.0
+        ],
+        "bounding_box_mm": [
+          -1e-07,
+          -1e-07,
+          -1e-07,
+          1e-07,
+          10.0000001,
+          2.0000001
+        ],
+        "span_mm": [
+          2e-07,
+          10.000000199999999,
+          2.0000001999999997
+        ],
+        "curvature_min_per_mm": null,
+        "curvature_max_per_mm": null
+      },
+      {
+        "tag": 2,
+        "type": "Plane",
+        "area_mm2": 40.0,
+        "center_mm": [
+          10.0,
+          0.0,
+          1.0
+        ],
+        "bounding_box_mm": [
+          -1e-07,
+          -1e-07,
+          -1e-07,
+          20.0000001,
+          1e-07,
+          2.0000001
+        ],
+        "span_mm": [
+          20.000000200000002,
+          2e-07,
+          2.0000001999999997
+        ],
+        "curvature_min_per_mm": null,
+        "curvature_max_per_mm": null
+      },
+      {
+        "tag": 4,
+        "type": "Plane",
+        "area_mm2": 40.0,
+        "center_mm": [
+          10.0,
+          10.0,
+          1.0
+        ],
+        "bounding_box_mm": [
+          -1e-07,
+          9.9999999,
+          -1e-07,
+          20.0000001,
+          10.0000001,
+          2.0000001
+        ],
+        "span_mm": [
+          20.000000200000002,
+          1.999999987845058e-07,
+          2.0000001999999997
+        ],
+        "curvature_min_per_mm": null,
+        "curvature_max_per_mm": null
+      },
+      {
+        "tag": 6,
+        "type": "Plane",
+        "area_mm2": 20.0,
+        "center_mm": [
+          20.0,
+          5.0,
+          1.0
+        ],
+        "bounding_box_mm": [
+          19.9999999,
+          -1e-07,
+          -1e-07,
+          20.0000001,
+          10.0000001,
+          2.0000001
+        ],
+        "span_mm": [
+          2.0000000233721948e-07,
+          10.000000199999999,
+          2.0000001999999997
+        ],
+        "curvature_min_per_mm": null,
+        "curvature_max_per_mm": null
+      },
+      {
+        "tag": 7,
+        "type": "Plane",
+        "area_mm2": 8.0,
+        "center_mm": [
+          1.0,
+          5.000000000000001,
+          1.0
+        ],
+        "bounding_box_mm": [
+          0.9999999,
+          0.9999999,
+          0.4999999,
+          1.0000001,
+          9.0000001,
+          1.5000001
+        ],
+        "span_mm": [
+          2.0000000000575113e-07,
+          8.000000199999999,
+          1.0000002000000001
+        ],
+        "curvature_min_per_mm": null,
+        "curvature_max_per_mm": null
+      },
+      {
+        "tag": 8,
+        "type": "Plane",
+        "area_mm2": 18.0,
+        "center_mm": [
+          10.0,
+          1.0,
+          1.0
+        ],
+        "bounding_box_mm": [
+          0.9999999,
+          0.9999999,
+          0.4999999,
+          19.0000001,
+          1.0000001,
+          1.5000001
+        ],
+        "span_mm": [
+          18.000000200000002,
+          2.0000000000575113e-07,
+          1.0000002000000001
+        ],
+        "curvature_min_per_mm": null,
+        "curvature_max_per_mm": null
+      },
+      {
+        "tag": 10,
+        "type": "Plane",
+        "area_mm2": 18.0,
+        "center_mm": [
+          10.0,
+          9.0,
+          1.0
+        ],
+        "bounding_box_mm": [
+          0.9999999,
+          8.9999999,
+          0.4999999,
+          19.0000001,
+          9.0000001,
+          1.5000001
+        ],
+        "span_mm": [
+          18.000000200000002,
+          1.999999987845058e-07,
+          1.0000002000000001
+        ],
+        "curvature_min_per_mm": null,
+        "curvature_max_per_mm": null
+      },
+      {
+        "tag": 12,
+        "type": "Plane",
+        "area_mm2": 8.0,
+        "center_mm": [
+          19.0,
+          5.000000000000001,
+          1.0
+        ],
+        "bounding_box_mm": [
+          18.9999999,
+          0.9999999,
+          0.4999999,
+          19.0000001,
+          9.0000001,
+          1.5000001
+        ],
+        "span_mm": [
+          2.0000000233721948e-07,
+          8.000000199999999,
+          1.0000002000000001
+        ],
+        "curvature_min_per_mm": null,
+        "curvature_max_per_mm": null
+      }
+    ],
+    "small_feature_candidates": []
+  }
+}

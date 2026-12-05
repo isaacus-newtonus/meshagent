@@ -1,0 +1,21 @@
+{
+  "seed": 1,
+  "config": {
+    "episodes": 150,
+    "learning_rate": 0.001,
+    "gamma": 0.95,
+    "epsilon_start": 1.0,
+    "epsilon_end": 0.05,
+    "buffer_size": 5000,
+    "batch_size": 32,
+    "target_update": 50,
+    "hidden_size": 64
+  },
+  "episodes": 150,
+  "updates": 179,
+  "elapsed_s": 0.031406,
+  "cache_size": 46,
+  "actual_candidate_cost_s": 0.0,
+  "learning_curve": "learning_curve.jsonl",
+  "checkpoint": "q_network.npz"
+}

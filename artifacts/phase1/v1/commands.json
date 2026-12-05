@@ -1,0 +1,376 @@
+[
+  {
+    "argv": [
+      "/Users/isac/PycharmProjects/MeshAgent/.venv/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "cwd": "source",
+    "environment_overrides": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "exit_code": 0,
+    "elapsed_s": 1.720727,
+    "stdout": "",
+    "stderr": "test_corrupt_meshes_fail_independent_readback (test_mesh2d.PlanarMeshTests.test_corrupt_meshes_fail_independent_readback) ... ok\ntest_double_hole_selective_refinement_and_wrong_target (test_mesh2d.PlanarMeshTests.test_double_hole_selective_refinement_and_wrong_target) ... ok\ntest_exported_cases_and_reproducibility (test_mesh2d.PlanarMeshTests.test_exported_cases_and_reproducibility) ... ok\ntest_gap_rejects_coarse_mesh_and_retains_failed_candidate (test_mesh2d.PlanarMeshTests.test_gap_rejects_coarse_mesh_and_retains_failed_candidate) ... ok\ntest_generation_timeout_cleans_partial_export (test_mesh2d.PlanarMeshTests.test_generation_timeout_cleans_partial_export) ... ok\ntest_invalid_timeout_and_empty_mesh (test_mesh2d.PlanarMeshTests.test_invalid_timeout_and_empty_mesh) ... ok\ntest_l_shape_detects_triangles_intruding_into_notch (test_mesh2d.PlanarMeshTests.test_l_shape_detects_triangles_intruding_into_notch) ... ok\ntest_triangle_metrics_against_equilateral_reference (test_mesh2d.PlanarMeshTests.test_triangle_metrics_against_equilateral_reference) ... ok\ntest_preview_preserves_planar_tags_and_extracts_tetra_exterior (test_mesh_view.MeshViewTests.test_preview_preserves_planar_tags_and_extracts_tetra_exterior) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 1.567s\n\nOK\n"
+  },
+  {
+    "argv": [
+      "/Users/isac/PycharmProjects/MeshAgent/.venv/bin/python",
+      "mesh2d.py",
+      "rectangle",
+      "--timeout",
+      "30.0",
+      "--output",
+      "../cases/rectangle/first"
+    ],
+    "cwd": "source",
+    "environment_overrides": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "exit_code": 0,
+    "elapsed_s": 0.25297,
+    "stdout": "Report: ../cases/rectangle/first/report.json\nMesh: ../cases/rectangle/first/mesh.msh\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/Users/isac/PycharmProjects/MeshAgent/.venv/bin/python",
+      "mesh2d.py",
+      "rectangle",
+      "--timeout",
+      "30.0",
+      "--output",
+      "../cases/rectangle/repeat"
+    ],
+    "cwd": "source",
+    "environment_overrides": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "exit_code": 0,
+    "elapsed_s": 0.249412,
+    "stdout": "Report: ../cases/rectangle/repeat/report.json\nMesh: ../cases/rectangle/repeat/mesh.msh\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/Users/isac/PycharmProjects/MeshAgent/.venv/bin/python",
+      "mesh2d_evaluation.py",
+      "rectangle",
+      "../cases/rectangle/first/mesh.msh"
+    ],
+    "cwd": "source",
+    "environment_overrides": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "exit_code": 0,
+    "elapsed_s": 0.094668,
+    "stdout": "{\n  \"status\": \"passed\",\n  \"case\": \"rectangle\",\n  \"mesh_file\": \"mesh.msh\",\n  \"evaluator\": {\n    \"meshio\": \"5.3.5\",\n    \"numpy\": \"2.4.4\"\n  },\n  \"low_shape_quality_threshold\": 0.2,\n  \"tolerances\": {\n    \"boundary_coordinate_mm\": 1e-07,\n    \"minimum_triangle_area_mm2\": 1e-12,\n    \"analytic_area_mm2\": 1e-08,\n    \"polygon_area_mm2\": 1e-08\n  },\n  \"failures\": [],\n  \"mesh_sha256\": \"abc0da5e06a258a8d1661c8ad6b3c9ef255a46265788e0eb1512407db768c74d\",\n  \"metrics\": {\n    \"triangles\": 198,\n    \"mesh_area_mm2\": 960.0,\n    \"minimum_signed_area_mm2\": 3.172680937770119,\n    \"inverted_triangles\": 0,\n    \"degenerate_triangles\": 0,\n    \"min_shape_quality\": 0.8569519881153856,\n    \"shape_quality_p05\": 0.933590548158848,\n    \"low_shape_quality_fraction\": 0.0,\n    \"min_angle_deg\": 43.06446345479116,\n    \"nodes\": 119,\n    \"euler_characteristic\": 1,\n    \"boundaries\": {\n      \"left\": {\n        \"segments\": 7,\n        \"length_mm\": 24.0,\n        \"median_segment_length_mm\": 3.4285714285714306\n      },\n      \"right\": {\n        \"segments\": 7,\n        \"length_mm\": 24.0,\n        \"median_segment_length_mm\": 3.42857142857143\n      },\n      \"bottom\": {\n        \"segments\": 12,\n        \"length_mm\": 40.0,\n        \"median_segment_length_mm\": 3.3333333333333273\n      },\n      \"top\": {\n        \"segments\": 12,\n        \"length_mm\": 40.0,\n        \"median_segment_length_mm\": 3.3333333333333286\n      }\n    },\n    \"analytic_area_mm2\": 960.0,\n    \"analytic_area_error_mm2\": 0.0,\n    \"polygon_area_mm2\": 960.0,\n    \"polygon_area_error_mm2\": 0.0\n  }\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/Users/isac/PycharmProjects/MeshAgent/.venv/bin/python",
+      "mesh2d.py",
+      "single-hole",
+      "--timeout",
+      "30.0",
+      "--output",
+      "../cases/single-hole/first"
+    ],
+    "cwd": "source",
+    "environment_overrides": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "exit_code": 0,
+    "elapsed_s": 0.264287,
+    "stdout": "Report: ../cases/single-hole/first/report.json\nMesh: ../cases/single-hole/first/mesh.msh\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/Users/isac/PycharmProjects/MeshAgent/.venv/bin/python",
+      "mesh2d.py",
+      "single-hole",
+      "--timeout",
+      "30.0",
+      "--output",
+      "../cases/single-hole/repeat"
+    ],
+    "cwd": "source",
+    "environment_overrides": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "exit_code": 0,
+    "elapsed_s": 0.26226,
+    "stdout": "Report: ../cases/single-hole/repeat/report.json\nMesh: ../cases/single-hole/repeat/mesh.msh\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/Users/isac/PycharmProjects/MeshAgent/.venv/bin/python",
+      "mesh2d_evaluation.py",
+      "single-hole",
+      "../cases/single-hole/first/mesh.msh"
+    ],
+    "cwd": "source",
+    "environment_overrides": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "exit_code": 0,
+    "elapsed_s": 0.091935,
+    "stdout": "{\n  \"status\": \"passed\",\n  \"case\": \"single-hole\",\n  \"mesh_file\": \"mesh.msh\",\n  \"evaluator\": {\n    \"meshio\": \"5.3.5\",\n    \"numpy\": \"2.4.4\"\n  },\n  \"low_shape_quality_threshold\": 0.2,\n  \"tolerances\": {\n    \"boundary_coordinate_mm\": 1e-07,\n    \"minimum_triangle_area_mm2\": 1e-12,\n    \"analytic_area_mm2\": 0.5,\n    \"polygon_area_mm2\": 1e-08,\n    \"hole_perimeter_mm\": 0.15\n  },\n  \"failures\": [],\n  \"mesh_sha256\": \"68683fffd2764d4e7f187cbc55c5277b7b8204f8a5ecac941e8c104f7aff9810\",\n  \"metrics\": {\n    \"triangles\": 363,\n    \"mesh_area_mm2\": 910.0376753462748,\n    \"minimum_signed_area_mm2\": 0.2158112946508972,\n    \"inverted_triangles\": 0,\n    \"degenerate_triangles\": 0,\n    \"min_shape_quality\": 0.6894030424922358,\n    \"shape_quality_p05\": 0.8451704798096062,\n    \"low_shape_quality_fraction\": 0.0,\n    \"min_angle_deg\": 32.36877825471224,\n    \"nodes\": 217,\n    \"euler_characteristic\": 0,\n    \"boundaries\": {\n      \"left\": {\n        \"segments\": 7,\n        \"length_mm\": 24.0,\n        \"median_segment_length_mm\": 3.4285714285714306\n      },\n      \"right\": {\n        \"segments\": 7,\n        \"length_mm\": 24.0,\n        \"median_segment_length_mm\": 3.42857142857143\n      },\n      \"bottom\": {\n        \"segments\": 12,\n        \"length_mm\": 40.0,\n        \"median_segment_length_mm\": 3.3333333333333273\n      },\n      \"top\": {\n        \"segments\": 12,\n        \"length_mm\": 40.0,\n        \"median_segment_length_mm\": 3.3333333333333286\n      },\n      \"hole\": {\n        \"segments\": 33,\n        \"length_mm\": 25.094794947921887,\n        \"median_segment_length_mm\": 0.7600513382482078\n      }\n    },\n    \"analytic_area_mm2\": 909.7345175425633,\n    \"analytic_area_error_mm2\": 0.30315780371154233,\n    \"polygon_area_mm2\": 910.0376753462748,\n    \"polygon_area_error_mm2\": 0.0\n  }\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/Users/isac/PycharmProjects/MeshAgent/.venv/bin/python",
+      "mesh2d.py",
+      "double-hole",
+      "--refine",
+      "left",
+      "--timeout",
+      "30.0",
+      "--output",
+      "../cases/double-hole-left/first"
+    ],
+    "cwd": "source",
+    "environment_overrides": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "exit_code": 0,
+    "elapsed_s": 0.252793,
+    "stdout": "Report: ../cases/double-hole-left/first/report.json\nMesh: ../cases/double-hole-left/first/mesh.msh\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/Users/isac/PycharmProjects/MeshAgent/.venv/bin/python",
+      "mesh2d.py",
+      "double-hole",
+      "--refine",
+      "left",
+      "--timeout",
+      "30.0",
+      "--output",
+      "../cases/double-hole-left/repeat"
+    ],
+    "cwd": "source",
+    "environment_overrides": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "exit_code": 0,
+    "elapsed_s": 0.259271,
+    "stdout": "Report: ../cases/double-hole-left/repeat/report.json\nMesh: ../cases/double-hole-left/repeat/mesh.msh\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/Users/isac/PycharmProjects/MeshAgent/.venv/bin/python",
+      "mesh2d_evaluation.py",
+      "double-hole",
+      "../cases/double-hole-left/first/mesh.msh",
+      "--refine",
+      "left"
+    ],
+    "cwd": "source",
+    "environment_overrides": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "exit_code": 0,
+    "elapsed_s": 0.094533,
+    "stdout": "{\n  \"status\": \"passed\",\n  \"case\": \"double-hole\",\n  \"mesh_file\": \"mesh.msh\",\n  \"evaluator\": {\n    \"meshio\": \"5.3.5\",\n    \"numpy\": \"2.4.4\"\n  },\n  \"low_shape_quality_threshold\": 0.2,\n  \"tolerances\": {\n    \"boundary_coordinate_mm\": 1e-07,\n    \"minimum_triangle_area_mm2\": 1e-12,\n    \"analytic_area_mm2\": 7.5,\n    \"polygon_area_mm2\": 1e-08,\n    \"holes\": {\n      \"hole_left\": {\n        \"area_mm2\": 0.5,\n        \"perimeter_mm\": 0.15\n      },\n      \"hole_right\": {\n        \"area_mm2\": 7.0,\n        \"perimeter_mm\": 1.0\n      }\n    },\n    \"max_refined_to_coarse_edge_ratio\": 0.5\n  },\n  \"failures\": [],\n  \"refined_boundary\": \"hole_left\",\n  \"mesh_sha256\": \"9b23cd53043b090884dfed5da0aaab049f4a3e719ba5c02418455606618c10e6\",\n  \"metrics\": {\n    \"triangles\": 485,\n    \"mesh_area_mm2\": 1464.7828413503357,\n    \"minimum_signed_area_mm2\": 0.21897271691158507,\n    \"inverted_triangles\": 0,\n    \"degenerate_triangles\": 0,\n    \"min_shape_quality\": 0.7259736139510699,\n    \"shape_quality_p05\": 0.8633146764961527,\n    \"low_shape_quality_fraction\": 0.0,\n    \"min_angle_deg\": 30.955255300817306,\n    \"nodes\": 288,\n    \"euler_characteristic\": -1,\n    \"boundaries\": {\n      \"left\": {\n        \"segments\": 8,\n        \"length_mm\": 26.0,\n        \"median_segment_length_mm\": 3.25\n      },\n      \"right\": {\n        \"segments\": 8,\n        \"length_mm\": 26.0,\n        \"median_segment_length_mm\": 3.25\n      },\n      \"bottom\": {\n        \"segments\": 18,\n        \"length_mm\": 59.99999999999999,\n        \"median_segment_length_mm\": 3.3333333333333357\n      },\n      \"top\": {\n        \"segments\": 18,\n        \"length_mm\": 60.0,\n        \"median_segment_length_mm\": 3.3333333333333357\n      },\n      \"hole_left\": {\n        \"segments\": 33,\n        \"length_mm\": 25.094794947921887,\n        \"median_segment_length_mm\": 0.7600513382482083,\n        \"polygon_area_mm2\": 49.962324653725226,\n        \"analytic_area_error_mm2\": 0.30315780371146417\n      },\n      \"hole_right\": {\n        \"segments\": 8,\n        \"length_mm\": 24.491739671365742,\n        \"median_segment_length_mm\": 3.0614674589207183,\n        \"polygon_area_mm2\": 45.25483399593904,\n        \"analytic_area_error_mm2\": 5.010648461497652\n      }\n    },\n    \"refined_to_coarse_edge_ratio\": 0.24826373248995917,\n    \"analytic_area_mm2\": 1459.4690350851265,\n    \"analytic_area_error_mm2\": 5.313806265209223,\n    \"polygon_area_mm2\": 1464.7828413503357,\n    \"polygon_area_error_mm2\": 0.0\n  }\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/Users/isac/PycharmProjects/MeshAgent/.venv/bin/python",
+      "mesh2d.py",
+      "double-hole",
+      "--refine",
+      "right",
+      "--timeout",
+      "30.0",
+      "--output",
+      "../cases/double-hole-right/first"
+    ],
+    "cwd": "source",
+    "environment_overrides": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "exit_code": 0,
+    "elapsed_s": 0.26011,
+    "stdout": "Report: ../cases/double-hole-right/first/report.json\nMesh: ../cases/double-hole-right/first/mesh.msh\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/Users/isac/PycharmProjects/MeshAgent/.venv/bin/python",
+      "mesh2d.py",
+      "double-hole",
+      "--refine",
+      "right",
+      "--timeout",
+      "30.0",
+      "--output",
+      "../cases/double-hole-right/repeat"
+    ],
+    "cwd": "source",
+    "environment_overrides": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "exit_code": 0,
+    "elapsed_s": 0.2658,
+    "stdout": "Report: ../cases/double-hole-right/repeat/report.json\nMesh: ../cases/double-hole-right/repeat/mesh.msh\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/Users/isac/PycharmProjects/MeshAgent/.venv/bin/python",
+      "mesh2d_evaluation.py",
+      "double-hole",
+      "../cases/double-hole-right/first/mesh.msh",
+      "--refine",
+      "right"
+    ],
+    "cwd": "source",
+    "environment_overrides": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "exit_code": 0,
+    "elapsed_s": 0.098012,
+    "stdout": "{\n  \"status\": \"passed\",\n  \"case\": \"double-hole\",\n  \"mesh_file\": \"mesh.msh\",\n  \"evaluator\": {\n    \"meshio\": \"5.3.5\",\n    \"numpy\": \"2.4.4\"\n  },\n  \"low_shape_quality_threshold\": 0.2,\n  \"tolerances\": {\n    \"boundary_coordinate_mm\": 1e-07,\n    \"minimum_triangle_area_mm2\": 1e-12,\n    \"analytic_area_mm2\": 7.5,\n    \"polygon_area_mm2\": 1e-08,\n    \"holes\": {\n      \"hole_left\": {\n        \"area_mm2\": 7.0,\n        \"perimeter_mm\": 1.0\n      },\n      \"hole_right\": {\n        \"area_mm2\": 0.5,\n        \"perimeter_mm\": 0.15\n      }\n    },\n    \"max_refined_to_coarse_edge_ratio\": 0.5\n  },\n  \"failures\": [],\n  \"refined_boundary\": \"hole_right\",\n  \"mesh_sha256\": \"4afd1c3ccfe85224177f7e403b063be63e03f695a4b562da0ca0ce642bbb562f\",\n  \"metrics\": {\n    \"triangles\": 479,\n    \"mesh_area_mm2\": 1464.7828413503357,\n    \"minimum_signed_area_mm2\": 0.21896952861984126,\n    \"inverted_triangles\": 0,\n    \"degenerate_triangles\": 0,\n    \"min_shape_quality\": 0.8210653864336419,\n    \"shape_quality_p05\": 0.8794261689489589,\n    \"low_shape_quality_fraction\": 0.0,\n    \"min_angle_deg\": 34.96330613544982,\n    \"nodes\": 285,\n    \"euler_characteristic\": -1,\n    \"boundaries\": {\n      \"left\": {\n        \"segments\": 8,\n        \"length_mm\": 26.0,\n        \"median_segment_length_mm\": 3.25\n      },\n      \"right\": {\n        \"segments\": 8,\n        \"length_mm\": 26.0,\n        \"median_segment_length_mm\": 3.25\n      },\n      \"bottom\": {\n        \"segments\": 18,\n        \"length_mm\": 59.99999999999999,\n        \"median_segment_length_mm\": 3.3333333333333357\n      },\n      \"top\": {\n        \"segments\": 18,\n        \"length_mm\": 60.0,\n        \"median_segment_length_mm\": 3.3333333333333357\n      },\n      \"hole_left\": {\n        \"segments\": 8,\n        \"length_mm\": 24.491739671365742,\n        \"median_segment_length_mm\": 3.0614674589207187,\n        \"polygon_area_mm2\": 45.254833995939045,\n        \"analytic_area_error_mm2\": 5.010648461497645\n      },\n      \"hole_right\": {\n        \"segments\": 33,\n        \"length_mm\": 25.09479494792189,\n        \"median_segment_length_mm\": 0.7600513382482222,\n        \"polygon_area_mm2\": 49.96232465372525,\n        \"analytic_area_error_mm2\": 0.30315780371144285\n      }\n    },\n    \"refined_to_coarse_edge_ratio\": 0.2482637324899637,\n    \"analytic_area_mm2\": 1459.4690350851265,\n    \"analytic_area_error_mm2\": 5.313806265209223,\n    \"polygon_area_mm2\": 1464.7828413503357,\n    \"polygon_area_error_mm2\": 0.0\n  }\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/Users/isac/PycharmProjects/MeshAgent/.venv/bin/python",
+      "mesh2d.py",
+      "l-shape",
+      "--timeout",
+      "30.0",
+      "--output",
+      "../cases/l-shape/first"
+    ],
+    "cwd": "source",
+    "environment_overrides": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "exit_code": 0,
+    "elapsed_s": 0.26073,
+    "stdout": "Report: ../cases/l-shape/first/report.json\nMesh: ../cases/l-shape/first/mesh.msh\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/Users/isac/PycharmProjects/MeshAgent/.venv/bin/python",
+      "mesh2d.py",
+      "l-shape",
+      "--timeout",
+      "30.0",
+      "--output",
+      "../cases/l-shape/repeat"
+    ],
+    "cwd": "source",
+    "environment_overrides": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "exit_code": 0,
+    "elapsed_s": 0.260539,
+    "stdout": "Report: ../cases/l-shape/repeat/report.json\nMesh: ../cases/l-shape/repeat/mesh.msh\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/Users/isac/PycharmProjects/MeshAgent/.venv/bin/python",
+      "mesh2d_evaluation.py",
+      "l-shape",
+      "../cases/l-shape/first/mesh.msh"
+    ],
+    "cwd": "source",
+    "environment_overrides": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "exit_code": 0,
+    "elapsed_s": 0.096096,
+    "stdout": "{\n  \"status\": \"passed\",\n  \"case\": \"l-shape\",\n  \"mesh_file\": \"mesh.msh\",\n  \"evaluator\": {\n    \"meshio\": \"5.3.5\",\n    \"numpy\": \"2.4.4\"\n  },\n  \"low_shape_quality_threshold\": 0.2,\n  \"tolerances\": {\n    \"boundary_coordinate_mm\": 1e-07,\n    \"minimum_triangle_area_mm2\": 1e-12,\n    \"analytic_area_mm2\": 1e-08,\n    \"polygon_area_mm2\": 1e-08,\n    \"corner_near_radius_mm\": 2.0,\n    \"corner_far_distance_mm\": 8.0,\n    \"max_corner_near_to_far_edge_ratio\": 0.5\n  },\n  \"failures\": [],\n  \"mesh_sha256\": \"5550b6d0ed1dcfc84d2f8de563066a4a35caab64979305c9bd222f3d8fb20c2d\",\n  \"metrics\": {\n    \"triangles\": 178,\n    \"mesh_area_mm2\": 624.0,\n    \"minimum_signed_area_mm2\": 0.24074312314226928,\n    \"inverted_triangles\": 0,\n    \"degenerate_triangles\": 0,\n    \"min_shape_quality\": 0.8053539704215239,\n    \"shape_quality_p05\": 0.8933017315883411,\n    \"low_shape_quality_fraction\": 0.0,\n    \"min_angle_deg\": 32.88912587374413,\n    \"nodes\": 112,\n    \"euler_characteristic\": 1,\n    \"boundaries\": {\n      \"left\": {\n        \"segments\": 7,\n        \"length_mm\": 24.0,\n        \"median_segment_length_mm\": 3.4285714285714306\n      },\n      \"right\": {\n        \"segments\": 3,\n        \"length_mm\": 10.0,\n        \"median_segment_length_mm\": 3.333333333333325\n      },\n      \"bottom\": {\n        \"segments\": 12,\n        \"length_mm\": 40.0,\n        \"median_segment_length_mm\": 3.3333333333333273\n      },\n      \"top\": {\n        \"segments\": 5,\n        \"length_mm\": 16.0,\n        \"median_segment_length_mm\": 3.200000000000003\n      },\n      \"notch_vertical\": {\n        \"segments\": 7,\n        \"length_mm\": 14.0,\n        \"median_segment_length_mm\": 1.7984232519786705\n      },\n      \"notch_horizontal\": {\n        \"segments\": 10,\n        \"length_mm\": 24.0,\n        \"median_segment_length_mm\": 2.865379360141846\n      }\n    },\n    \"excluded_region_overlap_mm2\": {\n      \"notch\": 0.0\n    },\n    \"concave_corner\": {\n      \"point_mm\": [\n        16.0,\n        10.0\n      ],\n      \"near_triangles\": 20,\n      \"far_triangles\": 107,\n      \"near_median_longest_edge_mm\": 1.1184308870977913,\n      \"far_median_longest_edge_mm\": 3.428571428571417,\n      \"near_to_far_edge_ratio\": 0.3262090087368569\n    },\n    \"analytic_area_mm2\": 624.0,\n    \"analytic_area_error_mm2\": 0.0,\n    \"polygon_area_mm2\": 624.0,\n    \"polygon_area_error_mm2\": 0.0\n  }\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/Users/isac/PycharmProjects/MeshAgent/.venv/bin/python",
+      "mesh2d.py",
+      "narrow-gap",
+      "--timeout",
+      "30.0",
+      "--output",
+      "../cases/narrow-gap/first"
+    ],
+    "cwd": "source",
+    "environment_overrides": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "exit_code": 0,
+    "elapsed_s": 0.29582,
+    "stdout": "Report: ../cases/narrow-gap/first/report.json\nMesh: ../cases/narrow-gap/first/mesh.msh\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/Users/isac/PycharmProjects/MeshAgent/.venv/bin/python",
+      "mesh2d.py",
+      "narrow-gap",
+      "--timeout",
+      "30.0",
+      "--output",
+      "../cases/narrow-gap/repeat"
+    ],
+    "cwd": "source",
+    "environment_overrides": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "exit_code": 0,
+    "elapsed_s": 0.291109,
+    "stdout": "Report: ../cases/narrow-gap/repeat/report.json\nMesh: ../cases/narrow-gap/repeat/mesh.msh\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/Users/isac/PycharmProjects/MeshAgent/.venv/bin/python",
+      "mesh2d_evaluation.py",
+      "narrow-gap",
+      "../cases/narrow-gap/first/mesh.msh"
+    ],
+    "cwd": "source",
+    "environment_overrides": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "exit_code": 0,
+    "elapsed_s": 0.095577,
+    "stdout": "{\n  \"status\": \"passed\",\n  \"case\": \"narrow-gap\",\n  \"mesh_file\": \"mesh.msh\",\n  \"evaluator\": {\n    \"meshio\": \"5.3.5\",\n    \"numpy\": \"2.4.4\"\n  },\n  \"low_shape_quality_threshold\": 0.2,\n  \"tolerances\": {\n    \"boundary_coordinate_mm\": 1e-07,\n    \"minimum_triangle_area_mm2\": 1e-12,\n    \"analytic_area_mm2\": 1e-08,\n    \"polygon_area_mm2\": 1e-08,\n    \"min_gap_triangle_spans\": 4\n  },\n  \"failures\": [],\n  \"mesh_sha256\": \"0f1fd6ae60fcfb6a8534a37496a29a0cf8b563f45cc23bf5b7cd4e2c4873394e\",\n  \"metrics\": {\n    \"triangles\": 582,\n    \"mesh_area_mm2\": 635.1999999999999,\n    \"minimum_signed_area_mm2\": 0.01526155150150464,\n    \"inverted_triangles\": 0,\n    \"degenerate_triangles\": 0,\n    \"min_shape_quality\": 0.5322687546032532,\n    \"shape_quality_p05\": 0.802006483312088,\n    \"low_shape_quality_fraction\": 0.0,\n    \"min_angle_deg\": 23.173449179472264,\n    \"nodes\": 396,\n    \"euler_characteristic\": -1,\n    \"boundaries\": {\n      \"left\": {\n        \"segments\": 7,\n        \"length_mm\": 24.0,\n        \"median_segment_length_mm\": 3.4285714285714306\n      },\n      \"right\": {\n        \"segments\": 7,\n        \"length_mm\": 24.0,\n        \"median_segment_length_mm\": 3.42857142857143\n      },\n      \"bottom\": {\n        \"segments\": 12,\n        \"length_mm\": 40.0,\n        \"median_segment_length_mm\": 3.3333333333333273\n      },\n      \"top\": {\n        \"segments\": 12,\n        \"length_mm\": 40.0,\n        \"median_segment_length_mm\": 3.3333333333333286\n      },\n      \"left_obstacle_west\": {\n        \"segments\": 4,\n        \"length_mm\": 14.0,\n        \"median_segment_length_mm\": 3.5\n      },\n      \"left_obstacle_east\": {\n        \"segments\": 67,\n        \"length_mm\": 14.0,\n        \"median_segment_length_mm\": 0.20860456094046942\n      },\n      \"left_obstacle_south\": {\n        \"segments\": 8,\n        \"length_mm\": 11.600000000000001,\n        \"median_segment_length_mm\": 1.1902230628303405\n      },\n      \"left_obstacle_north\": {\n        \"segments\": 8,\n        \"length_mm\": 11.600000000000001,\n        \"median_segment_length_mm\": 1.1902230628303512\n      },\n      \"right_obstacle_west\": {\n        \"segments\": 67,\n        \"length_mm\": 13.999999999999998,\n        \"median_segment_length_mm\": 0.20860456094046942\n      },\n      \"right_obstacle_east\": {\n        \"segments\": 4,\n        \"length_mm\": 14.0,\n        \"median_segment_length_mm\": 3.5\n      },\n      \"right_obstacle_south\": {\n        \"segments\": 8,\n        \"length_mm\": 11.600000000000001,\n        \"median_segment_length_mm\": 1.190223062830345\n      },\n      \"right_obstacle_north\": {\n        \"segments\": 8,\n        \"length_mm\": 11.600000000000001,\n        \"median_segment_length_mm\": 1.1902230628303396\n      }\n    },\n    \"excluded_region_overlap_mm2\": {\n      \"left_obstacle\": 0.0,\n      \"right_obstacle\": 0.0\n    },\n    \"gap\": {\n      \"width_mm\": 0.7999999999999972,\n      \"cross_sections\": [\n        {\n          \"y_mm\": 7.24,\n          \"triangle_spans\": 6,\n          \"covered_width_mm\": 0.7999999999999972,\n          \"max_span_mm\": 0.19203301633428183\n        },\n        {\n          \"y_mm\": 12.14,\n          \"triangle_spans\": 7,\n          \"covered_width_mm\": 0.7999999999999972,\n          \"max_span_mm\": 0.2630785239809619\n        },\n        {\n          \"y_mm\": 16.759999999999998,\n          \"triangle_spans\": 6,\n          \"covered_width_mm\": 0.7999999999999972,\n          \"max_span_mm\": 0.2331879363720084\n        }\n      ]\n    },\n    \"analytic_area_mm2\": 635.1999999999999,\n    \"analytic_area_error_mm2\": 0.0,\n    \"polygon_area_mm2\": 635.1999999999999,\n    \"polygon_area_error_mm2\": 0.0\n  }\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/Users/isac/PycharmProjects/MeshAgent/.venv/bin/python",
+      "mesh2d.py",
+      "rectangle",
+      "--timeout",
+      "0.001",
+      "--output",
+      "../negative/timeout"
+    ],
+    "cwd": "source",
+    "environment_overrides": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "exit_code": 1,
+    "elapsed_s": 0.130931,
+    "stdout": "Report: ../negative/timeout/report.json\n",
+    "stderr": "Generation exceeded the 0.001 s timeout\n"
+  }
+]

@@ -1,0 +1,98 @@
+[
+  {
+    "argv": [
+      "/Users/isac/PycharmProjects/MeshAgent/.venv/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "cwd": "source",
+    "environment_overrides": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "exit_code": 0,
+    "elapsed_s": 2.773457,
+    "stdout": "",
+    "stderr": "test_corrupt_meshes_fail_independent_readback (test_mesh2d.PlanarMeshTests.test_corrupt_meshes_fail_independent_readback) ... ok\ntest_double_hole_selective_refinement_and_wrong_target (test_mesh2d.PlanarMeshTests.test_double_hole_selective_refinement_and_wrong_target) ... ok\ntest_exported_cases_and_reproducibility (test_mesh2d.PlanarMeshTests.test_exported_cases_and_reproducibility) ... ok\ntest_gap_rejects_coarse_mesh_and_retains_failed_candidate (test_mesh2d.PlanarMeshTests.test_gap_rejects_coarse_mesh_and_retains_failed_candidate) ... ok\ntest_generation_timeout_cleans_partial_export (test_mesh2d.PlanarMeshTests.test_generation_timeout_cleans_partial_export) ... ok\ntest_invalid_timeout_and_empty_mesh (test_mesh2d.PlanarMeshTests.test_invalid_timeout_and_empty_mesh) ... ok\ntest_l_shape_detects_triangles_intruding_into_notch (test_mesh2d.PlanarMeshTests.test_l_shape_detects_triangles_intruding_into_notch) ... ok\ntest_triangle_metrics_against_equilateral_reference (test_mesh2d.PlanarMeshTests.test_triangle_metrics_against_equilateral_reference) ... ok\ntest_preview_preserves_planar_tags_and_extracts_tetra_exterior (test_mesh_view.MeshViewTests.test_preview_preserves_planar_tags_and_extracts_tetra_exterior) ... ok\ntest_candidate_commit_rollback_and_validation_gate (test_phase2_runtime.Phase2RuntimeTests.test_candidate_commit_rollback_and_validation_gate) ... ok\ntest_state_machine_rejects_invalid_transition (test_phase2_runtime.Phase2RuntimeTests.test_state_machine_rejects_invalid_transition) ... ok\ntest_trajectory_replay_matches_result_hashes (test_phase2_runtime.Phase2RuntimeTests.test_trajectory_replay_matches_result_hashes) ... ok\ntest_invalid_constraints_are_rejected (test_phase2_schemas.Phase2SchemaTests.test_invalid_constraints_are_rejected) ... ok\ntest_schema_documents_are_serializable (test_phase2_schemas.Phase2SchemaTests.test_schema_documents_are_serializable) ... ok\ntest_task_defaults_and_round_trip (test_phase2_schemas.Phase2SchemaTests.test_task_defaults_and_round_trip) ... ok\ntest_task_rejects_unknown_fields_and_bad_refinement (test_phase2_schemas.Phase2SchemaTests.test_task_rejects_unknown_fields_and_bad_refinement) ... ok\ntest_failed_task_retains_candidates_but_does_not_commit (test_phase2_skill.Phase2SkillTests.test_failed_task_retains_candidates_but_does_not_commit) ... ok\ntest_skill_commits_mesh_and_replays_trajectory (test_phase2_skill.Phase2SkillTests.test_skill_commits_mesh_and_replays_trajectory) ... ok\ntest_evaluation_enforces_extra_hard_constraints (test_phase2_tools.Phase2ToolTests.test_evaluation_enforces_extra_hard_constraints) ... ok\ntest_generate_evaluate_locate_and_export (test_phase2_tools.Phase2ToolTests.test_generate_evaluate_locate_and_export) ... ok\ntest_invalid_inputs_and_timeout_do_not_publish (test_phase2_tools.Phase2ToolTests.test_invalid_inputs_and_timeout_do_not_publish) ... ok\ntest_registry_geometry_and_configuration (test_phase2_tools.Phase2ToolTests.test_registry_geometry_and_configuration) ... ok\n\n----------------------------------------------------------------------\nRan 22 tests in 2.599s\n\nOK\n"
+  },
+  {
+    "argv": [
+      "/Users/isac/PycharmProjects/MeshAgent/.venv/bin/python",
+      "-m",
+      "scripts.mesh_skill",
+      "tools"
+    ],
+    "cwd": "source",
+    "environment_overrides": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "exit_code": 0,
+    "elapsed_s": 0.113639,
+    "stdout": "[\n  {\n    \"name\": \"analyze_geometry\",\n    \"version\": \"1.0.0\",\n    \"description\": \"Describe a supported planar reference geometry and its analytic area.\",\n    \"input_schema\": {\n      \"type\": \"object\",\n      \"additionalProperties\": false,\n      \"required\": [\n        \"case\"\n      ],\n      \"properties\": {\n        \"case\": {\n          \"type\": \"string\",\n          \"enum\": [\n            \"double-hole\",\n            \"l-shape\",\n            \"narrow-gap\",\n            \"rectangle\",\n            \"single-hole\"\n          ]\n        }\n      }\n    },\n    \"output_schema\": {\n      \"type\": \"object\",\n      \"required\": [\n        \"geometry\"\n      ],\n      \"properties\": {\n        \"geometry\": {\n          \"type\": \"object\"\n        }\n      }\n    },\n    \"side_effects\": []\n  },\n  {\n    \"name\": \"detect_features\",\n    \"version\": \"1.0.0\",\n    \"description\": \"Detect holes, concave corners, narrow gaps, and characteristic scales.\",\n    \"input_schema\": {\n      \"type\": \"object\",\n      \"additionalProperties\": false,\n      \"required\": [\n        \"case\"\n      ],\n      \"properties\": {\n        \"case\": {\n          \"type\": \"string\",\n          \"enum\": [\n            \"double-hole\",\n            \"l-shape\",\n            \"narrow-gap\",\n            \"rectangle\",\n            \"single-hole\"\n          ]\n        }\n      }\n    },\n    \"output_schema\": {\n      \"type\": \"object\",\n      \"required\": [\n        \"features\"\n      ],\n      \"properties\": {\n        \"features\": {\n          \"type\": \"object\"\n        }\n      }\n    },\n    \"side_effects\": []\n  },\n  {\n    \"name\": \"evaluate_mesh\",\n    \"version\": \"1.0.0\",\n    \"description\": \"Independently reread a planar MSH file and enforce task hard constraints.\",\n    \"input_schema\": {\n      \"type\": \"object\",\n      \"additionalProperties\": false,\n      \"required\": [\n        \"mesh_path\",\n        \"case\",\n        \"refine\",\n        \"constraints\"\n      ],\n      \"properties\": {\n        \"mesh_path\": {\n          \"type\": \"string\"\n        },\n        \"case\": {\n          \"type\": \"string\"\n        },\n        \"refine\": {\n          \"type\": [\n            \"string\",\n            \"null\"\n          ]\n        },\n        \"constraints\": {\n          \"type\": \"object\"\n        }\n      }\n    },\n    \"output_schema\": {\n      \"type\": \"object\",\n      \"required\": [\n        \"report\"\n      ],\n      \"properties\": {\n        \"report\": {\n          \"type\": \"object\"\n        }\n      }\n    },\n    \"side_effects\": []\n  },\n  {\n    \"name\": \"export_mesh\",\n    \"version\": \"1.0.0\",\n    \"description\": \"Copy a validated candidate to a new immutable output path without overwriting.\",\n    \"input_schema\": {\n      \"type\": \"object\",\n      \"additionalProperties\": false,\n      \"required\": [\n        \"mesh_path\",\n        \"output_path\"\n      ],\n      \"properties\": {\n        \"mesh_path\": {\n          \"type\": \"string\"\n        },\n        \"output_path\": {\n          \"type\": \"string\"\n        }\n      }\n    },\n    \"output_schema\": {\n      \"type\": \"object\",\n      \"required\": [\n        \"output_path\",\n        \"sha256\"\n      ],\n      \"properties\": {\n        \"output_path\": {\n          \"type\": \"string\"\n        },\n        \"sha256\": {\n          \"type\": \"string\"\n        }\n      }\n    },\n    \"side_effects\": [\n      \"filesystem:write\"\n    ]\n  },\n  {\n    \"name\": \"generate_mesh\",\n    \"version\": \"1.0.0\",\n    \"description\": \"Generate an unpublished two-dimensional candidate mesh with a hard timeout.\",\n    \"input_schema\": {\n      \"type\": \"object\",\n      \"additionalProperties\": false,\n      \"required\": [\n        \"case\",\n        \"refine\",\n        \"constraints\",\n        \"output_dir\"\n      ],\n      \"properties\": {\n        \"case\": {\n          \"type\": \"string\"\n        },\n        \"refine\": {\n          \"type\": [\n            \"string\",\n            \"null\"\n          ]\n        },\n        \"constraints\": {\n          \"type\": \"object\"\n        },\n        \"output_dir\": {\n          \"type\": \"string\"\n        }\n      }\n    },\n    \"output_schema\": {\n      \"type\": \"object\",\n      \"required\": [\n        \"candidate\"\n      ],\n      \"properties\": {\n        \"candidate\": {\n          \"type\": \"string\"\n        }\n      }\n    },\n    \"side_effects\": [\n      \"filesystem:write\"\n    ]\n  },\n  {\n    \"name\": \"locate_bad_elements\",\n    \"version\": \"1.0.0\",\n    \"description\": \"Locate degenerate, inverted, or low-shape-quality domain triangles.\",\n    \"input_schema\": {\n      \"type\": \"object\",\n      \"additionalProperties\": false,\n      \"required\": [\n        \"mesh_path\",\n        \"case\"\n      ],\n      \"properties\": {\n        \"mesh_path\": {\n          \"type\": \"string\"\n        },\n        \"case\": {\n          \"type\": \"string\"\n        },\n        \"quality_threshold\": {\n          \"type\": \"number\",\n          \"minimum\": 0,\n          \"maximum\": 1\n        }\n      }\n    },\n    \"output_schema\": {\n      \"type\": \"object\",\n      \"required\": [\n        \"count\",\n        \"elements\"\n      ],\n      \"properties\": {\n        \"count\": {\n          \"type\": \"integer\"\n        },\n        \"elements\": {\n          \"type\": \"array\"\n        }\n      }\n    },\n    \"side_effects\": []\n  },\n  {\n    \"name\": \"set_global_size\",\n    \"version\": \"1.0.0\",\n    \"description\": \"Set the global target mesh size in millimetres.\",\n    \"input_schema\": {\n      \"type\": \"object\",\n      \"additionalProperties\": false,\n      \"required\": [\n        \"constraints\",\n        \"global_size_mm\"\n      ],\n      \"properties\": {\n        \"constraints\": {\n          \"type\": \"object\"\n        },\n        \"global_size_mm\": {\n          \"type\": \"number\",\n          \"exclusiveMinimum\": 0\n        }\n      }\n    },\n    \"output_schema\": {\n      \"type\": \"object\",\n      \"required\": [\n        \"constraints\"\n      ],\n      \"properties\": {\n        \"constraints\": {\n          \"type\": \"object\"\n        }\n      }\n    },\n    \"side_effects\": []\n  },\n  {\n    \"name\": \"set_local_size\",\n    \"version\": \"1.0.0\",\n    \"description\": \"Set local target size and transition distance in millimetres.\",\n    \"input_schema\": {\n      \"type\": \"object\",\n      \"additionalProperties\": false,\n      \"required\": [\n        \"constraints\",\n        \"local_size_mm\"\n      ],\n      \"properties\": {\n        \"constraints\": {\n          \"type\": \"object\"\n        },\n        \"local_size_mm\": {\n          \"type\": \"number\",\n          \"exclusiveMinimum\": 0\n        },\n        \"transition_distance_mm\": {\n          \"type\": \"number\",\n          \"exclusiveMinimum\": 0\n        }\n      }\n    },\n    \"output_schema\": {\n      \"type\": \"object\",\n      \"required\": [\n        \"constraints\"\n      ],\n      \"properties\": {\n        \"constraints\": {\n          \"type\": \"object\"\n        }\n      }\n    },\n    \"side_effects\": []\n  },\n  {\n    \"name\": \"set_mesh_algorithm\",\n    \"version\": \"1.0.0\",\n    \"description\": \"Select a supported two-dimensional mesh algorithm.\",\n    \"input_schema\": {\n      \"type\": \"object\",\n      \"additionalProperties\": false,\n      \"required\": [\n        \"constraints\",\n        \"algorithm\"\n      ],\n      \"properties\": {\n        \"constraints\": {\n          \"type\": \"object\"\n        },\n        \"algorithm\": {\n          \"type\": \"string\",\n          \"enum\": [\n            \"frontal-delaunay\",\n            \"delaunay\"\n          ]\n        }\n      }\n    },\n    \"output_schema\": {\n      \"type\": \"object\",\n      \"required\": [\n        \"constraints\"\n      ],\n      \"properties\": {\n        \"constraints\": {\n          \"type\": \"object\"\n        }\n      }\n    },\n    \"side_effects\": []\n  }\n]\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/Users/isac/PycharmProjects/MeshAgent/.venv/bin/python",
+      "-m",
+      "scripts.mesh_skill",
+      "run",
+      "examples/phase2/single-hole.json",
+      "--output",
+      "../cases/single-hole"
+    ],
+    "cwd": "source",
+    "environment_overrides": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "exit_code": 0,
+    "elapsed_s": 0.265312,
+    "stdout": "Report: ../cases/single-hole/report.json\nTrajectory: ../cases/single-hole/trajectory.jsonl\nMesh: ../cases/single-hole/mesh.msh\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/Users/isac/PycharmProjects/MeshAgent/.venv/bin/python",
+      "-m",
+      "scripts.mesh_skill",
+      "replay",
+      "../cases/single-hole/trajectory.jsonl",
+      "--workspace",
+      "../cases/single-hole-replay",
+      "--replay-log",
+      "../cases/single-hole-replay/replay.jsonl"
+    ],
+    "cwd": "source",
+    "environment_overrides": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "exit_code": 0,
+    "elapsed_s": 0.263474,
+    "stdout": "{\n  \"status\": \"passed\",\n  \"event_count\": 8,\n  \"mismatches\": []\n}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/Users/isac/PycharmProjects/MeshAgent/.venv/bin/python",
+      "-m",
+      "scripts.mesh_skill",
+      "run",
+      "../negative/task.json",
+      "--output",
+      "../negative/workspace",
+      "--max-attempts",
+      "2"
+    ],
+    "cwd": "source",
+    "environment_overrides": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "exit_code": 1,
+    "elapsed_s": 0.388839,
+    "stdout": "Report: ../negative/workspace/report.json\nTrajectory: ../negative/workspace/trajectory.jsonl\n",
+    "stderr": "No candidate satisfied the task constraints\n"
+  }
+]

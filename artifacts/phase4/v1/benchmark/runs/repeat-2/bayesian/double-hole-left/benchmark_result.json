@@ -1,0 +1,315 @@
+{
+  "baseline": "bayesian",
+  "task_id": "double-hole-left",
+  "status": "passed",
+  "best_candidate": {
+    "index": 2,
+    "status": "passed",
+    "constraints": {
+      "global_size_mm": 4.235850537342263,
+      "local_size_mm": 0.6407804767241507,
+      "transition_distance_mm": 5.0,
+      "max_triangles": 700,
+      "min_shape_quality": 0.1,
+      "max_low_quality_fraction": null,
+      "timeout_s": 30.0,
+      "algorithm": "frontal-delaunay",
+      "random_seed": 1
+    },
+    "metrics": {
+      "triangles": 413,
+      "mesh_area_mm2": 1466.1806906073857,
+      "minimum_signed_area_mm2": 0.12581320391099182,
+      "inverted_triangles": 0,
+      "degenerate_triangles": 0,
+      "min_shape_quality": 0.749011523696156,
+      "shape_quality_p05": 0.8287413232663751,
+      "low_shape_quality_fraction": 0.0,
+      "min_angle_deg": 30.24534418676757,
+      "nodes": 250,
+      "euler_characteristic": -1,
+      "boundaries": {
+        "left": {
+          "segments": 7,
+          "length_mm": 26.0,
+          "median_segment_length_mm": 3.714285714285719
+        },
+        "right": {
+          "segments": 7,
+          "length_mm": 26.0,
+          "median_segment_length_mm": 3.71428571428572
+        },
+        "bottom": {
+          "segments": 15,
+          "length_mm": 60.0,
+          "median_segment_length_mm": 4.0
+        },
+        "top": {
+          "segments": 15,
+          "length_mm": 60.00000000000001,
+          "median_segment_length_mm": 4.0
+        },
+        "hole_left": {
+          "segments": 38,
+          "length_mm": 25.104119885817564,
+          "median_segment_length_mm": 0.660030631141302,
+          "polygon_area_mm2": 50.03674637440471,
+          "analytic_area_error_mm2": 0.22873608303198267
+        },
+        "hole_right": {
+          "segments": 7,
+          "length_mm": 24.297489390583255,
+          "median_segment_length_mm": 3.471069912940476,
+          "polygon_area_mm2": 43.782563018209686,
+          "analytic_area_error_mm2": 6.482919439227004
+        }
+      },
+      "refined_to_coarse_edge_ratio": 0.19015192655170832,
+      "analytic_area_mm2": 1459.4690350851265,
+      "analytic_area_error_mm2": 6.711655522259207,
+      "polygon_area_mm2": 1466.1806906073857,
+      "polygon_area_error_mm2": 0.0
+    },
+    "failures": [],
+    "generations": 1,
+    "tool_calls": 8,
+    "elapsed_s": 0.127886,
+    "workspace": "/Users/isac/PycharmProjects/MeshAgent/artifacts/phase4/v1/benchmark/runs/repeat-2/bayesian/double-hole-left/candidate-02",
+    "report_path": "/Users/isac/PycharmProjects/MeshAgent/artifacts/phase4/v1/benchmark/runs/repeat-2/bayesian/double-hole-left/candidate-02/report.json"
+  },
+  "candidates": [
+    {
+      "index": 1,
+      "status": "passed",
+      "constraints": {
+        "global_size_mm": 3.1657946515857094,
+        "local_size_mm": 0.8672107279066097,
+        "transition_distance_mm": 5.0,
+        "max_triangles": 700,
+        "min_shape_quality": 0.1,
+        "max_low_quality_fraction": null,
+        "timeout_s": 30.0,
+        "algorithm": "frontal-delaunay",
+        "random_seed": 1
+      },
+      "metrics": {
+        "triangles": 517,
+        "mesh_area_mm2": 1464.8720287442352,
+        "minimum_signed_area_mm2": 0.30066515162778645,
+        "inverted_triangles": 0,
+        "degenerate_triangles": 0,
+        "min_shape_quality": 0.7430712242209566,
+        "shape_quality_p05": 0.9094843450741819,
+        "low_shape_quality_fraction": 0.0,
+        "min_angle_deg": 28.875466117561846,
+        "nodes": 304,
+        "euler_characteristic": -1,
+        "boundaries": {
+          "left": {
+            "segments": 9,
+            "length_mm": 26.0,
+            "median_segment_length_mm": 2.8888888888888893
+          },
+          "right": {
+            "segments": 9,
+            "length_mm": 26.0,
+            "median_segment_length_mm": 2.8888888888888893
+          },
+          "bottom": {
+            "segments": 19,
+            "length_mm": 60.0,
+            "median_segment_length_mm": 3.1578947368421098
+          },
+          "top": {
+            "segments": 19,
+            "length_mm": 60.0,
+            "median_segment_length_mm": 3.1578947368421098
+          },
+          "hole_left": {
+            "segments": 29,
+            "length_mm": 25.083611662116997,
+            "median_segment_length_mm": 0.864952807298838,
+            "polygon_area_mm2": 49.873137259825896,
+            "analytic_area_error_mm2": 0.3923451976107941
+          },
+          "hole_right": {
+            "segments": 8,
+            "length_mm": 24.49173967136575,
+            "median_segment_length_mm": 3.061467458920716,
+            "polygon_area_mm2": 45.25483399593906,
+            "analytic_area_error_mm2": 5.010648461497631
+          }
+        },
+        "refined_to_coarse_edge_ratio": 0.2825288260956289,
+        "analytic_area_mm2": 1459.4690350851265,
+        "analytic_area_error_mm2": 5.402993659108688,
+        "polygon_area_mm2": 1464.872028744235,
+        "polygon_area_error_mm2": 2.2737367544323206e-13
+      },
+      "failures": [],
+      "generations": 1,
+      "tool_calls": 8,
+      "elapsed_s": 0.128754,
+      "workspace": "/Users/isac/PycharmProjects/MeshAgent/artifacts/phase4/v1/benchmark/runs/repeat-2/bayesian/double-hole-left/candidate-01",
+      "report_path": "/Users/isac/PycharmProjects/MeshAgent/artifacts/phase4/v1/benchmark/runs/repeat-2/bayesian/double-hole-left/candidate-01/report.json"
+    },
+    {
+      "index": 2,
+      "status": "passed",
+      "constraints": {
+        "global_size_mm": 4.235850537342263,
+        "local_size_mm": 0.6407804767241507,
+        "transition_distance_mm": 5.0,
+        "max_triangles": 700,
+        "min_shape_quality": 0.1,
+        "max_low_quality_fraction": null,
+        "timeout_s": 30.0,
+        "algorithm": "frontal-delaunay",
+        "random_seed": 1
+      },
+      "metrics": {
+        "triangles": 413,
+        "mesh_area_mm2": 1466.1806906073857,
+        "minimum_signed_area_mm2": 0.12581320391099182,
+        "inverted_triangles": 0,
+        "degenerate_triangles": 0,
+        "min_shape_quality": 0.749011523696156,
+        "shape_quality_p05": 0.8287413232663751,
+        "low_shape_quality_fraction": 0.0,
+        "min_angle_deg": 30.24534418676757,
+        "nodes": 250,
+        "euler_characteristic": -1,
+        "boundaries": {
+          "left": {
+            "segments": 7,
+            "length_mm": 26.0,
+            "median_segment_length_mm": 3.714285714285719
+          },
+          "right": {
+            "segments": 7,
+            "length_mm": 26.0,
+            "median_segment_length_mm": 3.71428571428572
+          },
+          "bottom": {
+            "segments": 15,
+            "length_mm": 60.0,
+            "median_segment_length_mm": 4.0
+          },
+          "top": {
+            "segments": 15,
+            "length_mm": 60.00000000000001,
+            "median_segment_length_mm": 4.0
+          },
+          "hole_left": {
+            "segments": 38,
+            "length_mm": 25.104119885817564,
+            "median_segment_length_mm": 0.660030631141302,
+            "polygon_area_mm2": 50.03674637440471,
+            "analytic_area_error_mm2": 0.22873608303198267
+          },
+          "hole_right": {
+            "segments": 7,
+            "length_mm": 24.297489390583255,
+            "median_segment_length_mm": 3.471069912940476,
+            "polygon_area_mm2": 43.782563018209686,
+            "analytic_area_error_mm2": 6.482919439227004
+          }
+        },
+        "refined_to_coarse_edge_ratio": 0.19015192655170832,
+        "analytic_area_mm2": 1459.4690350851265,
+        "analytic_area_error_mm2": 6.711655522259207,
+        "polygon_area_mm2": 1466.1806906073857,
+        "polygon_area_error_mm2": 0.0
+      },
+      "failures": [],
+      "generations": 1,
+      "tool_calls": 8,
+      "elapsed_s": 0.127886,
+      "workspace": "/Users/isac/PycharmProjects/MeshAgent/artifacts/phase4/v1/benchmark/runs/repeat-2/bayesian/double-hole-left/candidate-02",
+      "report_path": "/Users/isac/PycharmProjects/MeshAgent/artifacts/phase4/v1/benchmark/runs/repeat-2/bayesian/double-hole-left/candidate-02/report.json"
+    },
+    {
+      "index": 3,
+      "status": "passed",
+      "constraints": {
+        "global_size_mm": 4.7250000000000005,
+        "local_size_mm": 0.5625,
+        "transition_distance_mm": 5.0,
+        "max_triangles": 700,
+        "min_shape_quality": 0.1,
+        "max_low_quality_fraction": null,
+        "timeout_s": 30.0,
+        "algorithm": "frontal-delaunay",
+        "random_seed": 1
+      },
+      "metrics": {
+        "triangles": 373,
+        "mesh_area_mm2": 1466.1226199013265,
+        "minimum_signed_area_mm2": 0.1087050753907633,
+        "inverted_triangles": 0,
+        "degenerate_triangles": 0,
+        "min_shape_quality": 0.6181787630026563,
+        "shape_quality_p05": 0.7522481241356865,
+        "low_shape_quality_fraction": 0.0,
+        "min_angle_deg": 23.52630733425191,
+        "nodes": 230,
+        "euler_characteristic": -1,
+        "boundaries": {
+          "left": {
+            "segments": 6,
+            "length_mm": 26.0,
+            "median_segment_length_mm": 4.33333333333333
+          },
+          "right": {
+            "segments": 6,
+            "length_mm": 26.0,
+            "median_segment_length_mm": 4.333333333333332
+          },
+          "bottom": {
+            "segments": 13,
+            "length_mm": 60.0,
+            "median_segment_length_mm": 4.615384615384616
+          },
+          "top": {
+            "segments": 13,
+            "length_mm": 59.99999999999999,
+            "median_segment_length_mm": 4.61538461538462
+          },
+          "hole_left": {
+            "segments": 44,
+            "length_mm": 25.111391735240847,
+            "median_segment_length_mm": 0.5712222217555998,
+            "polygon_area_mm2": 50.0948170804638,
+            "analytic_area_error_mm2": 0.17066537697289164
+          },
+          "hole_right": {
+            "segments": 7,
+            "length_mm": 24.297489390583248,
+            "median_segment_length_mm": 3.471069912940467,
+            "polygon_area_mm2": 43.78256301820965,
+            "analytic_area_error_mm2": 6.4829194392270395
+          }
+        },
+        "refined_to_coarse_edge_ratio": 0.1645666137769311,
+        "analytic_area_mm2": 1459.4690350851265,
+        "analytic_area_error_mm2": 6.653584816200009,
+        "polygon_area_mm2": 1466.1226199013265,
+        "polygon_area_error_mm2": 0.0
+      },
+      "failures": [],
+      "generations": 1,
+      "tool_calls": 8,
+      "elapsed_s": 0.134159,
+      "workspace": "/Users/isac/PycharmProjects/MeshAgent/artifacts/phase4/v1/benchmark/runs/repeat-2/bayesian/double-hole-left/candidate-03",
+      "report_path": "/Users/isac/PycharmProjects/MeshAgent/artifacts/phase4/v1/benchmark/runs/repeat-2/bayesian/double-hole-left/candidate-03/report.json"
+    }
+  ],
+  "generations": 3,
+  "tool_calls": 24,
+  "elapsed_s": 0.391228,
+  "cpu_s": 0.02508,
+  "model_calls": 0,
+  "model_cost": 0.0,
+  "failure_type": null,
+  "config_hash": "132bdae6f4bb20e0739d2e40b6a34112c75d557624f8c43be35be86442c76318"
+}

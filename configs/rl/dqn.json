@@ -1,0 +1,17 @@
+{
+  "seeds": [1, 7, 42],
+  "episodes": 300,
+  "eval_episodes": 10,
+  "ablation_episodes": 150,
+  "run_ablations": true,
+  "dqn": {
+    "learning_rate": 0.001,
+    "gamma": 0.95,
+    "epsilon_start": 1.0,
+    "epsilon_end": 0.05,
+    "buffer_size": 5000,
+    "batch_size": 32,
+    "target_update": 50,
+    "hidden_size": 64
+  }
+}

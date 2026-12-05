@@ -1,0 +1,42 @@
+[
+  {
+    "argv": [
+      "/Users/isac/PycharmProjects/MeshAgent/.venv/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "cwd": "source",
+    "environment_overrides": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "exit_code": 0,
+    "elapsed_s": 6.153586,
+    "stdout": "\u001b[32;1m\n*******************************************************************\n******        Statistics on Transfer (Write)                 ******\u001b[0m\n\u001b[32;1m\n*******************************************************************\n******        Transfer Mode = 0  I.E.  As Is       ******\u001b[0m\n\u001b[32;1m******        Transferring Shape, ShapeType = 0                      ******\u001b[0m\n\u001b[32;1m** WorkSession : Sending all data\u001b[0m\n\u001b[32;1m Step File Name : /var/folders/h0/d02wcl0j6b53mcgzj7t0sxyh0000gn/T/meshagent-step-kj27axl0/plate.step(434 ents)  Write  Done\u001b[0m\n",
+    "stderr": "test_corrupt_meshes_fail_independent_readback (test_mesh2d.PlanarMeshTests.test_corrupt_meshes_fail_independent_readback) ... ok\ntest_double_hole_selective_refinement_and_wrong_target (test_mesh2d.PlanarMeshTests.test_double_hole_selective_refinement_and_wrong_target) ... ok\ntest_exported_cases_and_reproducibility (test_mesh2d.PlanarMeshTests.test_exported_cases_and_reproducibility) ... ok\ntest_gap_rejects_coarse_mesh_and_retains_failed_candidate (test_mesh2d.PlanarMeshTests.test_gap_rejects_coarse_mesh_and_retains_failed_candidate) ... ok\ntest_generation_timeout_cleans_partial_export (test_mesh2d.PlanarMeshTests.test_generation_timeout_cleans_partial_export) ... ok\ntest_invalid_timeout_and_empty_mesh (test_mesh2d.PlanarMeshTests.test_invalid_timeout_and_empty_mesh) ... ok\ntest_l_shape_detects_triangles_intruding_into_notch (test_mesh2d.PlanarMeshTests.test_l_shape_detects_triangles_intruding_into_notch) ... ok\ntest_triangle_metrics_against_equilateral_reference (test_mesh2d.PlanarMeshTests.test_triangle_metrics_against_equilateral_reference) ... ok\ntest_preview_preserves_planar_tags_and_extracts_tetra_exterior (test_mesh_view.MeshViewTests.test_preview_preserves_planar_tags_and_extracts_tetra_exterior) ... ok\ntest_candidate_commit_rollback_and_validation_gate (test_phase2_runtime.Phase2RuntimeTests.test_candidate_commit_rollback_and_validation_gate) ... ok\ntest_state_machine_rejects_invalid_transition (test_phase2_runtime.Phase2RuntimeTests.test_state_machine_rejects_invalid_transition) ... ok\ntest_trajectory_replay_matches_result_hashes (test_phase2_runtime.Phase2RuntimeTests.test_trajectory_replay_matches_result_hashes) ... ok\ntest_invalid_constraints_are_rejected (test_phase2_schemas.Phase2SchemaTests.test_invalid_constraints_are_rejected) ... ok\ntest_schema_documents_are_serializable (test_phase2_schemas.Phase2SchemaTests.test_schema_documents_are_serializable) ... ok\ntest_task_defaults_and_round_trip (test_phase2_schemas.Phase2SchemaTests.test_task_defaults_and_round_trip) ... ok\ntest_task_rejects_unknown_fields_and_bad_refinement (test_phase2_schemas.Phase2SchemaTests.test_task_rejects_unknown_fields_and_bad_refinement) ... ok\ntest_failed_task_retains_candidates_but_does_not_commit (test_phase2_skill.Phase2SkillTests.test_failed_task_retains_candidates_but_does_not_commit) ... ok\ntest_skill_commits_mesh_and_replays_trajectory (test_phase2_skill.Phase2SkillTests.test_skill_commits_mesh_and_replays_trajectory) ... ok\ntest_evaluation_enforces_extra_hard_constraints (test_phase2_tools.Phase2ToolTests.test_evaluation_enforces_extra_hard_constraints) ... ok\ntest_generate_evaluate_locate_and_export (test_phase2_tools.Phase2ToolTests.test_generate_evaluate_locate_and_export) ... ok\ntest_invalid_inputs_and_timeout_do_not_publish (test_phase2_tools.Phase2ToolTests.test_invalid_inputs_and_timeout_do_not_publish) ... ok\ntest_registry_geometry_and_configuration (test_phase2_tools.Phase2ToolTests.test_registry_geometry_and_configuration) ... ok\ntest_agent_commits_valid_mesh_with_rule_based_policy (test_phase3_agent.Phase3AgentTests.test_agent_commits_valid_mesh_with_rule_based_policy) ... ok\ntest_agent_recovers_from_triangle_budget_failure (test_phase3_agent.Phase3AgentTests.test_agent_recovers_from_triangle_budget_failure) ... ok\ntest_ambiguous_task_requires_clarification (test_phase3_agent.Phase3AgentTests.test_ambiguous_task_requires_clarification) ... ok\ntest_budget_exhaustion_retains_best_candidate_without_commit (test_phase3_agent.Phase3AgentTests.test_budget_exhaustion_retains_best_candidate_without_commit) ... ok\ntest_illegal_model_output_never_reaches_tools (test_phase3_agent.Phase3AgentTests.test_illegal_model_output_never_reaches_tools) ... ok\ntest_natural_language_maps_constraints_and_assumptions (test_phase3_agent.Phase3AgentTests.test_natural_language_maps_constraints_and_assumptions) ... ok\ntest_planner_rejects_unknown_fields (test_phase3_agent.Phase3AgentTests.test_planner_rejects_unknown_fields) ... ok\ntest_baselines_respect_generation_budget (test_phase4_benchmark.Phase4BenchmarkTests.test_baselines_respect_generation_budget) ... ok\ntest_catalog_is_frozen_and_leakage_free (test_phase4_benchmark.Phase4BenchmarkTests.test_catalog_is_frozen_and_leakage_free) ... ok\ntest_metrics_and_parameter_response (test_phase4_benchmark.Phase4BenchmarkTests.test_metrics_and_parameter_response) ... ok\ntest_random_search_is_reproducible (test_phase4_benchmark.Phase4BenchmarkTests.test_random_search_is_reproducible) ... ok\ntest_runner_writes_dataset_and_replays_sample (test_phase4_benchmark.Phase4BenchmarkTests.test_runner_writes_dataset_and_replays_sample) ... ok\ntest_generation_runs_independent_exported_mesh_audit (test_step_mesh.StepMeshTests.test_generation_runs_independent_exported_mesh_audit) ... ok\ntest_inverted_tetrahedron_is_rejected (test_step_mesh.StepMeshTests.test_inverted_tetrahedron_is_rejected) ... ok\ntest_missing_boundary_triangle_is_rejected (test_step_mesh.StepMeshTests.test_missing_boundary_triangle_is_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 37 tests in 5.998s\n\nOK\n"
+  },
+  {
+    "argv": [
+      "/Users/isac/PycharmProjects/MeshAgent/.venv/bin/python",
+      "-m",
+      "scripts.benchmark",
+      "--output",
+      "../benchmark",
+      "--repeats",
+      "2",
+      "--seed",
+      "1"
+    ],
+    "cwd": "source",
+    "environment_overrides": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "exit_code": 0,
+    "elapsed_s": 18.669849,
+    "stdout": "Summary: ../benchmark/summary.json\nDataset: ../benchmark/datasets/trajectories.jsonl\n{\n  \"status\": \"passed\",\n  \"sampled_replay\": \"passed\",\n  \"real_llm_only\": \"NOT RUN\"\n}\n",
+    "stderr": ""
+  }
+]

@@ -1,0 +1,27 @@
+{
+  "scope": "Phase 7 industrial geometry and multi-backend contract",
+  "status": "passed",
+  "gates": {
+    "G1": "PASS",
+    "G2": "PASS",
+    "G3": "PASS",
+    "G4": "PASS",
+    "G5": "PASS"
+  },
+  "tests": {
+    "return_code": 0
+  },
+  "benchmark": {
+    "return_code": 0,
+    "case_count": 5,
+    "success_rate": 0.8,
+    "expectation_rate": 1.0,
+    "backends": [
+      "gmsh",
+      "structured-box"
+    ]
+  },
+  "netgen": "NOT RUN",
+  "snappyHexMesh": "NOT RUN",
+  "production_note": "Meshing success does not replace solver validation or engineering review."
+}

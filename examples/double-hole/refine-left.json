@@ -1,0 +1,11 @@
+{
+  "input_step": "plate.step",
+  "unit": "mm",
+  "refined_surface_tags": [7],
+  "global_size_mm": 3.5,
+  "local_size_mm": 1.0,
+  "transition_distance_mm": 5.0,
+  "max_tetrahedra": 30000,
+  "low_quality_sicn_threshold": 0.2,
+  "max_low_quality_fraction": 0.01
+}

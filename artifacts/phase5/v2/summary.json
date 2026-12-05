@@ -1,0 +1,68 @@
+{
+  "scope": "Phase 5 discrete DQN mesh decision",
+  "status": "passed",
+  "gates": {
+    "G1": "PASS",
+    "G2": "PASS",
+    "G3": "PASS",
+    "G4": "PASS",
+    "G5": "PASS"
+  },
+  "tests": {
+    "return_code": 0
+  },
+  "experiment": {
+    "return_code": 0,
+    "selected_seed": 1,
+    "rl_test": {
+      "runs": 60,
+      "success_rate": 1.0,
+      "success_std": 0.0,
+      "mean_min_shape_quality": 0.6980014446922856,
+      "mean_low_quality_fraction": 0.0,
+      "mean_triangles": 305.5,
+      "mean_steps": 1.0,
+      "mean_actual_cost_s": 0.0078855
+    },
+    "best_baseline_quality": 0.8384096574945197,
+    "ablations": {
+      "no_history": {
+        "runs": 20,
+        "success_rate": 1.0,
+        "success_std": 0.0,
+        "mean_min_shape_quality": 0.7006565896836662,
+        "mean_low_quality_fraction": 0.0,
+        "mean_triangles": 299.5,
+        "mean_steps": 1.0,
+        "mean_actual_cost_s": 0.0
+      },
+      "no_cost": {
+        "runs": 20,
+        "success_rate": 1.0,
+        "success_std": 0.0,
+        "mean_min_shape_quality": 0.7006565896836662,
+        "mean_low_quality_fraction": 0.0,
+        "mean_triangles": 299.5,
+        "mean_steps": 1.0,
+        "mean_actual_cost_s": 0.0
+      },
+      "no_algorithm": {
+        "runs": 20,
+        "success_rate": 1.0,
+        "success_std": 0.0,
+        "mean_min_shape_quality": 0.6966738721965953,
+        "mean_low_quality_fraction": 0.0,
+        "mean_triangles": 308.5,
+        "mean_steps": 1.0,
+        "mean_actual_cost_s": 0.0
+      }
+    },
+    "training_cost": {
+      "cache_size": 46,
+      "candidate_evaluations": 46,
+      "note": "cache misses are shared across seeds and ablations"
+    }
+  },
+  "conclusion": "RL did not outperform the strongest Phase 4 baseline on test quality.",
+  "real_llm_only": "NOT RUN"
+}

@@ -1,0 +1,25 @@
+{
+  "scope": "Phase 6 Poisson manufactured-solution mesh benchmark",
+  "status": "passed",
+  "gates": {
+    "G1": "PASS",
+    "G2": "PASS",
+    "G3": "PASS",
+    "G4": "PASS",
+    "G5": "PASS"
+  },
+  "tests": {
+    "return_code": 0
+  },
+  "benchmark": {
+    "return_code": 0,
+    "cases": [
+      "rectangle",
+      "l-shape"
+    ],
+    "estimator_error_pearson": 0.9668366082717024,
+    "conclusion": "Adaptive and uniform refinement are compared at nearest DOF budgets; no physical accuracy claim is made from shape quality alone."
+  },
+  "linear_elasticity": "NOT RUN",
+  "cfd": "NOT RUN"
+}

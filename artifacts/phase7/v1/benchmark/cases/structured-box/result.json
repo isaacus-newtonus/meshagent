@@ -1,0 +1,152 @@
+{
+  "case": {
+    "case_id": "structured-box",
+    "geometry_kind": "box",
+    "preferred_backend": "structured-box",
+    "fallback_backends": [],
+    "geometry_path": null,
+    "refined_surface_tags": [],
+    "box_dimensions": [
+      10.0,
+      8.0,
+      4.0
+    ],
+    "global_size_mm": 2.0,
+    "local_size_mm": 1.0,
+    "max_elements": 30000,
+    "expected_success": true
+  },
+  "status": "passed",
+  "expected_success": true,
+  "expectation_met": true,
+  "attempts": [
+    {
+      "backend": "structured-box",
+      "supported": true,
+      "capabilities": {
+        "name": "structured-box",
+        "version": "1.0.0",
+        "dimensions": [
+          3
+        ],
+        "geometry_inputs": [
+          "box"
+        ],
+        "cell_types": [
+          "tetra",
+          "triangle"
+        ],
+        "supports_local_refinement": false,
+        "supports_physical_groups": true,
+        "supports_repair": false,
+        "quality_metrics": [
+          "volume",
+          "max_edge",
+          "boundary_coverage"
+        ],
+        "msh_version": "2.2"
+      },
+      "request": {
+        "geometry_kind": "box",
+        "output_path": "../benchmark/cases/structured-box/structured-box-structured-box.msh",
+        "geometry_path": null,
+        "box_dimensions": [
+          10.0,
+          8.0,
+          4.0
+        ],
+        "global_size_mm": 2.0,
+        "local_size_mm": 1.0,
+        "transition_distance_mm": 5.0,
+        "refined_surface_tags": [],
+        "max_elements": 30000,
+        "seed": 1
+      },
+      "result": {
+        "status": "passed",
+        "backend": "structured-box",
+        "mesh_path": "../benchmark/cases/structured-box/structured-box-structured-box.msh",
+        "metrics": {
+          "nodes": 90,
+          "tetrahedra": 240,
+          "boundary_triangles": 152,
+          "exterior_triangles": 152,
+          "missing_boundary_faces": 0,
+          "unexpected_boundary_faces": 0,
+          "duplicate_boundary_faces": 0,
+          "invalid_face_incidence": 0,
+          "nonpositive_or_nonfinite_jacobians": 0,
+          "min_volume_mm3": 1.333333333333333,
+          "max_volume_mm3": 1.333333333333333,
+          "bounding_box_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              10.0,
+              8.0,
+              4.0
+            ]
+          ],
+          "physical_groups": {
+            "refined_boundary": {
+              "tag": 2,
+              "dimension": 2
+            },
+            "other_boundary": {
+              "tag": 3,
+              "dimension": 2
+            },
+            "solid": {
+              "tag": 1,
+              "dimension": 3
+            }
+          },
+          "max_edge_mm": 3.4641016151377544,
+          "sha256": "d7c5715d1aa23d1046230622e5c1810b3190de775f3b1e31e6b1890ab7c1929b"
+        },
+        "failures": [],
+        "cost": {
+          "elapsed_s": 0.0032774580013210652,
+          "cpu_s": 0.0032360000000000166,
+          "peak_rss_kb": 143622144,
+          "bytes": 15372
+        },
+        "capabilities": {
+          "name": "structured-box",
+          "version": "1.0.0",
+          "dimensions": [
+            3
+          ],
+          "geometry_inputs": [
+            "box"
+          ],
+          "cell_types": [
+            "tetra",
+            "triangle"
+          ],
+          "supports_local_refinement": false,
+          "supports_physical_groups": true,
+          "supports_repair": false,
+          "quality_metrics": [
+            "volume",
+            "max_edge",
+            "boundary_coverage"
+          ],
+          "msh_version": "2.2"
+        },
+        "attempts": []
+      }
+    }
+  ],
+  "final_backend": "structured-box",
+  "fallback_used": false,
+  "analysis": null,
+  "cost": {
+    "elapsed_s": 0.003587458000765764,
+    "cpu_s": 0.003527000000000058,
+    "peak_rss_kb": 143622144
+  }
+}

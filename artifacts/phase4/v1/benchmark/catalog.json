@@ -1,0 +1,99 @@
+{
+  "version": "v1.0",
+  "config_sha256": "bf1e45b92b14eb933ca434c5fd40c809b82f59d376aaec21aeff693f8ef273c1",
+  "leakage_check": {
+    "passed": true,
+    "leaked_families": {},
+    "family_splits": {
+      "rectangle": [
+        "train"
+      ],
+      "single-hole": [
+        "train"
+      ],
+      "double-hole": [
+        "validation"
+      ],
+      "l-shape": [
+        "test"
+      ],
+      "narrow-gap": [
+        "test"
+      ]
+    }
+  },
+  "tasks": [
+    {
+      "task_id": "rectangle-easy",
+      "case": "rectangle",
+      "refine": null,
+      "split": "train",
+      "difficulty": "easy",
+      "max_triangles": 250,
+      "min_shape_quality": 0.1
+    },
+    {
+      "task_id": "rectangle-tight",
+      "case": "rectangle",
+      "refine": null,
+      "split": "train",
+      "difficulty": "tight",
+      "max_triangles": 150,
+      "min_shape_quality": 0.12
+    },
+    {
+      "task_id": "single-hole-easy",
+      "case": "single-hole",
+      "refine": null,
+      "split": "train",
+      "difficulty": "easy",
+      "max_triangles": 800,
+      "min_shape_quality": 0.1
+    },
+    {
+      "task_id": "single-hole-tight",
+      "case": "single-hole",
+      "refine": null,
+      "split": "train",
+      "difficulty": "tight",
+      "max_triangles": 400,
+      "min_shape_quality": 0.12
+    },
+    {
+      "task_id": "double-hole-left",
+      "case": "double-hole",
+      "refine": "left",
+      "split": "validation",
+      "difficulty": "medium",
+      "max_triangles": 700,
+      "min_shape_quality": 0.1
+    },
+    {
+      "task_id": "double-hole-right",
+      "case": "double-hole",
+      "refine": "right",
+      "split": "validation",
+      "difficulty": "medium",
+      "max_triangles": 700,
+      "min_shape_quality": 0.1
+    },
+    {
+      "task_id": "l-shape-notch",
+      "case": "l-shape",
+      "refine": null,
+      "split": "test",
+      "difficulty": "medium",
+      "max_triangles": 250,
+      "min_shape_quality": 0.1
+    },
+    {
+      "task_id": "narrow-gap",
+      "case": "narrow-gap",
+      "refine": null,
+      "split": "test",
+      "difficulty": "hard",
+      "max_triangles": 700,
+      "min_shape_quality": 0.1
+    }
+  ]
+}

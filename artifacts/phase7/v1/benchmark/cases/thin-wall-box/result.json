@@ -1,0 +1,895 @@
+{
+  "case": {
+    "case_id": "thin-wall-box",
+    "geometry_kind": "step",
+    "preferred_backend": "gmsh",
+    "fallback_backends": [],
+    "geometry_path": "../benchmark/geometry/thin-wall-box.step",
+    "refined_surface_tags": [
+      1
+    ],
+    "box_dimensions": null,
+    "global_size_mm": 3.0,
+    "local_size_mm": 0.8,
+    "max_elements": 30000,
+    "expected_success": true
+  },
+  "status": "passed",
+  "expected_success": true,
+  "expectation_met": true,
+  "attempts": [
+    {
+      "backend": "gmsh",
+      "supported": true,
+      "capabilities": {
+        "name": "gmsh",
+        "version": "4.15.2",
+        "dimensions": [
+          2,
+          3
+        ],
+        "geometry_inputs": [
+          "step",
+          "box"
+        ],
+        "cell_types": [
+          "triangle",
+          "tetra"
+        ],
+        "supports_local_refinement": true,
+        "supports_physical_groups": true,
+        "supports_repair": false,
+        "quality_metrics": [
+          "minDetJac",
+          "minSICN",
+          "volume",
+          "boundary_coverage"
+        ],
+        "msh_version": "4.1"
+      },
+      "request": {
+        "geometry_kind": "step",
+        "output_path": "../benchmark/cases/thin-wall-box/thin-wall-box-gmsh.msh",
+        "geometry_path": "../benchmark/geometry/thin-wall-box.step",
+        "box_dimensions": null,
+        "global_size_mm": 3.0,
+        "local_size_mm": 0.8,
+        "transition_distance_mm": 5.0,
+        "refined_surface_tags": [
+          1
+        ],
+        "max_elements": 30000,
+        "seed": 1
+      },
+      "result": {
+        "status": "passed",
+        "backend": "gmsh",
+        "mesh_path": "../benchmark/cases/thin-wall-box/thin-wall-box-gmsh.msh",
+        "metrics": {
+          "nodes": 321,
+          "tetrahedra": 946,
+          "nonpositive_or_nonfinite_jacobians": 0,
+          "min_sicn": 0.07100474501477838,
+          "low_quality_tetrahedra": 2,
+          "low_quality_fraction": 0.0021141649048625794,
+          "boundary": {
+            "refined_boundary": {
+              "triangles": 86,
+              "median_triangle_longest_edge_mm": 0.7694789482448325
+            },
+            "other_boundary": {
+              "triangles": 548,
+              "median_triangle_longest_edge_mm": 2.0208446347538205
+            }
+          },
+          "boundary_surfaces": [
+            {
+              "tag": 1,
+              "triangles": 86,
+              "median_triangle_longest_edge_mm": 0.7694789482448325
+            },
+            {
+              "tag": 2,
+              "triangles": 42,
+              "median_triangle_longest_edge_mm": 2.0
+            },
+            {
+              "tag": 3,
+              "triangles": 121,
+              "median_triangle_longest_edge_mm": 2.053874787632136
+            },
+            {
+              "tag": 4,
+              "triangles": 42,
+              "median_triangle_longest_edge_mm": 2.0
+            },
+            {
+              "tag": 5,
+              "triangles": 121,
+              "median_triangle_longest_edge_mm": 2.053874787632136
+            },
+            {
+              "tag": 6,
+              "triangles": 16,
+              "median_triangle_longest_edge_mm": 2.2499999999999956
+            },
+            {
+              "tag": 7,
+              "triangles": 28,
+              "median_triangle_longest_edge_mm": 1.0714266254818763
+            },
+            {
+              "tag": 8,
+              "triangles": 18,
+              "median_triangle_longest_edge_mm": 2.933456134027757
+            },
+            {
+              "tag": 9,
+              "triangles": 68,
+              "median_triangle_longest_edge_mm": 2.660338683122652
+            },
+            {
+              "tag": 10,
+              "triangles": 18,
+              "median_triangle_longest_edge_mm": 2.933456134027757
+            },
+            {
+              "tag": 11,
+              "triangles": 68,
+              "median_triangle_longest_edge_mm": 2.660338683122652
+            },
+            {
+              "tag": 12,
+              "triangles": 6,
+              "median_triangle_longest_edge_mm": 2.8480012484391772
+            }
+          ],
+          "boundary_triangles": 634,
+          "exterior_triangles": 634,
+          "missing_boundary_faces": 0,
+          "unexpected_boundary_faces": 0,
+          "duplicate_boundary_faces": 0,
+          "invalid_face_incidence": 0,
+          "min_volume_mm3": 0.007425524480782744,
+          "max_volume_mm3": 0.98127343839723,
+          "bounding_box_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              20.0,
+              10.0,
+              2.0
+            ]
+          ],
+          "physical_groups": {
+            "refined_boundary": {
+              "tag": 2,
+              "dimension": 2
+            },
+            "other_boundary": {
+              "tag": 3,
+              "dimension": 2
+            },
+            "solid": {
+              "tag": 1,
+              "dimension": 3
+            }
+          }
+        },
+        "failures": [],
+        "cost": {
+          "elapsed_s": 0.0683911670002999,
+          "cpu_s": 0.06091799999999992,
+          "peak_rss_kb": 117735424,
+          "bytes": 44993
+        },
+        "capabilities": {
+          "name": "gmsh",
+          "version": "4.15.2",
+          "dimensions": [
+            2,
+            3
+          ],
+          "geometry_inputs": [
+            "step",
+            "box"
+          ],
+          "cell_types": [
+            "triangle",
+            "tetra"
+          ],
+          "supports_local_refinement": true,
+          "supports_physical_groups": true,
+          "supports_repair": false,
+          "quality_metrics": [
+            "minDetJac",
+            "minSICN",
+            "volume",
+            "boundary_coverage"
+          ],
+          "msh_version": "4.1"
+        },
+        "attempts": [
+          {
+            "surface_algorithm": "Frontal-Delaunay",
+            "metrics": {
+              "nodes": 321,
+              "tetrahedra": 946,
+              "nonpositive_or_nonfinite_jacobians": 0,
+              "min_sicn": 0.07100474501477838,
+              "low_quality_tetrahedra": 2,
+              "low_quality_fraction": 0.0021141649048625794,
+              "boundary": {
+                "refined_boundary": {
+                  "triangles": 86,
+                  "median_triangle_longest_edge_mm": 0.7694789482448325
+                },
+                "other_boundary": {
+                  "triangles": 548,
+                  "median_triangle_longest_edge_mm": 2.0208446347538205
+                }
+              },
+              "boundary_surfaces": [
+                {
+                  "tag": 1,
+                  "triangles": 86,
+                  "median_triangle_longest_edge_mm": 0.7694789482448325
+                },
+                {
+                  "tag": 2,
+                  "triangles": 42,
+                  "median_triangle_longest_edge_mm": 2.0
+                },
+                {
+                  "tag": 3,
+                  "triangles": 121,
+                  "median_triangle_longest_edge_mm": 2.053874787632136
+                },
+                {
+                  "tag": 4,
+                  "triangles": 42,
+                  "median_triangle_longest_edge_mm": 2.0
+                },
+                {
+                  "tag": 5,
+                  "triangles": 121,
+                  "median_triangle_longest_edge_mm": 2.053874787632136
+                },
+                {
+                  "tag": 6,
+                  "triangles": 16,
+                  "median_triangle_longest_edge_mm": 2.2499999999999956
+                },
+                {
+                  "tag": 7,
+                  "triangles": 28,
+                  "median_triangle_longest_edge_mm": 1.0714266254818763
+                },
+                {
+                  "tag": 8,
+                  "triangles": 18,
+                  "median_triangle_longest_edge_mm": 2.933456134027757
+                },
+                {
+                  "tag": 9,
+                  "triangles": 68,
+                  "median_triangle_longest_edge_mm": 2.660338683122652
+                },
+                {
+                  "tag": 10,
+                  "triangles": 18,
+                  "median_triangle_longest_edge_mm": 2.933456134027757
+                },
+                {
+                  "tag": 11,
+                  "triangles": 68,
+                  "median_triangle_longest_edge_mm": 2.660338683122652
+                },
+                {
+                  "tag": 12,
+                  "triangles": 6,
+                  "median_triangle_longest_edge_mm": 2.8480012484391772
+                }
+              ]
+            },
+            "failures": [],
+            "independent_evaluation": {
+              "status": "passed",
+              "mesh_file": ".thin-wall-box-gmsh-pending.msh",
+              "failures": [],
+              "mesh_sha256": "3efd7ec60d8ff8135e0dc7d3b856a2579a8188d0e376fe0239ac90af3d106347",
+              "metrics": {
+                "nodes": 321,
+                "tetrahedra": 946,
+                "boundary_triangles": 634,
+                "exterior_triangles": 634,
+                "missing_boundary_faces": 0,
+                "unexpected_boundary_faces": 0,
+                "duplicate_boundary_faces": 0,
+                "invalid_face_incidence": 0,
+                "nonpositive_or_nonfinite_jacobians": 0,
+                "min_volume_mm3": 0.007425524480782744,
+                "max_volume_mm3": 0.98127343839723,
+                "bounding_box_mm": [
+                  [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    20.0,
+                    10.0,
+                    2.0
+                  ]
+                ],
+                "physical_groups": {
+                  "refined_boundary": {
+                    "tag": 2,
+                    "dimension": 2
+                  },
+                  "other_boundary": {
+                    "tag": 3,
+                    "dimension": 2
+                  },
+                  "solid": {
+                    "tag": 1,
+                    "dimension": 3
+                  }
+                }
+              }
+            },
+            "status": "passed"
+          }
+        ]
+      }
+    }
+  ],
+  "final_backend": "gmsh",
+  "fallback_used": false,
+  "analysis": {
+    "file": "../benchmark/geometry/thin-wall-box.step",
+    "sha256": "92f332ea35d2b34c736991f5d8d99d306b891401a33f7c11caa5657741319554",
+    "entity_counts": {
+      "solids": 1,
+      "surfaces": 12,
+      "curves": 24,
+      "points": 16
+    },
+    "solids": [
+      {
+        "tag": 1,
+        "volume_mm3": 255.9999999999999
+      }
+    ],
+    "surfaces": [
+      {
+        "tag": 1,
+        "type": "Plane",
+        "area_mm2": 20.0,
+        "center_mm": [
+          0.0,
+          5.0,
+          1.0
+        ],
+        "bounding_box_mm": [
+          -1e-07,
+          -1e-07,
+          -1e-07,
+          1e-07,
+          10.0000001,
+          2.0000001
+        ],
+        "span_mm": [
+          2e-07,
+          10.000000199999999,
+          2.0000001999999997
+        ],
+        "curvature_min_per_mm": null,
+        "curvature_max_per_mm": null
+      },
+      {
+        "tag": 2,
+        "type": "Plane",
+        "area_mm2": 40.0,
+        "center_mm": [
+          10.0,
+          0.0,
+          1.0
+        ],
+        "bounding_box_mm": [
+          -1e-07,
+          -1e-07,
+          -1e-07,
+          20.0000001,
+          1e-07,
+          2.0000001
+        ],
+        "span_mm": [
+          20.000000200000002,
+          2e-07,
+          2.0000001999999997
+        ],
+        "curvature_min_per_mm": null,
+        "curvature_max_per_mm": null
+      },
+      {
+        "tag": 3,
+        "type": "Plane",
+        "area_mm2": 199.99999999999997,
+        "center_mm": [
+          10.0,
+          5.0,
+          2.0
+        ],
+        "bounding_box_mm": [
+          -1e-07,
+          -1e-07,
+          1.9999999,
+          20.0000001,
+          10.0000001,
+          2.0000001
+        ],
+        "span_mm": [
+          20.000000200000002,
+          10.000000199999999,
+          1.9999999989472883e-07
+        ],
+        "curvature_min_per_mm": null,
+        "curvature_max_per_mm": null
+      },
+      {
+        "tag": 4,
+        "type": "Plane",
+        "area_mm2": 40.0,
+        "center_mm": [
+          10.0,
+          10.0,
+          1.0
+        ],
+        "bounding_box_mm": [
+          -1e-07,
+          9.9999999,
+          -1e-07,
+          20.0000001,
+          10.0000001,
+          2.0000001
+        ],
+        "span_mm": [
+          20.000000200000002,
+          1.999999987845058e-07,
+          2.0000001999999997
+        ],
+        "curvature_min_per_mm": null,
+        "curvature_max_per_mm": null
+      },
+      {
+        "tag": 5,
+        "type": "Plane",
+        "area_mm2": 199.99999999999997,
+        "center_mm": [
+          10.0,
+          5.0,
+          0.0
+        ],
+        "bounding_box_mm": [
+          -1e-07,
+          -1e-07,
+          -1e-07,
+          20.0000001,
+          10.0000001,
+          1e-07
+        ],
+        "span_mm": [
+          20.000000200000002,
+          10.000000199999999,
+          2e-07
+        ],
+        "curvature_min_per_mm": null,
+        "curvature_max_per_mm": null
+      },
+      {
+        "tag": 6,
+        "type": "Plane",
+        "area_mm2": 20.0,
+        "center_mm": [
+          20.0,
+          5.0,
+          1.0
+        ],
+        "bounding_box_mm": [
+          19.9999999,
+          -1e-07,
+          -1e-07,
+          20.0000001,
+          10.0000001,
+          2.0000001
+        ],
+        "span_mm": [
+          2.0000000233721948e-07,
+          10.000000199999999,
+          2.0000001999999997
+        ],
+        "curvature_min_per_mm": null,
+        "curvature_max_per_mm": null
+      },
+      {
+        "tag": 7,
+        "type": "Plane",
+        "area_mm2": 8.0,
+        "center_mm": [
+          1.0,
+          5.000000000000001,
+          1.0
+        ],
+        "bounding_box_mm": [
+          0.9999999,
+          0.9999999,
+          0.4999999,
+          1.0000001,
+          9.0000001,
+          1.5000001
+        ],
+        "span_mm": [
+          2.0000000000575113e-07,
+          8.000000199999999,
+          1.0000002000000001
+        ],
+        "curvature_min_per_mm": null,
+        "curvature_max_per_mm": null
+      },
+      {
+        "tag": 8,
+        "type": "Plane",
+        "area_mm2": 18.0,
+        "center_mm": [
+          10.0,
+          1.0,
+          1.0
+        ],
+        "bounding_box_mm": [
+          0.9999999,
+          0.9999999,
+          0.4999999,
+          19.0000001,
+          1.0000001,
+          1.5000001
+        ],
+        "span_mm": [
+          18.000000200000002,
+          2.0000000000575113e-07,
+          1.0000002000000001
+        ],
+        "curvature_min_per_mm": null,
+        "curvature_max_per_mm": null
+      },
+      {
+        "tag": 9,
+        "type": "Plane",
+        "area_mm2": 144.0,
+        "center_mm": [
+          10.0,
+          5.0,
+          1.5
+        ],
+        "bounding_box_mm": [
+          0.9999999,
+          0.9999999,
+          1.4999999,
+          19.0000001,
+          9.0000001,
+          1.5000001
+        ],
+        "span_mm": [
+          18.000000200000002,
+          8.000000199999999,
+          2.0000000011677344e-07
+        ],
+        "curvature_min_per_mm": null,
+        "curvature_max_per_mm": null
+      },
+      {
+        "tag": 10,
+        "type": "Plane",
+        "area_mm2": 18.0,
+        "center_mm": [
+          10.0,
+          9.0,
+          1.0
+        ],
+        "bounding_box_mm": [
+          0.9999999,
+          8.9999999,
+          0.4999999,
+          19.0000001,
+          9.0000001,
+          1.5000001
+        ],
+        "span_mm": [
+          18.000000200000002,
+          1.999999987845058e-07,
+          1.0000002000000001
+        ],
+        "curvature_min_per_mm": null,
+        "curvature_max_per_mm": null
+      },
+      {
+        "tag": 11,
+        "type": "Plane",
+        "area_mm2": 144.0,
+        "center_mm": [
+          10.0,
+          5.0,
+          0.5
+        ],
+        "bounding_box_mm": [
+          0.9999999,
+          0.9999999,
+          0.4999999,
+          19.0000001,
+          9.0000001,
+          0.5000001
+        ],
+        "span_mm": [
+          18.000000200000002,
+          8.000000199999999,
+          1.9999999995023998e-07
+        ],
+        "curvature_min_per_mm": null,
+        "curvature_max_per_mm": null
+      },
+      {
+        "tag": 12,
+        "type": "Plane",
+        "area_mm2": 8.0,
+        "center_mm": [
+          19.0,
+          5.000000000000001,
+          1.0
+        ],
+        "bounding_box_mm": [
+          18.9999999,
+          0.9999999,
+          0.4999999,
+          19.0000001,
+          9.0000001,
+          1.5000001
+        ],
+        "span_mm": [
+          2.0000000233721948e-07,
+          8.000000199999999,
+          1.0000002000000001
+        ],
+        "curvature_min_per_mm": null,
+        "curvature_max_per_mm": null
+      }
+    ],
+    "surface_adjacency": {
+      "1": [],
+      "2": [],
+      "3": [],
+      "4": [],
+      "5": [],
+      "6": [],
+      "7": [],
+      "8": [],
+      "9": [],
+      "10": [],
+      "11": [],
+      "12": []
+    },
+    "features": {
+      "hole_candidates": [],
+      "thin_wall_candidates": [
+        {
+          "tag": 1,
+          "type": "Plane",
+          "area_mm2": 20.0,
+          "center_mm": [
+            0.0,
+            5.0,
+            1.0
+          ],
+          "bounding_box_mm": [
+            -1e-07,
+            -1e-07,
+            -1e-07,
+            1e-07,
+            10.0000001,
+            2.0000001
+          ],
+          "span_mm": [
+            2e-07,
+            10.000000199999999,
+            2.0000001999999997
+          ],
+          "curvature_min_per_mm": null,
+          "curvature_max_per_mm": null
+        },
+        {
+          "tag": 2,
+          "type": "Plane",
+          "area_mm2": 40.0,
+          "center_mm": [
+            10.0,
+            0.0,
+            1.0
+          ],
+          "bounding_box_mm": [
+            -1e-07,
+            -1e-07,
+            -1e-07,
+            20.0000001,
+            1e-07,
+            2.0000001
+          ],
+          "span_mm": [
+            20.000000200000002,
+            2e-07,
+            2.0000001999999997
+          ],
+          "curvature_min_per_mm": null,
+          "curvature_max_per_mm": null
+        },
+        {
+          "tag": 4,
+          "type": "Plane",
+          "area_mm2": 40.0,
+          "center_mm": [
+            10.0,
+            10.0,
+            1.0
+          ],
+          "bounding_box_mm": [
+            -1e-07,
+            9.9999999,
+            -1e-07,
+            20.0000001,
+            10.0000001,
+            2.0000001
+          ],
+          "span_mm": [
+            20.000000200000002,
+            1.999999987845058e-07,
+            2.0000001999999997
+          ],
+          "curvature_min_per_mm": null,
+          "curvature_max_per_mm": null
+        },
+        {
+          "tag": 6,
+          "type": "Plane",
+          "area_mm2": 20.0,
+          "center_mm": [
+            20.0,
+            5.0,
+            1.0
+          ],
+          "bounding_box_mm": [
+            19.9999999,
+            -1e-07,
+            -1e-07,
+            20.0000001,
+            10.0000001,
+            2.0000001
+          ],
+          "span_mm": [
+            2.0000000233721948e-07,
+            10.000000199999999,
+            2.0000001999999997
+          ],
+          "curvature_min_per_mm": null,
+          "curvature_max_per_mm": null
+        },
+        {
+          "tag": 7,
+          "type": "Plane",
+          "area_mm2": 8.0,
+          "center_mm": [
+            1.0,
+            5.000000000000001,
+            1.0
+          ],
+          "bounding_box_mm": [
+            0.9999999,
+            0.9999999,
+            0.4999999,
+            1.0000001,
+            9.0000001,
+            1.5000001
+          ],
+          "span_mm": [
+            2.0000000000575113e-07,
+            8.000000199999999,
+            1.0000002000000001
+          ],
+          "curvature_min_per_mm": null,
+          "curvature_max_per_mm": null
+        },
+        {
+          "tag": 8,
+          "type": "Plane",
+          "area_mm2": 18.0,
+          "center_mm": [
+            10.0,
+            1.0,
+            1.0
+          ],
+          "bounding_box_mm": [
+            0.9999999,
+            0.9999999,
+            0.4999999,
+            19.0000001,
+            1.0000001,
+            1.5000001
+          ],
+          "span_mm": [
+            18.000000200000002,
+            2.0000000000575113e-07,
+            1.0000002000000001
+          ],
+          "curvature_min_per_mm": null,
+          "curvature_max_per_mm": null
+        },
+        {
+          "tag": 10,
+          "type": "Plane",
+          "area_mm2": 18.0,
+          "center_mm": [
+            10.0,
+            9.0,
+            1.0
+          ],
+          "bounding_box_mm": [
+            0.9999999,
+            8.9999999,
+            0.4999999,
+            19.0000001,
+            9.0000001,
+            1.5000001
+          ],
+          "span_mm": [
+            18.000000200000002,
+            1.999999987845058e-07,
+            1.0000002000000001
+          ],
+          "curvature_min_per_mm": null,
+          "curvature_max_per_mm": null
+        },
+        {
+          "tag": 12,
+          "type": "Plane",
+          "area_mm2": 8.0,
+          "center_mm": [
+            19.0,
+            5.000000000000001,
+            1.0
+          ],
+          "bounding_box_mm": [
+            18.9999999,
+            0.9999999,
+            0.4999999,
+            19.0000001,
+            9.0000001,
+            1.5000001
+          ],
+          "span_mm": [
+            2.0000000233721948e-07,
+            8.000000199999999,
+            1.0000002000000001
+          ],
+          "curvature_min_per_mm": null,
+          "curvature_max_per_mm": null
+        }
+      ],
+      "small_feature_candidates": []
+    }
+  },
+  "cost": {
+    "elapsed_s": 0.06898700000056124,
+    "cpu_s": 0.06151099999999998,
+    "peak_rss_kb": 117735424
+  }
+}

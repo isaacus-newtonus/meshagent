@@ -1,0 +1,139 @@
+{
+  "baseline": "fixed",
+  "task_id": "rectangle-tight",
+  "status": "failed",
+  "best_candidate": {
+    "index": 1,
+    "status": "failed",
+    "constraints": {
+      "global_size_mm": 3.5,
+      "local_size_mm": 0.75,
+      "transition_distance_mm": 5.0,
+      "max_triangles": 150,
+      "min_shape_quality": 0.12,
+      "max_low_quality_fraction": null,
+      "timeout_s": 30.0,
+      "algorithm": "frontal-delaunay",
+      "random_seed": 1
+    },
+    "metrics": {
+      "triangles": 198,
+      "mesh_area_mm2": 960.0,
+      "minimum_signed_area_mm2": 3.172680937770119,
+      "inverted_triangles": 0,
+      "degenerate_triangles": 0,
+      "min_shape_quality": 0.8569519881153856,
+      "shape_quality_p05": 0.933590548158848,
+      "low_shape_quality_fraction": 0.0,
+      "min_angle_deg": 43.06446345479116,
+      "nodes": 119,
+      "euler_characteristic": 1,
+      "boundaries": {
+        "left": {
+          "segments": 7,
+          "length_mm": 24.0,
+          "median_segment_length_mm": 3.4285714285714306
+        },
+        "right": {
+          "segments": 7,
+          "length_mm": 24.0,
+          "median_segment_length_mm": 3.42857142857143
+        },
+        "bottom": {
+          "segments": 12,
+          "length_mm": 40.0,
+          "median_segment_length_mm": 3.3333333333333273
+        },
+        "top": {
+          "segments": 12,
+          "length_mm": 40.0,
+          "median_segment_length_mm": 3.3333333333333286
+        }
+      },
+      "analytic_area_mm2": 960.0,
+      "analytic_area_error_mm2": 0.0,
+      "polygon_area_mm2": 960.0,
+      "polygon_area_error_mm2": 0.0
+    },
+    "failures": [
+      "No candidate satisfied the task constraints"
+    ],
+    "generations": 1,
+    "tool_calls": 8,
+    "elapsed_s": 0.117866,
+    "workspace": "/Users/isac/PycharmProjects/MeshAgent/artifacts/phase4/v1/benchmark/runs/repeat-1/fixed/rectangle-tight/candidate-01",
+    "report_path": "/Users/isac/PycharmProjects/MeshAgent/artifacts/phase4/v1/benchmark/runs/repeat-1/fixed/rectangle-tight/candidate-01/report.json"
+  },
+  "candidates": [
+    {
+      "index": 1,
+      "status": "failed",
+      "constraints": {
+        "global_size_mm": 3.5,
+        "local_size_mm": 0.75,
+        "transition_distance_mm": 5.0,
+        "max_triangles": 150,
+        "min_shape_quality": 0.12,
+        "max_low_quality_fraction": null,
+        "timeout_s": 30.0,
+        "algorithm": "frontal-delaunay",
+        "random_seed": 1
+      },
+      "metrics": {
+        "triangles": 198,
+        "mesh_area_mm2": 960.0,
+        "minimum_signed_area_mm2": 3.172680937770119,
+        "inverted_triangles": 0,
+        "degenerate_triangles": 0,
+        "min_shape_quality": 0.8569519881153856,
+        "shape_quality_p05": 0.933590548158848,
+        "low_shape_quality_fraction": 0.0,
+        "min_angle_deg": 43.06446345479116,
+        "nodes": 119,
+        "euler_characteristic": 1,
+        "boundaries": {
+          "left": {
+            "segments": 7,
+            "length_mm": 24.0,
+            "median_segment_length_mm": 3.4285714285714306
+          },
+          "right": {
+            "segments": 7,
+            "length_mm": 24.0,
+            "median_segment_length_mm": 3.42857142857143
+          },
+          "bottom": {
+            "segments": 12,
+            "length_mm": 40.0,
+            "median_segment_length_mm": 3.3333333333333273
+          },
+          "top": {
+            "segments": 12,
+            "length_mm": 40.0,
+            "median_segment_length_mm": 3.3333333333333286
+          }
+        },
+        "analytic_area_mm2": 960.0,
+        "analytic_area_error_mm2": 0.0,
+        "polygon_area_mm2": 960.0,
+        "polygon_area_error_mm2": 0.0
+      },
+      "failures": [
+        "No candidate satisfied the task constraints"
+      ],
+      "generations": 1,
+      "tool_calls": 8,
+      "elapsed_s": 0.117866,
+      "workspace": "/Users/isac/PycharmProjects/MeshAgent/artifacts/phase4/v1/benchmark/runs/repeat-1/fixed/rectangle-tight/candidate-01",
+      "report_path": "/Users/isac/PycharmProjects/MeshAgent/artifacts/phase4/v1/benchmark/runs/repeat-1/fixed/rectangle-tight/candidate-01/report.json"
+    }
+  ],
+  "generations": 1,
+  "tool_calls": 8,
+  "elapsed_s": 0.117891,
+  "cpu_s": 0.006313,
+  "model_calls": 0,
+  "model_cost": 0.0,
+  "failure_type": "No candidate satisfied the task constraints",
+  "config_hash": "32652c24b0c722b9e643ca3bbf0b9ac8a3f211fa10e931d5e0058a610513e276"
+}

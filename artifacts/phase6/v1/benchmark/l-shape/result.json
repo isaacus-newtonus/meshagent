@@ -1,0 +1,125 @@
+{
+  "case": "l-shape",
+  "mesh_file": "mesh.msh",
+  "adaptive": [
+    {
+      "level": 0,
+      "dofs": 49,
+      "triangles": 69,
+      "solve_time_s": 0.0009492910012340872,
+      "l2_error": 0.4808151101253887,
+      "h1_error": 0.36918939371810394,
+      "estimator": 1.4945043270814318,
+      "marked_elements": 21,
+      "target_size_min_mm": 1.8053023676503384,
+      "target_size_mean_mm": 3.3930532540902165,
+      "target_size_max_mm": 4.562540650266511,
+      "boundary_condition_max_error": 0.0,
+      "area_mm2": 624.0000000000001
+    },
+    {
+      "level": 1,
+      "dofs": 101,
+      "triangles": 164,
+      "solve_time_s": 0.00075108300006832,
+      "l2_error": 0.17927759708195615,
+      "h1_error": 0.24601485607358567,
+      "estimator": 0.9929036195304237,
+      "marked_elements": 49,
+      "target_size_min_mm": 0.881034746623599,
+      "target_size_mean_mm": 1.9408362114333284,
+      "target_size_max_mm": 2.5718745000741627,
+      "boundary_condition_max_error": 0.0,
+      "area_mm2": 624.0
+    },
+    {
+      "level": 2,
+      "dofs": 215,
+      "triangles": 375,
+      "solve_time_s": 0.001095334000638104,
+      "l2_error": 0.09974801474075365,
+      "h1_error": 0.16204875749013414,
+      "estimator": 0.6737484375833507,
+      "marked_elements": 113,
+      "target_size_min_mm": 0.5548295416271196,
+      "target_size_mean_mm": 1.4075334525487242,
+      "target_size_max_mm": 1.828815952154315,
+      "boundary_condition_max_error": 0.0,
+      "area_mm2": 624.0
+    }
+  ],
+  "uniform": [
+    {
+      "level": 0,
+      "dofs": 49,
+      "triangles": 69,
+      "solve_time_s": 0.0006020000000717118,
+      "l2_error": 0.4808151101253887,
+      "h1_error": 0.36918939371810394,
+      "estimator": 1.4945043270814318,
+      "area_mm2": 624.0000000000001
+    },
+    {
+      "level": 1,
+      "dofs": 166,
+      "triangles": 276,
+      "solve_time_s": 0.000911457998881815,
+      "l2_error": 0.12301430733478107,
+      "h1_error": 0.18608542842584752,
+      "estimator": 0.782274730853362,
+      "area_mm2": 624.0
+    },
+    {
+      "level": 2,
+      "dofs": 607,
+      "triangles": 1104,
+      "solve_time_s": 0.0025485410005785525,
+      "l2_error": 0.030999792372885405,
+      "h1_error": 0.09328149370910672,
+      "estimator": 0.3988378294381967,
+      "area_mm2": 624.0
+    }
+  ],
+  "matched_comparison": [
+    {
+      "adaptive_level": 0,
+      "adaptive_dofs": 49,
+      "uniform_level": 0,
+      "uniform_dofs": 49,
+      "adaptive_l2_error": 0.4808151101253887,
+      "uniform_l2_error": 0.4808151101253887,
+      "l2_error_ratio": 1.0,
+      "adaptive_h1_error": 0.36918939371810394,
+      "uniform_h1_error": 0.36918939371810394,
+      "h1_error_ratio": 1.0
+    },
+    {
+      "adaptive_level": 1,
+      "adaptive_dofs": 101,
+      "uniform_level": 0,
+      "uniform_dofs": 49,
+      "adaptive_l2_error": 0.17927759708195615,
+      "uniform_l2_error": 0.4808151101253887,
+      "l2_error_ratio": 0.3728618200771675,
+      "adaptive_h1_error": 0.24601485607358567,
+      "uniform_h1_error": 0.36918939371810394,
+      "h1_error_ratio": 0.6663649071712805
+    },
+    {
+      "adaptive_level": 2,
+      "adaptive_dofs": 215,
+      "uniform_level": 1,
+      "uniform_dofs": 166,
+      "adaptive_l2_error": 0.09974801474075365,
+      "uniform_l2_error": 0.12301430733478107,
+      "l2_error_ratio": 0.8108651497690537,
+      "adaptive_h1_error": 0.16204875749013414,
+      "uniform_h1_error": 0.18608542842584752,
+      "h1_error_ratio": 0.8708299132336863
+    }
+  ],
+  "boundary_mapping_preserved": true,
+  "peak_rss_kb": 94076928,
+  "linear_elasticity": "NOT RUN",
+  "cfd": "NOT RUN"
+}

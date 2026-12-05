@@ -1,0 +1,34 @@
+{
+  "scope": "Phase 3 natural-language agent with model-independent controller",
+  "status": "passed",
+  "gates": {
+    "G1": "PASS",
+    "G2": "PASS",
+    "G3": "PASS",
+    "G4": "PASS",
+    "G5": "PASS"
+  },
+  "tests": {
+    "return_code": 0
+  },
+  "success": {
+    "status": "passed",
+    "tool_calls": 8
+  },
+  "recovery": {
+    "status": "passed",
+    "attempts": 2
+  },
+  "budget": {
+    "return_code": 1,
+    "best_candidate_id": "candidate-0001"
+  },
+  "illegal_model": {
+    "return_code": 1,
+    "error": {
+      "code": "model_output_error",
+      "message": "Planner returned an unsupported strategy",
+      "details": {}
+    }
+  }
+}

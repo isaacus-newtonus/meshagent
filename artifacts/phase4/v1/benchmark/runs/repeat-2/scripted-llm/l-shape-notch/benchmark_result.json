@@ -1,0 +1,183 @@
+{
+  "baseline": "scripted-llm",
+  "task_id": "l-shape-notch",
+  "status": "passed",
+  "best_candidate": {
+    "index": 1,
+    "status": "passed",
+    "constraints": {
+      "global_size_mm": 3.5,
+      "local_size_mm": 0.75,
+      "transition_distance_mm": 5.0,
+      "max_triangles": 250,
+      "min_shape_quality": 0.1,
+      "max_low_quality_fraction": null,
+      "timeout_s": 30.0,
+      "algorithm": "frontal-delaunay",
+      "random_seed": 1
+    },
+    "metrics": {
+      "triangles": 174,
+      "mesh_area_mm2": 624.0000000000001,
+      "minimum_signed_area_mm2": 0.26246411633735733,
+      "inverted_triangles": 0,
+      "degenerate_triangles": 0,
+      "min_shape_quality": 0.8093158562313445,
+      "shape_quality_p05": 0.8832119944978611,
+      "low_shape_quality_fraction": 0.0,
+      "min_angle_deg": 37.270250501520124,
+      "nodes": 110,
+      "euler_characteristic": 1,
+      "boundaries": {
+        "left": {
+          "segments": 7,
+          "length_mm": 24.0,
+          "median_segment_length_mm": 3.4285714285714306
+        },
+        "right": {
+          "segments": 3,
+          "length_mm": 10.0,
+          "median_segment_length_mm": 3.333333333333325
+        },
+        "bottom": {
+          "segments": 12,
+          "length_mm": 40.0,
+          "median_segment_length_mm": 3.3333333333333273
+        },
+        "top": {
+          "segments": 5,
+          "length_mm": 16.0,
+          "median_segment_length_mm": 3.200000000000003
+        },
+        "notch_vertical": {
+          "segments": 7,
+          "length_mm": 14.0,
+          "median_segment_length_mm": 1.9290333367847108
+        },
+        "notch_horizontal": {
+          "segments": 10,
+          "length_mm": 24.0,
+          "median_segment_length_mm": 2.961782112831905
+        }
+      },
+      "excluded_region_overlap_mm2": {
+        "notch": 0.0
+      },
+      "concave_corner": {
+        "point_mm": [
+          16.0,
+          10.0
+        ],
+        "near_triangles": 16,
+        "far_triangles": 111,
+        "near_median_longest_edge_mm": 1.2671754522456733,
+        "far_median_longest_edge_mm": 3.4221770388248216,
+        "near_to_far_edge_ratio": 0.37028343007082487
+      },
+      "analytic_area_mm2": 624.0,
+      "analytic_area_error_mm2": 1.1368683772161603e-13,
+      "polygon_area_mm2": 624.0,
+      "polygon_area_error_mm2": 1.1368683772161603e-13
+    },
+    "failures": [],
+    "generations": 1,
+    "tool_calls": 0,
+    "elapsed_s": 0.0,
+    "workspace": "/Users/isac/PycharmProjects/MeshAgent/artifacts/phase4/v1/benchmark/runs/repeat-2/scripted-llm/l-shape-notch",
+    "report_path": "/Users/isac/PycharmProjects/MeshAgent/artifacts/phase4/v1/benchmark/runs/repeat-2/scripted-llm/l-shape-notch/report.json"
+  },
+  "candidates": [
+    {
+      "index": 1,
+      "status": "passed",
+      "constraints": {
+        "global_size_mm": 3.5,
+        "local_size_mm": 0.75,
+        "transition_distance_mm": 5.0,
+        "max_triangles": 250,
+        "min_shape_quality": 0.1,
+        "max_low_quality_fraction": null,
+        "timeout_s": 30.0,
+        "algorithm": "frontal-delaunay",
+        "random_seed": 1
+      },
+      "metrics": {
+        "triangles": 174,
+        "mesh_area_mm2": 624.0000000000001,
+        "minimum_signed_area_mm2": 0.26246411633735733,
+        "inverted_triangles": 0,
+        "degenerate_triangles": 0,
+        "min_shape_quality": 0.8093158562313445,
+        "shape_quality_p05": 0.8832119944978611,
+        "low_shape_quality_fraction": 0.0,
+        "min_angle_deg": 37.270250501520124,
+        "nodes": 110,
+        "euler_characteristic": 1,
+        "boundaries": {
+          "left": {
+            "segments": 7,
+            "length_mm": 24.0,
+            "median_segment_length_mm": 3.4285714285714306
+          },
+          "right": {
+            "segments": 3,
+            "length_mm": 10.0,
+            "median_segment_length_mm": 3.333333333333325
+          },
+          "bottom": {
+            "segments": 12,
+            "length_mm": 40.0,
+            "median_segment_length_mm": 3.3333333333333273
+          },
+          "top": {
+            "segments": 5,
+            "length_mm": 16.0,
+            "median_segment_length_mm": 3.200000000000003
+          },
+          "notch_vertical": {
+            "segments": 7,
+            "length_mm": 14.0,
+            "median_segment_length_mm": 1.9290333367847108
+          },
+          "notch_horizontal": {
+            "segments": 10,
+            "length_mm": 24.0,
+            "median_segment_length_mm": 2.961782112831905
+          }
+        },
+        "excluded_region_overlap_mm2": {
+          "notch": 0.0
+        },
+        "concave_corner": {
+          "point_mm": [
+            16.0,
+            10.0
+          ],
+          "near_triangles": 16,
+          "far_triangles": 111,
+          "near_median_longest_edge_mm": 1.2671754522456733,
+          "far_median_longest_edge_mm": 3.4221770388248216,
+          "near_to_far_edge_ratio": 0.37028343007082487
+        },
+        "analytic_area_mm2": 624.0,
+        "analytic_area_error_mm2": 1.1368683772161603e-13,
+        "polygon_area_mm2": 624.0,
+        "polygon_area_error_mm2": 1.1368683772161603e-13
+      },
+      "failures": [],
+      "generations": 1,
+      "tool_calls": 0,
+      "elapsed_s": 0.0,
+      "workspace": "/Users/isac/PycharmProjects/MeshAgent/artifacts/phase4/v1/benchmark/runs/repeat-2/scripted-llm/l-shape-notch",
+      "report_path": "/Users/isac/PycharmProjects/MeshAgent/artifacts/phase4/v1/benchmark/runs/repeat-2/scripted-llm/l-shape-notch/report.json"
+    }
+  ],
+  "generations": 1,
+  "tool_calls": 8,
+  "elapsed_s": 0.119072,
+  "cpu_s": 0.007807,
+  "model_calls": 1,
+  "model_cost": 0.0,
+  "failure_type": null,
+  "config_hash": "935df3fdba566e245774292a4218cdea03eeeb21192d32c439aa4cbd1b93c2d2"
+}

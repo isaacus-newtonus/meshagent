@@ -1,0 +1,151 @@
+{
+  "status": "passed",
+  "source_report_sha256": "85acaba0edb5e3354fd3daf09ea07fa933f53c02c862c29a0e1adab78c431ceb",
+  "method": "Direct P1 tetrahedron strain matrix and SciPy sparse solve",
+  "scipy_version": "1.18.1",
+  "gmsh_version": "4.15.2",
+  "same_mesh_and_units_relative_tolerance": 1e-07,
+  "reference_global_size_mm": 0.85,
+  "cases": {
+    "bar": {
+      "archived_mesh_sha256": "39bc19ae9a8deea90f8ce40dd44d72d30a82f3d295d71e6529900fd37cd7ad23",
+      "reference_n_mm_mpa": {
+        "end_mean_ux_mm": 0.001904761904761923,
+        "applied_force_n": 1440.0,
+        "reaction_force_n": [
+          -1440.0000000000152,
+          -3.457761808998078e-12,
+          2.056505496462691e-12
+        ],
+        "tetrahedra": 2265
+      },
+      "reference_n_m_pa_converted": {
+        "end_mean_ux_mm": 0.0019047619047618872,
+        "applied_force_n": 1440.0,
+        "reaction_force_n": [
+          -1439.999999999982,
+          -2.5728904064555633e-12,
+          -3.20696999938704e-14
+        ],
+        "tetrahedra": 2265
+      },
+      "relative_difference_vs_scikit_fem": {
+        "end_mean_ux_mm": 1.1497964039208797e-14
+      },
+      "relative_difference_between_units": {
+        "end_mean_ux_mm": 1.8783802638311184e-14,
+        "applied_force_n": 0.0
+      }
+    },
+    "plate-r4": {
+      "archived_mesh_sha256": "6808614ed0614d5d0cbbe5d6ab3aed4152dbba3b06124f03225ed1661f4219a7",
+      "reference_n_mm_mpa": {
+        "end_mean_ux_mm": 0.002211437688874633,
+        "applied_force_n": 1440.0000000000002,
+        "reaction_force_n": [
+          -1440.0000000000143,
+          1.2272391436418673e-11,
+          -4.3037795549594193e-13
+        ],
+        "tetrahedra": 16491,
+        "annulus_integrated_volume_mm3": 374.31894815098497,
+        "annulus_mean_sigma_xx_mpa": 11.412026490033712
+      },
+      "reference_n_m_pa_converted": {
+        "end_mean_ux_mm": 0.0022114376888746072,
+        "applied_force_n": 1440.0000000000002,
+        "reaction_force_n": [
+          -1440.0000000000064,
+          6.566650001538221e-12,
+          -7.613021324459623e-12
+        ],
+        "tetrahedra": 16491,
+        "annulus_integrated_volume_mm3": 374.3189481509849,
+        "annulus_mean_sigma_xx_mpa": 11.41202649003358
+      },
+      "relative_difference_vs_scikit_fem": {
+        "end_mean_ux_mm": 1.706140570557814e-14,
+        "annulus_mean_sigma_xx_mpa": 2.023535340753972e-14
+      },
+      "relative_difference_between_units": {
+        "end_mean_ux_mm": 1.15703785819436e-14,
+        "annulus_mean_sigma_xx_mpa": 1.1518585785830069e-14,
+        "applied_force_n": 0.0
+      },
+      "finer_reference": {
+        "end_mean_ux_mm": 0.002222112033657345,
+        "applied_force_n": 1440.0,
+        "reaction_force_n": [
+          -1439.99999999998,
+          -3.9051123446043334e-12,
+          3.149702720861569e-13
+        ],
+        "tetrahedra": 48753,
+        "annulus_integrated_volume_mm3": 375.39906621433306,
+        "annulus_mean_sigma_xx_mpa": 11.2961430543161
+      },
+      "finer_reference_mesh_sha256": "9dee70512740cd94246a002add2c1fbd8548de64677964edbff40a9bfe3c5a96",
+      "archived_vs_finer_relative_difference": {
+        "end_mean_ux_mm": 0.00480369334267154,
+        "annulus_mean_sigma_xx_mpa": 0.010258672819578282
+      }
+    },
+    "plate-r6": {
+      "archived_mesh_sha256": "00eba42880727772a258cd1b3d28ebe0a97f8c3b21dcba50d47b0d7fda2b884f",
+      "reference_n_mm_mpa": {
+        "end_mean_ux_mm": 0.0027922050273948137,
+        "applied_force_n": 1440.0,
+        "reaction_force_n": [
+          -1440.000000000073,
+          -1.4890977340087375e-11,
+          -3.4490188483005113e-12
+        ],
+        "tetrahedra": 16687,
+        "annulus_integrated_volume_mm3": 522.9329492546932,
+        "annulus_mean_sigma_xx_mpa": 12.768670063915662
+      },
+      "reference_n_m_pa_converted": {
+        "end_mean_ux_mm": 0.00279220502739473,
+        "applied_force_n": 1440.0,
+        "reaction_force_n": [
+          -1440.0000000000116,
+          6.764588889041079e-12,
+          5.032307903718447e-12
+        ],
+        "tetrahedra": 16687,
+        "annulus_integrated_volume_mm3": 522.9329492546933,
+        "annulus_mean_sigma_xx_mpa": 12.7686700639152
+      },
+      "relative_difference_vs_scikit_fem": {
+        "end_mean_ux_mm": 2.2831807520105438e-14,
+        "annulus_mean_sigma_xx_mpa": 2.6710731145657545e-14
+      },
+      "relative_difference_between_units": {
+        "end_mean_ux_mm": 2.9976454771294207e-14,
+        "annulus_mean_sigma_xx_mpa": 3.6170781759743623e-14,
+        "applied_force_n": 0.0
+      },
+      "finer_reference": {
+        "end_mean_ux_mm": 0.0028124111238100693,
+        "applied_force_n": 1440.0,
+        "reaction_force_n": [
+          -1439.9999999999932,
+          2.4478474802691608e-11,
+          3.704592188569222e-12
+        ],
+        "tetrahedra": 48347,
+        "annulus_integrated_volume_mm3": 525.3560025871278,
+        "annulus_mean_sigma_xx_mpa": 12.663001600199516
+      },
+      "finer_reference_mesh_sha256": "98c901e5cb92f487d6ed40d910f2f053eee8479963f6fcf8c25f4aa6f09f0f5f",
+      "archived_vs_finer_relative_difference": {
+        "end_mean_ux_mm": 0.007184616873490907,
+        "annulus_mean_sigma_xx_mpa": 0.008344661641213096
+      }
+    }
+  },
+  "finer_delta_r6_minus_r4": {
+    "end_mean_ux_mm": 0.0005902990901527241,
+    "annulus_mean_sigma_xx_mpa": 1.3668585458834155
+  }
+}

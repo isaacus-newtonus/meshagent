@@ -1,0 +1,20 @@
+{
+  "status": "failed",
+  "case": "rectangle",
+  "failure_code": "generation_timeout",
+  "failures": [
+    "Generation exceeded the 0.001 s timeout"
+  ],
+  "generator": {
+    "gmsh": "4.15.2",
+    "python": "3.13.13",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "algorithm": "Frontal-Delaunay",
+    "threads": 1,
+    "seed": 1,
+    "timeout_s": 0.001,
+    "global_size_mm": 3.5,
+    "hole_size_mm": null,
+    "transition_mm": null
+  }
+}

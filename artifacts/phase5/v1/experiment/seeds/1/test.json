@@ -1,0 +1,1902 @@
+{
+  "tasks": {
+    "l-shape-notch": {
+      "episodes": 10,
+      "success_rate": 1.0,
+      "mean_return": 1.4172030988973907,
+      "mean_steps": 1.0,
+      "mean_actual_cost_s": 0.013339599999999998,
+      "mean_min_shape_quality": 0.6771409977524395,
+      "mean_low_quality_fraction": 0.0,
+      "mean_triangles": 139.0,
+      "termination_reasons": {
+        "passed": 10
+      }
+    },
+    "narrow-gap": {
+      "episodes": 10,
+      "success_rate": 1.0,
+      "mean_return": 1.413674906168914,
+      "mean_steps": 1.0,
+      "mean_actual_cost_s": 0.016217000000000002,
+      "mean_min_shape_quality": 0.7162067466407515,
+      "mean_low_quality_fraction": 0.0,
+      "mean_triangles": 478.0,
+      "termination_reasons": {
+        "passed": 10
+      }
+    }
+  },
+  "records": [
+    {
+      "task_id": "l-shape-notch",
+      "success": true,
+      "return": 1.4172030988973907,
+      "steps": 1,
+      "metrics": {
+        "triangles": 139,
+        "mesh_area_mm2": 624.0,
+        "minimum_signed_area_mm2": 0.2490137583255128,
+        "inverted_triangles": 0,
+        "degenerate_triangles": 0,
+        "min_shape_quality": 0.6771409977524395,
+        "shape_quality_p05": 0.8723585996351717,
+        "low_shape_quality_fraction": 0.0,
+        "min_angle_deg": 28.229202899272295,
+        "nodes": 90,
+        "euler_characteristic": 1,
+        "boundaries": {
+          "left": {
+            "segments": 6,
+            "length_mm": 24.0,
+            "median_segment_length_mm": 4.0
+          },
+          "right": {
+            "segments": 3,
+            "length_mm": 10.0,
+            "median_segment_length_mm": 3.333333333333333
+          },
+          "bottom": {
+            "segments": 10,
+            "length_mm": 40.0,
+            "median_segment_length_mm": 4.0
+          },
+          "top": {
+            "segments": 4,
+            "length_mm": 16.0,
+            "median_segment_length_mm": 4.0
+          },
+          "notch_vertical": {
+            "segments": 7,
+            "length_mm": 14.0,
+            "median_segment_length_mm": 1.8111768571280287
+          },
+          "notch_horizontal": {
+            "segments": 9,
+            "length_mm": 24.0,
+            "median_segment_length_mm": 3.058053184128667
+          }
+        },
+        "excluded_region_overlap_mm2": {
+          "notch": 0.0
+        },
+        "concave_corner": {
+          "point_mm": [
+            16.0,
+            10.0
+          ],
+          "near_triangles": 14,
+          "far_triangles": 81,
+          "near_median_longest_edge_mm": 1.1636404381373269,
+          "far_median_longest_edge_mm": 4.004820149075856,
+          "near_to_far_edge_ratio": 0.29055997393686855
+        },
+        "analytic_area_mm2": 624.0,
+        "analytic_area_error_mm2": 0.0,
+        "polygon_area_mm2": 624.0,
+        "polygon_area_error_mm2": 0.0
+      },
+      "cache_hits": 0,
+      "actual_cost_s": 0.133396,
+      "termination_reason": "passed"
+    },
+    {
+      "task_id": "l-shape-notch",
+      "success": true,
+      "return": 1.4172030988973907,
+      "steps": 1,
+      "metrics": {
+        "triangles": 139,
+        "mesh_area_mm2": 624.0,
+        "minimum_signed_area_mm2": 0.2490137583255128,
+        "inverted_triangles": 0,
+        "degenerate_triangles": 0,
+        "min_shape_quality": 0.6771409977524395,
+        "shape_quality_p05": 0.8723585996351717,
+        "low_shape_quality_fraction": 0.0,
+        "min_angle_deg": 28.229202899272295,
+        "nodes": 90,
+        "euler_characteristic": 1,
+        "boundaries": {
+          "left": {
+            "segments": 6,
+            "length_mm": 24.0,
+            "median_segment_length_mm": 4.0
+          },
+          "right": {
+            "segments": 3,
+            "length_mm": 10.0,
+            "median_segment_length_mm": 3.333333333333333
+          },
+          "bottom": {
+            "segments": 10,
+            "length_mm": 40.0,
+            "median_segment_length_mm": 4.0
+          },
+          "top": {
+            "segments": 4,
+            "length_mm": 16.0,
+            "median_segment_length_mm": 4.0
+          },
+          "notch_vertical": {
+            "segments": 7,
+            "length_mm": 14.0,
+            "median_segment_length_mm": 1.8111768571280287
+          },
+          "notch_horizontal": {
+            "segments": 9,
+            "length_mm": 24.0,
+            "median_segment_length_mm": 3.058053184128667
+          }
+        },
+        "excluded_region_overlap_mm2": {
+          "notch": 0.0
+        },
+        "concave_corner": {
+          "point_mm": [
+            16.0,
+            10.0
+          ],
+          "near_triangles": 14,
+          "far_triangles": 81,
+          "near_median_longest_edge_mm": 1.1636404381373269,
+          "far_median_longest_edge_mm": 4.004820149075856,
+          "near_to_far_edge_ratio": 0.29055997393686855
+        },
+        "analytic_area_mm2": 624.0,
+        "analytic_area_error_mm2": 0.0,
+        "polygon_area_mm2": 624.0,
+        "polygon_area_error_mm2": 0.0
+      },
+      "cache_hits": 1,
+      "actual_cost_s": 0.0,
+      "termination_reason": "passed"
+    },
+    {
+      "task_id": "l-shape-notch",
+      "success": true,
+      "return": 1.4172030988973907,
+      "steps": 1,
+      "metrics": {
+        "triangles": 139,
+        "mesh_area_mm2": 624.0,
+        "minimum_signed_area_mm2": 0.2490137583255128,
+        "inverted_triangles": 0,
+        "degenerate_triangles": 0,
+        "min_shape_quality": 0.6771409977524395,
+        "shape_quality_p05": 0.8723585996351717,
+        "low_shape_quality_fraction": 0.0,
+        "min_angle_deg": 28.229202899272295,
+        "nodes": 90,
+        "euler_characteristic": 1,
+        "boundaries": {
+          "left": {
+            "segments": 6,
+            "length_mm": 24.0,
+            "median_segment_length_mm": 4.0
+          },
+          "right": {
+            "segments": 3,
+            "length_mm": 10.0,
+            "median_segment_length_mm": 3.333333333333333
+          },
+          "bottom": {
+            "segments": 10,
+            "length_mm": 40.0,
+            "median_segment_length_mm": 4.0
+          },
+          "top": {
+            "segments": 4,
+            "length_mm": 16.0,
+            "median_segment_length_mm": 4.0
+          },
+          "notch_vertical": {
+            "segments": 7,
+            "length_mm": 14.0,
+            "median_segment_length_mm": 1.8111768571280287
+          },
+          "notch_horizontal": {
+            "segments": 9,
+            "length_mm": 24.0,
+            "median_segment_length_mm": 3.058053184128667
+          }
+        },
+        "excluded_region_overlap_mm2": {
+          "notch": 0.0
+        },
+        "concave_corner": {
+          "point_mm": [
+            16.0,
+            10.0
+          ],
+          "near_triangles": 14,
+          "far_triangles": 81,
+          "near_median_longest_edge_mm": 1.1636404381373269,
+          "far_median_longest_edge_mm": 4.004820149075856,
+          "near_to_far_edge_ratio": 0.29055997393686855
+        },
+        "analytic_area_mm2": 624.0,
+        "analytic_area_error_mm2": 0.0,
+        "polygon_area_mm2": 624.0,
+        "polygon_area_error_mm2": 0.0
+      },
+      "cache_hits": 1,
+      "actual_cost_s": 0.0,
+      "termination_reason": "passed"
+    },
+    {
+      "task_id": "l-shape-notch",
+      "success": true,
+      "return": 1.4172030988973907,
+      "steps": 1,
+      "metrics": {
+        "triangles": 139,
+        "mesh_area_mm2": 624.0,
+        "minimum_signed_area_mm2": 0.2490137583255128,
+        "inverted_triangles": 0,
+        "degenerate_triangles": 0,
+        "min_shape_quality": 0.6771409977524395,
+        "shape_quality_p05": 0.8723585996351717,
+        "low_shape_quality_fraction": 0.0,
+        "min_angle_deg": 28.229202899272295,
+        "nodes": 90,
+        "euler_characteristic": 1,
+        "boundaries": {
+          "left": {
+            "segments": 6,
+            "length_mm": 24.0,
+            "median_segment_length_mm": 4.0
+          },
+          "right": {
+            "segments": 3,
+            "length_mm": 10.0,
+            "median_segment_length_mm": 3.333333333333333
+          },
+          "bottom": {
+            "segments": 10,
+            "length_mm": 40.0,
+            "median_segment_length_mm": 4.0
+          },
+          "top": {
+            "segments": 4,
+            "length_mm": 16.0,
+            "median_segment_length_mm": 4.0
+          },
+          "notch_vertical": {
+            "segments": 7,
+            "length_mm": 14.0,
+            "median_segment_length_mm": 1.8111768571280287
+          },
+          "notch_horizontal": {
+            "segments": 9,
+            "length_mm": 24.0,
+            "median_segment_length_mm": 3.058053184128667
+          }
+        },
+        "excluded_region_overlap_mm2": {
+          "notch": 0.0
+        },
+        "concave_corner": {
+          "point_mm": [
+            16.0,
+            10.0
+          ],
+          "near_triangles": 14,
+          "far_triangles": 81,
+          "near_median_longest_edge_mm": 1.1636404381373269,
+          "far_median_longest_edge_mm": 4.004820149075856,
+          "near_to_far_edge_ratio": 0.29055997393686855
+        },
+        "analytic_area_mm2": 624.0,
+        "analytic_area_error_mm2": 0.0,
+        "polygon_area_mm2": 624.0,
+        "polygon_area_error_mm2": 0.0
+      },
+      "cache_hits": 1,
+      "actual_cost_s": 0.0,
+      "termination_reason": "passed"
+    },
+    {
+      "task_id": "l-shape-notch",
+      "success": true,
+      "return": 1.4172030988973907,
+      "steps": 1,
+      "metrics": {
+        "triangles": 139,
+        "mesh_area_mm2": 624.0,
+        "minimum_signed_area_mm2": 0.2490137583255128,
+        "inverted_triangles": 0,
+        "degenerate_triangles": 0,
+        "min_shape_quality": 0.6771409977524395,
+        "shape_quality_p05": 0.8723585996351717,
+        "low_shape_quality_fraction": 0.0,
+        "min_angle_deg": 28.229202899272295,
+        "nodes": 90,
+        "euler_characteristic": 1,
+        "boundaries": {
+          "left": {
+            "segments": 6,
+            "length_mm": 24.0,
+            "median_segment_length_mm": 4.0
+          },
+          "right": {
+            "segments": 3,
+            "length_mm": 10.0,
+            "median_segment_length_mm": 3.333333333333333
+          },
+          "bottom": {
+            "segments": 10,
+            "length_mm": 40.0,
+            "median_segment_length_mm": 4.0
+          },
+          "top": {
+            "segments": 4,
+            "length_mm": 16.0,
+            "median_segment_length_mm": 4.0
+          },
+          "notch_vertical": {
+            "segments": 7,
+            "length_mm": 14.0,
+            "median_segment_length_mm": 1.8111768571280287
+          },
+          "notch_horizontal": {
+            "segments": 9,
+            "length_mm": 24.0,
+            "median_segment_length_mm": 3.058053184128667
+          }
+        },
+        "excluded_region_overlap_mm2": {
+          "notch": 0.0
+        },
+        "concave_corner": {
+          "point_mm": [
+            16.0,
+            10.0
+          ],
+          "near_triangles": 14,
+          "far_triangles": 81,
+          "near_median_longest_edge_mm": 1.1636404381373269,
+          "far_median_longest_edge_mm": 4.004820149075856,
+          "near_to_far_edge_ratio": 0.29055997393686855
+        },
+        "analytic_area_mm2": 624.0,
+        "analytic_area_error_mm2": 0.0,
+        "polygon_area_mm2": 624.0,
+        "polygon_area_error_mm2": 0.0
+      },
+      "cache_hits": 1,
+      "actual_cost_s": 0.0,
+      "termination_reason": "passed"
+    },
+    {
+      "task_id": "l-shape-notch",
+      "success": true,
+      "return": 1.4172030988973907,
+      "steps": 1,
+      "metrics": {
+        "triangles": 139,
+        "mesh_area_mm2": 624.0,
+        "minimum_signed_area_mm2": 0.2490137583255128,
+        "inverted_triangles": 0,
+        "degenerate_triangles": 0,
+        "min_shape_quality": 0.6771409977524395,
+        "shape_quality_p05": 0.8723585996351717,
+        "low_shape_quality_fraction": 0.0,
+        "min_angle_deg": 28.229202899272295,
+        "nodes": 90,
+        "euler_characteristic": 1,
+        "boundaries": {
+          "left": {
+            "segments": 6,
+            "length_mm": 24.0,
+            "median_segment_length_mm": 4.0
+          },
+          "right": {
+            "segments": 3,
+            "length_mm": 10.0,
+            "median_segment_length_mm": 3.333333333333333
+          },
+          "bottom": {
+            "segments": 10,
+            "length_mm": 40.0,
+            "median_segment_length_mm": 4.0
+          },
+          "top": {
+            "segments": 4,
+            "length_mm": 16.0,
+            "median_segment_length_mm": 4.0
+          },
+          "notch_vertical": {
+            "segments": 7,
+            "length_mm": 14.0,
+            "median_segment_length_mm": 1.8111768571280287
+          },
+          "notch_horizontal": {
+            "segments": 9,
+            "length_mm": 24.0,
+            "median_segment_length_mm": 3.058053184128667
+          }
+        },
+        "excluded_region_overlap_mm2": {
+          "notch": 0.0
+        },
+        "concave_corner": {
+          "point_mm": [
+            16.0,
+            10.0
+          ],
+          "near_triangles": 14,
+          "far_triangles": 81,
+          "near_median_longest_edge_mm": 1.1636404381373269,
+          "far_median_longest_edge_mm": 4.004820149075856,
+          "near_to_far_edge_ratio": 0.29055997393686855
+        },
+        "analytic_area_mm2": 624.0,
+        "analytic_area_error_mm2": 0.0,
+        "polygon_area_mm2": 624.0,
+        "polygon_area_error_mm2": 0.0
+      },
+      "cache_hits": 1,
+      "actual_cost_s": 0.0,
+      "termination_reason": "passed"
+    },
+    {
+      "task_id": "l-shape-notch",
+      "success": true,
+      "return": 1.4172030988973907,
+      "steps": 1,
+      "metrics": {
+        "triangles": 139,
+        "mesh_area_mm2": 624.0,
+        "minimum_signed_area_mm2": 0.2490137583255128,
+        "inverted_triangles": 0,
+        "degenerate_triangles": 0,
+        "min_shape_quality": 0.6771409977524395,
+        "shape_quality_p05": 0.8723585996351717,
+        "low_shape_quality_fraction": 0.0,
+        "min_angle_deg": 28.229202899272295,
+        "nodes": 90,
+        "euler_characteristic": 1,
+        "boundaries": {
+          "left": {
+            "segments": 6,
+            "length_mm": 24.0,
+            "median_segment_length_mm": 4.0
+          },
+          "right": {
+            "segments": 3,
+            "length_mm": 10.0,
+            "median_segment_length_mm": 3.333333333333333
+          },
+          "bottom": {
+            "segments": 10,
+            "length_mm": 40.0,
+            "median_segment_length_mm": 4.0
+          },
+          "top": {
+            "segments": 4,
+            "length_mm": 16.0,
+            "median_segment_length_mm": 4.0
+          },
+          "notch_vertical": {
+            "segments": 7,
+            "length_mm": 14.0,
+            "median_segment_length_mm": 1.8111768571280287
+          },
+          "notch_horizontal": {
+            "segments": 9,
+            "length_mm": 24.0,
+            "median_segment_length_mm": 3.058053184128667
+          }
+        },
+        "excluded_region_overlap_mm2": {
+          "notch": 0.0
+        },
+        "concave_corner": {
+          "point_mm": [
+            16.0,
+            10.0
+          ],
+          "near_triangles": 14,
+          "far_triangles": 81,
+          "near_median_longest_edge_mm": 1.1636404381373269,
+          "far_median_longest_edge_mm": 4.004820149075856,
+          "near_to_far_edge_ratio": 0.29055997393686855
+        },
+        "analytic_area_mm2": 624.0,
+        "analytic_area_error_mm2": 0.0,
+        "polygon_area_mm2": 624.0,
+        "polygon_area_error_mm2": 0.0
+      },
+      "cache_hits": 1,
+      "actual_cost_s": 0.0,
+      "termination_reason": "passed"
+    },
+    {
+      "task_id": "l-shape-notch",
+      "success": true,
+      "return": 1.4172030988973907,
+      "steps": 1,
+      "metrics": {
+        "triangles": 139,
+        "mesh_area_mm2": 624.0,
+        "minimum_signed_area_mm2": 0.2490137583255128,
+        "inverted_triangles": 0,
+        "degenerate_triangles": 0,
+        "min_shape_quality": 0.6771409977524395,
+        "shape_quality_p05": 0.8723585996351717,
+        "low_shape_quality_fraction": 0.0,
+        "min_angle_deg": 28.229202899272295,
+        "nodes": 90,
+        "euler_characteristic": 1,
+        "boundaries": {
+          "left": {
+            "segments": 6,
+            "length_mm": 24.0,
+            "median_segment_length_mm": 4.0
+          },
+          "right": {
+            "segments": 3,
+            "length_mm": 10.0,
+            "median_segment_length_mm": 3.333333333333333
+          },
+          "bottom": {
+            "segments": 10,
+            "length_mm": 40.0,
+            "median_segment_length_mm": 4.0
+          },
+          "top": {
+            "segments": 4,
+            "length_mm": 16.0,
+            "median_segment_length_mm": 4.0
+          },
+          "notch_vertical": {
+            "segments": 7,
+            "length_mm": 14.0,
+            "median_segment_length_mm": 1.8111768571280287
+          },
+          "notch_horizontal": {
+            "segments": 9,
+            "length_mm": 24.0,
+            "median_segment_length_mm": 3.058053184128667
+          }
+        },
+        "excluded_region_overlap_mm2": {
+          "notch": 0.0
+        },
+        "concave_corner": {
+          "point_mm": [
+            16.0,
+            10.0
+          ],
+          "near_triangles": 14,
+          "far_triangles": 81,
+          "near_median_longest_edge_mm": 1.1636404381373269,
+          "far_median_longest_edge_mm": 4.004820149075856,
+          "near_to_far_edge_ratio": 0.29055997393686855
+        },
+        "analytic_area_mm2": 624.0,
+        "analytic_area_error_mm2": 0.0,
+        "polygon_area_mm2": 624.0,
+        "polygon_area_error_mm2": 0.0
+      },
+      "cache_hits": 1,
+      "actual_cost_s": 0.0,
+      "termination_reason": "passed"
+    },
+    {
+      "task_id": "l-shape-notch",
+      "success": true,
+      "return": 1.4172030988973907,
+      "steps": 1,
+      "metrics": {
+        "triangles": 139,
+        "mesh_area_mm2": 624.0,
+        "minimum_signed_area_mm2": 0.2490137583255128,
+        "inverted_triangles": 0,
+        "degenerate_triangles": 0,
+        "min_shape_quality": 0.6771409977524395,
+        "shape_quality_p05": 0.8723585996351717,
+        "low_shape_quality_fraction": 0.0,
+        "min_angle_deg": 28.229202899272295,
+        "nodes": 90,
+        "euler_characteristic": 1,
+        "boundaries": {
+          "left": {
+            "segments": 6,
+            "length_mm": 24.0,
+            "median_segment_length_mm": 4.0
+          },
+          "right": {
+            "segments": 3,
+            "length_mm": 10.0,
+            "median_segment_length_mm": 3.333333333333333
+          },
+          "bottom": {
+            "segments": 10,
+            "length_mm": 40.0,
+            "median_segment_length_mm": 4.0
+          },
+          "top": {
+            "segments": 4,
+            "length_mm": 16.0,
+            "median_segment_length_mm": 4.0
+          },
+          "notch_vertical": {
+            "segments": 7,
+            "length_mm": 14.0,
+            "median_segment_length_mm": 1.8111768571280287
+          },
+          "notch_horizontal": {
+            "segments": 9,
+            "length_mm": 24.0,
+            "median_segment_length_mm": 3.058053184128667
+          }
+        },
+        "excluded_region_overlap_mm2": {
+          "notch": 0.0
+        },
+        "concave_corner": {
+          "point_mm": [
+            16.0,
+            10.0
+          ],
+          "near_triangles": 14,
+          "far_triangles": 81,
+          "near_median_longest_edge_mm": 1.1636404381373269,
+          "far_median_longest_edge_mm": 4.004820149075856,
+          "near_to_far_edge_ratio": 0.29055997393686855
+        },
+        "analytic_area_mm2": 624.0,
+        "analytic_area_error_mm2": 0.0,
+        "polygon_area_mm2": 624.0,
+        "polygon_area_error_mm2": 0.0
+      },
+      "cache_hits": 1,
+      "actual_cost_s": 0.0,
+      "termination_reason": "passed"
+    },
+    {
+      "task_id": "l-shape-notch",
+      "success": true,
+      "return": 1.4172030988973907,
+      "steps": 1,
+      "metrics": {
+        "triangles": 139,
+        "mesh_area_mm2": 624.0,
+        "minimum_signed_area_mm2": 0.2490137583255128,
+        "inverted_triangles": 0,
+        "degenerate_triangles": 0,
+        "min_shape_quality": 0.6771409977524395,
+        "shape_quality_p05": 0.8723585996351717,
+        "low_shape_quality_fraction": 0.0,
+        "min_angle_deg": 28.229202899272295,
+        "nodes": 90,
+        "euler_characteristic": 1,
+        "boundaries": {
+          "left": {
+            "segments": 6,
+            "length_mm": 24.0,
+            "median_segment_length_mm": 4.0
+          },
+          "right": {
+            "segments": 3,
+            "length_mm": 10.0,
+            "median_segment_length_mm": 3.333333333333333
+          },
+          "bottom": {
+            "segments": 10,
+            "length_mm": 40.0,
+            "median_segment_length_mm": 4.0
+          },
+          "top": {
+            "segments": 4,
+            "length_mm": 16.0,
+            "median_segment_length_mm": 4.0
+          },
+          "notch_vertical": {
+            "segments": 7,
+            "length_mm": 14.0,
+            "median_segment_length_mm": 1.8111768571280287
+          },
+          "notch_horizontal": {
+            "segments": 9,
+            "length_mm": 24.0,
+            "median_segment_length_mm": 3.058053184128667
+          }
+        },
+        "excluded_region_overlap_mm2": {
+          "notch": 0.0
+        },
+        "concave_corner": {
+          "point_mm": [
+            16.0,
+            10.0
+          ],
+          "near_triangles": 14,
+          "far_triangles": 81,
+          "near_median_longest_edge_mm": 1.1636404381373269,
+          "far_median_longest_edge_mm": 4.004820149075856,
+          "near_to_far_edge_ratio": 0.29055997393686855
+        },
+        "analytic_area_mm2": 624.0,
+        "analytic_area_error_mm2": 0.0,
+        "polygon_area_mm2": 624.0,
+        "polygon_area_error_mm2": 0.0
+      },
+      "cache_hits": 1,
+      "actual_cost_s": 0.0,
+      "termination_reason": "passed"
+    },
+    {
+      "task_id": "narrow-gap",
+      "success": true,
+      "return": 1.413674906168914,
+      "steps": 1,
+      "metrics": {
+        "triangles": 478,
+        "mesh_area_mm2": 635.1999999999999,
+        "minimum_signed_area_mm2": 0.03050916729367571,
+        "inverted_triangles": 0,
+        "degenerate_triangles": 0,
+        "min_shape_quality": 0.7162067466407515,
+        "shape_quality_p05": 0.838670337865161,
+        "low_shape_quality_fraction": 0.0,
+        "min_angle_deg": 27.96146268940451,
+        "nodes": 322,
+        "euler_characteristic": -1,
+        "boundaries": {
+          "left": {
+            "segments": 6,
+            "length_mm": 24.0,
+            "median_segment_length_mm": 4.0
+          },
+          "right": {
+            "segments": 6,
+            "length_mm": 24.0,
+            "median_segment_length_mm": 4.0
+          },
+          "bottom": {
+            "segments": 10,
+            "length_mm": 40.0,
+            "median_segment_length_mm": 4.0
+          },
+          "top": {
+            "segments": 10,
+            "length_mm": 40.0,
+            "median_segment_length_mm": 4.0
+          },
+          "left_obstacle_west": {
+            "segments": 4,
+            "length_mm": 14.0,
+            "median_segment_length_mm": 3.5
+          },
+          "left_obstacle_east": {
+            "segments": 48,
+            "length_mm": 14.0,
+            "median_segment_length_mm": 0.29147372013799
+          },
+          "left_obstacle_south": {
+            "segments": 8,
+            "length_mm": 11.600000000000001,
+            "median_segment_length_mm": 1.1633275814247206
+          },
+          "left_obstacle_north": {
+            "segments": 8,
+            "length_mm": 11.600000000000001,
+            "median_segment_length_mm": 1.163327581424726
+          },
+          "right_obstacle_west": {
+            "segments": 48,
+            "length_mm": 14.0,
+            "median_segment_length_mm": 0.2914737201379909
+          },
+          "right_obstacle_east": {
+            "segments": 4,
+            "length_mm": 14.0,
+            "median_segment_length_mm": 3.5
+          },
+          "right_obstacle_south": {
+            "segments": 8,
+            "length_mm": 11.600000000000001,
+            "median_segment_length_mm": 1.1633275814247206
+          },
+          "right_obstacle_north": {
+            "segments": 8,
+            "length_mm": 11.600000000000001,
+            "median_segment_length_mm": 1.1633275814247206
+          }
+        },
+        "excluded_region_overlap_mm2": {
+          "left_obstacle": 0.0,
+          "right_obstacle": 0.0
+        },
+        "gap": {
+          "width_mm": 0.7999999999999972,
+          "cross_sections": [
+            {
+              "y_mm": 7.24,
+              "triangle_spans": 6,
+              "covered_width_mm": 0.7999999999999972,
+              "max_span_mm": 0.26612274244978806
+            },
+            {
+              "y_mm": 12.14,
+              "triangle_spans": 6,
+              "covered_width_mm": 0.7999999999999972,
+              "max_span_mm": 0.22108422386408577
+            },
+            {
+              "y_mm": 16.759999999999998,
+              "triangle_spans": 6,
+              "covered_width_mm": 0.7999999999999972,
+              "max_span_mm": 0.26612274244976675
+            }
+          ]
+        },
+        "analytic_area_mm2": 635.1999999999999,
+        "analytic_area_error_mm2": 0.0,
+        "polygon_area_mm2": 635.1999999999999,
+        "polygon_area_error_mm2": 0.0
+      },
+      "cache_hits": 0,
+      "actual_cost_s": 0.16217,
+      "termination_reason": "passed"
+    },
+    {
+      "task_id": "narrow-gap",
+      "success": true,
+      "return": 1.413674906168914,
+      "steps": 1,
+      "metrics": {
+        "triangles": 478,
+        "mesh_area_mm2": 635.1999999999999,
+        "minimum_signed_area_mm2": 0.03050916729367571,
+        "inverted_triangles": 0,
+        "degenerate_triangles": 0,
+        "min_shape_quality": 0.7162067466407515,
+        "shape_quality_p05": 0.838670337865161,
+        "low_shape_quality_fraction": 0.0,
+        "min_angle_deg": 27.96146268940451,
+        "nodes": 322,
+        "euler_characteristic": -1,
+        "boundaries": {
+          "left": {
+            "segments": 6,
+            "length_mm": 24.0,
+            "median_segment_length_mm": 4.0
+          },
+          "right": {
+            "segments": 6,
+            "length_mm": 24.0,
+            "median_segment_length_mm": 4.0
+          },
+          "bottom": {
+            "segments": 10,
+            "length_mm": 40.0,
+            "median_segment_length_mm": 4.0
+          },
+          "top": {
+            "segments": 10,
+            "length_mm": 40.0,
+            "median_segment_length_mm": 4.0
+          },
+          "left_obstacle_west": {
+            "segments": 4,
+            "length_mm": 14.0,
+            "median_segment_length_mm": 3.5
+          },
+          "left_obstacle_east": {
+            "segments": 48,
+            "length_mm": 14.0,
+            "median_segment_length_mm": 0.29147372013799
+          },
+          "left_obstacle_south": {
+            "segments": 8,
+            "length_mm": 11.600000000000001,
+            "median_segment_length_mm": 1.1633275814247206
+          },
+          "left_obstacle_north": {
+            "segments": 8,
+            "length_mm": 11.600000000000001,
+            "median_segment_length_mm": 1.163327581424726
+          },
+          "right_obstacle_west": {
+            "segments": 48,
+            "length_mm": 14.0,
+            "median_segment_length_mm": 0.2914737201379909
+          },
+          "right_obstacle_east": {
+            "segments": 4,
+            "length_mm": 14.0,
+            "median_segment_length_mm": 3.5
+          },
+          "right_obstacle_south": {
+            "segments": 8,
+            "length_mm": 11.600000000000001,
+            "median_segment_length_mm": 1.1633275814247206
+          },
+          "right_obstacle_north": {
+            "segments": 8,
+            "length_mm": 11.600000000000001,
+            "median_segment_length_mm": 1.1633275814247206
+          }
+        },
+        "excluded_region_overlap_mm2": {
+          "left_obstacle": 0.0,
+          "right_obstacle": 0.0
+        },
+        "gap": {
+          "width_mm": 0.7999999999999972,
+          "cross_sections": [
+            {
+              "y_mm": 7.24,
+              "triangle_spans": 6,
+              "covered_width_mm": 0.7999999999999972,
+              "max_span_mm": 0.26612274244978806
+            },
+            {
+              "y_mm": 12.14,
+              "triangle_spans": 6,
+              "covered_width_mm": 0.7999999999999972,
+              "max_span_mm": 0.22108422386408577
+            },
+            {
+              "y_mm": 16.759999999999998,
+              "triangle_spans": 6,
+              "covered_width_mm": 0.7999999999999972,
+              "max_span_mm": 0.26612274244976675
+            }
+          ]
+        },
+        "analytic_area_mm2": 635.1999999999999,
+        "analytic_area_error_mm2": 0.0,
+        "polygon_area_mm2": 635.1999999999999,
+        "polygon_area_error_mm2": 0.0
+      },
+      "cache_hits": 1,
+      "actual_cost_s": 0.0,
+      "termination_reason": "passed"
+    },
+    {
+      "task_id": "narrow-gap",
+      "success": true,
+      "return": 1.413674906168914,
+      "steps": 1,
+      "metrics": {
+        "triangles": 478,
+        "mesh_area_mm2": 635.1999999999999,
+        "minimum_signed_area_mm2": 0.03050916729367571,
+        "inverted_triangles": 0,
+        "degenerate_triangles": 0,
+        "min_shape_quality": 0.7162067466407515,
+        "shape_quality_p05": 0.838670337865161,
+        "low_shape_quality_fraction": 0.0,
+        "min_angle_deg": 27.96146268940451,
+        "nodes": 322,
+        "euler_characteristic": -1,
+        "boundaries": {
+          "left": {
+            "segments": 6,
+            "length_mm": 24.0,
+            "median_segment_length_mm": 4.0
+          },
+          "right": {
+            "segments": 6,
+            "length_mm": 24.0,
+            "median_segment_length_mm": 4.0
+          },
+          "bottom": {
+            "segments": 10,
+            "length_mm": 40.0,
+            "median_segment_length_mm": 4.0
+          },
+          "top": {
+            "segments": 10,
+            "length_mm": 40.0,
+            "median_segment_length_mm": 4.0
+          },
+          "left_obstacle_west": {
+            "segments": 4,
+            "length_mm": 14.0,
+            "median_segment_length_mm": 3.5
+          },
+          "left_obstacle_east": {
+            "segments": 48,
+            "length_mm": 14.0,
+            "median_segment_length_mm": 0.29147372013799
+          },
+          "left_obstacle_south": {
+            "segments": 8,
+            "length_mm": 11.600000000000001,
+            "median_segment_length_mm": 1.1633275814247206
+          },
+          "left_obstacle_north": {
+            "segments": 8,
+            "length_mm": 11.600000000000001,
+            "median_segment_length_mm": 1.163327581424726
+          },
+          "right_obstacle_west": {
+            "segments": 48,
+            "length_mm": 14.0,
+            "median_segment_length_mm": 0.2914737201379909
+          },
+          "right_obstacle_east": {
+            "segments": 4,
+            "length_mm": 14.0,
+            "median_segment_length_mm": 3.5
+          },
+          "right_obstacle_south": {
+            "segments": 8,
+            "length_mm": 11.600000000000001,
+            "median_segment_length_mm": 1.1633275814247206
+          },
+          "right_obstacle_north": {
+            "segments": 8,
+            "length_mm": 11.600000000000001,
+            "median_segment_length_mm": 1.1633275814247206
+          }
+        },
+        "excluded_region_overlap_mm2": {
+          "left_obstacle": 0.0,
+          "right_obstacle": 0.0
+        },
+        "gap": {
+          "width_mm": 0.7999999999999972,
+          "cross_sections": [
+            {
+              "y_mm": 7.24,
+              "triangle_spans": 6,
+              "covered_width_mm": 0.7999999999999972,
+              "max_span_mm": 0.26612274244978806
+            },
+            {
+              "y_mm": 12.14,
+              "triangle_spans": 6,
+              "covered_width_mm": 0.7999999999999972,
+              "max_span_mm": 0.22108422386408577
+            },
+            {
+              "y_mm": 16.759999999999998,
+              "triangle_spans": 6,
+              "covered_width_mm": 0.7999999999999972,
+              "max_span_mm": 0.26612274244976675
+            }
+          ]
+        },
+        "analytic_area_mm2": 635.1999999999999,
+        "analytic_area_error_mm2": 0.0,
+        "polygon_area_mm2": 635.1999999999999,
+        "polygon_area_error_mm2": 0.0
+      },
+      "cache_hits": 1,
+      "actual_cost_s": 0.0,
+      "termination_reason": "passed"
+    },
+    {
+      "task_id": "narrow-gap",
+      "success": true,
+      "return": 1.413674906168914,
+      "steps": 1,
+      "metrics": {
+        "triangles": 478,
+        "mesh_area_mm2": 635.1999999999999,
+        "minimum_signed_area_mm2": 0.03050916729367571,
+        "inverted_triangles": 0,
+        "degenerate_triangles": 0,
+        "min_shape_quality": 0.7162067466407515,
+        "shape_quality_p05": 0.838670337865161,
+        "low_shape_quality_fraction": 0.0,
+        "min_angle_deg": 27.96146268940451,
+        "nodes": 322,
+        "euler_characteristic": -1,
+        "boundaries": {
+          "left": {
+            "segments": 6,
+            "length_mm": 24.0,
+            "median_segment_length_mm": 4.0
+          },
+          "right": {
+            "segments": 6,
+            "length_mm": 24.0,
+            "median_segment_length_mm": 4.0
+          },
+          "bottom": {
+            "segments": 10,
+            "length_mm": 40.0,
+            "median_segment_length_mm": 4.0
+          },
+          "top": {
+            "segments": 10,
+            "length_mm": 40.0,
+            "median_segment_length_mm": 4.0
+          },
+          "left_obstacle_west": {
+            "segments": 4,
+            "length_mm": 14.0,
+            "median_segment_length_mm": 3.5
+          },
+          "left_obstacle_east": {
+            "segments": 48,
+            "length_mm": 14.0,
+            "median_segment_length_mm": 0.29147372013799
+          },
+          "left_obstacle_south": {
+            "segments": 8,
+            "length_mm": 11.600000000000001,
+            "median_segment_length_mm": 1.1633275814247206
+          },
+          "left_obstacle_north": {
+            "segments": 8,
+            "length_mm": 11.600000000000001,
+            "median_segment_length_mm": 1.163327581424726
+          },
+          "right_obstacle_west": {
+            "segments": 48,
+            "length_mm": 14.0,
+            "median_segment_length_mm": 0.2914737201379909
+          },
+          "right_obstacle_east": {
+            "segments": 4,
+            "length_mm": 14.0,
+            "median_segment_length_mm": 3.5
+          },
+          "right_obstacle_south": {
+            "segments": 8,
+            "length_mm": 11.600000000000001,
+            "median_segment_length_mm": 1.1633275814247206
+          },
+          "right_obstacle_north": {
+            "segments": 8,
+            "length_mm": 11.600000000000001,
+            "median_segment_length_mm": 1.1633275814247206
+          }
+        },
+        "excluded_region_overlap_mm2": {
+          "left_obstacle": 0.0,
+          "right_obstacle": 0.0
+        },
+        "gap": {
+          "width_mm": 0.7999999999999972,
+          "cross_sections": [
+            {
+              "y_mm": 7.24,
+              "triangle_spans": 6,
+              "covered_width_mm": 0.7999999999999972,
+              "max_span_mm": 0.26612274244978806
+            },
+            {
+              "y_mm": 12.14,
+              "triangle_spans": 6,
+              "covered_width_mm": 0.7999999999999972,
+              "max_span_mm": 0.22108422386408577
+            },
+            {
+              "y_mm": 16.759999999999998,
+              "triangle_spans": 6,
+              "covered_width_mm": 0.7999999999999972,
+              "max_span_mm": 0.26612274244976675
+            }
+          ]
+        },
+        "analytic_area_mm2": 635.1999999999999,
+        "analytic_area_error_mm2": 0.0,
+        "polygon_area_mm2": 635.1999999999999,
+        "polygon_area_error_mm2": 0.0
+      },
+      "cache_hits": 1,
+      "actual_cost_s": 0.0,
+      "termination_reason": "passed"
+    },
+    {
+      "task_id": "narrow-gap",
+      "success": true,
+      "return": 1.413674906168914,
+      "steps": 1,
+      "metrics": {
+        "triangles": 478,
+        "mesh_area_mm2": 635.1999999999999,
+        "minimum_signed_area_mm2": 0.03050916729367571,
+        "inverted_triangles": 0,
+        "degenerate_triangles": 0,
+        "min_shape_quality": 0.7162067466407515,
+        "shape_quality_p05": 0.838670337865161,
+        "low_shape_quality_fraction": 0.0,
+        "min_angle_deg": 27.96146268940451,
+        "nodes": 322,
+        "euler_characteristic": -1,
+        "boundaries": {
+          "left": {
+            "segments": 6,
+            "length_mm": 24.0,
+            "median_segment_length_mm": 4.0
+          },
+          "right": {
+            "segments": 6,
+            "length_mm": 24.0,
+            "median_segment_length_mm": 4.0
+          },
+          "bottom": {
+            "segments": 10,
+            "length_mm": 40.0,
+            "median_segment_length_mm": 4.0
+          },
+          "top": {
+            "segments": 10,
+            "length_mm": 40.0,
+            "median_segment_length_mm": 4.0
+          },
+          "left_obstacle_west": {
+            "segments": 4,
+            "length_mm": 14.0,
+            "median_segment_length_mm": 3.5
+          },
+          "left_obstacle_east": {
+            "segments": 48,
+            "length_mm": 14.0,
+            "median_segment_length_mm": 0.29147372013799
+          },
+          "left_obstacle_south": {
+            "segments": 8,
+            "length_mm": 11.600000000000001,
+            "median_segment_length_mm": 1.1633275814247206
+          },
+          "left_obstacle_north": {
+            "segments": 8,
+            "length_mm": 11.600000000000001,
+            "median_segment_length_mm": 1.163327581424726
+          },
+          "right_obstacle_west": {
+            "segments": 48,
+            "length_mm": 14.0,
+            "median_segment_length_mm": 0.2914737201379909
+          },
+          "right_obstacle_east": {
+            "segments": 4,
+            "length_mm": 14.0,
+            "median_segment_length_mm": 3.5
+          },
+          "right_obstacle_south": {
+            "segments": 8,
+            "length_mm": 11.600000000000001,
+            "median_segment_length_mm": 1.1633275814247206
+          },
+          "right_obstacle_north": {
+            "segments": 8,
+            "length_mm": 11.600000000000001,
+            "median_segment_length_mm": 1.1633275814247206
+          }
+        },
+        "excluded_region_overlap_mm2": {
+          "left_obstacle": 0.0,
+          "right_obstacle": 0.0
+        },
+        "gap": {
+          "width_mm": 0.7999999999999972,
+          "cross_sections": [
+            {
+              "y_mm": 7.24,
+              "triangle_spans": 6,
+              "covered_width_mm": 0.7999999999999972,
+              "max_span_mm": 0.26612274244978806
+            },
+            {
+              "y_mm": 12.14,
+              "triangle_spans": 6,
+              "covered_width_mm": 0.7999999999999972,
+              "max_span_mm": 0.22108422386408577
+            },
+            {
+              "y_mm": 16.759999999999998,
+              "triangle_spans": 6,
+              "covered_width_mm": 0.7999999999999972,
+              "max_span_mm": 0.26612274244976675
+            }
+          ]
+        },
+        "analytic_area_mm2": 635.1999999999999,
+        "analytic_area_error_mm2": 0.0,
+        "polygon_area_mm2": 635.1999999999999,
+        "polygon_area_error_mm2": 0.0
+      },
+      "cache_hits": 1,
+      "actual_cost_s": 0.0,
+      "termination_reason": "passed"
+    },
+    {
+      "task_id": "narrow-gap",
+      "success": true,
+      "return": 1.413674906168914,
+      "steps": 1,
+      "metrics": {
+        "triangles": 478,
+        "mesh_area_mm2": 635.1999999999999,
+        "minimum_signed_area_mm2": 0.03050916729367571,
+        "inverted_triangles": 0,
+        "degenerate_triangles": 0,
+        "min_shape_quality": 0.7162067466407515,
+        "shape_quality_p05": 0.838670337865161,
+        "low_shape_quality_fraction": 0.0,
+        "min_angle_deg": 27.96146268940451,
+        "nodes": 322,
+        "euler_characteristic": -1,
+        "boundaries": {
+          "left": {
+            "segments": 6,
+            "length_mm": 24.0,
+            "median_segment_length_mm": 4.0
+          },
+          "right": {
+            "segments": 6,
+            "length_mm": 24.0,
+            "median_segment_length_mm": 4.0
+          },
+          "bottom": {
+            "segments": 10,
+            "length_mm": 40.0,
+            "median_segment_length_mm": 4.0
+          },
+          "top": {
+            "segments": 10,
+            "length_mm": 40.0,
+            "median_segment_length_mm": 4.0
+          },
+          "left_obstacle_west": {
+            "segments": 4,
+            "length_mm": 14.0,
+            "median_segment_length_mm": 3.5
+          },
+          "left_obstacle_east": {
+            "segments": 48,
+            "length_mm": 14.0,
+            "median_segment_length_mm": 0.29147372013799
+          },
+          "left_obstacle_south": {
+            "segments": 8,
+            "length_mm": 11.600000000000001,
+            "median_segment_length_mm": 1.1633275814247206
+          },
+          "left_obstacle_north": {
+            "segments": 8,
+            "length_mm": 11.600000000000001,
+            "median_segment_length_mm": 1.163327581424726
+          },
+          "right_obstacle_west": {
+            "segments": 48,
+            "length_mm": 14.0,
+            "median_segment_length_mm": 0.2914737201379909
+          },
+          "right_obstacle_east": {
+            "segments": 4,
+            "length_mm": 14.0,
+            "median_segment_length_mm": 3.5
+          },
+          "right_obstacle_south": {
+            "segments": 8,
+            "length_mm": 11.600000000000001,
+            "median_segment_length_mm": 1.1633275814247206
+          },
+          "right_obstacle_north": {
+            "segments": 8,
+            "length_mm": 11.600000000000001,
+            "median_segment_length_mm": 1.1633275814247206
+          }
+        },
+        "excluded_region_overlap_mm2": {
+          "left_obstacle": 0.0,
+          "right_obstacle": 0.0
+        },
+        "gap": {
+          "width_mm": 0.7999999999999972,
+          "cross_sections": [
+            {
+              "y_mm": 7.24,
+              "triangle_spans": 6,
+              "covered_width_mm": 0.7999999999999972,
+              "max_span_mm": 0.26612274244978806
+            },
+            {
+              "y_mm": 12.14,
+              "triangle_spans": 6,
+              "covered_width_mm": 0.7999999999999972,
+              "max_span_mm": 0.22108422386408577
+            },
+            {
+              "y_mm": 16.759999999999998,
+              "triangle_spans": 6,
+              "covered_width_mm": 0.7999999999999972,
+              "max_span_mm": 0.26612274244976675
+            }
+          ]
+        },
+        "analytic_area_mm2": 635.1999999999999,
+        "analytic_area_error_mm2": 0.0,
+        "polygon_area_mm2": 635.1999999999999,
+        "polygon_area_error_mm2": 0.0
+      },
+      "cache_hits": 1,
+      "actual_cost_s": 0.0,
+      "termination_reason": "passed"
+    },
+    {
+      "task_id": "narrow-gap",
+      "success": true,
+      "return": 1.413674906168914,
+      "steps": 1,
+      "metrics": {
+        "triangles": 478,
+        "mesh_area_mm2": 635.1999999999999,
+        "minimum_signed_area_mm2": 0.03050916729367571,
+        "inverted_triangles": 0,
+        "degenerate_triangles": 0,
+        "min_shape_quality": 0.7162067466407515,
+        "shape_quality_p05": 0.838670337865161,
+        "low_shape_quality_fraction": 0.0,
+        "min_angle_deg": 27.96146268940451,
+        "nodes": 322,
+        "euler_characteristic": -1,
+        "boundaries": {
+          "left": {
+            "segments": 6,
+            "length_mm": 24.0,
+            "median_segment_length_mm": 4.0
+          },
+          "right": {
+            "segments": 6,
+            "length_mm": 24.0,
+            "median_segment_length_mm": 4.0
+          },
+          "bottom": {
+            "segments": 10,
+            "length_mm": 40.0,
+            "median_segment_length_mm": 4.0
+          },
+          "top": {
+            "segments": 10,
+            "length_mm": 40.0,
+            "median_segment_length_mm": 4.0
+          },
+          "left_obstacle_west": {
+            "segments": 4,
+            "length_mm": 14.0,
+            "median_segment_length_mm": 3.5
+          },
+          "left_obstacle_east": {
+            "segments": 48,
+            "length_mm": 14.0,
+            "median_segment_length_mm": 0.29147372013799
+          },
+          "left_obstacle_south": {
+            "segments": 8,
+            "length_mm": 11.600000000000001,
+            "median_segment_length_mm": 1.1633275814247206
+          },
+          "left_obstacle_north": {
+            "segments": 8,
+            "length_mm": 11.600000000000001,
+            "median_segment_length_mm": 1.163327581424726
+          },
+          "right_obstacle_west": {
+            "segments": 48,
+            "length_mm": 14.0,
+            "median_segment_length_mm": 0.2914737201379909
+          },
+          "right_obstacle_east": {
+            "segments": 4,
+            "length_mm": 14.0,
+            "median_segment_length_mm": 3.5
+          },
+          "right_obstacle_south": {
+            "segments": 8,
+            "length_mm": 11.600000000000001,
+            "median_segment_length_mm": 1.1633275814247206
+          },
+          "right_obstacle_north": {
+            "segments": 8,
+            "length_mm": 11.600000000000001,
+            "median_segment_length_mm": 1.1633275814247206
+          }
+        },
+        "excluded_region_overlap_mm2": {
+          "left_obstacle": 0.0,
+          "right_obstacle": 0.0
+        },
+        "gap": {
+          "width_mm": 0.7999999999999972,
+          "cross_sections": [
+            {
+              "y_mm": 7.24,
+              "triangle_spans": 6,
+              "covered_width_mm": 0.7999999999999972,
+              "max_span_mm": 0.26612274244978806
+            },
+            {
+              "y_mm": 12.14,
+              "triangle_spans": 6,
+              "covered_width_mm": 0.7999999999999972,
+              "max_span_mm": 0.22108422386408577
+            },
+            {
+              "y_mm": 16.759999999999998,
+              "triangle_spans": 6,
+              "covered_width_mm": 0.7999999999999972,
+              "max_span_mm": 0.26612274244976675
+            }
+          ]
+        },
+        "analytic_area_mm2": 635.1999999999999,
+        "analytic_area_error_mm2": 0.0,
+        "polygon_area_mm2": 635.1999999999999,
+        "polygon_area_error_mm2": 0.0
+      },
+      "cache_hits": 1,
+      "actual_cost_s": 0.0,
+      "termination_reason": "passed"
+    },
+    {
+      "task_id": "narrow-gap",
+      "success": true,
+      "return": 1.413674906168914,
+      "steps": 1,
+      "metrics": {
+        "triangles": 478,
+        "mesh_area_mm2": 635.1999999999999,
+        "minimum_signed_area_mm2": 0.03050916729367571,
+        "inverted_triangles": 0,
+        "degenerate_triangles": 0,
+        "min_shape_quality": 0.7162067466407515,
+        "shape_quality_p05": 0.838670337865161,
+        "low_shape_quality_fraction": 0.0,
+        "min_angle_deg": 27.96146268940451,
+        "nodes": 322,
+        "euler_characteristic": -1,
+        "boundaries": {
+          "left": {
+            "segments": 6,
+            "length_mm": 24.0,
+            "median_segment_length_mm": 4.0
+          },
+          "right": {
+            "segments": 6,
+            "length_mm": 24.0,
+            "median_segment_length_mm": 4.0
+          },
+          "bottom": {
+            "segments": 10,
+            "length_mm": 40.0,
+            "median_segment_length_mm": 4.0
+          },
+          "top": {
+            "segments": 10,
+            "length_mm": 40.0,
+            "median_segment_length_mm": 4.0
+          },
+          "left_obstacle_west": {
+            "segments": 4,
+            "length_mm": 14.0,
+            "median_segment_length_mm": 3.5
+          },
+          "left_obstacle_east": {
+            "segments": 48,
+            "length_mm": 14.0,
+            "median_segment_length_mm": 0.29147372013799
+          },
+          "left_obstacle_south": {
+            "segments": 8,
+            "length_mm": 11.600000000000001,
+            "median_segment_length_mm": 1.1633275814247206
+          },
+          "left_obstacle_north": {
+            "segments": 8,
+            "length_mm": 11.600000000000001,
+            "median_segment_length_mm": 1.163327581424726
+          },
+          "right_obstacle_west": {
+            "segments": 48,
+            "length_mm": 14.0,
+            "median_segment_length_mm": 0.2914737201379909
+          },
+          "right_obstacle_east": {
+            "segments": 4,
+            "length_mm": 14.0,
+            "median_segment_length_mm": 3.5
+          },
+          "right_obstacle_south": {
+            "segments": 8,
+            "length_mm": 11.600000000000001,
+            "median_segment_length_mm": 1.1633275814247206
+          },
+          "right_obstacle_north": {
+            "segments": 8,
+            "length_mm": 11.600000000000001,
+            "median_segment_length_mm": 1.1633275814247206
+          }
+        },
+        "excluded_region_overlap_mm2": {
+          "left_obstacle": 0.0,
+          "right_obstacle": 0.0
+        },
+        "gap": {
+          "width_mm": 0.7999999999999972,
+          "cross_sections": [
+            {
+              "y_mm": 7.24,
+              "triangle_spans": 6,
+              "covered_width_mm": 0.7999999999999972,
+              "max_span_mm": 0.26612274244978806
+            },
+            {
+              "y_mm": 12.14,
+              "triangle_spans": 6,
+              "covered_width_mm": 0.7999999999999972,
+              "max_span_mm": 0.22108422386408577
+            },
+            {
+              "y_mm": 16.759999999999998,
+              "triangle_spans": 6,
+              "covered_width_mm": 0.7999999999999972,
+              "max_span_mm": 0.26612274244976675
+            }
+          ]
+        },
+        "analytic_area_mm2": 635.1999999999999,
+        "analytic_area_error_mm2": 0.0,
+        "polygon_area_mm2": 635.1999999999999,
+        "polygon_area_error_mm2": 0.0
+      },
+      "cache_hits": 1,
+      "actual_cost_s": 0.0,
+      "termination_reason": "passed"
+    },
+    {
+      "task_id": "narrow-gap",
+      "success": true,
+      "return": 1.413674906168914,
+      "steps": 1,
+      "metrics": {
+        "triangles": 478,
+        "mesh_area_mm2": 635.1999999999999,
+        "minimum_signed_area_mm2": 0.03050916729367571,
+        "inverted_triangles": 0,
+        "degenerate_triangles": 0,
+        "min_shape_quality": 0.7162067466407515,
+        "shape_quality_p05": 0.838670337865161,
+        "low_shape_quality_fraction": 0.0,
+        "min_angle_deg": 27.96146268940451,
+        "nodes": 322,
+        "euler_characteristic": -1,
+        "boundaries": {
+          "left": {
+            "segments": 6,
+            "length_mm": 24.0,
+            "median_segment_length_mm": 4.0
+          },
+          "right": {
+            "segments": 6,
+            "length_mm": 24.0,
+            "median_segment_length_mm": 4.0
+          },
+          "bottom": {
+            "segments": 10,
+            "length_mm": 40.0,
+            "median_segment_length_mm": 4.0
+          },
+          "top": {
+            "segments": 10,
+            "length_mm": 40.0,
+            "median_segment_length_mm": 4.0
+          },
+          "left_obstacle_west": {
+            "segments": 4,
+            "length_mm": 14.0,
+            "median_segment_length_mm": 3.5
+          },
+          "left_obstacle_east": {
+            "segments": 48,
+            "length_mm": 14.0,
+            "median_segment_length_mm": 0.29147372013799
+          },
+          "left_obstacle_south": {
+            "segments": 8,
+            "length_mm": 11.600000000000001,
+            "median_segment_length_mm": 1.1633275814247206
+          },
+          "left_obstacle_north": {
+            "segments": 8,
+            "length_mm": 11.600000000000001,
+            "median_segment_length_mm": 1.163327581424726
+          },
+          "right_obstacle_west": {
+            "segments": 48,
+            "length_mm": 14.0,
+            "median_segment_length_mm": 0.2914737201379909
+          },
+          "right_obstacle_east": {
+            "segments": 4,
+            "length_mm": 14.0,
+            "median_segment_length_mm": 3.5
+          },
+          "right_obstacle_south": {
+            "segments": 8,
+            "length_mm": 11.600000000000001,
+            "median_segment_length_mm": 1.1633275814247206
+          },
+          "right_obstacle_north": {
+            "segments": 8,
+            "length_mm": 11.600000000000001,
+            "median_segment_length_mm": 1.1633275814247206
+          }
+        },
+        "excluded_region_overlap_mm2": {
+          "left_obstacle": 0.0,
+          "right_obstacle": 0.0
+        },
+        "gap": {
+          "width_mm": 0.7999999999999972,
+          "cross_sections": [
+            {
+              "y_mm": 7.24,
+              "triangle_spans": 6,
+              "covered_width_mm": 0.7999999999999972,
+              "max_span_mm": 0.26612274244978806
+            },
+            {
+              "y_mm": 12.14,
+              "triangle_spans": 6,
+              "covered_width_mm": 0.7999999999999972,
+              "max_span_mm": 0.22108422386408577
+            },
+            {
+              "y_mm": 16.759999999999998,
+              "triangle_spans": 6,
+              "covered_width_mm": 0.7999999999999972,
+              "max_span_mm": 0.26612274244976675
+            }
+          ]
+        },
+        "analytic_area_mm2": 635.1999999999999,
+        "analytic_area_error_mm2": 0.0,
+        "polygon_area_mm2": 635.1999999999999,
+        "polygon_area_error_mm2": 0.0
+      },
+      "cache_hits": 1,
+      "actual_cost_s": 0.0,
+      "termination_reason": "passed"
+    },
+    {
+      "task_id": "narrow-gap",
+      "success": true,
+      "return": 1.413674906168914,
+      "steps": 1,
+      "metrics": {
+        "triangles": 478,
+        "mesh_area_mm2": 635.1999999999999,
+        "minimum_signed_area_mm2": 0.03050916729367571,
+        "inverted_triangles": 0,
+        "degenerate_triangles": 0,
+        "min_shape_quality": 0.7162067466407515,
+        "shape_quality_p05": 0.838670337865161,
+        "low_shape_quality_fraction": 0.0,
+        "min_angle_deg": 27.96146268940451,
+        "nodes": 322,
+        "euler_characteristic": -1,
+        "boundaries": {
+          "left": {
+            "segments": 6,
+            "length_mm": 24.0,
+            "median_segment_length_mm": 4.0
+          },
+          "right": {
+            "segments": 6,
+            "length_mm": 24.0,
+            "median_segment_length_mm": 4.0
+          },
+          "bottom": {
+            "segments": 10,
+            "length_mm": 40.0,
+            "median_segment_length_mm": 4.0
+          },
+          "top": {
+            "segments": 10,
+            "length_mm": 40.0,
+            "median_segment_length_mm": 4.0
+          },
+          "left_obstacle_west": {
+            "segments": 4,
+            "length_mm": 14.0,
+            "median_segment_length_mm": 3.5
+          },
+          "left_obstacle_east": {
+            "segments": 48,
+            "length_mm": 14.0,
+            "median_segment_length_mm": 0.29147372013799
+          },
+          "left_obstacle_south": {
+            "segments": 8,
+            "length_mm": 11.600000000000001,
+            "median_segment_length_mm": 1.1633275814247206
+          },
+          "left_obstacle_north": {
+            "segments": 8,
+            "length_mm": 11.600000000000001,
+            "median_segment_length_mm": 1.163327581424726
+          },
+          "right_obstacle_west": {
+            "segments": 48,
+            "length_mm": 14.0,
+            "median_segment_length_mm": 0.2914737201379909
+          },
+          "right_obstacle_east": {
+            "segments": 4,
+            "length_mm": 14.0,
+            "median_segment_length_mm": 3.5
+          },
+          "right_obstacle_south": {
+            "segments": 8,
+            "length_mm": 11.600000000000001,
+            "median_segment_length_mm": 1.1633275814247206
+          },
+          "right_obstacle_north": {
+            "segments": 8,
+            "length_mm": 11.600000000000001,
+            "median_segment_length_mm": 1.1633275814247206
+          }
+        },
+        "excluded_region_overlap_mm2": {
+          "left_obstacle": 0.0,
+          "right_obstacle": 0.0
+        },
+        "gap": {
+          "width_mm": 0.7999999999999972,
+          "cross_sections": [
+            {
+              "y_mm": 7.24,
+              "triangle_spans": 6,
+              "covered_width_mm": 0.7999999999999972,
+              "max_span_mm": 0.26612274244978806
+            },
+            {
+              "y_mm": 12.14,
+              "triangle_spans": 6,
+              "covered_width_mm": 0.7999999999999972,
+              "max_span_mm": 0.22108422386408577
+            },
+            {
+              "y_mm": 16.759999999999998,
+              "triangle_spans": 6,
+              "covered_width_mm": 0.7999999999999972,
+              "max_span_mm": 0.26612274244976675
+            }
+          ]
+        },
+        "analytic_area_mm2": 635.1999999999999,
+        "analytic_area_error_mm2": 0.0,
+        "polygon_area_mm2": 635.1999999999999,
+        "polygon_area_error_mm2": 0.0
+      },
+      "cache_hits": 1,
+      "actual_cost_s": 0.0,
+      "termination_reason": "passed"
+    }
+  ]
+}

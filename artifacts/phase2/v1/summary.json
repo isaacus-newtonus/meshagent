@@ -1,0 +1,27 @@
+{
+  "scope": "Phase 2 local tools, skill, runtime, and trajectory replay",
+  "status": "passed",
+  "gates": {
+    "G1": "PASS",
+    "G2": "PASS",
+    "G3": "PASS",
+    "G4": "PASS",
+    "G5": "PASS"
+  },
+  "tests": {
+    "return_code": 0
+  },
+  "skill": {
+    "status": "passed",
+    "attempts": 1
+  },
+  "replay": {
+    "status": "passed",
+    "event_count": 8,
+    "mismatches": []
+  },
+  "negative": {
+    "return_code": 1,
+    "candidate_count": 2
+  }
+}

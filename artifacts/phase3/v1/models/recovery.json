@@ -1,0 +1,10 @@
+[
+  {
+    "strategy": "balanced",
+    "rationale": "Start from validated defaults."
+  },
+  {
+    "action": "increase_size",
+    "rationale": "Reduce triangle count to satisfy the hard cap."
+  }
+]

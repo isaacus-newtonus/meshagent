@@ -1,0 +1,354 @@
+[
+  {
+    "name": "analyze_geometry",
+    "version": "1.0.0",
+    "description": "Describe a supported planar reference geometry and its analytic area.",
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "case"
+      ],
+      "properties": {
+        "case": {
+          "type": "string",
+          "enum": [
+            "double-hole",
+            "l-shape",
+            "narrow-gap",
+            "rectangle",
+            "single-hole"
+          ]
+        }
+      }
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "geometry"
+      ],
+      "properties": {
+        "geometry": {
+          "type": "object"
+        }
+      }
+    },
+    "side_effects": []
+  },
+  {
+    "name": "detect_features",
+    "version": "1.0.0",
+    "description": "Detect holes, concave corners, narrow gaps, and characteristic scales.",
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "case"
+      ],
+      "properties": {
+        "case": {
+          "type": "string",
+          "enum": [
+            "double-hole",
+            "l-shape",
+            "narrow-gap",
+            "rectangle",
+            "single-hole"
+          ]
+        }
+      }
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "features"
+      ],
+      "properties": {
+        "features": {
+          "type": "object"
+        }
+      }
+    },
+    "side_effects": []
+  },
+  {
+    "name": "evaluate_mesh",
+    "version": "1.0.0",
+    "description": "Independently reread a planar MSH file and enforce task hard constraints.",
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mesh_path",
+        "case",
+        "refine",
+        "constraints"
+      ],
+      "properties": {
+        "mesh_path": {
+          "type": "string"
+        },
+        "case": {
+          "type": "string"
+        },
+        "refine": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "constraints": {
+          "type": "object"
+        }
+      }
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "report"
+      ],
+      "properties": {
+        "report": {
+          "type": "object"
+        }
+      }
+    },
+    "side_effects": []
+  },
+  {
+    "name": "export_mesh",
+    "version": "1.0.0",
+    "description": "Copy a validated candidate to a new immutable output path without overwriting.",
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mesh_path",
+        "output_path"
+      ],
+      "properties": {
+        "mesh_path": {
+          "type": "string"
+        },
+        "output_path": {
+          "type": "string"
+        }
+      }
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "output_path",
+        "sha256"
+      ],
+      "properties": {
+        "output_path": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string"
+        }
+      }
+    },
+    "side_effects": [
+      "filesystem:write"
+    ]
+  },
+  {
+    "name": "generate_mesh",
+    "version": "1.0.0",
+    "description": "Generate an unpublished two-dimensional candidate mesh with a hard timeout.",
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "case",
+        "refine",
+        "constraints",
+        "output_dir"
+      ],
+      "properties": {
+        "case": {
+          "type": "string"
+        },
+        "refine": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "constraints": {
+          "type": "object"
+        },
+        "output_dir": {
+          "type": "string"
+        }
+      }
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "candidate"
+      ],
+      "properties": {
+        "candidate": {
+          "type": "string"
+        }
+      }
+    },
+    "side_effects": [
+      "filesystem:write"
+    ]
+  },
+  {
+    "name": "locate_bad_elements",
+    "version": "1.0.0",
+    "description": "Locate degenerate, inverted, or low-shape-quality domain triangles.",
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mesh_path",
+        "case"
+      ],
+      "properties": {
+        "mesh_path": {
+          "type": "string"
+        },
+        "case": {
+          "type": "string"
+        },
+        "quality_threshold": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "count",
+        "elements"
+      ],
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "elements": {
+          "type": "array"
+        }
+      }
+    },
+    "side_effects": []
+  },
+  {
+    "name": "set_global_size",
+    "version": "1.0.0",
+    "description": "Set the global target mesh size in millimetres.",
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "constraints",
+        "global_size_mm"
+      ],
+      "properties": {
+        "constraints": {
+          "type": "object"
+        },
+        "global_size_mm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "constraints"
+      ],
+      "properties": {
+        "constraints": {
+          "type": "object"
+        }
+      }
+    },
+    "side_effects": []
+  },
+  {
+    "name": "set_local_size",
+    "version": "1.0.0",
+    "description": "Set local target size and transition distance in millimetres.",
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "constraints",
+        "local_size_mm"
+      ],
+      "properties": {
+        "constraints": {
+          "type": "object"
+        },
+        "local_size_mm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "transition_distance_mm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "constraints"
+      ],
+      "properties": {
+        "constraints": {
+          "type": "object"
+        }
+      }
+    },
+    "side_effects": []
+  },
+  {
+    "name": "set_mesh_algorithm",
+    "version": "1.0.0",
+    "description": "Select a supported two-dimensional mesh algorithm.",
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "constraints",
+        "algorithm"
+      ],
+      "properties": {
+        "constraints": {
+          "type": "object"
+        },
+        "algorithm": {
+          "type": "string",
+          "enum": [
+            "frontal-delaunay",
+            "delaunay"
+          ]
+        }
+      }
+    },
+    "output_schema": {
+      "type": "object",
+      "required": [
+        "constraints"
+      ],
+      "properties": {
+        "constraints": {
+          "type": "object"
+        }
+      }
+    },
+    "side_effects": []
+  }
+]

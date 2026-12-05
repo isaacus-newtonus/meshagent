@@ -1,0 +1,255 @@
+{
+  "baseline": "bayesian",
+  "task_id": "rectangle-easy",
+  "status": "passed",
+  "best_candidate": {
+    "index": 3,
+    "status": "passed",
+    "constraints": {
+      "global_size_mm": 4.7250000000000005,
+      "local_size_mm": 0.5625,
+      "transition_distance_mm": 5.0,
+      "max_triangles": 250,
+      "min_shape_quality": 0.1,
+      "max_low_quality_fraction": null,
+      "timeout_s": 30.0,
+      "algorithm": "frontal-delaunay",
+      "random_seed": 1
+    },
+    "metrics": {
+      "triangles": 118,
+      "mesh_area_mm2": 960.0,
+      "minimum_signed_area_mm2": 5.059206015169786,
+      "inverted_triangles": 0,
+      "degenerate_triangles": 0,
+      "min_shape_quality": 0.931887339877935,
+      "shape_quality_p05": 0.9373264894401409,
+      "low_shape_quality_fraction": 0.0,
+      "min_angle_deg": 43.629424376998955,
+      "nodes": 75,
+      "euler_characteristic": 1,
+      "boundaries": {
+        "left": {
+          "segments": 6,
+          "length_mm": 24.0,
+          "median_segment_length_mm": 4.000000000000003
+        },
+        "right": {
+          "segments": 6,
+          "length_mm": 24.0,
+          "median_segment_length_mm": 3.999999999999999
+        },
+        "bottom": {
+          "segments": 9,
+          "length_mm": 40.0,
+          "median_segment_length_mm": 4.444444444444439
+        },
+        "top": {
+          "segments": 9,
+          "length_mm": 40.0,
+          "median_segment_length_mm": 4.444444444444439
+        }
+      },
+      "analytic_area_mm2": 960.0,
+      "analytic_area_error_mm2": 0.0,
+      "polygon_area_mm2": 960.0,
+      "polygon_area_error_mm2": 0.0
+    },
+    "failures": [],
+    "generations": 1,
+    "tool_calls": 8,
+    "elapsed_s": 0.119117,
+    "workspace": "/Users/isac/PycharmProjects/MeshAgent/artifacts/phase4/v1/benchmark/runs/repeat-2/bayesian/rectangle-easy/candidate-03",
+    "report_path": "/Users/isac/PycharmProjects/MeshAgent/artifacts/phase4/v1/benchmark/runs/repeat-2/bayesian/rectangle-easy/candidate-03/report.json"
+  },
+  "candidates": [
+    {
+      "index": 1,
+      "status": "passed",
+      "constraints": {
+        "global_size_mm": 3.1657946515857094,
+        "local_size_mm": 0.8672107279066097,
+        "transition_distance_mm": 5.0,
+        "max_triangles": 250,
+        "min_shape_quality": 0.1,
+        "max_low_quality_fraction": null,
+        "timeout_s": 30.0,
+        "algorithm": "frontal-delaunay",
+        "random_seed": 1
+      },
+      "metrics": {
+        "triangles": 240,
+        "mesh_area_mm2": 960.0,
+        "minimum_signed_area_mm2": 2.6209393240498593,
+        "inverted_triangles": 0,
+        "degenerate_triangles": 0,
+        "min_shape_quality": 0.906732684598501,
+        "shape_quality_p05": 0.9387271492707598,
+        "low_shape_quality_fraction": 0.0,
+        "min_angle_deg": 44.53927125834597,
+        "nodes": 142,
+        "euler_characteristic": 1,
+        "boundaries": {
+          "left": {
+            "segments": 8,
+            "length_mm": 24.0,
+            "median_segment_length_mm": 2.999999999999999
+          },
+          "right": {
+            "segments": 8,
+            "length_mm": 24.0,
+            "median_segment_length_mm": 3.0
+          },
+          "bottom": {
+            "segments": 13,
+            "length_mm": 40.0,
+            "median_segment_length_mm": 3.076923076923077
+          },
+          "top": {
+            "segments": 13,
+            "length_mm": 40.0,
+            "median_segment_length_mm": 3.07692307692308
+          }
+        },
+        "analytic_area_mm2": 960.0,
+        "analytic_area_error_mm2": 0.0,
+        "polygon_area_mm2": 960.0,
+        "polygon_area_error_mm2": 0.0
+      },
+      "failures": [],
+      "generations": 1,
+      "tool_calls": 8,
+      "elapsed_s": 0.1205,
+      "workspace": "/Users/isac/PycharmProjects/MeshAgent/artifacts/phase4/v1/benchmark/runs/repeat-2/bayesian/rectangle-easy/candidate-01",
+      "report_path": "/Users/isac/PycharmProjects/MeshAgent/artifacts/phase4/v1/benchmark/runs/repeat-2/bayesian/rectangle-easy/candidate-01/report.json"
+    },
+    {
+      "index": 2,
+      "status": "passed",
+      "constraints": {
+        "global_size_mm": 4.235850537342263,
+        "local_size_mm": 0.6407804767241507,
+        "transition_distance_mm": 5.0,
+        "max_triangles": 250,
+        "min_shape_quality": 0.1,
+        "max_low_quality_fraction": null,
+        "timeout_s": 30.0,
+        "algorithm": "frontal-delaunay",
+        "random_seed": 1
+      },
+      "metrics": {
+        "triangles": 142,
+        "mesh_area_mm2": 960.0,
+        "minimum_signed_area_mm2": 4.396645128306238,
+        "inverted_triangles": 0,
+        "degenerate_triangles": 0,
+        "min_shape_quality": 0.9109111227196119,
+        "shape_quality_p05": 0.9441969215051322,
+        "low_shape_quality_fraction": 0.0,
+        "min_angle_deg": 44.60651633508155,
+        "nodes": 88,
+        "euler_characteristic": 1,
+        "boundaries": {
+          "left": {
+            "segments": 6,
+            "length_mm": 24.0,
+            "median_segment_length_mm": 4.0
+          },
+          "right": {
+            "segments": 6,
+            "length_mm": 24.0,
+            "median_segment_length_mm": 4.0
+          },
+          "bottom": {
+            "segments": 10,
+            "length_mm": 40.0,
+            "median_segment_length_mm": 4.0
+          },
+          "top": {
+            "segments": 10,
+            "length_mm": 40.0,
+            "median_segment_length_mm": 3.9999999999999973
+          }
+        },
+        "analytic_area_mm2": 960.0,
+        "analytic_area_error_mm2": 0.0,
+        "polygon_area_mm2": 960.0,
+        "polygon_area_error_mm2": 0.0
+      },
+      "failures": [],
+      "generations": 1,
+      "tool_calls": 8,
+      "elapsed_s": 0.11599,
+      "workspace": "/Users/isac/PycharmProjects/MeshAgent/artifacts/phase4/v1/benchmark/runs/repeat-2/bayesian/rectangle-easy/candidate-02",
+      "report_path": "/Users/isac/PycharmProjects/MeshAgent/artifacts/phase4/v1/benchmark/runs/repeat-2/bayesian/rectangle-easy/candidate-02/report.json"
+    },
+    {
+      "index": 3,
+      "status": "passed",
+      "constraints": {
+        "global_size_mm": 4.7250000000000005,
+        "local_size_mm": 0.5625,
+        "transition_distance_mm": 5.0,
+        "max_triangles": 250,
+        "min_shape_quality": 0.1,
+        "max_low_quality_fraction": null,
+        "timeout_s": 30.0,
+        "algorithm": "frontal-delaunay",
+        "random_seed": 1
+      },
+      "metrics": {
+        "triangles": 118,
+        "mesh_area_mm2": 960.0,
+        "minimum_signed_area_mm2": 5.059206015169786,
+        "inverted_triangles": 0,
+        "degenerate_triangles": 0,
+        "min_shape_quality": 0.931887339877935,
+        "shape_quality_p05": 0.9373264894401409,
+        "low_shape_quality_fraction": 0.0,
+        "min_angle_deg": 43.629424376998955,
+        "nodes": 75,
+        "euler_characteristic": 1,
+        "boundaries": {
+          "left": {
+            "segments": 6,
+            "length_mm": 24.0,
+            "median_segment_length_mm": 4.000000000000003
+          },
+          "right": {
+            "segments": 6,
+            "length_mm": 24.0,
+            "median_segment_length_mm": 3.999999999999999
+          },
+          "bottom": {
+            "segments": 9,
+            "length_mm": 40.0,
+            "median_segment_length_mm": 4.444444444444439
+          },
+          "top": {
+            "segments": 9,
+            "length_mm": 40.0,
+            "median_segment_length_mm": 4.444444444444439
+          }
+        },
+        "analytic_area_mm2": 960.0,
+        "analytic_area_error_mm2": 0.0,
+        "polygon_area_mm2": 960.0,
+        "polygon_area_error_mm2": 0.0
+      },
+      "failures": [],
+      "generations": 1,
+      "tool_calls": 8,
+      "elapsed_s": 0.119117,
+      "workspace": "/Users/isac/PycharmProjects/MeshAgent/artifacts/phase4/v1/benchmark/runs/repeat-2/bayesian/rectangle-easy/candidate-03",
+      "report_path": "/Users/isac/PycharmProjects/MeshAgent/artifacts/phase4/v1/benchmark/runs/repeat-2/bayesian/rectangle-easy/candidate-03/report.json"
+    }
+  ],
+  "generations": 3,
+  "tool_calls": 24,
+  "elapsed_s": 0.356008,
+  "cpu_s": 0.020046,
+  "model_calls": 0,
+  "model_cost": 0.0,
+  "failure_type": null,
+  "config_hash": "c1f7bd8c11c5f30ec510e51a8a281f6d8a2c7094bace6f1b46a49f0cf94a7b61"
+}

@@ -1,0 +1,93 @@
+{
+  "scope": "Phase 1 planar reference geometries",
+  "status": "passed",
+  "gates": {
+    "G1": "PASS",
+    "G2": "PASS",
+    "G3": "PASS",
+    "G4": "PASS",
+    "G5": "PASS",
+    "G6": "PASS",
+    "G7": "PASS"
+  },
+  "scenarios": [
+    {
+      "name": "rectangle",
+      "checks": {
+        "G1": true,
+        "G2": true,
+        "G3": true,
+        "G4": true,
+        "G6": true
+      },
+      "triangles": 198,
+      "area_mm2": 960.0,
+      "mesh_sha256": "abc0da5e06a258a8d1661c8ad6b3c9ef255a46265788e0eb1512407db768c74d"
+    },
+    {
+      "name": "single-hole",
+      "checks": {
+        "G1": true,
+        "G2": true,
+        "G3": true,
+        "G4": true,
+        "G6": true
+      },
+      "triangles": 363,
+      "area_mm2": 910.0376753462748,
+      "mesh_sha256": "68683fffd2764d4e7f187cbc55c5277b7b8204f8a5ecac941e8c104f7aff9810"
+    },
+    {
+      "name": "double-hole-left",
+      "checks": {
+        "G1": true,
+        "G2": true,
+        "G3": true,
+        "G4": true,
+        "G6": true
+      },
+      "triangles": 485,
+      "area_mm2": 1464.7828413503357,
+      "mesh_sha256": "9b23cd53043b090884dfed5da0aaab049f4a3e719ba5c02418455606618c10e6"
+    },
+    {
+      "name": "double-hole-right",
+      "checks": {
+        "G1": true,
+        "G2": true,
+        "G3": true,
+        "G4": true,
+        "G6": true
+      },
+      "triangles": 479,
+      "area_mm2": 1464.7828413503357,
+      "mesh_sha256": "4afd1c3ccfe85224177f7e403b063be63e03f695a4b562da0ca0ce642bbb562f"
+    },
+    {
+      "name": "l-shape",
+      "checks": {
+        "G1": true,
+        "G2": true,
+        "G3": true,
+        "G4": true,
+        "G6": true
+      },
+      "triangles": 178,
+      "area_mm2": 624.0,
+      "mesh_sha256": "5550b6d0ed1dcfc84d2f8de563066a4a35caab64979305c9bd222f3d8fb20c2d"
+    },
+    {
+      "name": "narrow-gap",
+      "checks": {
+        "G1": true,
+        "G2": true,
+        "G3": true,
+        "G4": true,
+        "G6": true
+      },
+      "triangles": 582,
+      "area_mm2": 635.1999999999999,
+      "mesh_sha256": "0f1fd6ae60fcfb6a8534a37496a29a0cf8b563f45cc23bf5b7cd4e2c4873394e"
+    }
+  ]
+}

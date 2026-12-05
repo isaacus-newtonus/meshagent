@@ -1,0 +1,91 @@
+{
+  "candidate_id": "candidate-0001",
+  "sha256": "df430562801af49b9722a75cfa554049c5c77f2c36d7f69fdbdc26f952dab644",
+  "validation_status": "failed",
+  "evaluation": {
+    "status": "failed",
+    "case": "rectangle",
+    "mesh_file": "candidate.msh",
+    "evaluator": {
+      "meshio": "5.3.5",
+      "numpy": "2.4.4"
+    },
+    "low_shape_quality_threshold": 0.2,
+    "tolerances": {
+      "boundary_coordinate_mm": 1e-07,
+      "minimum_triangle_area_mm2": 1e-12,
+      "analytic_area_mm2": 1e-08,
+      "polygon_area_mm2": 1e-08
+    },
+    "failures": [
+      "Triangle count 282 exceeds 250"
+    ],
+    "mesh_sha256": "df430562801af49b9722a75cfa554049c5c77f2c36d7f69fdbdc26f952dab644",
+    "metrics": {
+      "triangles": 282,
+      "mesh_area_mm2": 960.0,
+      "minimum_signed_area_mm2": 1.8050550147779565,
+      "inverted_triangles": 0,
+      "degenerate_triangles": 0,
+      "min_shape_quality": 0.7504526045623535,
+      "shape_quality_p05": 0.8355721252580665,
+      "low_shape_quality_fraction": 0.0,
+      "min_angle_deg": 34.469402103047415,
+      "nodes": 164,
+      "euler_characteristic": 1,
+      "boundaries": {
+        "left": {
+          "segments": 8,
+          "length_mm": 24.0,
+          "median_segment_length_mm": 3.0
+        },
+        "right": {
+          "segments": 8,
+          "length_mm": 24.0,
+          "median_segment_length_mm": 3.0
+        },
+        "bottom": {
+          "segments": 14,
+          "length_mm": 40.0,
+          "median_segment_length_mm": 2.857142857142857
+        },
+        "top": {
+          "segments": 14,
+          "length_mm": 40.0,
+          "median_segment_length_mm": 2.8571428571428585
+        }
+      },
+      "analytic_area_mm2": 960.0,
+      "analytic_area_error_mm2": 0.0,
+      "polygon_area_mm2": 960.0,
+      "polygon_area_error_mm2": 0.0
+    }
+  },
+  "extra": {
+    "task": {
+      "task_id": "rectangle-easy",
+      "case": "rectangle",
+      "refine": null,
+      "constraints": {
+        "global_size_mm": 3.0,
+        "local_size_mm": 1.0,
+        "transition_distance_mm": 5.0,
+        "max_triangles": 250,
+        "min_shape_quality": 0.1,
+        "max_low_quality_fraction": null,
+        "timeout_s": 30.0,
+        "algorithm": "delaunay",
+        "random_seed": 1
+      },
+      "hard_constraints": [
+        "valid_mesh",
+        "boundary_labels"
+      ],
+      "soft_goals": [],
+      "missing_info": [],
+      "assumptions": [],
+      "source_text": "benchmark:rectangle-easy"
+    },
+    "attempt": 1
+  }
+}
