@@ -6,7 +6,7 @@
 
 ## 安装
 
-需要 Python 3.11 或更新版本。建议在虚拟环境中安装：
+需要 Python 3.12 或更新版本。建议在虚拟环境中安装：
 
 ```sh
 python -m venv .venv
@@ -86,7 +86,7 @@ scripts/
 
 ## 二维基准算例
 
-在 Python 3.11 或更新版本的项目环境中安装依赖。两个算例使用 40 × 24 mm 的矩形区域，单孔板在中心有一个半径 4 mm 的圆孔。Gmsh 生成一阶三角形网格并导出 MSH 4.1。关掉 Gmsh 后，由 `meshio` 重读文件，再用 NumPy 重算指标。
+在 Python 3.12 或更新版本的项目环境中安装依赖。两个算例使用 40 × 24 mm 的矩形区域，单孔板在中心有一个半径 4 mm 的圆孔。Gmsh 生成一阶三角形网格并导出 MSH 4.1。关掉 Gmsh 后，由 `meshio` 重读文件，再用 NumPy 重算指标。
 
 ```sh
 ./.venv/bin/python -m pip install -r requirements.txt
@@ -223,7 +223,7 @@ Phase 7 增加三维 STEP 特征分析、保守修复、后端能力契约和工
 
 ## 运行带孔板示例
 
-在项目目录使用 Python 3.11 或更新版本。已有 `.venv` 时可以直接安装依赖并运行。
+在项目目录使用 Python 3.12 或更新版本。已有 `.venv` 时可以直接安装依赖并运行。
 
 ```sh
 ./.venv/bin/python -m pip install -r requirements.txt

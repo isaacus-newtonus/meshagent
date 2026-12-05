@@ -9,7 +9,7 @@ python -m pip install --upgrade pip
 python -m pip install -e ".[dev]"
 ```
 
-Python 要求：3.11+。运行时依赖版本固定在 `pyproject.toml`，开发依赖包含 pytest 和 build。
+Python 要求：3.12+。运行时依赖版本固定在 `pyproject.toml`，开发依赖包含 pytest 和 build。
 
 ## 2. 常用命令
 
@@ -48,4 +48,4 @@ python -m build
 python -m pip check
 ```
 
-CI 会在 Ubuntu/macOS、Python 3.11/3.13 上运行编译、pytest、依赖检查、构建和 wheel 入口验证。
+CI 会在 Ubuntu/macOS、Python 3.12/3.13 上运行编译、pytest、依赖检查、构建和 wheel 入口验证；Ubuntu 会安装 Gmsh 所需的 `libglu1-mesa` 系统库。

@@ -7,7 +7,7 @@ name = "meshagent"
 version = "0.1.0"
 description = "Deterministic, physics-aware CAD mesh generation and validation tools"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 dependencies = [
   "gmsh==4.15.2",
   "gymnasium==1.2.1",
