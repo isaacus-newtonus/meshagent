@@ -16,7 +16,7 @@
 - **M5 学习策略研究结论：已获得负结果。** Gymnasium 环境、NumPy DQN、3 种子训练、消融和分布外测试已完成；RL 测试成功率 100%，但平均最小质量 0.698，低于最强基线 0.838，未优于强基线。
 - **M6 物理感知网格：Poisson 范围达成。** scikit-fem 制造解、L2/H1 误差、残差估计、自适应细化和均匀基线已通过 Phase 6 G1–G5；CFD 为 NOT RUN，线弹性首条流程见 Phase 8。
 - **M7 工业扩展：限定范围达成。** 三维 STEP 特征分析、保守修复、Gmsh/结构化盒子双后端、能力契约和 5 个工业案例已通过 Phase 7 G1–G5；Netgen/snappyHexMesh 和复杂生产 CAD 为 NOT RUN。
-- **Phase 8 首条 CAD 到 CAE 流程：PARTIAL。** 矩形件和两种孔径带孔板已完成 STEP → Gmsh 一阶四面体 → scikit-fem 三维线弹性求解 → 独立装配/单位核验 → 细化参考与复跑；但 CalculiX 独立进程、完整故障注入和正式 Phase 8 Gate 尚未完成。
+- **Phase 8 首条 CAD 到 CAE 流程：PARTIAL。** 矩形件和两种孔径带孔板已完成 STEP → Gmsh 一阶四面体 → scikit-fem/CalculiX 双求解器 → 独立装配/单位核验 → 细化参考与复跑；CalculiX 七档网格交叉验证已通过，完整故障注入和正式 Phase 8 Gate 尚未完成。
 - **研究问题：部分回答。** RL 相对强基线的价值已得到负结果；二维 Poisson 与首条三维线弹性已有初步证据；真实 LLM-only、目标量驱动三维自适应、跨后端策略迁移和设计优化仍未回答。
 
 ## 2. Phase 状态矩阵
@@ -30,7 +30,7 @@
 | 5 Reinforcement Learning | **PASS（负结果）** | Gymnasium 环境、DQN、3 种子、消融和 test 比较完成；RL 成功率 100% 但质量 0.698 低于最强基线 0.838 |
 | 6 Physics-Aware Meshing | **PASS（Poisson 范围）** | scikit-fem 制造解、L2/H1 误差、残差估计、自适应与均匀基线通过 G1–G5；Phase 6 范围内的 CFD 为 NOT RUN，线弹性进展见 Phase 8 |
 | 7 Industrial Geometry & Multi-Backend | **PASS（限定范围）** | STEP 特征分析、保守修复、Gmsh/结构化盒子双后端、能力契约和 5 个工业案例通过 G1–G5；Netgen/snappyHexMesh 为 NOT RUN |
-| 8 Deterministic Static Simulation | **PARTIAL（首条流程）** | 三维线弹性解析核验、独立装配、单位换算、细化参考和复跑已完成；CalculiX、完整负例和正式 Gate 未完成 |
+| 8 Deterministic Static Simulation | **PARTIAL（首条流程）** | 三维线弹性解析核验、独立装配、单位换算、细化参考、复跑和 CalculiX 七档交叉验证已完成；完整负例和正式 Gate 未完成 |
 | 9 CAD Revision & Rebinding | **NOT STARTED** | 尚无跨 CAD 版本的语义区域、重绑证据和改版案例集 |
 | 10 Agent & Blind Benchmark | **NOT STARTED** | 尚未在 CAD 到 CAE 冻结任务上完成真实模型盲测 |
 | 11 Goal-Oriented Adaptivity | **NOT STARTED** | 尚无三维目标量误差估计与匹配成本比较 |
@@ -226,13 +226,13 @@
 | STEP／参数化模板统一入口与语义登记 | **PARTIAL** | Open CASCADE 按几何类型、位置和面积匹配 CAD 面，再重读网格物理组并核验位置、面积和求解面集；依赖当前模板结构，不是通用语义选择器 |
 | 三维线弹性求解与独立核验 | **PASS（当前基准）** | scikit-fem P1 四面体；矩形解析位移相对误差约 1.9×10⁻¹⁵，独立 SciPy 装配与 scikit-fem 目标量差异小于 3×10⁻¹⁴，两套单位体系差异小于 4×10⁻¹⁴ |
 | 反力、力矩、自由度与网格收敛检查 | **PASS（当前基准）** | 七档网格均通过平衡与自由自由度残差检查；带孔板三档细化，细档参考约 4.8 万四面体 |
-| CalculiX 独立进程交叉求解 | **NOT RUN** | 长期路线指定的首个结构求解器尚未接入，也无求解输入重读、警告解析和结果字段验收 |
+| CalculiX 独立进程交叉求解 | **PASS（当前基准）** | CalculiX 2.24 已接入；七档网格的位移/应力与 scikit-fem 最大相对差约 5×10⁻⁸，力/力矩平衡残差低于 3×10⁻⁸；警告解析尚未覆盖 |
 | 异常用例与正式 Gate | **PARTIAL** | 已测试载荷面与约束面互换会被拒绝；单位错误、空组、欠约束、结果缺失、超时和求解告警等完整负例未形成验收集 |
 | 干净环境归档与复跑 | **PASS（当前产物）** | [PHASE8_REPORT.md](PHASE8_REPORT.md)、[report.json](../artifacts/phase8/v1/report.json)、[replay-report.json](../artifacts/phase8/v1/replay-report.json) 与 SHA-256 清单；七份网格复跑哈希一致 |
 
 当前设计对比：孔径由 8 mm 增至 12 mm，细档端面平均位移由 0.00221144 mm 增至 0.00279221 mm（+26.26%），孔边环带平均轴向应力由 11.4120 MPa 增至 12.7687 MPa（+11.89%）。更细参考中两者仍同向增大，但该结果仅适用于当前模板、约束、载荷和线弹性假设。
 
-**晋级到 Phase 9 前的缺口：** 按长期路线接通 CalculiX 并完成独立输入/结果重读；冻结带孔板目标量判据；补齐完整故障注入；将当前模板绑定整理为可测试、可追溯的分析任务与绑定证据契约。
+**晋级到 Phase 9 前的缺口：** 冻结带孔板目标量判据；补齐单位错误、空组、欠约束、结果缺失、超时和求解告警等故障注入；将当前模板绑定整理为可测试、可追溯的分析任务与绑定证据契约。
 
 ## 11. 与路线图的整体偏差
 
@@ -326,12 +326,13 @@
 - 完成 scikit-fem 三维线弹性求解、解析位移、力/力矩平衡和自由度残差检查；
 - 完成独立 SciPy 单元刚度装配、两套单位体系和更细参考网格核验；
 - 完成七份网格复跑与 SHA-256 归档；
-- CalculiX、完整故障注入和正式 Phase 8 Gate 尚未完成。
+- 接入 CalculiX 2.24，完成七档 C3D4 输入、独立进程运行、结果解析和 scikit-fem 交叉验证；
+- 完整故障注入和正式 Phase 8 Gate 尚未完成。
 
 ### 下一步建议：先完成 Phase 8，再进入 Phase 9
 
-1. **接通 CalculiX 主求解器：** 生成输入、独立进程运行、重读输入与结果，核验空组、约束、载荷、状态、警告和目标字段。
-2. **补齐 Phase 8 验收：** 冻结带孔板精度判据，加入单位错误、欠约束、结果缺失、超时和求解告警等负例，形成正式 Gate 报告。
+1. **补齐 Phase 8 验收：** 在已有 CalculiX 适配器上冻结带孔板精度判据，加入单位错误、空组、欠约束、结果缺失、超时和求解告警等负例，形成正式 Gate 报告。
+2. **完善求解器诊断：** 覆盖 CalculiX 警告、空结果字段和非正常退出状态，确保失败不会被误报为成功。
 3. **提炼 Phase 9 契约：** 将当前按位置/面积/类型匹配的模板规则整理成语义区域记录、CAD → 网格组 → 求解器集合映射证据和版本依赖。
 4. **开展改版重绑：** 从带孔板孔径修改开始，逐步覆盖重导出、刚体变换、面分裂/合并、特征消失和对称歧义；只有新旧区域覆盖与工况含义均满足规则时才自动接受绑定。
 5. **条件投入研究扩展：** 完成确定性流程后，再按证据选择真实模型盲测、三维目标量自适应、第二后端/导热或设计优化。任何扩展先冻结协议、负向测试和资源预算，不把当前结果外推为通用工业能力。
@@ -340,17 +341,18 @@
 
 可以准确宣称：
 
-> 项目已完成首批二维参数化几何的确定性网格生成、独立评价、异常测试、重复生成和审计归档，Phase 1 的 G1–G7 在声明范围内全部通过；已实现 Schema 驱动的原子工具、组合 Skill、状态机、候选事务、回退和轨迹重放，Phase 2 本地切片 G1–G5 全部通过；已实现自然语言任务解析、模型无关 Agent 闭环、预算停止、恢复重试和 CLI，Phase 3 MVP G1–G5 在离线规则与脚本化模型范围内全部通过；已冻结 8 任务、5 基线、2 轮重复和 148 条轨迹的研究基准，Phase 4 G1–G5 全部通过；已实现 Gymnasium 环境、NumPy DQN、3 种子训练、消融和强基线比较，Phase 5 G1–G5 全部通过，并获得 RL 未优于强基线的负结果；已实现 scikit-fem Poisson 制造解、L2/H1 误差、残差估计、自适应细化和均匀基线，Phase 6 G1–G5 在 Poisson 范围内全部通过；已实现三维 STEP 特征分析、保守修复、Gmsh/结构化盒子双后端、能力契约和 5 个工业案例，Phase 7 G1–G5 在限定范围内全部通过；已跑通矩形件和两种孔径带孔板的 Phase 8 首条三维线弹性流程，并完成独立装配、单位体系、细化参考与复跑核验。
+> 项目已完成首批二维参数化几何的确定性网格生成、独立评价、异常测试、重复生成和审计归档，Phase 1 的 G1–G7 在声明范围内全部通过；已实现 Schema 驱动的原子工具、组合 Skill、状态机、候选事务、回退和轨迹重放，Phase 2 本地切片 G1–G5 全部通过；已实现自然语言任务解析、模型无关 Agent 闭环、预算停止、恢复重试和 CLI，Phase 3 MVP G1–G5 在离线规则与脚本化模型范围内全部通过；已冻结 8 任务、5 基线、2 轮重复和 148 条轨迹的研究基准，Phase 4 G1–G5 全部通过；已实现 Gymnasium 环境、NumPy DQN、3 种子训练、消融和强基线比较，Phase 5 G1–G5 全部通过，并获得 RL 未优于强基线的负结果；已实现 scikit-fem Poisson 制造解、L2/H1 误差、残差估计、自适应细化和均匀基线，Phase 6 G1–G5 在 Poisson 范围内全部通过；已实现三维 STEP 特征分析、保守修复、Gmsh/结构化盒子双后端、能力契约和 5 个工业案例，Phase 7 G1–G5 在限定范围内全部通过；已跑通矩形件和两种孔径带孔板的 Phase 8 首条三维线弹性流程，并完成独立装配、单位体系、细化参考、复跑及 CalculiX 2.24 七档网格交叉验证。
 
 目前不能宣称：
 
-> 已完整通过长期路线 Phase 8、已接通 CalculiX、已验证跨 CAD 版本工况重绑、真实 LLM 的规划增益、RL 质量收益、三维目标量驱动自适应、CFD、固定精度成本优势、Netgen/snappyHexMesh、复杂生产 CAD 或跨后端迁移能力。
+> 已完整通过长期路线 Phase 8、已验证跨 CAD 版本工况重绑、真实 LLM 的规划增益、RL 质量收益、三维目标量驱动自适应、CFD、固定精度成本优势、Netgen/snappyHexMesh、复杂生产 CAD 或跨后端迁移能力。
 
 ## 14. 本次复核记录
 
-- `make check PYTHON=.venv/bin/python`：编译检查通过，**60 tests passed，33 subtests passed**，`pip check` 无冲突。
+- `make check PYTHON=.venv/bin/python`：编译检查通过，**66 tests passed，33 subtests passed**，`pip check` 无冲突。
 - `.venv/bin/python -m build`：成功生成 sdist 与 wheel；本次未验证 wheel 安装后的入口，也未触发远端 CI。
-- 11 份独立 SHA-256 清单共 **2,772 个归档文件**全部校验一致，覆盖 Phase 1–8 及 Phase 8 独立验证产物。
-- 仓库根目录不是 Git 工作树，因此本次未执行 Git 状态或差异审计。
+- 既有 11 份 SHA-256 清单共 **2,772 个归档文件**校验一致；新增 CalculiX 证据包 **71 个文件**校验一致。
+- CalculiX 七档网格与 scikit-fem 的最大相对差为 **5.0×10⁻⁸**，力/力矩平衡残差低于 **3×10⁻⁸**。
+- Git 仓库已初始化并推送至 `https://github.com/isaacus-newtonus/meshagent`；本次变更在提交前完成差异与空白检查。
 
 

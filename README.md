@@ -15,7 +15,7 @@ python -m pip install --upgrade pip
 python -m pip install -e ".[dev]"
 ```
 
-安装后会提供 `meshagent`、`mesh2d`、`mesh2d-evaluate`、`mesh-view`、`mesh-skill`、`mesh-agent-run`、`mesh-benchmark`、`mesh-train-rl`、`mesh-physics`、`mesh-industrial` 等 console scripts。开发与质量检查命令见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+安装后会提供 `meshagent`、`mesh2d`、`mesh2d-evaluate`、`mesh-view`、`mesh-skill`、`mesh-agent-run`、`mesh-benchmark`、`mesh-train-rl`、`mesh-physics`、`mesh-industrial`、`mesh-phase8-calculix` 等 console scripts。开发与质量检查命令见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 ## 代码结构
 
@@ -220,6 +220,17 @@ Phase 7 增加三维 STEP 特征分析、保守修复、后端能力契约和工
 ```
 
 当前包含 Gmsh 和内置结构化盒子两个后端，支持能力声明、不支持任务明确拒绝、独立网格验收和资源记录。Netgen/snappyHexMesh 为 NOT RUN。协议见 [INDUSTRIAL_PROTOCOL.md](docs/INDUSTRIAL_PROTOCOL.md)，结果见 [Phase 7 验收报告](docs/PHASE7_REPORT.md)。
+
+## Phase 8 三维静力仿真与 CalculiX 交叉验证
+
+Phase 8 已打通矩形拉伸件和两种孔径带孔板的 STEP → Gmsh → 三维线弹性流程，并用 CalculiX 2.24 对七档归档网格进行独立交叉验证：
+
+```sh
+.venv/bin/python -m mesh_agent.physics.static_calculix \
+  --archive artifacts/phase8/v1 --output demo-output/phase8/calculix
+```
+
+CalculiX 可通过 `MESHAGENT_CCX` 环境变量、`PATH` 中的 `ccx`，或默认的 Micromamba 环境找到。结果见 [Phase 8 报告](docs/PHASE8_REPORT.md) 与 [CalculiX 证据包](artifacts/phase8/calculix-v1/report.json)。
 
 ## 运行带孔板示例
 

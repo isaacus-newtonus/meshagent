@@ -1,6 +1,6 @@
 # Phase 8 首条 CAD 到 CAE 仿真记录
 
-矩形拉伸件及两种孔径的带孔板均通过本次基准的检查。流程用 Open CASCADE 重建 STEP，用 Gmsh 生成一阶四面体，用 scikit-fem 求解三维线弹性。随后用独立的单元刚度装配验证了两套单位体系，并在更细的网格上复算带孔板。CalculiX 交叉验证待具备可执行环境后开展。 [基准实现](../mesh_agent/physics/static_milestone.py) · [原始运行报告](../artifacts/phase8/v1/report.json)
+矩形拉伸件及两种孔径的带孔板均通过本次基准的检查。流程用 Open CASCADE 重建 STEP，用 Gmsh 生成一阶四面体，用 scikit-fem 求解三维线弹性。随后用独立的单元刚度装配验证了两套单位体系，并在更细的网格上复算带孔板。CalculiX 2.24 已作为独立求解器完成七档网格交叉验证。 [基准实现](../mesh_agent/physics/static_milestone.py) · [原始运行报告](../artifacts/phase8/v1/report.json) · [CalculiX 交叉验证](../artifacts/phase8/calculix-v1/report.json)
 
 ## 工况和核验
 
@@ -29,6 +29,22 @@
 
 更细参考网格采用 0.85 mm 全局尺寸，两种孔径均比原细档多约三倍四面体。孔径变大时，两项指标在更细参考上均上升。表中的偏差衡量两档数值结果的差异。
 
+## CalculiX 独立求解器交叉验证
+
+[CalculiX 适配器](../mesh_agent/physics/calculix.py)将归档网格转换为 C3D4 输入，按三角形面积构造一致节点载荷，并以独立进程运行 CalculiX。输入、标准输出、`.dat` 结果和解析摘要均保存在 [calculix-v1](../artifacts/phase8/calculix-v1/)。
+
+| 核验项 | 结果 |
+|---|---|
+| 求解器 | CalculiX 2.24 |
+| 网格 | 矩形件 1 档、两种孔径带孔板各 3 档，共 7 档 |
+| 矩形解析位移相对误差 | 约 5.0×10⁻⁸ |
+| 与 scikit-fem 端面位移最大相对差 | 约 5.0×10⁻⁸ |
+| 与 scikit-fem 环带应力最大相对差 | 约 5.9×10⁻⁹ |
+| 合力平衡最大相对残差 | 约 2.8×10⁻⁸ |
+| 力矩平衡最大相对残差 | 约 1.2×10⁻⁸ |
+
+差异主要来自 CalculiX `.dat` 表格的 6 位有效数字输出。所有工况均通过 `1×10⁻⁵` 的交叉验证容差和 `1×10⁻⁶` 的力/力矩平衡检查。该结果验证了当前基准的独立求解器一致性，但不替代完整 Phase 8 的故障注入与正式 Gate。
+
 ## 复跑
 
 在仓库根目录、已安装项目依赖的环境中运行。命令的输出目录应为新目录。
@@ -37,6 +53,7 @@
 .venv/bin/python -m mesh_agent.physics.static_milestone --output demo-output/phase8/run
 .venv/bin/python -m mesh_agent.physics.static_milestone --replay artifacts/phase8/v1 --output demo-output/phase8/replay
 .venv/bin/python -m mesh_agent.physics.static_verification --archive artifacts/phase8/v1 --output demo-output/phase8/verification
+.venv/bin/python -m mesh_agent.physics.static_calculix --archive artifacts/phase8/v1 --output demo-output/phase8/calculix
 ```
 
-已在新进程中从归档 STEP 重新划网和求解。七份网格的 SHA-256 与首次运行一致，所有目标量通过复跑比较。 [复跑报告](../artifacts/phase8/v1/replay-report.json) · [产物校验清单](../artifacts/phase8/v1/SHA256SUMS)
+已在新进程中从归档 STEP 重新划网和求解。七份网格的 SHA-256 与首次运行一致，所有目标量通过复跑比较。CalculiX 交叉验证另有独立输入、结果和校验清单。 [复跑报告](../artifacts/phase8/v1/replay-report.json) · [产物校验清单](../artifacts/phase8/v1/SHA256SUMS) · [CalculiX 校验清单](../artifacts/phase8/calculix-v1/SHA256SUMS)

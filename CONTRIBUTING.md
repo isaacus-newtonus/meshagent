@@ -48,4 +48,4 @@ python -m build
 python -m pip check
 ```
 
-CI 会在 Ubuntu/macOS、Python 3.12/3.13 上运行编译、pytest、依赖检查、构建和 wheel 入口验证；Ubuntu 会安装 Gmsh 所需的 `libglu1-mesa` 系统库。
+CI 会在 Ubuntu/macOS、Python 3.12/3.13 上运行编译、pytest、依赖检查、构建和 wheel 入口验证；Ubuntu 会安装 Gmsh 所需的 `libglu1-mesa` 和 CalculiX 求解器。没有 `ccx` 的平台会跳过 CalculiX 集成测试。
