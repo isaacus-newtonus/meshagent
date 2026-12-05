@@ -43,7 +43,30 @@
 | 合力平衡最大相对残差 | 约 2.8×10⁻⁸ |
 | 力矩平衡最大相对残差 | 约 1.2×10⁻⁸ |
 
-差异主要来自 CalculiX `.dat` 表格的 6 位有效数字输出。所有工况均通过 `1×10⁻⁵` 的交叉验证容差和 `1×10⁻⁶` 的力/力矩平衡检查。该结果验证了当前基准的独立求解器一致性，但不替代完整 Phase 8 的故障注入与正式 Gate。
+差异主要来自 CalculiX `.dat` 表格的 6 位有效数字输出。所有工况均通过 `1×10⁻⁵` 的交叉验证容差和 `1×10⁻⁶` 的力/力矩平衡检查。
+
+## 正式 Phase 8 Gate
+
+[Gate 实现](../mesh_agent/physics/static_gate.py)冻结了以下判据：
+
+- 解析位移相对误差 ≤ 1%；
+- 求解器交叉验证相对差 ≤ `1×10⁻⁵`；
+- 合力/力矩平衡相对残差 ≤ `1×10⁻³`；
+- 所有预定义严重负例必须触发明确失败。
+
+[gate-v2 报告](../artifacts/phase8/gate-v2/report.json)包含矩形件和带孔板两个正例，以及七类负例：
+
+| 负例 | 实际失败状态 |
+|---|---|
+| 单位错误 | `ValueError: unit/material mismatch` |
+| 空组 | `ValueError: Empty CalculiX node set` |
+| 欠约束 | `ValueError: underconstraint` |
+| 结果缺失 | `ValueError: no displacement table` |
+| 超时 | `TimeoutError` |
+| 求解告警 | `ValueError: solver warning/error` |
+| 载荷/约束互换 | `ValueError: Mesh group on the wrong geometry` |
+
+Gate 状态为 **PASS**。这完成了当前冻结参数化模板范围内的 Phase 8 验收；通用 CAD 语义选择和跨版本重绑属于 Phase 9。
 
 ## 复跑
 
@@ -54,6 +77,7 @@
 .venv/bin/python -m mesh_agent.physics.static_milestone --replay artifacts/phase8/v1 --output demo-output/phase8/replay
 .venv/bin/python -m mesh_agent.physics.static_verification --archive artifacts/phase8/v1 --output demo-output/phase8/verification
 .venv/bin/python -m mesh_agent.physics.static_calculix --archive artifacts/phase8/v1 --output demo-output/phase8/calculix
+.venv/bin/python -m mesh_agent.physics.static_gate --archive artifacts/phase8/v1 --output demo-output/phase8/gate
 ```
 
-已在新进程中从归档 STEP 重新划网和求解。七份网格的 SHA-256 与首次运行一致，所有目标量通过复跑比较。CalculiX 交叉验证另有独立输入、结果和校验清单。 [复跑报告](../artifacts/phase8/v1/replay-report.json) · [产物校验清单](../artifacts/phase8/v1/SHA256SUMS) · [CalculiX 校验清单](../artifacts/phase8/calculix-v1/SHA256SUMS)
+已在新进程中从归档 STEP 重新划网和求解。七份网格的 SHA-256 与首次运行一致，所有目标量通过复跑比较。CalculiX 交叉验证和正式 Gate 另有独立输入、结果和校验清单。 [复跑报告](../artifacts/phase8/v1/replay-report.json) · [产物校验清单](../artifacts/phase8/v1/SHA256SUMS) · [CalculiX 校验清单](../artifacts/phase8/calculix-v1/SHA256SUMS) · [Gate 校验清单](../artifacts/phase8/gate-v2/SHA256SUMS)

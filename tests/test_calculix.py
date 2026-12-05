@@ -7,7 +7,8 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from mesh_agent.physics.calculix import (
-    find_ccx, parse_dat, solve_static, write_static_input,
+    find_ccx, parse_dat, solve_static, validate_solver_log,
+    validate_static_input, write_static_input,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -59,6 +60,37 @@ class CalculiXUnitTests(unittest.TestCase):
                     in_set = False
                 if in_set:
                     self.assertLessEqual(len(line.split(",")), 16)
+
+    def test_input_validation_rejects_unit_error(self):
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "job.inp"
+            write_static_input(ARCHIVE / "bar/coarse.msh", path, 0.0)
+            lines = path.read_text(encoding="utf-8").splitlines()
+            index = lines.index("*ELASTIC")
+            lines[index + 1] = "210000000, 0.3"
+            path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "unit/material mismatch"):
+                validate_static_input(path, 0.0)
+
+    def test_input_validation_rejects_empty_group_and_underconstraint(self):
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "job.inp"
+            write_static_input(ARCHIVE / "bar/coarse.msh", path, 0.0)
+            original = path.read_text(encoding="utf-8")
+            empty = original
+            start = empty.index("*NSET, NSET=LOAD_END")
+            end = empty.index("*", start + 1)
+            empty = empty[:start] + "*NSET, NSET=LOAD_END\n" + empty[end:]
+            path.write_text(empty, encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Empty CalculiX node set"):
+                validate_static_input(path, 0.0)
+            path.write_text(original.replace("Z_MIN, 3, 3\n", ""), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "underconstraint"):
+                validate_static_input(path, 0.0)
+
+    def test_solver_log_validation_rejects_warning(self):
+        with self.assertRaisesRegex(ValueError, "solver warning/error"):
+            validate_solver_log("*WARNING injected test warning\nJob finished\n")
 
     def test_swapped_load_and_support_are_rejected(self):
         with TemporaryDirectory() as directory:

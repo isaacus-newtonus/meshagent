@@ -15,7 +15,7 @@ python -m pip install --upgrade pip
 python -m pip install -e ".[dev]"
 ```
 
-安装后会提供 `meshagent`、`mesh2d`、`mesh2d-evaluate`、`mesh-view`、`mesh-skill`、`mesh-agent-run`、`mesh-benchmark`、`mesh-train-rl`、`mesh-physics`、`mesh-industrial`、`mesh-phase8-calculix` 等 console scripts。开发与质量检查命令见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+安装后会提供 `meshagent`、`mesh2d`、`mesh2d-evaluate`、`mesh-view`、`mesh-skill`、`mesh-agent-run`、`mesh-benchmark`、`mesh-train-rl`、`mesh-physics`、`mesh-industrial`、`mesh-phase8-calculix`、`mesh-phase8-gate` 等 console scripts。开发与质量检查命令见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 ## 代码结构
 
@@ -230,7 +230,14 @@ Phase 8 已打通矩形拉伸件和两种孔径带孔板的 STEP → Gmsh → �
   --archive artifacts/phase8/v1 --output demo-output/phase8/calculix
 ```
 
-CalculiX 可通过 `MESHAGENT_CCX` 环境变量、`PATH` 中的 `ccx`，或默认的 Micromamba 环境找到。结果见 [Phase 8 报告](docs/PHASE8_REPORT.md) 与 [CalculiX 证据包](artifacts/phase8/calculix-v1/report.json)。
+CalculiX 可通过 `MESHAGENT_CCX` 环境变量、`PATH` 中的 `ccx`，或默认的 Micromamba 环境找到。正式 Gate 还会注入单位错误、空组、欠约束、结果缺失、超时、求解告警和载荷/约束互换：
+
+```sh
+.venv/bin/python -m mesh_agent.physics.static_gate \
+  --archive artifacts/phase8/v1 --output demo-output/phase8/gate
+```
+
+结果见 [Phase 8 报告](docs/PHASE8_REPORT.md)、[CalculiX 证据包](artifacts/phase8/calculix-v1/report.json) 与 [Gate 证据包](artifacts/phase8/gate-v2/report.json)。
 
 ## 运行带孔板示例
 

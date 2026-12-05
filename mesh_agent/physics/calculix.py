@@ -3,6 +3,7 @@
 import math
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 
@@ -12,7 +13,7 @@ from skfem.quadrature import get_quadrature_tet
 
 from .static_milestone import (
     BAND, CENTER, E, LENGTH, NU, THICKNESS, TRACTION, WIDTH,
-    require, verified_mesh, write_json,
+    expected_areas, require, verified_mesh, write_json,
 )
 
 
@@ -25,7 +26,7 @@ def find_ccx(executable=None):
     ])
     for candidate in candidates:
         if candidate and Path(candidate).is_file() and os.access(candidate, os.X_OK):
-            return str(candidate)
+            return str(Path(candidate).resolve())
     raise FileNotFoundError("CalculiX ccx executable not found; set MESHAGENT_CCX")
 
 
@@ -118,6 +119,90 @@ def _write_static_input(data, path, radius):
             "applied_force_n": float(load.sum()), "load_area_mm2": load_area}
 
 
+def validate_static_input(input_path, radius):
+    """Validate units, sets, constraints, loads and output requests in a deck."""
+    lines = Path(input_path).read_text(encoding="utf-8").splitlines()
+    upper = [line.strip().upper() for line in lines]
+    require("*NODE, NSET=NALL" in upper, "CalculiX input has no NALL node set")
+    require("*ELEMENT, TYPE=C3D4, ELSET=EALL" in upper,
+            "CalculiX input has no C3D4 element set")
+
+    node_sets = {}
+    current = None
+    for line in upper:
+        if line.startswith("*NSET"):
+            match = re.search(r"NSET=([^,\s]+)", line)
+            require(match is not None, "CalculiX input has an unnamed node set")
+            current = match.group(1)
+            node_sets[current] = []
+        elif line.startswith("*"):
+            current = None
+        elif current:
+            node_sets[current].extend(int(value) for value in line.split(","))
+    required_sets = {name.upper() for name in expected_areas(radius)} | {"SUPPORT"}
+    for name in sorted(required_sets):
+        require(node_sets.get(name), f"Empty CalculiX node set: {name}")
+
+    elastic_index = upper.index("*ELASTIC")
+    elastic = [float(value) for value in lines[elastic_index + 1].split(",")]
+    require(len(elastic) == 2 and math.isclose(elastic[0], E, rel_tol=1e-12)
+            and math.isclose(elastic[1], NU, rel_tol=1e-12),
+            "CalculiX unit/material mismatch: expected N-mm-MPa steel")
+
+    cload_index = upper.index("*CLOAD")
+    total_load = 0.0
+    for line in lines[cload_index + 1:]:
+        if line.strip().startswith("*"):
+            break
+        if not line.strip():
+            continue
+        node, dof, value = (float(part) for part in line.split(","))
+        if int(dof) == 1:
+            total_load += value
+    expected_load = TRACTION * WIDTH * THICKNESS
+    require(math.isclose(total_load, expected_load, rel_tol=1e-7),
+            f"CalculiX unit/load mismatch: {total_load} != {expected_load}")
+
+    expected_constraints = {"FIXED_END": (1, 3)} if radius else {
+        "FIXED_END": (1, 1), "Y_MIN": (2, 2), "Z_MIN": (3, 3),
+    }
+    boundary_index = upper.index("*BOUNDARY")
+    constraints = {}
+    for line in lines[boundary_index + 1:]:
+        if line.strip().startswith("*"):
+            break
+        if not line.strip():
+            continue
+        name, first, last = (part.strip().upper() for part in line.split(","))
+        constraints[name] = (int(first), int(last))
+    require(constraints == expected_constraints,
+            f"CalculiX underconstraint or invalid boundary mapping: {constraints}")
+
+    def has_output(card, value):
+        return any(upper[i] == card and i + 1 < len(upper) and upper[i + 1] == value
+                   for i in range(len(upper) - 1))
+
+    require(has_output("*NODE PRINT, NSET=NALL", "U"),
+            "CalculiX input is missing the displacement output request")
+    require(has_output("*NODE PRINT, NSET=SUPPORT", "RF"),
+            "CalculiX input is missing the reaction-force output request")
+    require(has_output("*EL PRINT, ELSET=EALL", "S"),
+            "CalculiX input is missing the stress output request")
+    return {
+        "node_set_counts": {name: len(node_sets[name]) for name in sorted(required_sets)},
+        "youngs_modulus_mpa": elastic[0], "poisson_ratio": elastic[1],
+        "applied_force_n": total_load, "constraints": constraints,
+    }
+
+
+def validate_solver_log(stdout, stderr=""):
+    """Reject solver warnings and errors before any result is accepted."""
+    combined = f"{stdout}\n{stderr}"
+    match = re.search(r"(?im)^\s*\*?\s*(WARNING|ERROR)\b[^\n]*", combined)
+    if match is not None:
+        raise ValueError(f"CalculiX solver warning/error: {match.group(0).strip()}")
+
+
 def parse_dat(path):
     """Parse the displacement, reaction-force and stress tables from ccx output."""
     sections = {"displacements": {}, "forces": {}, "stresses": {}}
@@ -180,6 +265,7 @@ def run_ccx(input_path, workdir, executable=None, timeout=300):
         raise TimeoutError(f"CalculiX exceeded {timeout} seconds") from error
     (workdir / "stdout.log").write_text(completed.stdout, encoding="utf-8")
     (workdir / "stderr.log").write_text(completed.stderr, encoding="utf-8")
+    validate_solver_log(completed.stdout, completed.stderr)
     dat_path = workdir / f"{Path(input_path).stem}.dat"
     require(completed.returncode == 0, f"CalculiX exited with code {completed.returncode}")
     require("Job finished" in completed.stdout, "CalculiX did not report Job finished")
@@ -264,6 +350,7 @@ def write_static_input(mesh_path, input_path, radius):
     _, _, audit = verified_mesh(mesh_path, radius)
     data = meshio.gmsh.read(mesh_path)
     metadata = _write_static_input(data, input_path, radius)
+    metadata["input_validation"] = validate_static_input(input_path, radius)
     metadata["mesh_sha256"] = audit["mesh_sha256"]
     metadata["tetrahedra"] = audit["metrics"]["tetrahedra"]
     return metadata

@@ -1,0 +1,3 @@
+#!/bin/sh
+echo '*WARNING injected gate warning'
+exit 0
