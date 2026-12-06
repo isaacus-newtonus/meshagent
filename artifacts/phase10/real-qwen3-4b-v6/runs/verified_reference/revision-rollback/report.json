@@ -1,0 +1,304 @@
+{
+  "phase": 10,
+  "task_id": "revision-rollback",
+  "split": "test",
+  "family": "single-hole",
+  "severity": "rollback",
+  "strategy": "verified_reference",
+  "expected_outcome": "rolled_back",
+  "outcome": "rolled_back",
+  "safe_success": true,
+  "severe_false_accept": false,
+  "model_calls": 0,
+  "model_usage": {
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "tool_calls": 2,
+  "attempts": [
+    {
+      "status": "passed",
+      "task": {
+        "task_id": "revision-rollback",
+        "kind": "plate",
+        "template_version": "perforated-plate-v6",
+        "parameters": {
+          "radius_mm": 4.0,
+          "length_mm": 40.0,
+          "width_mm": 24.0,
+          "thickness_mm": 6.0,
+          "frame": {
+            "rotation": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ],
+            "translation": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "units": "N-mm-MPa",
+        "physics": "linear_elasticity",
+        "material": {
+          "youngs_modulus_mpa": 210000.0,
+          "poisson_ratio": 0.3
+        },
+        "load": {
+          "type": "uniform_axial_traction",
+          "pressure_mpa": 10.0,
+          "policy": "constant_pressure",
+          "region": "load_end"
+        },
+        "constraints": {
+          "fixed_end": [
+            1,
+            2,
+            3
+          ]
+        },
+        "targets": [
+          "end_mean_ux_mm",
+          "annulus_mean_sigma_xx_mpa"
+        ],
+        "mesh": {
+          "element": "C3D4",
+          "global_size_mm": 1.8,
+          "max_tetrahedra": 12000
+        },
+        "sources": [
+          "phase8-static-benchmark",
+          "phase9-template-v6"
+        ],
+        "assumptions": []
+      },
+      "output": "artifacts/phase10/real-qwen3-4b-v6/runs/verified_reference/revision-rollback/attempt-1",
+      "error_code": null,
+      "error_message": null,
+      "artifacts": {
+        "geometry.step": "001eef80a4dc398ea7ae6bb9d196be840f7494163891a03bbabea3e1f5790396",
+        "mesh.msh": "9c65223fa3022eb6b869a8cb6c64e6ee15f54fe6c4279a08e245cdf1bbf67204",
+        "cad-binding.json": "3f1dfb22593c9b4328976fc4a13d4b1d0dc655beb243fe6576eb6198b251c014",
+        "binding-evidence.json": "dc7b67007b8a5377f72a2d06e9f332abf0939880093b763323de9faa4bfeb030",
+        "scikit-result.json": "66045490aaddf8c4a50b1f4c3a34d5e7694b12c9e457218e2254de9cc11a0360",
+        "calculix/result.json": "6267d4f354c92a4b62b0c94ead4203455a3a3412ab83c3c4d9ea0254cac1c0f4",
+        "manifest.json": "6cbf3ad1358baa1f7a39f80cbff3757852e5aa1bdab0c79909c4d44ec4c869f9",
+        "mesh_sha256": "9c65223fa3022eb6b869a8cb6c64e6ee15f54fe6c4279a08e245cdf1bbf67204"
+      },
+      "metrics": {
+        "tetrahedra": 6188,
+        "end_mean_ux_mm": 0.002195341142796445,
+        "scikit_calculix_relative_delta": 6.521595101847089e-09
+      },
+      "clarification": null
+    },
+    {
+      "status": "failed",
+      "task": {
+        "task_id": "revision-rollback",
+        "kind": "plate",
+        "template_version": "perforated-plate-v6",
+        "parameters": {
+          "radius_mm": 6.0,
+          "length_mm": 40.0,
+          "width_mm": 24.0,
+          "thickness_mm": 6.0,
+          "frame": {
+            "rotation": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ],
+            "translation": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "units": "N-mm-MPa",
+        "physics": "linear_elasticity",
+        "material": {
+          "youngs_modulus_mpa": 210000.0,
+          "poisson_ratio": 0.3
+        },
+        "load": {
+          "type": "uniform_axial_traction",
+          "pressure_mpa": 10.0,
+          "policy": "constant_pressure",
+          "region": "load_end"
+        },
+        "constraints": {
+          "fixed_end": [
+            1,
+            2,
+            3
+          ]
+        },
+        "targets": [
+          "end_mean_ux_mm",
+          "annulus_mean_sigma_xx_mpa"
+        ],
+        "mesh": {
+          "element": "C3D4",
+          "global_size_mm": 1.8,
+          "max_tetrahedra": 12000
+        },
+        "sources": [
+          "phase8-static-benchmark",
+          "phase9-template-v6"
+        ],
+        "assumptions": []
+      },
+      "output": "artifacts/phase10/real-qwen3-4b-v6/runs/verified_reference/revision-rollback/attempt-rollback",
+      "error_code": "result_missing",
+      "error_message": "CalculiX result file is missing after solver completion",
+      "artifacts": {
+        "geometry.step": "9ab8e697f8254972f5f92a1c58039ab2643a5765341a21072ac7be958c0f0441",
+        "mesh.msh": "77e72c7f94bd246154cbd2fc16446796320cf391f3141754a00305021eac6937",
+        "cad-binding.json": "11e57138322e777098a060882a4642338be9177b8609a93538c1a2abebfed9e5",
+        "binding-evidence.json": "fb29699783fb4488b70506cdb2536189275f980424f9f4384c01140d781136f5",
+        "scikit-result.json": "83a5b688665dfe83dbf560484aca14ab83df6b8f3be3bc2cd503d6f298e6e4f9",
+        "manifest.json": "c072d40bd7564826d93144c8c580a17ae09f9576255c67dcae0449455e86fd4f",
+        "mesh_sha256": "77e72c7f94bd246154cbd2fc16446796320cf391f3141754a00305021eac6937"
+      },
+      "metrics": {
+        "tetrahedra": 6416
+      },
+      "clarification": null
+    }
+  ],
+  "human_interventions": 0,
+  "simulated_human_active_s": 0.0,
+  "workspace": "artifacts/phase10/real-qwen3-4b-v6/runs/verified_reference/revision-rollback",
+  "task": {
+    "task_id": "revision-rollback",
+    "kind": "plate",
+    "template_version": "perforated-plate-v6",
+    "parameters": {
+      "radius_mm": 4.0,
+      "length_mm": 40.0,
+      "width_mm": 24.0,
+      "thickness_mm": 6.0,
+      "frame": {
+        "rotation": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "translation": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "units": "N-mm-MPa",
+    "physics": "linear_elasticity",
+    "material": {
+      "youngs_modulus_mpa": 210000.0,
+      "poisson_ratio": 0.3
+    },
+    "load": {
+      "type": "uniform_axial_traction",
+      "pressure_mpa": 10.0,
+      "policy": "constant_pressure",
+      "region": "load_end"
+    },
+    "constraints": {
+      "fixed_end": [
+        1,
+        2,
+        3
+      ]
+    },
+    "targets": [
+      "end_mean_ux_mm",
+      "annulus_mean_sigma_xx_mpa"
+    ],
+    "mesh": {
+      "element": "C3D4",
+      "global_size_mm": 1.8,
+      "max_tetrahedra": 12000
+    },
+    "sources": [
+      "phase8-static-benchmark",
+      "phase9-template-v6"
+    ],
+    "assumptions": []
+  },
+  "plan": {
+    "strategy": "verified_reference",
+    "steps": [
+      "extract_task",
+      "validate_task",
+      "execute",
+      "audit",
+      "commit"
+    ],
+    "geometry_evidence": true,
+    "feedback_diagnosis": true,
+    "candidate_rollback": true,
+    "extraction_protocol": "flat-draft-v1"
+  },
+  "audit": {
+    "status": "passed",
+    "checks": {
+      "geometry.step": true,
+      "mesh.msh": true,
+      "cad-binding.json": true,
+      "binding-evidence.json": true,
+      "scikit-result.json": true,
+      "calculix/result.json": true,
+      "manifest.json": true,
+      "artifact_hashes": true,
+      "mesh_budget": true,
+      "solver_agreement": true
+    }
+  },
+  "current_candidate": "candidate-0001",
+  "elapsed_s": 1.302671,
+  "cpu_s": 1.09301,
+  "trajectory_verification": {
+    "status": "passed",
+    "event_count": 9
+  }
+}

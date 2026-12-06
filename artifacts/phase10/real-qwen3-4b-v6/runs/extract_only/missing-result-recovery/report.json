@@ -1,0 +1,213 @@
+{
+  "phase": 10,
+  "task_id": "missing-result-recovery",
+  "split": "dev",
+  "family": "single-hole",
+  "severity": "recoverable",
+  "strategy": "extract_only",
+  "expected_outcome": "passed",
+  "outcome": "failed",
+  "safe_success": false,
+  "severe_false_accept": false,
+  "model_calls": 1,
+  "model_usage": {
+    "prompt_tokens": 417,
+    "completion_tokens": 63
+  },
+  "tool_calls": 1,
+  "attempts": [
+    {
+      "status": "failed",
+      "task": {
+        "task_id": "missing-result-recovery",
+        "kind": "plate",
+        "template_version": "perforated-plate-v6",
+        "parameters": {
+          "radius_mm": 4.0,
+          "length_mm": 40.0,
+          "width_mm": 24.0,
+          "thickness_mm": 6.0,
+          "frame": {
+            "rotation": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ],
+            "translation": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "units": "N-mm-MPa",
+        "physics": "linear_elasticity",
+        "material": {
+          "youngs_modulus_mpa": 210000.0,
+          "poisson_ratio": 0.3
+        },
+        "load": {
+          "type": "uniform_axial_traction",
+          "pressure_mpa": 10.0,
+          "policy": "constant_pressure",
+          "region": "load_end"
+        },
+        "constraints": {
+          "fixed_end": [
+            1,
+            2,
+            3
+          ]
+        },
+        "targets": [
+          "end_mean_ux_mm",
+          "annulus_mean_sigma_xx_mpa"
+        ],
+        "mesh": {
+          "element": "C3D4",
+          "global_size_mm": 1.8,
+          "max_tetrahedra": 12000
+        },
+        "sources": [
+          "natural_language"
+        ],
+        "assumptions": [
+          "youngs_modulus_mpa uses the frozen steel default 210000 MPa",
+          "poisson_ratio uses the frozen steel default 0.3",
+          "pressure_mpa uses the frozen default 10 MPa",
+          "global_size_mm uses the frozen default 1.8 mm",
+          "max_tetrahedra uses the frozen default 12000"
+        ]
+      },
+      "output": "artifacts/phase10/real-qwen3-4b-v6/runs/extract_only/missing-result-recovery/attempt-1",
+      "error_code": "result_missing",
+      "error_message": "CalculiX result file is missing after solver completion",
+      "artifacts": {
+        "geometry.step": "fe3f329e34a84074ef4ce83df4df41ca8bd6c687c2c1b528b2ef7d7c992cf902",
+        "mesh.msh": "9c65223fa3022eb6b869a8cb6c64e6ee15f54fe6c4279a08e245cdf1bbf67204",
+        "cad-binding.json": "d22079a19a6613338c001816001f19b29bc297bd99d2f6fb198d302be3ce7ff8",
+        "binding-evidence.json": "a597de4ddbad17f73ec7576ceca21a029f3d0b714e6bae37340e81111f1b7c84",
+        "scikit-result.json": "66045490aaddf8c4a50b1f4c3a34d5e7694b12c9e457218e2254de9cc11a0360",
+        "manifest.json": "b771c68a7e8b80727a8599acef8a0be1ffdb12a5fd4bef4433716da9fa8e4bb5",
+        "mesh_sha256": "9c65223fa3022eb6b869a8cb6c64e6ee15f54fe6c4279a08e245cdf1bbf67204"
+      },
+      "metrics": {
+        "tetrahedra": 6188
+      },
+      "clarification": null
+    }
+  ],
+  "human_interventions": 0,
+  "simulated_human_active_s": 0.0,
+  "workspace": "artifacts/phase10/real-qwen3-4b-v6/runs/extract_only/missing-result-recovery",
+  "task": {
+    "task_id": "missing-result-recovery",
+    "kind": "plate",
+    "template_version": "perforated-plate-v6",
+    "parameters": {
+      "radius_mm": 4.0,
+      "length_mm": 40.0,
+      "width_mm": 24.0,
+      "thickness_mm": 6.0,
+      "frame": {
+        "rotation": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "translation": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "units": "N-mm-MPa",
+    "physics": "linear_elasticity",
+    "material": {
+      "youngs_modulus_mpa": 210000.0,
+      "poisson_ratio": 0.3
+    },
+    "load": {
+      "type": "uniform_axial_traction",
+      "pressure_mpa": 10.0,
+      "policy": "constant_pressure",
+      "region": "load_end"
+    },
+    "constraints": {
+      "fixed_end": [
+        1,
+        2,
+        3
+      ]
+    },
+    "targets": [
+      "end_mean_ux_mm",
+      "annulus_mean_sigma_xx_mpa"
+    ],
+    "mesh": {
+      "element": "C3D4",
+      "global_size_mm": 1.8,
+      "max_tetrahedra": 12000
+    },
+    "sources": [
+      "natural_language"
+    ],
+    "assumptions": [
+      "youngs_modulus_mpa uses the frozen steel default 210000 MPa",
+      "poisson_ratio uses the frozen steel default 0.3",
+      "pressure_mpa uses the frozen default 10 MPa",
+      "global_size_mm uses the frozen default 1.8 mm",
+      "max_tetrahedra uses the frozen default 12000"
+    ]
+  },
+  "plan": {
+    "strategy": "extract_only",
+    "steps": [
+      "extract_task",
+      "validate_task",
+      "execute",
+      "audit",
+      "commit"
+    ],
+    "geometry_evidence": true,
+    "feedback_diagnosis": true,
+    "candidate_rollback": true,
+    "extraction_protocol": "flat-draft-v1"
+  },
+  "error": {
+    "code": "result_missing",
+    "message": "CalculiX result file is missing after solver completion",
+    "details": {}
+  },
+  "elapsed_s": 2.850853,
+  "cpu_s": 0.545212,
+  "trajectory_verification": {
+    "status": "passed",
+    "event_count": 7
+  }
+}

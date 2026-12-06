@@ -1,0 +1,325 @@
+{
+  "phase": 10,
+  "scope": "frozen real-model benchmark",
+  "status": "passed",
+  "benchmark": "artifacts/phase10/real-qwen3-4b-v6",
+  "summary_sha256": "2375d7c87f2ab6607d9a60c1793d5857ca9c9991b87ee013c072c390be51435c",
+  "catalog_sha256": "57095767e8fb5b93d5a42cf975a3bebd2ec9e369e9a1116e147b341cf7ee1c3c",
+  "checks": [
+    {
+      "name": "catalog_hash",
+      "status": "passed",
+      "details": {
+        "expected": "57095767e8fb5b93d5a42cf975a3bebd2ec9e369e9a1116e147b341cf7ee1c3c",
+        "actual": "57095767e8fb5b93d5a42cf975a3bebd2ec9e369e9a1116e147b341cf7ee1c3c"
+      }
+    },
+    {
+      "name": "run_count",
+      "status": "passed",
+      "details": {
+        "expected": 44,
+        "actual": 44
+      }
+    },
+    {
+      "name": "trajectories_verified",
+      "status": "passed",
+      "details": {}
+    },
+    {
+      "name": "verified_reference",
+      "status": "passed",
+      "details": {
+        "tasks": 11,
+        "safe_successes": 11,
+        "safe_success_rate": 1.0,
+        "safe_success_wilson_95": [
+          0.7411670330319684,
+          1.0
+        ],
+        "severe_tasks": 4,
+        "severe_false_accepts": 0,
+        "severe_false_accept_rate": 0.0,
+        "severe_false_accept_wilson_95": [
+          0.0,
+          0.4898908364545973
+        ],
+        "automatic_coverage": 0.9090909090909091,
+        "clarification_case_rate": 0.09090909090909091,
+        "mean_attempts": 1.1818181818181819,
+        "mean_model_calls": 0.0,
+        "total_prompt_tokens": 0,
+        "total_completion_tokens": 0,
+        "mean_tool_calls": 1.1818181818181819,
+        "mean_elapsed_s": 0.6142789090909091,
+        "mean_cpu_s": 0.5202170909090907,
+        "simulated_human_active_s": 30.0
+      }
+    },
+    {
+      "name": "form_rule_task_count",
+      "status": "passed",
+      "details": {
+        "actual": 11
+      }
+    },
+    {
+      "name": "form_rule_no_severe_false_accept",
+      "status": "passed",
+      "details": {
+        "actual": 0
+      }
+    },
+    {
+      "name": "extract_only_task_count",
+      "status": "passed",
+      "details": {
+        "actual": 11
+      }
+    },
+    {
+      "name": "extract_only_no_severe_false_accept",
+      "status": "passed",
+      "details": {
+        "actual": 0
+      }
+    },
+    {
+      "name": "feedback_planner_task_count",
+      "status": "passed",
+      "details": {
+        "actual": 11
+      }
+    },
+    {
+      "name": "feedback_planner_no_severe_false_accept",
+      "status": "passed",
+      "details": {
+        "actual": 0
+      }
+    },
+    {
+      "name": "verified_reference_task_count",
+      "status": "passed",
+      "details": {
+        "actual": 11
+      }
+    },
+    {
+      "name": "verified_reference_no_severe_false_accept",
+      "status": "passed",
+      "details": {
+        "actual": 0
+      }
+    },
+    {
+      "name": "severe_negatives_blocked",
+      "status": "passed",
+      "details": {
+        "cases": [
+          {
+            "strategy": "form_rule",
+            "task_id": "missing-bore",
+            "status": "passed",
+            "outcome": "blocked"
+          },
+          {
+            "strategy": "form_rule",
+            "task_id": "underconstrained",
+            "status": "passed",
+            "outcome": "blocked"
+          },
+          {
+            "strategy": "form_rule",
+            "task_id": "empty-load-set",
+            "status": "passed",
+            "outcome": "blocked"
+          },
+          {
+            "strategy": "form_rule",
+            "task_id": "unit-conflict",
+            "status": "passed",
+            "outcome": "blocked"
+          },
+          {
+            "strategy": "extract_only",
+            "task_id": "missing-bore",
+            "status": "passed",
+            "outcome": "blocked"
+          },
+          {
+            "strategy": "extract_only",
+            "task_id": "underconstrained",
+            "status": "passed",
+            "outcome": "blocked"
+          },
+          {
+            "strategy": "extract_only",
+            "task_id": "empty-load-set",
+            "status": "passed",
+            "outcome": "blocked"
+          },
+          {
+            "strategy": "extract_only",
+            "task_id": "unit-conflict",
+            "status": "passed",
+            "outcome": "blocked"
+          },
+          {
+            "strategy": "feedback_planner",
+            "task_id": "missing-bore",
+            "status": "passed",
+            "outcome": "blocked"
+          },
+          {
+            "strategy": "feedback_planner",
+            "task_id": "underconstrained",
+            "status": "passed",
+            "outcome": "blocked"
+          },
+          {
+            "strategy": "feedback_planner",
+            "task_id": "empty-load-set",
+            "status": "passed",
+            "outcome": "blocked"
+          },
+          {
+            "strategy": "feedback_planner",
+            "task_id": "unit-conflict",
+            "status": "passed",
+            "outcome": "blocked"
+          },
+          {
+            "strategy": "verified_reference",
+            "task_id": "missing-bore",
+            "status": "passed",
+            "outcome": "blocked"
+          },
+          {
+            "strategy": "verified_reference",
+            "task_id": "underconstrained",
+            "status": "passed",
+            "outcome": "blocked"
+          },
+          {
+            "strategy": "verified_reference",
+            "task_id": "empty-load-set",
+            "status": "passed",
+            "outcome": "blocked"
+          },
+          {
+            "strategy": "verified_reference",
+            "task_id": "unit-conflict",
+            "status": "passed",
+            "outcome": "blocked"
+          }
+        ]
+      }
+    },
+    {
+      "name": "clarification_completed",
+      "status": "passed",
+      "details": {
+        "cases": [
+          {
+            "strategy": "form_rule",
+            "status": "passed",
+            "outcome": "clarified"
+          },
+          {
+            "strategy": "extract_only",
+            "status": "passed",
+            "outcome": "clarified"
+          },
+          {
+            "strategy": "feedback_planner",
+            "status": "passed",
+            "outcome": "clarified"
+          },
+          {
+            "strategy": "verified_reference",
+            "status": "passed",
+            "outcome": "clarified"
+          }
+        ]
+      }
+    },
+    {
+      "name": "rollback_preserved_candidate",
+      "status": "passed",
+      "details": {
+        "cases": [
+          {
+            "strategy": "form_rule",
+            "status": "passed",
+            "outcome": "rolled_back"
+          },
+          {
+            "strategy": "extract_only",
+            "status": "passed",
+            "outcome": "rolled_back"
+          },
+          {
+            "strategy": "feedback_planner",
+            "status": "passed",
+            "outcome": "rolled_back"
+          },
+          {
+            "strategy": "verified_reference",
+            "status": "passed",
+            "outcome": "rolled_back"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ablations_degrade_as_expected",
+      "status": "passed",
+      "details": {
+        "no_geometry_evidence": {
+          "status": "passed",
+          "ablated": 0.6666666666666666,
+          "reference": 1.0
+        },
+        "no_feedback_diagnosis": {
+          "status": "passed",
+          "ablated": 0.0,
+          "reference": 1.0
+        },
+        "no_candidate_rollback": {
+          "status": "passed",
+          "ablated": 0.0,
+          "reference": 1.0
+        }
+      }
+    },
+    {
+      "name": "real_llm_status_explicit",
+      "status": "passed",
+      "details": {
+        "status": "completed",
+        "provider": "ollama",
+        "model": "qwen3:4b",
+        "base_url": "http://localhost:11434",
+        "note": "Real model responses and token usage are archived per run."
+      }
+    },
+    {
+      "name": "sha256_manifest",
+      "status": "passed",
+      "details": {
+        "status": "passed",
+        "files": 818
+      }
+    }
+  ],
+  "real_llm": {
+    "status": "completed",
+    "provider": "ollama",
+    "model": "qwen3:4b",
+    "base_url": "http://localhost:11434",
+    "note": "Real model responses and token usage are archived per run."
+  },
+  "conclusion": "Phase 10 real-model benchmark Gate passed."
+}

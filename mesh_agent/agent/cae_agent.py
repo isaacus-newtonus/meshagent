@@ -11,7 +11,9 @@ from ..benchmarks.phase10_catalog import BUDGET, Phase10Task
 from ..errors import MeshAgentError, ModelOutputError
 from ..runtime.files import atomic_write_json
 from .cae_executor import CAECandidate, CAEExecutor, diagnose_candidate
-from .cae_task import CAETaskError, CAETaskSpec, extract_cae_task, resolve_clarification
+from .cae_task import (
+    CAETaskError, CAETaskSpec, cae_task_to_draft, extract_cae_task, resolve_clarification,
+)
 from .models import ModelClient
 
 
@@ -41,8 +43,8 @@ class Phase10ScriptedModel(ModelClient):
 
     def complete(self, prompt: str, response_schema: dict[str, Any]) -> dict[str, Any]:
         self.calls += 1
-        if "Extract a complete CAE analysis task" in prompt:
-            self.last_response = json.loads(json.dumps(self.task.reference_task))
+        if "Extract only radius, material, pressure, and constraint fields" in prompt:
+            self.last_response = cae_task_to_draft(self.task.reference_task)
             return self.last_response
         if "Choose one allowed high-level recovery action" in prompt:
             diagnosis_text = prompt.split("Diagnosis: ", 1)[1]
@@ -234,6 +236,7 @@ class CAEAgent:
                 "geometry_evidence": self.geometry_evidence,
                 "feedback_diagnosis": self.feedback_diagnosis,
                 "candidate_rollback": self.candidate_rollback,
+                "extraction_protocol": "flat-draft-v1",
             }
             report["plan"] = plan
             trajectory.record("plan", plan=plan)

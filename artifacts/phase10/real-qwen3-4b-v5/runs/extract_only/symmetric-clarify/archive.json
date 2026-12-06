@@ -1,0 +1,31 @@
+{
+  "status": "pruned",
+  "full_solver_artifacts": false,
+  "files": [
+    {
+      "path": "attempt-1/symmetric-local.step",
+      "size_bytes": 22627,
+      "sha256": "bde96181be8e05bc5343476be81e930e5f75ccc1ea9331cefa7e64dae58b9792"
+    },
+    {
+      "path": "attempt-2/design/mesh-world.msh",
+      "size_bytes": 40441,
+      "sha256": "07de0ab457657ddb0b89cb2511c199f7b65b23ccc9edea5b8e7c51722c6b9d75"
+    },
+    {
+      "path": "attempt-2/design/mesh.msh",
+      "size_bytes": 39901,
+      "sha256": "3c0babded8908f7f9b0e28eb6da3f8070e6ede08fa266e07d3170f1175e390d2"
+    },
+    {
+      "path": "attempt-2/design/symmetric-local.step",
+      "size_bytes": 22627,
+      "sha256": "255bb93f8761cf296a74da47814efb833cd376eae633452ad33f859eef6a0333"
+    },
+    {
+      "path": "attempt-2/symmetric-local.step",
+      "size_bytes": 22627,
+      "sha256": "5ef926e963229333f330e4628522183dcb41ca25849cf37b5c4d5154f0b9788d"
+    }
+  ]
+}

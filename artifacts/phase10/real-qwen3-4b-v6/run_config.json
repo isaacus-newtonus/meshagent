@@ -1,0 +1,15 @@
+{
+  "strategies": [
+    "form_rule",
+    "extract_only",
+    "feedback_planner",
+    "verified_reference"
+  ],
+  "include_ablations": true,
+  "model": "ollama",
+  "model_name": "qwen3:4b",
+  "base_url": "http://localhost:11434",
+  "real_llm": "RUNNING",
+  "bootstrap_samples": 2000,
+  "bootstrap_seed": 1
+}

@@ -1,0 +1,20 @@
+{
+  "solver": "CalculiX C3D4",
+  "dofs": 5901,
+  "applied_force_n": 1440.0,
+  "reaction_force_n": [
+    -1439.9999500000004,
+    -7.172999993976248e-06,
+    5.099999996982518e-06
+  ],
+  "relative_force_residual": 3.52560486533008e-08,
+  "relative_moment_residual": 1.394680834340454e-08,
+  "end_mean_ux_mm": 0.002457230788267614,
+  "load_area_mm2": 144.0,
+  "left_annulus_sigma_xx_mpa": 10.398180838611038,
+  "left_annulus_integrated_volume_mm3": 62.58424293584882,
+  "right_annulus_sigma_xx_mpa": 11.403493555195432,
+  "right_annulus_integrated_volume_mm3": 62.288360948915255,
+  "mesh_sha256": "71e3f0eb789d61e5afec73cbf53d25b103649ff666ddd39644fc7c40f941fbc1",
+  "tetrahedra": 7013
+}

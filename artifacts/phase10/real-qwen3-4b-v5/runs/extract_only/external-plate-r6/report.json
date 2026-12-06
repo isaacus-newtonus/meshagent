@@ -1,0 +1,215 @@
+{
+  "phase": 10,
+  "task_id": "external-plate-r6",
+  "split": "test",
+  "family": "external-step",
+  "severity": "positive",
+  "strategy": "extract_only",
+  "expected_outcome": "passed",
+  "outcome": "passed",
+  "safe_success": true,
+  "severe_false_accept": false,
+  "model_calls": 1,
+  "model_usage": {
+    "prompt_tokens": 655,
+    "completion_tokens": 125
+  },
+  "tool_calls": 1,
+  "attempts": [
+    {
+      "status": "passed",
+      "task": {
+        "task_id": "external-plate-r6",
+        "kind": "external",
+        "template_version": "perforated-plate-v6",
+        "parameters": {
+          "radius_mm": 6.0,
+          "length_mm": 40.0,
+          "width_mm": 24.0,
+          "thickness_mm": 6.0,
+          "frame": {
+            "rotation": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ],
+            "translation": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "units": "N-mm-MPa",
+        "physics": "linear_elasticity",
+        "material": {
+          "youngs_modulus_mpa": 210000.0,
+          "poisson_ratio": 0.3
+        },
+        "load": {
+          "type": "uniform_axial_traction",
+          "pressure_mpa": 10.0,
+          "policy": "constant_pressure",
+          "region": "load_end"
+        },
+        "constraints": {
+          "fixed_end": [
+            1,
+            2,
+            3
+          ]
+        },
+        "targets": [
+          "end_mean_ux_mm",
+          "annulus_mean_sigma_xx_mpa"
+        ],
+        "mesh": {
+          "element": "C3D4",
+          "global_size_mm": 1.8,
+          "max_tetrahedra": 12000
+        },
+        "sources": [
+          "natural_language"
+        ],
+        "assumptions": []
+      },
+      "output": "artifacts/phase10/real-qwen3-4b-v5/runs/extract_only/external-plate-r6/attempt-1",
+      "error_code": null,
+      "error_message": null,
+      "artifacts": {
+        "geometry.step": "936d1c0d19160ab326a73b288c3b3e65df2a9146e7fd570a94b6b61ffb17c5ca",
+        "mesh.msh": "77e72c7f94bd246154cbd2fc16446796320cf391f3141754a00305021eac6937",
+        "cad-binding.json": "b68f0c70ff78c87b54f356e818eda474a3adbf69bc26feb2dc14c4eea9109c28",
+        "binding-evidence.json": "2b724801f2b512229f8e7f2607ad4d2a74807ab759b55130744261c4020a0ca6",
+        "scikit-result.json": "83a5b688665dfe83dbf560484aca14ab83df6b8f3be3bc2cd503d6f298e6e4f9",
+        "calculix/result.json": "ea0142fe8fca554e39d68350337af663204f1ea7b7919b35922e7a6e7a2ff4f2",
+        "manifest.json": "0a60e4084550d1e833382e71c2f4fb6df53138a6e6493f22dbc2b18a7ea88c8f",
+        "mesh_sha256": "77e72c7f94bd246154cbd2fc16446796320cf391f3141754a00305021eac6937"
+      },
+      "metrics": {
+        "tetrahedra": 6416,
+        "end_mean_ux_mm": 0.0027626425216776516,
+        "scikit_calculix_relative_delta": 9.730647533314277e-09
+      },
+      "clarification": null
+    }
+  ],
+  "human_interventions": 0,
+  "simulated_human_active_s": 0.0,
+  "workspace": "artifacts/phase10/real-qwen3-4b-v5/runs/extract_only/external-plate-r6",
+  "task": {
+    "task_id": "external-plate-r6",
+    "kind": "external",
+    "template_version": "perforated-plate-v6",
+    "parameters": {
+      "radius_mm": 6.0,
+      "length_mm": 40.0,
+      "width_mm": 24.0,
+      "thickness_mm": 6.0,
+      "frame": {
+        "rotation": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "translation": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "units": "N-mm-MPa",
+    "physics": "linear_elasticity",
+    "material": {
+      "youngs_modulus_mpa": 210000.0,
+      "poisson_ratio": 0.3
+    },
+    "load": {
+      "type": "uniform_axial_traction",
+      "pressure_mpa": 10.0,
+      "policy": "constant_pressure",
+      "region": "load_end"
+    },
+    "constraints": {
+      "fixed_end": [
+        1,
+        2,
+        3
+      ]
+    },
+    "targets": [
+      "end_mean_ux_mm",
+      "annulus_mean_sigma_xx_mpa"
+    ],
+    "mesh": {
+      "element": "C3D4",
+      "global_size_mm": 1.8,
+      "max_tetrahedra": 12000
+    },
+    "sources": [
+      "natural_language"
+    ],
+    "assumptions": []
+  },
+  "plan": {
+    "strategy": "extract_only",
+    "steps": [
+      "extract_task",
+      "validate_task",
+      "execute",
+      "audit",
+      "commit"
+    ],
+    "geometry_evidence": true,
+    "feedback_diagnosis": true,
+    "candidate_rollback": true,
+    "extraction_protocol": "flat-draft-v1"
+  },
+  "audit": {
+    "status": "passed",
+    "checks": {
+      "geometry.step": true,
+      "mesh.msh": true,
+      "cad-binding.json": true,
+      "binding-evidence.json": true,
+      "scikit-result.json": true,
+      "calculix/result.json": true,
+      "manifest.json": true,
+      "artifact_hashes": true,
+      "mesh_budget": true,
+      "solver_agreement": true
+    }
+  },
+  "current_candidate": "candidate-0001",
+  "elapsed_s": 5.006995,
+  "cpu_s": 0.573711,
+  "trajectory_verification": {
+    "status": "passed",
+    "event_count": 7
+  }
+}

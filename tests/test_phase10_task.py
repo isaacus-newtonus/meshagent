@@ -3,7 +3,8 @@ import tempfile
 import unittest
 
 from mesh_agent.agent.cae_task import (
-    CAETaskError, CAETaskSpec, clarification_request, extract_cae_task,
+    CAETaskError, CAETaskSpec, cae_extraction_schema, cae_task_from_draft,
+    cae_task_to_draft, clarification_request, extract_cae_task,
     parse_cae_natural_language, resolve_clarification,
 )
 from mesh_agent.agent.models import ScriptedModel
@@ -52,10 +53,10 @@ class Phase10TaskTests(unittest.TestCase):
 
     def test_model_extraction_is_validated(self):
         reference = TASKS[1].reference_task
-        task = extract_cae_task("ignored", "plate-r6", ScriptedModel([reference]))
+        task = extract_cae_task(TASKS[1].request_text, "plate-r6", ScriptedModel([reference]))
         self.assertEqual(task.parameters["radius_mm"], 6.0)
         with self.assertRaises(ModelOutputError):
-            extract_cae_task("ignored", "plate-r6", ScriptedModel([{"task_id": "plate-r6"}]))
+            extract_cae_task(TASKS[1].request_text, "plate-r6", ScriptedModel([{"task_id": "plate-r6"}]))
 
     def test_clarification_requires_answers_and_marks_resolution(self):
         request = clarification_request(["bore_selection"], candidates={"bore": [7, 8]})
@@ -64,6 +65,57 @@ class Phase10TaskTests(unittest.TestCase):
         self.assertEqual(resolved["status"], "resolved")
         with self.assertRaises(CAETaskError):
             resolve_clarification(resolved, {"bore": {"selected_tag": 7, "reason": "again"}})
+
+    def test_flat_draft_applies_frozen_defaults(self):
+        draft = {
+            "radius_mm": None, "youngs_modulus_mpa": None, "poisson_ratio": None,
+            "pressure_mpa": None, "fixed_end_dofs": [1, 2, 3], "assumptions": [],
+        }
+        task = cae_task_from_draft(draft, "draft-defaults", "plate", "单孔板静力分析")
+        self.assertEqual(task.parameters["radius_mm"], 4.0)
+        self.assertEqual(task.parameters["length_mm"], 40.0)
+        self.assertEqual(task.material["youngs_modulus_mpa"], 210000.0)
+        self.assertEqual(task.load["pressure_mpa"], 10.0)
+        self.assertEqual(task.mesh["max_tetrahedra"], 12000)
+        self.assertGreaterEqual(len(task.assumptions), 5)
+
+    def test_flat_draft_preserves_explicit_values(self):
+        draft = {
+            "radius_mm": 6.0, "youngs_modulus_mpa": 210000.0, "poisson_ratio": 0.3,
+            "pressure_mpa": 10.0, "fixed_end_dofs": [1, 2, 3], "assumptions": [],
+        }
+        task = cae_task_from_draft(
+            draft, "draft-explicit", "plate", "网格尺寸2.2 mm，上限9000个四面体",
+        )
+        self.assertEqual(task.parameters["radius_mm"], 6.0)
+        self.assertEqual(task.mesh["max_tetrahedra"], 9000)
+        self.assertEqual(task.mesh["global_size_mm"], 2.2)
+        self.assertEqual(task.assumptions, ())
+
+    def test_flat_draft_rejects_empty_constraints(self):
+        draft = cae_task_to_draft(TASKS[0].reference_task)
+        draft["fixed_end_dofs"] = []
+        with self.assertRaises(CAETaskError) as caught:
+            cae_task_from_draft(draft, "draft-empty", "plate", "单孔板没有约束")
+        self.assertEqual(caught.exception.error.code, "underconstrained")
+
+    def test_flat_draft_rejects_unknown_fields(self):
+        draft = cae_task_to_draft(TASKS[0].reference_task)
+        draft["unexpected"] = True
+        with self.assertRaises(CAETaskError):
+            cae_task_from_draft(draft, "draft-unknown", "plate", "单孔板")
+
+    def test_model_extraction_accepts_flat_draft(self):
+        draft = cae_task_to_draft(TASKS[1].reference_task)
+        task = extract_cae_task(TASKS[1].request_text, "plate-r6", ScriptedModel([draft]))
+        self.assertEqual(task.parameters["radius_mm"], 6.0)
+        self.assertIn("assumptions", cae_extraction_schema()["properties"])
+
+    def test_model_extraction_uses_deterministic_geometry_kind(self):
+        draft = cae_task_to_draft(TASKS[3].reference_task)
+        task = extract_cae_task(TASKS[3].request_text, "symmetric-clarify", ScriptedModel([draft]))
+        self.assertEqual(task.kind, "symmetric")
+        self.assertEqual(task.parameters["hole_centers"], [[12.0, 12.0], [28.0, 12.0]])
 
     def test_reference_tasks_round_trip(self):
         for item in TASKS:

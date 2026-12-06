@@ -1,0 +1,101 @@
+{
+  "template_version": "symmetric-plate-v1",
+  "parameters": {
+    "radius_mm": 4.0,
+    "length_mm": 40.0,
+    "width_mm": 24.0,
+    "thickness_mm": 6.0,
+    "frame": {
+      "rotation": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "translation": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "hole_centers": [
+      [
+        12.0,
+        12.0
+      ],
+      [
+        28.0,
+        12.0
+      ]
+    ]
+  },
+  "dependencies": {
+    "geometry": [
+      "design"
+    ],
+    "cad_binding": [
+      "design",
+      "geometry"
+    ],
+    "mesh_world": [
+      "geometry",
+      "cad_binding"
+    ],
+    "mesh": [
+      "mesh_world",
+      "design"
+    ],
+    "binding_evidence": [
+      "cad_binding",
+      "mesh"
+    ],
+    "scikit_result": [
+      "mesh",
+      "task"
+    ],
+    "calculix_result": [
+      "mesh",
+      "task"
+    ]
+  },
+  "artifacts": {
+    "design": {
+      "sha256": "2cd96b9ef6ae250251d18d7efdf27aa887970ba184a2e2557b5e82d27abb563e"
+    },
+    "geometry": {
+      "sha256": "4cc24c92f76b978d438bd676b9566eb4cec82e966493d6af127549075caeb3cf"
+    },
+    "cad_binding": {
+      "sha256": "ea1128c0e8753f9622b1c73244e8d1e84fc674852210e16321ffdec45dc08945"
+    },
+    "mesh_world": {
+      "sha256": "ab45f3a59998d20cd15f1831ec155c4f39a4619525900b8d251d6769637b28fa"
+    },
+    "mesh": {
+      "sha256": "71e3f0eb789d61e5afec73cbf53d25b103649ff666ddd39644fc7c40f941fbc1"
+    },
+    "binding_evidence": {
+      "sha256": "8c1ebdb3e832c3b512025cdc0856bd1193f191a46abb1b1fe9fef8afd37157db"
+    },
+    "scikit_result": {
+      "sha256": "a713a56322b698751e77c53634b868f3428bc5e82a9cc784bc05ae4dd70d1e57"
+    },
+    "calculix_result": {
+      "sha256": "3734d5ad1bc6bb17c98f16d6756ec21659fd9df0aac8c94dda66eb388ee7dbdf"
+    },
+    "task": {
+      "sha256": "94a5f5a217afed9c85e3639e8321ad9eab12e62ffef239ef4ee2669ea0a1cbce"
+    }
+  }
+}
