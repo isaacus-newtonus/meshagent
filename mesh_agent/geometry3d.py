@@ -5,6 +5,7 @@ import math
 from pathlib import Path
 
 import gmsh
+import numpy as np
 
 
 def _file_hash(path: Path):
@@ -12,12 +13,16 @@ def _file_hash(path: Path):
         return file_digest(source, "sha256").hexdigest()
 
 
+def _surface_parameter_bounds(dim, tag):
+    p0, p1 = gmsh.model.getParametrizationBounds(dim, tag)
+    u0, v0 = map(float, p0)
+    u1, v1 = map(float, p1)
+    return u0, u1, v0, v1
+
+
 def _surface_curvature_samples(dim, tag):
     try:
-        bounds = gmsh.model.getParametrizationBounds(dim, tag)
-        if len(bounds) != 4:
-            return []
-        u0, u1, v0, v1 = bounds
+        u0, u1, v0, v1 = _surface_parameter_bounds(dim, tag)
         samples = []
         for u in (u0, (u0 + u1) / 2, u1):
             for v in (v0, (v0 + v1) / 2, v1):
@@ -25,6 +30,32 @@ def _surface_curvature_samples(dim, tag):
         return [value for value in samples if math.isfinite(value)]
     except Exception:
         return []
+
+
+def _surface_normal_axis(dim, tag, surface_type):
+    try:
+        u0, u1, v0, v1 = _surface_parameter_bounds(dim, tag)
+        normal = np.array(gmsh.model.getNormal(
+            tag, [(u0 + u1) / 2, (v0 + v1) / 2],
+        ), dtype=float)
+        norm = np.linalg.norm(normal)
+        if norm <= 1e-12:
+            return None, None
+        normal /= norm
+        axis = None
+        if surface_type == "Cylinder":
+            second = np.array(gmsh.model.getNormal(
+                tag, [u0 + 0.25 * (u1 - u0), (v0 + v1) / 2],
+            ), dtype=float)
+            axis = np.cross(normal, second)
+            axis_norm = np.linalg.norm(axis)
+            if axis_norm > 1e-12:
+                axis /= axis_norm
+            else:
+                axis = None
+        return normal.tolist(), axis.tolist() if axis is not None else None
+    except Exception:
+        return None, None
 
 
 def analyze_step(path: Path) -> dict:
@@ -49,6 +80,7 @@ def analyze_step(path: Path) -> dict:
             area = float(gmsh.model.occ.getMass(dim, tag))
             center = list(gmsh.model.occ.getCenterOfMass(dim, tag))
             curvature = _surface_curvature_samples(dim, tag)
+            normal, axis = _surface_normal_axis(dim, tag, gmsh.model.getType(dim, tag))
             record = {
                 "tag": tag,
                 "type": gmsh.model.getType(dim, tag),
@@ -58,6 +90,8 @@ def analyze_step(path: Path) -> dict:
                 "span_mm": [bounds[3] - bounds[0], bounds[4] - bounds[1], bounds[5] - bounds[2]],
                 "curvature_min_per_mm": min(curvature) if curvature else None,
                 "curvature_max_per_mm": max(curvature) if curvature else None,
+                "normal": normal,
+                "axis": axis,
             }
             surface_records.append(record)
             for _, curve in gmsh.model.getBoundary([(dim, tag)], oriented=False):

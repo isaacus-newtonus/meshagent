@@ -248,7 +248,16 @@ Phase 9 已实现单孔板孔径改版的最小闭环：参数重建、语义区
   --output demo-output/phase9/revision
 ```
 
-默认对比孔径 4 mm 与 6 mm。缺面、歧义候选和模板/几何不匹配会被明确拒绝。当前尚未覆盖外部 STEP、面分裂/合并和对称多候选。详见 [Phase 9 报告](docs/PHASE9_REPORT.md) 与 [证据包](artifacts/phase9/v1/report.json)。
+默认对比孔径 4 mm 与 6 mm。可通过 `--after-axis`、`--after-angle-deg` 和 `--after-translation` 添加刚体变换：
+
+```sh
+.venv/bin/python -m mesh_agent.physics.static_revision \
+  --output demo-output/phase9/revision-transformed \
+  --after-axis 1 2 3 --after-angle-deg 35 \
+  --after-translation 80 -40 25
+```
+
+缺面、歧义候选、模板/几何不匹配和坐标帧不匹配会被明确拒绝。当前尚未覆盖外部 STEP 重导出、面分裂/合并和对称多候选。详见 [Phase 9 报告](docs/PHASE9_REPORT.md)、[v1 证据包](artifacts/phase9/v1/report.json) 与 [v2 刚体变换证据包](artifacts/phase9/v2/report.json)。
 
 ## 运行带孔板示例
 

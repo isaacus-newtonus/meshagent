@@ -62,6 +62,11 @@ def _consistent_load(data):
     return load, float(areas.sum())
 
 
+def _format_float(value):
+    text = f"{float(value):.17f}".rstrip("0").rstrip(".")
+    return "0" if text in {"-0", ""} else text
+
+
 def _write_static_input(data, path, radius):
     points = data.points
     tetra = data.cells_dict["tetra"]
@@ -77,7 +82,7 @@ def _write_static_input(data, path, radius):
         "MeshAgent Phase 8 static elasticity benchmark",
         "*NODE, NSET=NALL",
     ]
-    lines.extend(f"{i + 1}, {x:.17g}, {y:.17g}, {z:.17g}"
+    lines.extend(f"{i + 1}, {_format_float(x)}, {_format_float(y)}, {_format_float(z)}"
                  for i, (x, y, z) in enumerate(points))
     lines.extend(["*ELEMENT, TYPE=C3D4, ELSET=EALL"])
     lines.extend(f"{i + 1}, " + ", ".join(str(int(node) + 1) for node in cell)
@@ -93,7 +98,7 @@ def _write_static_input(data, path, radius):
     lines.extend([
         "*MATERIAL, NAME=STEEL",
         "*ELASTIC",
-        f"{E:.17g}, {NU:.17g}",
+        f"{_format_float(E)}, {_format_float(NU)}",
         "*SOLID SECTION, ELSET=EALL, MATERIAL=STEEL",
         "*BOUNDARY",
     ])
@@ -104,7 +109,7 @@ def _write_static_input(data, path, radius):
     lines.append("*CLOAD")
     for node, force in enumerate(load, start=1):
         if abs(force) > 1e-14:
-            lines.append(f"{node}, 1, {force:.17g}")
+            lines.append(f"{node}, 1, {_format_float(force)}")
     lines.extend([
         "*NODE PRINT, NSET=NALL",
         "U",

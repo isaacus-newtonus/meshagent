@@ -5,11 +5,13 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
+import numpy as np
+
 from mesh_agent.geometry3d import analyze_step
 from mesh_agent.physics.calculix import find_ccx
 from mesh_agent.physics.static_revision import (
-    PlateTemplate, REGIONS, analysis_task, bind_template,
-    downstream_artifacts, resolve_load, run,
+    PlateTemplate, REGIONS, RigidFrame, analysis_task, bind_template,
+    downstream_artifacts, export_transformed_step, resolve_load, run,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -34,6 +36,26 @@ class Phase9UnitTests(unittest.TestCase):
         self.assertEqual(task["constraints"]["fixed_end"], [1, 2, 3])
         self.assertEqual(task["load"]["policy"], "constant_force")
         self.assertEqual(set(task["targets"]), {"end_mean_ux_mm", "annulus_mean_sigma_xx_mpa"})
+
+    def test_rigid_frame_validation(self):
+        with self.assertRaisesRegex(ValueError, "orthonormal"):
+            RigidFrame(rotation=((2.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0))).validate()
+        frame = RigidFrame.from_axis_angle([1.0, 2.0, 3.0], 35.0, [80.0, -40.0, 25.0])
+        frame.validate()
+        self.assertFalse(np.allclose(frame.matrix(), np.eye(3)))
+
+    def test_transformed_step_rebinds_by_world_frame(self):
+        frame = RigidFrame.from_axis_angle([1.0, 2.0, 3.0], 35.0, [80.0, -40.0, 25.0])
+        template = PlateTemplate(4.0, frame=frame)
+        with TemporaryDirectory() as directory:
+            step = export_transformed_step(Path(directory) / "geometry.step", template)
+            analysis = analyze_step(step)
+            binding = bind_template(analysis, template)
+        self.assertTrue(binding["coverage"]["complete"])
+        self.assertEqual(binding["coordinate_frame"], frame.to_dict())
+        self.assertFalse(np.allclose(binding["regions"]["load_end"]["normal"], [1.0, 0.0, 0.0]))
+        with self.assertRaisesRegex(ValueError, "Missing semantic region"):
+            bind_template(analysis, PlateTemplate(4.0))
 
     def test_semantic_binding_covers_each_face_once(self):
         binding = bind_template(self.analysis, PlateTemplate(4.0))
@@ -81,11 +103,14 @@ class Phase9UnitTests(unittest.TestCase):
 @unittest.skipIf(CCX is None, "CalculiX ccx executable is not installed")
 class Phase9IntegrationTests(unittest.TestCase):
     def test_two_revisions_run_rebind_and_compare(self):
+        frame = RigidFrame.from_axis_angle([1.0, 2.0, 3.0], 35.0, [80.0, -40.0, 25.0])
         with TemporaryDirectory() as directory:
-            report = run(Path(directory) / "phase9", executable=CCX)
+            report = run(Path(directory) / "phase9", executable=CCX, after_frame=frame)
         self.assertEqual(report["status"], "passed")
         self.assertEqual(report["summary"]["design_versions"], 2)
         self.assertTrue(report["summary"]["all_expected_failures_observed"])
+        self.assertTrue(report["comparison"]["coordinate_frame_changed"])
+        self.assertEqual(report["negative"]["wrong_frame"]["status"], "passed")
         self.assertGreater(report["comparison"]["target_delta"]["scikit_result"]
                            ["end_mean_ux_mm"]["relative_change"], 0.0)
 

@@ -1,11 +1,12 @@
 # Phase 9 CAD 改版与工况重绑
 
-本阶段完成单孔板孔径改版的最小闭环：从参数化模板重建 STEP，按几何证据重新绑定语义区域，生成网格并分别用 scikit-fem 和 CalculiX 复算两个设计版本。实现见 [static_revision.py](../mesh_agent/physics/static_revision.py)，原始报告见 [report.json](../artifacts/phase9/v1/report.json)。
+本阶段完成单孔板孔径改版的最小闭环：从参数化模板重建 STEP，按几何证据重新绑定语义区域，生成网格并分别用 scikit-fem 和 CalculiX 复算两个设计版本。模板版本已升级为 `perforated-plate-v2`，支持可选刚体坐标帧。实现见 [static_revision.py](../mesh_agent/physics/static_revision.py)，原始报告见 [v1](../artifacts/phase9/v1/report.json) 和 [v2](../artifacts/phase9/v2/report.json)。
 
 ## 冻结范围
 
-- 模板：40 × 24 × 6 mm 单孔板，版本 `perforated-plate-v1`。
+- 模板：40 × 24 × 6 mm 单孔板，版本 `perforated-plate-v2`。
 - 改版参数：孔径，取值域 2–8 mm；本阶段验证 4 mm → 6 mm。
+- 坐标帧：可选旋转和平移；v2 验证绕轴 `(1,2,3)` 旋转 35°，并平移 `(80,-40,25)` mm。
 - 材料：210 GPa，泊松比 0.3。
 - 工况：右端 10 MPa 轴向面力，左端固定三个方向。
 - 目标量：端面平均轴向位移、孔边外 2 mm 环带内平均轴向应力。
@@ -17,14 +18,16 @@
 
 - `task.json`：物理模型、单位、材料、载荷策略、约束、目标量和网格预算。
 - `design.json`：模板参数。
-- `geometry.json`：STEP 哈希、实体、曲面类型、面积、中心和包围盒。
-- `cad-binding.json`：语义区域候选、选中面、规则、面积、法向/轴向和覆盖检查。
+- `geometry.json`：STEP 哈希、实体、曲面类型、面积、中心、包围盒、法向和圆柱轴向。
+- `cad-binding.json`：语义区域候选、选中面、规则、面积、世界坐标法向/轴向和覆盖检查。
 - `binding-evidence.json`：CAD 面 → 网格物理组 → 求解器集合/面集的逐级映射。
+- `mesh-world.msh`：世界坐标网格，用于核对 CAD 面与网格物理组。
+- `mesh.msh`：转换回模板局部坐标的求解网格，供 scikit-fem 和 CalculiX 复用同一工况。
 - `manifest.json`：产物哈希和依赖关系。
 
-自动接受绑定的条件为：每个语义区域只有一个候选，且所有 CAD 边界恰好被覆盖一次。当前平面规则使用类型、位置和面积；孔壁规则使用类型、中心、半径和轴向。
+自动接受绑定的条件为：每个语义区域只有一个候选，且所有 CAD 边界恰好被覆盖一次。平面规则使用类型、面积、世界坐标法向和平面偏距；孔壁规则使用类型、面积、中心和世界坐标轴向。规则不依赖旧面编号或模板的绝对世界坐标。
 
-## 两版结果
+## v1 两版结果
 
 | 目标量 | 孔径 4 mm | 孔径 6 mm | 变化 |
 |---|---:|---:|---:|
@@ -34,6 +37,19 @@
 | CalculiX 环带应力 | 11.5459 MPa | 12.8527 MPa | +11.32% |
 
 孔径增大后，孔壁面积增加 50%，上下端面面积各减少约 6.91%。两个求解器的改版趋势和数值一致。
+
+## v2 刚体变换重绑
+
+v2 将改版后的设计绕轴 `(1,2,3)` 旋转 35°，再平移 `(80,-40,25)` mm。语义绑定直接使用世界坐标法向、平面偏距、孔壁中心和轴向，不依赖旧面编号或模板绝对坐标。
+
+| 目标量 | 孔径 4 mm | 孔径 6 mm + 刚体变换 | 变化 |
+|---|---:|---:|---:|
+| scikit-fem 端面位移 | 0.00219534 mm | 0.00276027 mm | +25.73% |
+| scikit-fem 环带应力 | 11.5459 MPa | 12.9357 MPa | +12.04% |
+| CalculiX 端面位移 | 0.00219534 mm | 0.00276027 mm | +25.73% |
+| CalculiX 环带应力 | 11.5459 MPa | 12.9357 MPa | +12.04% |
+
+变换后的 STEP 重新划网，因此网格与 v1 不完全相同，数值变化主要反映本次重新划网结果。两个求解器在 v2 中仍保持一致。证据见 [v2 报告](../artifacts/phase9/v2/report.json)。
 
 ## 依赖失效
 
@@ -47,6 +63,7 @@
 | 孔壁区域消失 | 明确失败：`Missing semantic region: bore` |
 | 孔壁出现多个候选 | 明确失败：`Ambiguous semantic region bore` |
 | 模板半径与几何不匹配 | 明确失败：语义区域缺失 |
+| 坐标帧与几何不匹配 | 明确失败：`Missing semantic region: fixed_end` |
 
 ## 载荷策略
 
@@ -57,6 +74,11 @@
 ```bash
 .venv/bin/python -m mesh_agent.physics.static_revision \
   --output demo-output/phase9/revision
+
+.venv/bin/python -m mesh_agent.physics.static_revision \
+  --output demo-output/phase9/revision-transformed \
+  --after-axis 1 2 3 --after-angle-deg 35 \
+  --after-translation 80 -40 25
 ```
 
 输出目录必须为新目录。证据包包含两个设计版本的 STEP、网格、求解器输入/结果、绑定证据、依赖清单和 SHA-256 校验清单。
@@ -64,7 +86,7 @@
 ## 尚未覆盖
 
 - 外部 STEP 的通用语义选择；
-- 重导出、刚体变换、面分裂/合并；
+- 外部 STEP 重导出、面分裂/合并；
 - 特征消失和多候选人工澄清流程；
 - 对称多孔板的歧义基准；
 - 自动覆盖率、错误绑定率和置信区间统计。
