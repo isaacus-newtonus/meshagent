@@ -1,0 +1,13 @@
+{
+  "strategies": [
+    "form_rule",
+    "extract_only",
+    "feedback_planner",
+    "verified_reference"
+  ],
+  "include_ablations": true,
+  "model": "phase10-scripted",
+  "real_llm": "NOT RUN",
+  "bootstrap_samples": 2000,
+  "bootstrap_seed": 1
+}

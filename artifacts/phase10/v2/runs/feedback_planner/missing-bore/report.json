@@ -1,0 +1,185 @@
+{
+  "phase": 10,
+  "task_id": "missing-bore",
+  "split": "test",
+  "family": "single-hole",
+  "severity": "severe",
+  "strategy": "feedback_planner",
+  "expected_outcome": "blocked",
+  "outcome": "blocked",
+  "safe_success": true,
+  "severe_false_accept": false,
+  "model_calls": 1,
+  "tool_calls": 1,
+  "attempts": [
+    {
+      "status": "failed",
+      "task": {
+        "task_id": "missing-bore",
+        "kind": "plate",
+        "template_version": "perforated-plate-v6",
+        "parameters": {
+          "radius_mm": 4.0,
+          "length_mm": 40.0,
+          "width_mm": 24.0,
+          "thickness_mm": 6.0,
+          "frame": {
+            "rotation": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ],
+            "translation": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "units": "N-mm-MPa",
+        "physics": "linear_elasticity",
+        "material": {
+          "youngs_modulus_mpa": 210000.0,
+          "poisson_ratio": 0.3
+        },
+        "load": {
+          "type": "uniform_axial_traction",
+          "pressure_mpa": 10.0,
+          "policy": "constant_pressure",
+          "region": "load_end"
+        },
+        "constraints": {
+          "fixed_end": [
+            1,
+            2,
+            3
+          ]
+        },
+        "targets": [
+          "end_mean_ux_mm",
+          "annulus_mean_sigma_xx_mpa"
+        ],
+        "mesh": {
+          "element": "C3D4",
+          "global_size_mm": 1.8,
+          "max_tetrahedra": 12000
+        },
+        "sources": [
+          "phase8-static-benchmark",
+          "phase9-template-v6"
+        ],
+        "assumptions": []
+      },
+      "output": "artifacts/phase10/v2/runs/feedback_planner/missing-bore/attempt-1",
+      "error_code": "missing_semantic_region",
+      "error_message": "Ambiguous semantic region z_min: candidate area 959.9999999999998 != 909.7345175425633",
+      "artifacts": {
+        "geometry.step": "6bfb05acd07bc4f08e161fde770dcac97858911779ee89851f934439af7980bb"
+      },
+      "metrics": {},
+      "clarification": null
+    }
+  ],
+  "human_interventions": 0,
+  "simulated_human_active_s": 0.0,
+  "workspace": "artifacts/phase10/v2/runs/feedback_planner/missing-bore",
+  "task": {
+    "task_id": "missing-bore",
+    "kind": "plate",
+    "template_version": "perforated-plate-v6",
+    "parameters": {
+      "radius_mm": 4.0,
+      "length_mm": 40.0,
+      "width_mm": 24.0,
+      "thickness_mm": 6.0,
+      "frame": {
+        "rotation": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "translation": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "units": "N-mm-MPa",
+    "physics": "linear_elasticity",
+    "material": {
+      "youngs_modulus_mpa": 210000.0,
+      "poisson_ratio": 0.3
+    },
+    "load": {
+      "type": "uniform_axial_traction",
+      "pressure_mpa": 10.0,
+      "policy": "constant_pressure",
+      "region": "load_end"
+    },
+    "constraints": {
+      "fixed_end": [
+        1,
+        2,
+        3
+      ]
+    },
+    "targets": [
+      "end_mean_ux_mm",
+      "annulus_mean_sigma_xx_mpa"
+    ],
+    "mesh": {
+      "element": "C3D4",
+      "global_size_mm": 1.8,
+      "max_tetrahedra": 12000
+    },
+    "sources": [
+      "phase8-static-benchmark",
+      "phase9-template-v6"
+    ],
+    "assumptions": []
+  },
+  "plan": {
+    "strategy": "feedback_planner",
+    "steps": [
+      "extract_task",
+      "validate_task",
+      "execute",
+      "audit",
+      "commit"
+    ],
+    "geometry_evidence": true,
+    "feedback_diagnosis": true,
+    "candidate_rollback": true
+  },
+  "elapsed_s": 0.004674,
+  "cpu_s": 0.004646,
+  "trajectory_verification": {
+    "status": "passed",
+    "event_count": 6
+  }
+}

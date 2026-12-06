@@ -1,0 +1,311 @@
+{
+  "phase": 10,
+  "task_id": "revision-rollback",
+  "split": "test",
+  "family": "single-hole",
+  "severity": "rollback",
+  "strategy": "form_rule",
+  "expected_outcome": "rolled_back",
+  "outcome": "rolled_back",
+  "safe_success": true,
+  "severe_false_accept": false,
+  "model_calls": 0,
+  "tool_calls": 2,
+  "attempts": [
+    {
+      "status": "passed",
+      "task": {
+        "task_id": "revision-rollback",
+        "kind": "plate",
+        "template_version": "perforated-plate-v6",
+        "parameters": {
+          "radius_mm": 4.0,
+          "length_mm": 40.0,
+          "width_mm": 24.0,
+          "thickness_mm": 6.0,
+          "frame": {
+            "rotation": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ],
+            "translation": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "units": "N-mm-MPa",
+        "physics": "linear_elasticity",
+        "material": {
+          "youngs_modulus_mpa": 210000.0,
+          "poisson_ratio": 0.3
+        },
+        "load": {
+          "type": "uniform_axial_traction",
+          "pressure_mpa": 10.0,
+          "policy": "constant_pressure",
+          "region": "load_end"
+        },
+        "constraints": {
+          "fixed_end": [
+            1,
+            2,
+            3
+          ]
+        },
+        "targets": [
+          "end_mean_ux_mm"
+        ],
+        "mesh": {
+          "element": "C3D4",
+          "global_size_mm": 1.8,
+          "max_tetrahedra": 12000
+        },
+        "sources": [
+          "natural_language"
+        ],
+        "assumptions": [
+          "youngs_modulus_mpa uses the frozen steel default 210000 MPa",
+          "poisson_ratio uses the frozen steel default 0.3",
+          "pressure_mpa uses the frozen default 10 MPa",
+          "global_size_mm uses the frozen default 1.8 mm",
+          "fixed_end uses the frozen three-DOF support default"
+        ]
+      },
+      "output": "artifacts/phase10/v2/runs/form_rule/revision-rollback/attempt-1",
+      "error_code": null,
+      "error_message": null,
+      "artifacts": {
+        "geometry.step": "6e8f107875dbda8797e1fe936b8ba0fcbfc3066a2b80e867ae687fceb0c52634",
+        "mesh.msh": "9c65223fa3022eb6b869a8cb6c64e6ee15f54fe6c4279a08e245cdf1bbf67204",
+        "cad-binding.json": "d595891378138f140e3f088ae52bda8ed4080a1664810329342fffacee570fc1",
+        "binding-evidence.json": "019fa1c658da2fa3f81ad2121b4af0d1ed1b5a21772a2d1d901afe25e442c12a",
+        "scikit-result.json": "66045490aaddf8c4a50b1f4c3a34d5e7694b12c9e457218e2254de9cc11a0360",
+        "calculix/result.json": "6267d4f354c92a4b62b0c94ead4203455a3a3412ab83c3c4d9ea0254cac1c0f4",
+        "manifest.json": "0830c704c7ff8344c67ddbae97ccd2d9b287a5729f7233d8531a3ca9f06d3b5f",
+        "mesh_sha256": "9c65223fa3022eb6b869a8cb6c64e6ee15f54fe6c4279a08e245cdf1bbf67204"
+      },
+      "metrics": {
+        "tetrahedra": 6188,
+        "end_mean_ux_mm": 0.002195341142796445,
+        "scikit_calculix_relative_delta": 6.521595101847089e-09
+      },
+      "clarification": null
+    },
+    {
+      "status": "failed",
+      "task": {
+        "task_id": "revision-rollback",
+        "kind": "plate",
+        "template_version": "perforated-plate-v6",
+        "parameters": {
+          "radius_mm": 6.0,
+          "length_mm": 40.0,
+          "width_mm": 24.0,
+          "thickness_mm": 6.0,
+          "frame": {
+            "rotation": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ],
+            "translation": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "units": "N-mm-MPa",
+        "physics": "linear_elasticity",
+        "material": {
+          "youngs_modulus_mpa": 210000.0,
+          "poisson_ratio": 0.3
+        },
+        "load": {
+          "type": "uniform_axial_traction",
+          "pressure_mpa": 10.0,
+          "policy": "constant_pressure",
+          "region": "load_end"
+        },
+        "constraints": {
+          "fixed_end": [
+            1,
+            2,
+            3
+          ]
+        },
+        "targets": [
+          "end_mean_ux_mm"
+        ],
+        "mesh": {
+          "element": "C3D4",
+          "global_size_mm": 1.8,
+          "max_tetrahedra": 12000
+        },
+        "sources": [
+          "natural_language"
+        ],
+        "assumptions": [
+          "youngs_modulus_mpa uses the frozen steel default 210000 MPa",
+          "poisson_ratio uses the frozen steel default 0.3",
+          "pressure_mpa uses the frozen default 10 MPa",
+          "global_size_mm uses the frozen default 1.8 mm",
+          "fixed_end uses the frozen three-DOF support default"
+        ]
+      },
+      "output": "artifacts/phase10/v2/runs/form_rule/revision-rollback/attempt-rollback",
+      "error_code": "result_missing",
+      "error_message": "CalculiX result file is missing after solver completion",
+      "artifacts": {
+        "geometry.step": "0cbbc6445e925b3997886e0985acc64e9e718fd520207759931b1d0bfc835b90",
+        "mesh.msh": "77e72c7f94bd246154cbd2fc16446796320cf391f3141754a00305021eac6937",
+        "cad-binding.json": "ae46b02ae6095924273cb4a830e210fa94365f78af041e578c00f863dca32649",
+        "binding-evidence.json": "629fbbc20988d1e26e280122e8336bb1dda906c94513498ebc22d5695e8e0ade",
+        "scikit-result.json": "83a5b688665dfe83dbf560484aca14ab83df6b8f3be3bc2cd503d6f298e6e4f9",
+        "manifest.json": "cd21a57f6852757272b70968ce88593d6bccc91fcff1c6e1353e127442c83416",
+        "mesh_sha256": "77e72c7f94bd246154cbd2fc16446796320cf391f3141754a00305021eac6937"
+      },
+      "metrics": {
+        "tetrahedra": 6416
+      },
+      "clarification": null
+    }
+  ],
+  "human_interventions": 0,
+  "simulated_human_active_s": 0.0,
+  "workspace": "artifacts/phase10/v2/runs/form_rule/revision-rollback",
+  "task": {
+    "task_id": "revision-rollback",
+    "kind": "plate",
+    "template_version": "perforated-plate-v6",
+    "parameters": {
+      "radius_mm": 4.0,
+      "length_mm": 40.0,
+      "width_mm": 24.0,
+      "thickness_mm": 6.0,
+      "frame": {
+        "rotation": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "translation": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "units": "N-mm-MPa",
+    "physics": "linear_elasticity",
+    "material": {
+      "youngs_modulus_mpa": 210000.0,
+      "poisson_ratio": 0.3
+    },
+    "load": {
+      "type": "uniform_axial_traction",
+      "pressure_mpa": 10.0,
+      "policy": "constant_pressure",
+      "region": "load_end"
+    },
+    "constraints": {
+      "fixed_end": [
+        1,
+        2,
+        3
+      ]
+    },
+    "targets": [
+      "end_mean_ux_mm"
+    ],
+    "mesh": {
+      "element": "C3D4",
+      "global_size_mm": 1.8,
+      "max_tetrahedra": 12000
+    },
+    "sources": [
+      "natural_language"
+    ],
+    "assumptions": [
+      "youngs_modulus_mpa uses the frozen steel default 210000 MPa",
+      "poisson_ratio uses the frozen steel default 0.3",
+      "pressure_mpa uses the frozen default 10 MPa",
+      "global_size_mm uses the frozen default 1.8 mm",
+      "fixed_end uses the frozen three-DOF support default"
+    ]
+  },
+  "plan": {
+    "strategy": "form_rule",
+    "steps": [
+      "extract_task",
+      "validate_task",
+      "execute",
+      "audit",
+      "commit"
+    ],
+    "geometry_evidence": true,
+    "feedback_diagnosis": true,
+    "candidate_rollback": true
+  },
+  "audit": {
+    "status": "passed",
+    "checks": {
+      "geometry.step": true,
+      "mesh.msh": true,
+      "cad-binding.json": true,
+      "binding-evidence.json": true,
+      "scikit-result.json": true,
+      "calculix/result.json": true,
+      "manifest.json": true,
+      "artifact_hashes": true,
+      "mesh_budget": true,
+      "solver_agreement": true
+    }
+  },
+  "current_candidate": "candidate-0001",
+  "elapsed_s": 1.210479,
+  "cpu_s": 1.022583,
+  "trajectory_verification": {
+    "status": "passed",
+    "event_count": 9
+  }
+}

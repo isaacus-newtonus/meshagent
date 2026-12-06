@@ -1,0 +1,237 @@
+{
+  "candidate_id": "candidate-0001",
+  "status": "passed",
+  "task": {
+    "task_id": "symmetric-clarify",
+    "kind": "symmetric",
+    "template_version": "symmetric-plate-v1",
+    "parameters": {
+      "radius_mm": 4.0,
+      "length_mm": 40.0,
+      "width_mm": 24.0,
+      "thickness_mm": 6.0,
+      "frame": {
+        "rotation": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "translation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "hole_centers": [
+        [
+          12.0,
+          12.0
+        ],
+        [
+          28.0,
+          12.0
+        ]
+      ]
+    },
+    "units": "N-mm-MPa",
+    "physics": "linear_elasticity",
+    "material": {
+      "youngs_modulus_mpa": 210000.0,
+      "poisson_ratio": 0.3
+    },
+    "load": {
+      "type": "uniform_axial_traction",
+      "pressure_mpa": 10.0,
+      "policy": "constant_pressure",
+      "region": "load_end"
+    },
+    "constraints": {
+      "fixed_end": [
+        1,
+        2,
+        3
+      ]
+    },
+    "targets": [
+      "end_mean_ux_mm",
+      "left_annulus_sigma_xx_mpa",
+      "right_annulus_sigma_xx_mpa"
+    ],
+    "mesh": {
+      "element": "C3D4",
+      "global_size_mm": 1.8,
+      "max_tetrahedra": 16000
+    },
+    "sources": [
+      "phase9-symmetric-v1"
+    ],
+    "assumptions": []
+  },
+  "output": "artifacts/phase10/v1/runs/feedback_planner/symmetric-clarify/attempt-2",
+  "error_code": null,
+  "error_message": null,
+  "artifacts": {
+    "geometry.step": "5ffeb6296995e18c45346c44a67c3b34f1adf780995f34b39ff05bdb6333affe",
+    "mesh.msh": "71e3f0eb789d61e5afec73cbf53d25b103649ff666ddd39644fc7c40f941fbc1",
+    "cad-binding.json": "bbc31ce396ab2f44f8177b19dd3a9d4ab5a2cb26774287b71f9c17f1c09f4a2a",
+    "binding-evidence.json": "50c71faee2604fcb519f194f67e3da9926236761b477959f25f8cf30a8e04880",
+    "scikit-result.json": "a713a56322b698751e77c53634b868f3428bc5e82a9cc784bc05ae4dd70d1e57",
+    "calculix-result.json": "3734d5ad1bc6bb17c98f16d6756ec21659fd9df0aac8c94dda66eb388ee7dbdf",
+    "manifest.json": "ee088b2b74b31d4477e3f6bf64e1009668d2ed738fb8672ff5667ccf940ee7bc",
+    "mesh_sha256": "71e3f0eb789d61e5afec73cbf53d25b103649ff666ddd39644fc7c40f941fbc1",
+    "clarification.json": "a8cd299f331107226b457a19b960f8860cad765802a440262ec5c194f9b5030e"
+  },
+  "metrics": {
+    "tetrahedra": 7013,
+    "end_mean_ux_mm": 0.002457230848592765,
+    "scikit_calculix_relative_delta": 2.455005444806547e-08
+  },
+  "clarification": {
+    "status": "resolved",
+    "request": {
+      "status": "requires_human",
+      "region": "bore",
+      "candidate_tags": [
+        7,
+        8
+      ],
+      "candidates": [
+        {
+          "tag": 7,
+          "center_mm": [
+            12.000000000000265,
+            12.0,
+            3.0
+          ],
+          "area_mm2": 150.79644737232002,
+          "axis": [
+            -0.0,
+            0.0,
+            -1.0
+          ]
+        },
+        {
+          "tag": 8,
+          "center_mm": [
+            28.000000000000266,
+            12.0,
+            3.0
+          ],
+          "area_mm2": 150.79644737232002,
+          "axis": [
+            -0.0,
+            0.0,
+            -1.0
+          ]
+        }
+      ],
+      "candidate_total_area_mm2": 301.59289474464003,
+      "expected_area_mm2": 150.79644737231007,
+      "automatic": false
+    },
+    "resolutions": {
+      "bore_left": {
+        "status": "resolved",
+        "region": "bore",
+        "candidate_tags": [
+          7,
+          8
+        ],
+        "candidates": [
+          {
+            "tag": 7,
+            "center_mm": [
+              12.000000000000265,
+              12.0,
+              3.0
+            ],
+            "area_mm2": 150.79644737232002,
+            "axis": [
+              -0.0,
+              0.0,
+              -1.0
+            ]
+          },
+          {
+            "tag": 8,
+            "center_mm": [
+              28.000000000000266,
+              12.0,
+              3.0
+            ],
+            "area_mm2": 150.79644737232002,
+            "axis": [
+              -0.0,
+              0.0,
+              -1.0
+            ]
+          }
+        ],
+        "candidate_total_area_mm2": 301.59289474464003,
+        "expected_area_mm2": 150.79644737231007,
+        "automatic": false,
+        "selected_tag": 7,
+        "reason": "reference answer selects the left bore"
+      },
+      "bore_right": {
+        "status": "resolved",
+        "region": "bore",
+        "candidate_tags": [
+          7,
+          8
+        ],
+        "candidates": [
+          {
+            "tag": 7,
+            "center_mm": [
+              12.000000000000265,
+              12.0,
+              3.0
+            ],
+            "area_mm2": 150.79644737232002,
+            "axis": [
+              -0.0,
+              0.0,
+              -1.0
+            ]
+          },
+          {
+            "tag": 8,
+            "center_mm": [
+              28.000000000000266,
+              12.0,
+              3.0
+            ],
+            "area_mm2": 150.79644737232002,
+            "axis": [
+              -0.0,
+              0.0,
+              -1.0
+            ]
+          }
+        ],
+        "candidate_total_area_mm2": 301.59289474464003,
+        "expected_area_mm2": 150.79644737231007,
+        "automatic": false,
+        "selected_tag": 8,
+        "reason": "reference answer selects the right bore"
+      }
+    },
+    "selections": {
+      "bore_left": 7,
+      "bore_right": 8
+    }
+  }
+}

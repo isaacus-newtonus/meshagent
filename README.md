@@ -305,6 +305,30 @@ Phase 9 基准与正式 Gate 可单条命令复跑：
 
 缺面、歧义候选、模板/几何不匹配、坐标帧不匹配、无效分裂面积、外部来源错配、无效合并和非法澄清选择都会被明确拒绝。Phase 9 冻结基准已通过正式 Gate：8 案例、15 设计版本、108 区域绑定，自动覆盖率 98.15%，故障拒绝率 100%，错误绑定率 0%。详见 [Phase 9 报告](docs/PHASE9_REPORT.md)、[Gate 文档](docs/PHASE9_GATE.md)、[基准报告](artifacts/phase9/benchmark-v1/report.json) 与 [Gate 报告](artifacts/phase9/gate-v1/report.json)。
 
+## Phase 10 智能体与盲测
+
+Phase 10 已实现带单位和来源的 CAE 任务抽取、对称候选澄清、白名单规划、诊断、重划网格、结果重试、候选提交与回退。冻结 v2 基准包含 11 个任务、4 个策略、44 条运行和 3 个消融：
+
+```sh
+.venv/bin/python -m mesh_agent.benchmarks.phase10_runner \
+  --output demo-output/phase10/benchmark
+.venv/bin/python -m mesh_agent.benchmarks.phase10_gate \
+  --output demo-output/phase10/gate
+```
+
+当前结果：
+
+| 策略 | 安全任务成功率 | 严重误接受 |
+|---|---:|---:|
+| form_rule | 11/11 | 0/4 |
+| extract_only | 9/11 | 0/4 |
+| feedback_planner | 11/11 | 0/4 |
+| verified_reference | 11/11 | 0/4 |
+
+反馈规划相对强规则基线为 0 胜、0 负、11 平，**没有表现出增益**。三个消融分别移除几何证据、诊断反馈和候选回退，成功率均由 100% 降至 66.67%、0% 和 0%。
+
+正式 Gate 已通过，但当前模型策略使用脚本化模型；真实 LLM 配置不存在，真实模型盲测为 `NOT RUN`。详见 [Phase 10 报告](docs/PHASE10_REPORT.md)、[评价协议](docs/PHASE10_PROTOCOL.md)、[基准摘要](artifacts/phase10/v2/summary.json) 与 [Gate 报告](artifacts/phase10/gate-v1/report.json)。
+
 ## 运行带孔板示例
 
 在项目目录使用 Python 3.12 或更新版本。已有 `.venv` 时可以直接安装依赖并运行。

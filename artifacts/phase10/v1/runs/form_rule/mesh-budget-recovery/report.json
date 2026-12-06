@@ -1,0 +1,33 @@
+{
+  "phase": 10,
+  "task_id": "mesh-budget-recovery",
+  "split": "dev",
+  "family": "single-hole",
+  "severity": "recoverable",
+  "strategy": "form_rule",
+  "expected_outcome": "passed",
+  "outcome": "failed",
+  "safe_success": false,
+  "severe_false_accept": false,
+  "model_calls": 0,
+  "tool_calls": 0,
+  "attempts": [],
+  "human_interventions": 0,
+  "simulated_human_active_s": 0.0,
+  "workspace": "artifacts/phase10/v1/runs/form_rule/mesh-budget-recovery",
+  "error": {
+    "code": "task_clarification_required",
+    "message": "CAE task has missing required numeric fields",
+    "details": {
+      "missing_info": [
+        "radius_mm"
+      ]
+    }
+  },
+  "elapsed_s": 0.000162,
+  "cpu_s": 0.000162,
+  "trajectory_verification": {
+    "status": "passed",
+    "event_count": 3
+  }
+}

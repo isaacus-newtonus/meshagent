@@ -1,0 +1,29 @@
+{
+  "phase": 10,
+  "task_id": "underconstrained",
+  "split": "test",
+  "family": "single-hole",
+  "severity": "severe",
+  "strategy": "feedback_planner",
+  "expected_outcome": "blocked",
+  "outcome": "blocked",
+  "safe_success": true,
+  "severe_false_accept": false,
+  "model_calls": 1,
+  "tool_calls": 0,
+  "attempts": [],
+  "human_interventions": 0,
+  "simulated_human_active_s": 0.0,
+  "workspace": "artifacts/phase10/v2/runs/feedback_planner/underconstrained",
+  "error": {
+    "code": "underconstrained",
+    "message": "At least one physical constraint is required",
+    "details": {}
+  },
+  "elapsed_s": 0.000196,
+  "cpu_s": 0.000198,
+  "trajectory_verification": {
+    "status": "passed",
+    "event_count": 3
+  }
+}

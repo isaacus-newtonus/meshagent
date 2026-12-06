@@ -1,0 +1,91 @@
+{
+  "candidate_id": "candidate-0001",
+  "status": "passed",
+  "task": {
+    "task_id": "mesh-budget-recovery",
+    "kind": "plate",
+    "template_version": "perforated-plate-v6",
+    "parameters": {
+      "radius_mm": 4.0,
+      "length_mm": 40.0,
+      "width_mm": 24.0,
+      "thickness_mm": 6.0,
+      "frame": {
+        "rotation": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "translation": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "units": "N-mm-MPa",
+    "physics": "linear_elasticity",
+    "material": {
+      "youngs_modulus_mpa": 210000.0,
+      "poisson_ratio": 0.3
+    },
+    "load": {
+      "type": "uniform_axial_traction",
+      "pressure_mpa": 10.0,
+      "policy": "constant_pressure",
+      "region": "load_end"
+    },
+    "constraints": {
+      "fixed_end": [
+        1,
+        2,
+        3
+      ]
+    },
+    "targets": [
+      "end_mean_ux_mm",
+      "annulus_mean_sigma_xx_mpa"
+    ],
+    "mesh": {
+      "element": "C3D4",
+      "global_size_mm": 1.8,
+      "max_tetrahedra": 4000
+    },
+    "sources": [
+      "phase8-static-benchmark",
+      "phase9-template-v6"
+    ],
+    "assumptions": []
+  },
+  "output": "artifacts/phase10/v2/runs/verified_reference/mesh-budget-recovery/attempt-2",
+  "error_code": null,
+  "error_message": null,
+  "artifacts": {
+    "geometry.step": "c7121396caada400a5124add9dc0715c0bddb06e246220266d4b187045611fee",
+    "mesh.msh": "42322ea6af8da43a9ca60bbfdb3871f99ce76c33af48a9a4189bcd717106af83",
+    "cad-binding.json": "6358164a46c3e3887cbe6d3e58181b4e6218fc7244b6afe1408443566248c6cf",
+    "binding-evidence.json": "b2a0aa38f6044ea027607fbff4e89fe6ee8bfc210765ee5978d042c62ed34f31",
+    "scikit-result.json": "b8cc8d45e2bbaf975355cc4ffa80788822a44503b47ce4b7b9206d3354750256",
+    "calculix/result.json": "e8781b746c078e7044618610673d0d8976b755b4248f62a0b0ac5e4efd6e5158",
+    "manifest.json": "a418d582355acd1481c262a2b53f542f9eaf71182f95228e6df680b9f0646e7d",
+    "mesh_sha256": "42322ea6af8da43a9ca60bbfdb3871f99ce76c33af48a9a4189bcd717106af83"
+  },
+  "metrics": {
+    "tetrahedra": 2807,
+    "end_mean_ux_mm": 0.0021821554222872896,
+    "scikit_calculix_relative_delta": 5.744815478655877e-09
+  },
+  "clarification": null
+}

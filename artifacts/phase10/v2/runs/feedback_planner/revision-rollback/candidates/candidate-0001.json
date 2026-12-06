@@ -1,0 +1,91 @@
+{
+  "candidate_id": "candidate-0001",
+  "status": "passed",
+  "task": {
+    "task_id": "revision-rollback",
+    "kind": "plate",
+    "template_version": "perforated-plate-v6",
+    "parameters": {
+      "radius_mm": 4.0,
+      "length_mm": 40.0,
+      "width_mm": 24.0,
+      "thickness_mm": 6.0,
+      "frame": {
+        "rotation": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "translation": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "units": "N-mm-MPa",
+    "physics": "linear_elasticity",
+    "material": {
+      "youngs_modulus_mpa": 210000.0,
+      "poisson_ratio": 0.3
+    },
+    "load": {
+      "type": "uniform_axial_traction",
+      "pressure_mpa": 10.0,
+      "policy": "constant_pressure",
+      "region": "load_end"
+    },
+    "constraints": {
+      "fixed_end": [
+        1,
+        2,
+        3
+      ]
+    },
+    "targets": [
+      "end_mean_ux_mm",
+      "annulus_mean_sigma_xx_mpa"
+    ],
+    "mesh": {
+      "element": "C3D4",
+      "global_size_mm": 1.8,
+      "max_tetrahedra": 12000
+    },
+    "sources": [
+      "phase8-static-benchmark",
+      "phase9-template-v6"
+    ],
+    "assumptions": []
+  },
+  "output": "artifacts/phase10/v2/runs/feedback_planner/revision-rollback/attempt-1",
+  "error_code": null,
+  "error_message": null,
+  "artifacts": {
+    "geometry.step": "a38df3ad84144c9a24d409939a33fe0aa7988b946d81a8bbb8050d91c7f416ad",
+    "mesh.msh": "9c65223fa3022eb6b869a8cb6c64e6ee15f54fe6c4279a08e245cdf1bbf67204",
+    "cad-binding.json": "5454e6fafd69c72871863b71493241727e2033a22773f0a8168032ff5eb7ad71",
+    "binding-evidence.json": "ab7eaf36780d6a42fdeb08f0d0101fd7f466b91de8abe3850c11ac76a971f1ff",
+    "scikit-result.json": "66045490aaddf8c4a50b1f4c3a34d5e7694b12c9e457218e2254de9cc11a0360",
+    "calculix/result.json": "6267d4f354c92a4b62b0c94ead4203455a3a3412ab83c3c4d9ea0254cac1c0f4",
+    "manifest.json": "8b74d6e45ee1b683d94a69d4d4f990fe67357a922dcd36fc4b70adf20f630a1e",
+    "mesh_sha256": "9c65223fa3022eb6b869a8cb6c64e6ee15f54fe6c4279a08e245cdf1bbf67204"
+  },
+  "metrics": {
+    "tetrahedra": 6188,
+    "end_mean_ux_mm": 0.002195341142796445,
+    "scikit_calculix_relative_delta": 6.521595101847089e-09
+  },
+  "clarification": null
+}

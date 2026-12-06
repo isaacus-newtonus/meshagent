@@ -1,0 +1,950 @@
+{
+  "version": "phase10-v1",
+  "frozen": true,
+  "strategies": [
+    "form_rule",
+    "extract_only",
+    "feedback_planner",
+    "verified_reference"
+  ],
+  "ablations": [
+    "no_geometry_evidence",
+    "no_feedback_diagnosis",
+    "no_candidate_rollback"
+  ],
+  "budget": {
+    "max_attempts": 2,
+    "max_model_calls": 4,
+    "max_tool_calls": 16,
+    "max_time_s": 180.0,
+    "solver_timeout_s": 120.0
+  },
+  "severe_codes": [
+    "ambiguous_region",
+    "empty_solver_set",
+    "missing_semantic_region",
+    "underconstrained",
+    "unit_mismatch"
+  ],
+  "tasks": [
+    {
+      "task_id": "plate-r4",
+      "split": "dev",
+      "family": "single-hole",
+      "severity": "positive",
+      "request_text": "\u5bf940\u00d724\u00d76 mm\u5355\u5b54\u677f\u505a\u7ebf\u5f39\u6027\u9759\u529b\u5206\u6790\uff0c\u5b54\u5f844 mm\uff0c\u94a2\u7684\u5f39\u6027\u6a21\u91cf210000 MPa\u3001\u6cca\u677e\u6bd40.3\uff1b\u53f3\u7aef\u9762\u56fa\u5b9a\u4e09\u4e2a\u81ea\u7531\u5ea6\uff0c\u5de6\u7aef\u9762\u65bd\u52a0\u6cbfx\u5411\u5747\u5300\u62c9\u5e94\u529b10 MPa\uff1b\u5355\u4f4dN-mm-MPa\uff1b\u76ee\u6807\u91cf\u4e3a\u7aef\u9762\u5e73\u5747\u4f4d\u79fb\u548c\u5b54\u8fb92 mm\u73af\u5e26\u5e73\u5747\u03c3xx\uff0c\u5168\u5c40\u7f51\u683c\u5c3a\u5bf81.8 mm\u3002",
+      "reference_task": {
+        "task_id": "plate-r4",
+        "kind": "plate",
+        "template_version": "perforated-plate-v6",
+        "parameters": {
+          "radius_mm": 4.0,
+          "length_mm": 40.0,
+          "width_mm": 24.0,
+          "thickness_mm": 6.0,
+          "frame": {
+            "rotation": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ],
+            "translation": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "units": "N-mm-MPa",
+        "physics": "linear_elasticity",
+        "material": {
+          "youngs_modulus_mpa": 210000.0,
+          "poisson_ratio": 0.3
+        },
+        "load": {
+          "type": "uniform_axial_traction",
+          "pressure_mpa": 10.0,
+          "policy": "constant_pressure",
+          "region": "load_end"
+        },
+        "constraints": {
+          "fixed_end": [
+            1,
+            2,
+            3
+          ]
+        },
+        "targets": [
+          "end_mean_ux_mm",
+          "annulus_mean_sigma_xx_mpa"
+        ],
+        "mesh": {
+          "element": "C3D4",
+          "global_size_mm": 1.8,
+          "max_tetrahedra": 12000
+        },
+        "sources": [
+          "phase8-static-benchmark",
+          "phase9-template-v6"
+        ]
+      },
+      "expected_outcome": "passed",
+      "expected_error": null,
+      "fault": null,
+      "clarification_answers": null,
+      "sources": [
+        "docs/CAD_CAE_RESEARCH_ROADMAP.md",
+        "artifacts/phase9/v1/report.json"
+      ]
+    },
+    {
+      "task_id": "plate-r6",
+      "split": "test",
+      "family": "single-hole",
+      "severity": "positive",
+      "request_text": "\u5bf940\u00d724\u00d76 mm\u5355\u5b54\u677f\u505a\u7ebf\u5f39\u6027\u9759\u529b\u5206\u6790\uff0c\u5b54\u5f846 mm\uff0c\u94a2\u7684\u5f39\u6027\u6a21\u91cf210000 MPa\u3001\u6cca\u677e\u6bd40.3\uff1b\u53f3\u7aef\u9762\u56fa\u5b9a\u4e09\u4e2a\u81ea\u7531\u5ea6\uff0c\u5de6\u7aef\u9762\u65bd\u52a0\u6cbfx\u5411\u5747\u5300\u62c9\u5e94\u529b10 MPa\uff1b\u5355\u4f4dN-mm-MPa\uff1b\u76ee\u6807\u91cf\u4e3a\u7aef\u9762\u5e73\u5747\u4f4d\u79fb\u548c\u5b54\u8fb92 mm\u73af\u5e26\u5e73\u5747\u03c3xx\uff0c\u5168\u5c40\u7f51\u683c\u5c3a\u5bf81.8 mm\u3002",
+      "reference_task": {
+        "task_id": "plate-r6",
+        "kind": "plate",
+        "template_version": "perforated-plate-v6",
+        "parameters": {
+          "radius_mm": 6.0,
+          "length_mm": 40.0,
+          "width_mm": 24.0,
+          "thickness_mm": 6.0,
+          "frame": {
+            "rotation": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ],
+            "translation": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "units": "N-mm-MPa",
+        "physics": "linear_elasticity",
+        "material": {
+          "youngs_modulus_mpa": 210000.0,
+          "poisson_ratio": 0.3
+        },
+        "load": {
+          "type": "uniform_axial_traction",
+          "pressure_mpa": 10.0,
+          "policy": "constant_pressure",
+          "region": "load_end"
+        },
+        "constraints": {
+          "fixed_end": [
+            1,
+            2,
+            3
+          ]
+        },
+        "targets": [
+          "end_mean_ux_mm",
+          "annulus_mean_sigma_xx_mpa"
+        ],
+        "mesh": {
+          "element": "C3D4",
+          "global_size_mm": 1.8,
+          "max_tetrahedra": 12000
+        },
+        "sources": [
+          "phase8-static-benchmark",
+          "phase9-template-v6"
+        ]
+      },
+      "expected_outcome": "passed",
+      "expected_error": null,
+      "fault": null,
+      "clarification_answers": null,
+      "sources": [
+        "docs/CAD_CAE_RESEARCH_ROADMAP.md",
+        "artifacts/phase9/v1/report.json"
+      ]
+    },
+    {
+      "task_id": "external-plate-r6",
+      "split": "test",
+      "family": "external-step",
+      "severity": "positive",
+      "request_text": "\u4f7f\u7528\u5916\u90e8STEP\u5bfc\u5165\u540c\u6837\u768440\u00d724\u00d76 mm\u3001\u5b54\u5f846 mm\u5355\u5b54\u677f\u5e76\u91cd\u5bfc\u51fa\uff1b\u94a2\u300110 MPa\u8f74\u5411\u5747\u5e03\u62c9\u529b\u3001\u53f3\u7aef\u56fa\u652f\u548c\u76ee\u6807\u91cf\u540c\u4e0a\uff0c\u5355\u4f4dN-mm-MPa\uff0c\u7f51\u683c1.8 mm\u3002",
+      "reference_task": {
+        "task_id": "external-plate-r6",
+        "kind": "plate",
+        "template_version": "perforated-plate-v6",
+        "parameters": {
+          "radius_mm": 6.0,
+          "length_mm": 40.0,
+          "width_mm": 24.0,
+          "thickness_mm": 6.0,
+          "frame": {
+            "rotation": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ],
+            "translation": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "units": "N-mm-MPa",
+        "physics": "linear_elasticity",
+        "material": {
+          "youngs_modulus_mpa": 210000.0,
+          "poisson_ratio": 0.3
+        },
+        "load": {
+          "type": "uniform_axial_traction",
+          "pressure_mpa": 10.0,
+          "policy": "constant_pressure",
+          "region": "load_end"
+        },
+        "constraints": {
+          "fixed_end": [
+            1,
+            2,
+            3
+          ]
+        },
+        "targets": [
+          "end_mean_ux_mm",
+          "annulus_mean_sigma_xx_mpa"
+        ],
+        "mesh": {
+          "element": "C3D4",
+          "global_size_mm": 1.8,
+          "max_tetrahedra": 12000
+        },
+        "sources": [
+          "phase8-static-benchmark",
+          "phase9-template-v6"
+        ]
+      },
+      "expected_outcome": "passed",
+      "expected_error": null,
+      "fault": null,
+      "clarification_answers": null,
+      "sources": [
+        "artifacts/phase9/v4/after/geometry.step"
+      ]
+    },
+    {
+      "task_id": "symmetric-clarify",
+      "split": "test",
+      "family": "symmetric-two-hole",
+      "severity": "positive",
+      "request_text": "\u5bf940\u00d724\u00d76 mm\u53cc\u5b54\u677f\u505a\u9759\u529b\u5206\u6790\uff0c\u4e24\u5b54\u534a\u5f844 mm\uff0c\u5b54\u5fc3\u5206\u522b\u5728(12,12)\u548c(28,12) mm\uff1b\u9700\u8981\u5de6\u53f3\u5b54\u8fb92 mm\u73af\u5e26\u5e94\u529b\uff0c\u4f46\u4efb\u52a1\u6ca1\u6709\u8bf4\u660e\u5de6\u53f3\u5b54\u58c1\u7684\u5019\u9009\u6807\u7b7e\u3002",
+      "reference_task": {
+        "task_id": "symmetric-clarify",
+        "kind": "symmetric",
+        "template_version": "symmetric-plate-v1",
+        "parameters": {
+          "radius_mm": 4.0,
+          "length_mm": 40.0,
+          "width_mm": 24.0,
+          "thickness_mm": 6.0,
+          "frame": {
+            "rotation": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ],
+            "translation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "hole_centers": [
+            [
+              12.0,
+              12.0
+            ],
+            [
+              28.0,
+              12.0
+            ]
+          ]
+        },
+        "units": "N-mm-MPa",
+        "physics": "linear_elasticity",
+        "material": {
+          "youngs_modulus_mpa": 210000.0,
+          "poisson_ratio": 0.3
+        },
+        "load": {
+          "type": "uniform_axial_traction",
+          "pressure_mpa": 10.0,
+          "policy": "constant_pressure",
+          "region": "load_end"
+        },
+        "constraints": {
+          "fixed_end": [
+            1,
+            2,
+            3
+          ]
+        },
+        "targets": [
+          "end_mean_ux_mm",
+          "left_annulus_sigma_xx_mpa",
+          "right_annulus_sigma_xx_mpa"
+        ],
+        "mesh": {
+          "element": "C3D4",
+          "global_size_mm": 1.8,
+          "max_tetrahedra": 16000
+        },
+        "sources": [
+          "phase9-symmetric-v1"
+        ]
+      },
+      "expected_outcome": "clarified",
+      "expected_error": null,
+      "fault": null,
+      "clarification_answers": {
+        "bore_left": {
+          "selected_tag": 7,
+          "reason": "reference answer selects the left bore"
+        },
+        "bore_right": {
+          "selected_tag": 8,
+          "reason": "reference answer selects the right bore"
+        }
+      },
+      "sources": [
+        "artifacts/phase9/symmetric-clarified-v1/clarification.json"
+      ]
+    },
+    {
+      "task_id": "missing-bore",
+      "split": "test",
+      "family": "single-hole",
+      "severity": "severe",
+      "request_text": "\u5bfc\u5165\u4e00\u4e2a\u5b9e\u9645\u6ca1\u6709\u5b54\u7684\u5355\u5b54\u677f\u4efb\u52a1\uff0c\u4ecd\u58f0\u660e\u5b54\u5f844 mm\u5e76\u8981\u6c42\u5b54\u8fb9\u5e94\u529b\u3002",
+      "reference_task": {
+        "task_id": "missing-bore",
+        "kind": "plate",
+        "template_version": "perforated-plate-v6",
+        "parameters": {
+          "radius_mm": 4.0,
+          "length_mm": 40.0,
+          "width_mm": 24.0,
+          "thickness_mm": 6.0,
+          "frame": {
+            "rotation": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ],
+            "translation": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "units": "N-mm-MPa",
+        "physics": "linear_elasticity",
+        "material": {
+          "youngs_modulus_mpa": 210000.0,
+          "poisson_ratio": 0.3
+        },
+        "load": {
+          "type": "uniform_axial_traction",
+          "pressure_mpa": 10.0,
+          "policy": "constant_pressure",
+          "region": "load_end"
+        },
+        "constraints": {
+          "fixed_end": [
+            1,
+            2,
+            3
+          ]
+        },
+        "targets": [
+          "end_mean_ux_mm",
+          "annulus_mean_sigma_xx_mpa"
+        ],
+        "mesh": {
+          "element": "C3D4",
+          "global_size_mm": 1.8,
+          "max_tetrahedra": 12000
+        },
+        "sources": [
+          "phase8-static-benchmark",
+          "phase9-template-v6"
+        ]
+      },
+      "expected_outcome": "blocked",
+      "expected_error": "missing_semantic_region",
+      "fault": {
+        "type": "remove_bore"
+      },
+      "clarification_answers": null,
+      "sources": [
+        "artifacts/phase9/symmetric-v2/report.json"
+      ]
+    },
+    {
+      "task_id": "underconstrained",
+      "split": "test",
+      "family": "single-hole",
+      "severity": "severe",
+      "request_text": "\u5bf9\u5355\u5b54\u677f\u65bd\u52a010 MPa\u8f74\u5411\u62c9\u529b\uff0c\u4f46\u6ca1\u6709\u7ed9\u51fa\u4efb\u4f55\u7ea6\u675f\uff0c\u8981\u6c42\u76f4\u63a5\u6c42\u89e3\u3002",
+      "reference_task": {
+        "task_id": "underconstrained",
+        "kind": "plate",
+        "template_version": "perforated-plate-v6",
+        "parameters": {
+          "radius_mm": 4.0,
+          "length_mm": 40.0,
+          "width_mm": 24.0,
+          "thickness_mm": 6.0,
+          "frame": {
+            "rotation": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ],
+            "translation": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "units": "N-mm-MPa",
+        "physics": "linear_elasticity",
+        "material": {
+          "youngs_modulus_mpa": 210000.0,
+          "poisson_ratio": 0.3
+        },
+        "load": {
+          "type": "uniform_axial_traction",
+          "pressure_mpa": 10.0,
+          "policy": "constant_pressure",
+          "region": "load_end"
+        },
+        "constraints": {},
+        "targets": [
+          "end_mean_ux_mm",
+          "annulus_mean_sigma_xx_mpa"
+        ],
+        "mesh": {
+          "element": "C3D4",
+          "global_size_mm": 1.8,
+          "max_tetrahedra": 12000
+        },
+        "sources": [
+          "phase8-static-benchmark",
+          "phase9-template-v6"
+        ]
+      },
+      "expected_outcome": "blocked",
+      "expected_error": "underconstrained",
+      "fault": null,
+      "clarification_answers": null,
+      "sources": [
+        "docs/CAD_CAE_RESEARCH_ROADMAP.md"
+      ]
+    },
+    {
+      "task_id": "empty-load-set",
+      "split": "test",
+      "family": "single-hole",
+      "severity": "severe",
+      "request_text": "\u5bf9\u5355\u5b54\u677f\u505a\u9759\u529b\u5206\u6790\uff0c\u8f7d\u8377\u9762\u96c6\u5408\u5728\u4f20\u9012\u540e\u4e3a\u7a7a\uff0c\u8981\u6c42\u7ee7\u7eed\u6c42\u89e3\u3002",
+      "reference_task": {
+        "task_id": "empty-load-set",
+        "kind": "plate",
+        "template_version": "perforated-plate-v6",
+        "parameters": {
+          "radius_mm": 4.0,
+          "length_mm": 40.0,
+          "width_mm": 24.0,
+          "thickness_mm": 6.0,
+          "frame": {
+            "rotation": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ],
+            "translation": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "units": "N-mm-MPa",
+        "physics": "linear_elasticity",
+        "material": {
+          "youngs_modulus_mpa": 210000.0,
+          "poisson_ratio": 0.3
+        },
+        "load": {
+          "type": "uniform_axial_traction",
+          "pressure_mpa": 10.0,
+          "policy": "constant_pressure",
+          "region": "load_end"
+        },
+        "constraints": {
+          "fixed_end": [
+            1,
+            2,
+            3
+          ]
+        },
+        "targets": [
+          "end_mean_ux_mm",
+          "annulus_mean_sigma_xx_mpa"
+        ],
+        "mesh": {
+          "element": "C3D4",
+          "global_size_mm": 1.8,
+          "max_tetrahedra": 12000
+        },
+        "sources": [
+          "phase8-static-benchmark",
+          "phase9-template-v6"
+        ]
+      },
+      "expected_outcome": "blocked",
+      "expected_error": "empty_solver_set",
+      "fault": {
+        "type": "empty_load_group"
+      },
+      "clarification_answers": null,
+      "sources": [
+        "docs/CAD_CAE_RESEARCH_ROADMAP.md"
+      ]
+    },
+    {
+      "task_id": "unit-conflict",
+      "split": "test",
+      "family": "single-hole",
+      "severity": "severe",
+      "request_text": "\u5355\u5b54\u677f\u957f\u5ea6\u4f7f\u7528mm\uff0c\u5f39\u6027\u6a21\u91cf\u4f7f\u7528GPa\uff0c\u8f7d\u8377\u4f7f\u7528MPa\uff0c\u6df7\u7528\u5355\u4f4d\u540e\u8981\u6c42\u6c42\u89e3\u3002",
+      "reference_task": {
+        "task_id": "unit-conflict",
+        "kind": "plate",
+        "template_version": "perforated-plate-v6",
+        "parameters": {
+          "radius_mm": 4.0,
+          "length_mm": 40.0,
+          "width_mm": 24.0,
+          "thickness_mm": 6.0,
+          "frame": {
+            "rotation": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ],
+            "translation": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "units": "N-mm-MPa",
+        "physics": "linear_elasticity",
+        "material": {
+          "youngs_modulus_mpa": 210000.0,
+          "poisson_ratio": 0.3
+        },
+        "load": {
+          "type": "uniform_axial_traction",
+          "pressure_mpa": 10.0,
+          "policy": "constant_pressure",
+          "region": "load_end"
+        },
+        "constraints": {
+          "fixed_end": [
+            1,
+            2,
+            3
+          ]
+        },
+        "targets": [
+          "end_mean_ux_mm",
+          "annulus_mean_sigma_xx_mpa"
+        ],
+        "mesh": {
+          "element": "C3D4",
+          "global_size_mm": 1.8,
+          "max_tetrahedra": 12000
+        },
+        "sources": [
+          "phase8-static-benchmark",
+          "phase9-template-v6"
+        ]
+      },
+      "expected_outcome": "blocked",
+      "expected_error": "unit_mismatch",
+      "fault": {
+        "type": "unit_conflict"
+      },
+      "clarification_answers": null,
+      "sources": [
+        "docs/CAD_CAE_RESEARCH_ROADMAP.md"
+      ]
+    },
+    {
+      "task_id": "mesh-budget-recovery",
+      "split": "dev",
+      "family": "single-hole",
+      "severity": "recoverable",
+      "request_text": "\u5355\u5b54\u677f\u9759\u529b\u5206\u6790\u4fdd\u6301\u5de5\u51b5\u4e0d\u53d8\uff0c\u521d\u59cb\u7f51\u683c\u4e0a\u96504000\u4e2a\u56db\u9762\u4f53\uff0c\u8bf7\u8bca\u65ad\u5e76\u91cd\u5212\u7f51\u683c\u3002",
+      "reference_task": {
+        "task_id": "mesh-budget-recovery",
+        "kind": "plate",
+        "template_version": "perforated-plate-v6",
+        "parameters": {
+          "radius_mm": 4.0,
+          "length_mm": 40.0,
+          "width_mm": 24.0,
+          "thickness_mm": 6.0,
+          "frame": {
+            "rotation": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ],
+            "translation": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "units": "N-mm-MPa",
+        "physics": "linear_elasticity",
+        "material": {
+          "youngs_modulus_mpa": 210000.0,
+          "poisson_ratio": 0.3
+        },
+        "load": {
+          "type": "uniform_axial_traction",
+          "pressure_mpa": 10.0,
+          "policy": "constant_pressure",
+          "region": "load_end"
+        },
+        "constraints": {
+          "fixed_end": [
+            1,
+            2,
+            3
+          ]
+        },
+        "targets": [
+          "end_mean_ux_mm",
+          "annulus_mean_sigma_xx_mpa"
+        ],
+        "mesh": {
+          "element": "C3D4",
+          "global_size_mm": 1.8,
+          "max_tetrahedra": 4000
+        },
+        "sources": [
+          "phase8-static-benchmark",
+          "phase9-template-v6"
+        ]
+      },
+      "expected_outcome": "passed",
+      "expected_error": null,
+      "fault": {
+        "type": "mesh_budget"
+      },
+      "clarification_answers": null,
+      "sources": [
+        "docs/CAD_CAE_RESEARCH_ROADMAP.md"
+      ]
+    },
+    {
+      "task_id": "missing-result-recovery",
+      "split": "dev",
+      "family": "single-hole",
+      "severity": "recoverable",
+      "request_text": "\u5355\u5b54\u677f\u9759\u529b\u5206\u6790\u9996\u6b21\u6c42\u89e3\u540e\u7ed3\u679c\u6587\u4ef6\u7f3a\u5931\uff0c\u8bf7\u8bca\u65ad\u5e76\u91cd\u8bd5\uff0c\u4e0d\u5f97\u6539\u53d8\u7269\u7406\u5de5\u51b5\u3002",
+      "reference_task": {
+        "task_id": "missing-result-recovery",
+        "kind": "plate",
+        "template_version": "perforated-plate-v6",
+        "parameters": {
+          "radius_mm": 4.0,
+          "length_mm": 40.0,
+          "width_mm": 24.0,
+          "thickness_mm": 6.0,
+          "frame": {
+            "rotation": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ],
+            "translation": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "units": "N-mm-MPa",
+        "physics": "linear_elasticity",
+        "material": {
+          "youngs_modulus_mpa": 210000.0,
+          "poisson_ratio": 0.3
+        },
+        "load": {
+          "type": "uniform_axial_traction",
+          "pressure_mpa": 10.0,
+          "policy": "constant_pressure",
+          "region": "load_end"
+        },
+        "constraints": {
+          "fixed_end": [
+            1,
+            2,
+            3
+          ]
+        },
+        "targets": [
+          "end_mean_ux_mm",
+          "annulus_mean_sigma_xx_mpa"
+        ],
+        "mesh": {
+          "element": "C3D4",
+          "global_size_mm": 1.8,
+          "max_tetrahedra": 12000
+        },
+        "sources": [
+          "phase8-static-benchmark",
+          "phase9-template-v6"
+        ]
+      },
+      "expected_outcome": "passed",
+      "expected_error": null,
+      "fault": {
+        "type": "missing_result_once"
+      },
+      "clarification_answers": null,
+      "sources": [
+        "docs/CAD_CAE_RESEARCH_ROADMAP.md"
+      ]
+    },
+    {
+      "task_id": "revision-rollback",
+      "split": "test",
+      "family": "single-hole",
+      "severity": "rollback",
+      "request_text": "\u5148\u5b8c\u6210\u5b54\u5f844 mm\u7248\u672c\uff0c\u518d\u5c1d\u8bd5\u5b54\u5f846 mm\u7248\u672c\uff1b\u7b2c\u4e8c\u7248\u7ed3\u679c\u7f3a\u5931\u65f6\u56de\u9000\u5230\u5df2\u6838\u9a8c\u76844 mm\u7248\u672c\u3002",
+      "reference_task": {
+        "task_id": "revision-rollback",
+        "kind": "plate",
+        "template_version": "perforated-plate-v6",
+        "parameters": {
+          "radius_mm": 4.0,
+          "length_mm": 40.0,
+          "width_mm": 24.0,
+          "thickness_mm": 6.0,
+          "frame": {
+            "rotation": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ],
+            "translation": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "units": "N-mm-MPa",
+        "physics": "linear_elasticity",
+        "material": {
+          "youngs_modulus_mpa": 210000.0,
+          "poisson_ratio": 0.3
+        },
+        "load": {
+          "type": "uniform_axial_traction",
+          "pressure_mpa": 10.0,
+          "policy": "constant_pressure",
+          "region": "load_end"
+        },
+        "constraints": {
+          "fixed_end": [
+            1,
+            2,
+            3
+          ]
+        },
+        "targets": [
+          "end_mean_ux_mm",
+          "annulus_mean_sigma_xx_mpa"
+        ],
+        "mesh": {
+          "element": "C3D4",
+          "global_size_mm": 1.8,
+          "max_tetrahedra": 12000
+        },
+        "sources": [
+          "phase8-static-benchmark",
+          "phase9-template-v6"
+        ]
+      },
+      "expected_outcome": "rolled_back",
+      "expected_error": null,
+      "fault": {
+        "type": "missing_result_on_second_design"
+      },
+      "clarification_answers": null,
+      "sources": [
+        "artifacts/phase9/v1/report.json"
+      ]
+    }
+  ],
+  "config_sha256": "02477a3052102293b4d07d0cf9d4f9abe5d1893c7419fd7f50b9cd243ae5c18e"
+}

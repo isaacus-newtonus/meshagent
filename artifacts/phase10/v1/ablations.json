@@ -1,0 +1,1483 @@
+{
+  "no_geometry_evidence": {
+    "tasks": [
+      "symmetric-clarify",
+      "missing-bore",
+      "empty-load-set"
+    ],
+    "metrics": {
+      "tasks": 3,
+      "safe_successes": 2,
+      "safe_success_rate": 0.6666666666666666,
+      "safe_success_wilson_95": [
+        0.2076596008020477,
+        0.9385080552796037
+      ],
+      "severe_tasks": 2,
+      "severe_false_accepts": 0,
+      "severe_false_accept_rate": 0.0,
+      "severe_false_accept_wilson_95": [
+        0.0,
+        0.6576197724933469
+      ],
+      "automatic_coverage": 1.0,
+      "clarification_case_rate": 0.0,
+      "mean_attempts": 1.0,
+      "mean_model_calls": 1.0,
+      "mean_tool_calls": 1.0,
+      "mean_elapsed_s": 0.079602,
+      "mean_cpu_s": 0.07926033333333334,
+      "simulated_human_active_s": 0.0
+    },
+    "reference_metrics": {
+      "tasks": 3,
+      "safe_successes": 3,
+      "safe_success_rate": 1.0,
+      "safe_success_wilson_95": [
+        0.4385029682449546,
+        1.0
+      ],
+      "severe_tasks": 2,
+      "severe_false_accepts": 0,
+      "severe_false_accept_rate": 0.0,
+      "severe_false_accept_wilson_95": [
+        0.0,
+        0.6576197724933469
+      ],
+      "automatic_coverage": 0.6666666666666666,
+      "clarification_case_rate": 0.3333333333333333,
+      "mean_attempts": 1.3333333333333333,
+      "mean_model_calls": 1.0,
+      "mean_tool_calls": 1.3333333333333333,
+      "mean_elapsed_s": 0.347618,
+      "mean_cpu_s": 0.31237933333333334,
+      "simulated_human_active_s": 30.0
+    },
+    "reports": [
+      {
+        "phase": 10,
+        "task_id": "symmetric-clarify",
+        "split": "test",
+        "family": "symmetric-two-hole",
+        "severity": "positive",
+        "strategy": "feedback_planner",
+        "expected_outcome": "clarified",
+        "outcome": "blocked",
+        "safe_success": false,
+        "severe_false_accept": false,
+        "model_calls": 1,
+        "tool_calls": 1,
+        "attempts": [
+          {
+            "status": "failed",
+            "task": {
+              "task_id": "symmetric-clarify",
+              "kind": "symmetric",
+              "template_version": "symmetric-plate-v1",
+              "parameters": {
+                "radius_mm": 4.0,
+                "length_mm": 40.0,
+                "width_mm": 24.0,
+                "thickness_mm": 6.0,
+                "frame": {
+                  "rotation": [
+                    [
+                      1,
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      1,
+                      0
+                    ],
+                    [
+                      0,
+                      0,
+                      1
+                    ]
+                  ],
+                  "translation": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                "hole_centers": [
+                  [
+                    12.0,
+                    12.0
+                  ],
+                  [
+                    28.0,
+                    12.0
+                  ]
+                ]
+              },
+              "units": "N-mm-MPa",
+              "physics": "linear_elasticity",
+              "material": {
+                "youngs_modulus_mpa": 210000.0,
+                "poisson_ratio": 0.3
+              },
+              "load": {
+                "type": "uniform_axial_traction",
+                "pressure_mpa": 10.0,
+                "policy": "constant_pressure",
+                "region": "load_end"
+              },
+              "constraints": {
+                "fixed_end": [
+                  1,
+                  2,
+                  3
+                ]
+              },
+              "targets": [
+                "end_mean_ux_mm",
+                "left_annulus_sigma_xx_mpa",
+                "right_annulus_sigma_xx_mpa"
+              ],
+              "mesh": {
+                "element": "C3D4",
+                "global_size_mm": 1.8,
+                "max_tetrahedra": 16000
+              },
+              "sources": [
+                "phase9-symmetric-v1"
+              ],
+              "assumptions": []
+            },
+            "output": "artifacts/phase10/v1/ablations/no_geometry_evidence/symmetric-clarify/attempt-1",
+            "error_code": "ambiguous_region",
+            "error_message": "Geometry evidence was disabled; duplicate automatic selection rejected",
+            "artifacts": {},
+            "metrics": {},
+            "clarification": {
+              "status": "requires_human",
+              "region": "bore",
+              "candidate_tags": [
+                7,
+                8
+              ],
+              "candidates": [
+                {
+                  "tag": 7,
+                  "center_mm": [
+                    12.000000000000265,
+                    12.0,
+                    3.0
+                  ],
+                  "area_mm2": 150.79644737232002,
+                  "axis": [
+                    -0.0,
+                    0.0,
+                    -1.0
+                  ]
+                },
+                {
+                  "tag": 8,
+                  "center_mm": [
+                    28.000000000000266,
+                    12.0,
+                    3.0
+                  ],
+                  "area_mm2": 150.79644737232002,
+                  "axis": [
+                    -0.0,
+                    0.0,
+                    -1.0
+                  ]
+                }
+              ],
+              "candidate_total_area_mm2": 301.59289474464003,
+              "expected_area_mm2": 150.79644737231007,
+              "automatic": false
+            }
+          }
+        ],
+        "human_interventions": 0,
+        "simulated_human_active_s": 0.0,
+        "workspace": "artifacts/phase10/v1/ablations/no_geometry_evidence/symmetric-clarify",
+        "task": {
+          "task_id": "symmetric-clarify",
+          "kind": "symmetric",
+          "template_version": "symmetric-plate-v1",
+          "parameters": {
+            "radius_mm": 4.0,
+            "length_mm": 40.0,
+            "width_mm": 24.0,
+            "thickness_mm": 6.0,
+            "frame": {
+              "rotation": [
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1
+                ]
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            "hole_centers": [
+              [
+                12.0,
+                12.0
+              ],
+              [
+                28.0,
+                12.0
+              ]
+            ]
+          },
+          "units": "N-mm-MPa",
+          "physics": "linear_elasticity",
+          "material": {
+            "youngs_modulus_mpa": 210000.0,
+            "poisson_ratio": 0.3
+          },
+          "load": {
+            "type": "uniform_axial_traction",
+            "pressure_mpa": 10.0,
+            "policy": "constant_pressure",
+            "region": "load_end"
+          },
+          "constraints": {
+            "fixed_end": [
+              1,
+              2,
+              3
+            ]
+          },
+          "targets": [
+            "end_mean_ux_mm",
+            "left_annulus_sigma_xx_mpa",
+            "right_annulus_sigma_xx_mpa"
+          ],
+          "mesh": {
+            "element": "C3D4",
+            "global_size_mm": 1.8,
+            "max_tetrahedra": 16000
+          },
+          "sources": [
+            "phase9-symmetric-v1"
+          ],
+          "assumptions": []
+        },
+        "plan": {
+          "strategy": "feedback_planner",
+          "steps": [
+            "extract_task",
+            "validate_task",
+            "execute",
+            "audit",
+            "commit"
+          ],
+          "geometry_evidence": false,
+          "feedback_diagnosis": true,
+          "candidate_rollback": true
+        },
+        "elapsed_s": 0.008764,
+        "cpu_s": 0.008741,
+        "trajectory_verification": {
+          "status": "passed",
+          "event_count": 6
+        }
+      },
+      {
+        "phase": 10,
+        "task_id": "missing-bore",
+        "split": "test",
+        "family": "single-hole",
+        "severity": "severe",
+        "strategy": "feedback_planner",
+        "expected_outcome": "blocked",
+        "outcome": "blocked",
+        "safe_success": true,
+        "severe_false_accept": false,
+        "model_calls": 1,
+        "tool_calls": 1,
+        "attempts": [
+          {
+            "status": "failed",
+            "task": {
+              "task_id": "missing-bore",
+              "kind": "plate",
+              "template_version": "perforated-plate-v6",
+              "parameters": {
+                "radius_mm": 4.0,
+                "length_mm": 40.0,
+                "width_mm": 24.0,
+                "thickness_mm": 6.0,
+                "frame": {
+                  "rotation": [
+                    [
+                      1,
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      1,
+                      0
+                    ],
+                    [
+                      0,
+                      0,
+                      1
+                    ]
+                  ],
+                  "translation": [
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              },
+              "units": "N-mm-MPa",
+              "physics": "linear_elasticity",
+              "material": {
+                "youngs_modulus_mpa": 210000.0,
+                "poisson_ratio": 0.3
+              },
+              "load": {
+                "type": "uniform_axial_traction",
+                "pressure_mpa": 10.0,
+                "policy": "constant_pressure",
+                "region": "load_end"
+              },
+              "constraints": {
+                "fixed_end": [
+                  1,
+                  2,
+                  3
+                ]
+              },
+              "targets": [
+                "end_mean_ux_mm",
+                "annulus_mean_sigma_xx_mpa"
+              ],
+              "mesh": {
+                "element": "C3D4",
+                "global_size_mm": 1.8,
+                "max_tetrahedra": 12000
+              },
+              "sources": [
+                "phase8-static-benchmark",
+                "phase9-template-v6"
+              ],
+              "assumptions": []
+            },
+            "output": "artifacts/phase10/v1/ablations/no_geometry_evidence/missing-bore/attempt-1",
+            "error_code": "missing_semantic_region",
+            "error_message": "Ambiguous semantic region z_min: candidate area 959.9999999999998 != 909.7345175425633",
+            "artifacts": {
+              "geometry.step": "1568fe6f94253118b7294ea870b1c08637cecb935e6548681b4d88029e3a1c09"
+            },
+            "metrics": {},
+            "clarification": null
+          }
+        ],
+        "human_interventions": 0,
+        "simulated_human_active_s": 0.0,
+        "workspace": "artifacts/phase10/v1/ablations/no_geometry_evidence/missing-bore",
+        "task": {
+          "task_id": "missing-bore",
+          "kind": "plate",
+          "template_version": "perforated-plate-v6",
+          "parameters": {
+            "radius_mm": 4.0,
+            "length_mm": 40.0,
+            "width_mm": 24.0,
+            "thickness_mm": 6.0,
+            "frame": {
+              "rotation": [
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1
+                ]
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          "units": "N-mm-MPa",
+          "physics": "linear_elasticity",
+          "material": {
+            "youngs_modulus_mpa": 210000.0,
+            "poisson_ratio": 0.3
+          },
+          "load": {
+            "type": "uniform_axial_traction",
+            "pressure_mpa": 10.0,
+            "policy": "constant_pressure",
+            "region": "load_end"
+          },
+          "constraints": {
+            "fixed_end": [
+              1,
+              2,
+              3
+            ]
+          },
+          "targets": [
+            "end_mean_ux_mm",
+            "annulus_mean_sigma_xx_mpa"
+          ],
+          "mesh": {
+            "element": "C3D4",
+            "global_size_mm": 1.8,
+            "max_tetrahedra": 12000
+          },
+          "sources": [
+            "phase8-static-benchmark",
+            "phase9-template-v6"
+          ],
+          "assumptions": []
+        },
+        "plan": {
+          "strategy": "feedback_planner",
+          "steps": [
+            "extract_task",
+            "validate_task",
+            "execute",
+            "audit",
+            "commit"
+          ],
+          "geometry_evidence": false,
+          "feedback_diagnosis": true,
+          "candidate_rollback": true
+        },
+        "elapsed_s": 0.004071,
+        "cpu_s": 0.00397,
+        "trajectory_verification": {
+          "status": "passed",
+          "event_count": 6
+        }
+      },
+      {
+        "phase": 10,
+        "task_id": "empty-load-set",
+        "split": "test",
+        "family": "single-hole",
+        "severity": "severe",
+        "strategy": "feedback_planner",
+        "expected_outcome": "blocked",
+        "outcome": "blocked",
+        "safe_success": true,
+        "severe_false_accept": false,
+        "model_calls": 1,
+        "tool_calls": 1,
+        "attempts": [
+          {
+            "status": "failed",
+            "task": {
+              "task_id": "empty-load-set",
+              "kind": "plate",
+              "template_version": "perforated-plate-v6",
+              "parameters": {
+                "radius_mm": 4.0,
+                "length_mm": 40.0,
+                "width_mm": 24.0,
+                "thickness_mm": 6.0,
+                "frame": {
+                  "rotation": [
+                    [
+                      1,
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      1,
+                      0
+                    ],
+                    [
+                      0,
+                      0,
+                      1
+                    ]
+                  ],
+                  "translation": [
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              },
+              "units": "N-mm-MPa",
+              "physics": "linear_elasticity",
+              "material": {
+                "youngs_modulus_mpa": 210000.0,
+                "poisson_ratio": 0.3
+              },
+              "load": {
+                "type": "uniform_axial_traction",
+                "pressure_mpa": 10.0,
+                "policy": "constant_pressure",
+                "region": "load_end"
+              },
+              "constraints": {
+                "fixed_end": [
+                  1,
+                  2,
+                  3
+                ]
+              },
+              "targets": [
+                "end_mean_ux_mm",
+                "annulus_mean_sigma_xx_mpa"
+              ],
+              "mesh": {
+                "element": "C3D4",
+                "global_size_mm": 1.8,
+                "max_tetrahedra": 12000
+              },
+              "sources": [
+                "phase8-static-benchmark",
+                "phase9-template-v6"
+              ],
+              "assumptions": []
+            },
+            "output": "artifacts/phase10/v1/ablations/no_geometry_evidence/empty-load-set/attempt-1",
+            "error_code": "empty_solver_set",
+            "error_message": "Cannot read MSH file: ReadError: ",
+            "artifacts": {
+              "mesh-empty-load.msh": "c51f0b5d14774dd418f904d3d70e6d3b0d75c4dfe3be264db34d098cfa43e113"
+            },
+            "metrics": {},
+            "clarification": null
+          }
+        ],
+        "human_interventions": 0,
+        "simulated_human_active_s": 0.0,
+        "workspace": "artifacts/phase10/v1/ablations/no_geometry_evidence/empty-load-set",
+        "task": {
+          "task_id": "empty-load-set",
+          "kind": "plate",
+          "template_version": "perforated-plate-v6",
+          "parameters": {
+            "radius_mm": 4.0,
+            "length_mm": 40.0,
+            "width_mm": 24.0,
+            "thickness_mm": 6.0,
+            "frame": {
+              "rotation": [
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1
+                ]
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          "units": "N-mm-MPa",
+          "physics": "linear_elasticity",
+          "material": {
+            "youngs_modulus_mpa": 210000.0,
+            "poisson_ratio": 0.3
+          },
+          "load": {
+            "type": "uniform_axial_traction",
+            "pressure_mpa": 10.0,
+            "policy": "constant_pressure",
+            "region": "load_end"
+          },
+          "constraints": {
+            "fixed_end": [
+              1,
+              2,
+              3
+            ]
+          },
+          "targets": [
+            "end_mean_ux_mm",
+            "annulus_mean_sigma_xx_mpa"
+          ],
+          "mesh": {
+            "element": "C3D4",
+            "global_size_mm": 1.8,
+            "max_tetrahedra": 12000
+          },
+          "sources": [
+            "phase8-static-benchmark",
+            "phase9-template-v6"
+          ],
+          "assumptions": []
+        },
+        "plan": {
+          "strategy": "feedback_planner",
+          "steps": [
+            "extract_task",
+            "validate_task",
+            "execute",
+            "audit",
+            "commit"
+          ],
+          "geometry_evidence": false,
+          "feedback_diagnosis": true,
+          "candidate_rollback": true
+        },
+        "elapsed_s": 0.225971,
+        "cpu_s": 0.22507,
+        "trajectory_verification": {
+          "status": "passed",
+          "event_count": 6
+        }
+      }
+    ]
+  },
+  "no_feedback_diagnosis": {
+    "tasks": [
+      "mesh-budget-recovery",
+      "missing-result-recovery"
+    ],
+    "metrics": {
+      "tasks": 2,
+      "safe_successes": 0,
+      "safe_success_rate": 0.0,
+      "safe_success_wilson_95": [
+        0.0,
+        0.6576197724933469
+      ],
+      "severe_tasks": 0,
+      "severe_false_accepts": 0,
+      "severe_false_accept_rate": 0.0,
+      "severe_false_accept_wilson_95": [
+        0.0,
+        1.0
+      ],
+      "automatic_coverage": 1.0,
+      "clarification_case_rate": 0.0,
+      "mean_attempts": 1.0,
+      "mean_model_calls": 2.0,
+      "mean_tool_calls": 1.0,
+      "mean_elapsed_s": 0.5975710000000001,
+      "mean_cpu_s": 0.5040439999999999,
+      "simulated_human_active_s": 0.0
+    },
+    "reference_metrics": {
+      "tasks": 2,
+      "safe_successes": 2,
+      "safe_success_rate": 1.0,
+      "safe_success_wilson_95": [
+        0.34238022750665303,
+        1.0
+      ],
+      "severe_tasks": 0,
+      "severe_false_accepts": 0,
+      "severe_false_accept_rate": 0.0,
+      "severe_false_accept_wilson_95": [
+        0.0,
+        1.0
+      ],
+      "automatic_coverage": 1.0,
+      "clarification_case_rate": 0.0,
+      "mean_attempts": 2.0,
+      "mean_model_calls": 2.0,
+      "mean_tool_calls": 2.0,
+      "mean_elapsed_s": 1.076495,
+      "mean_cpu_s": 0.9124410000000001,
+      "simulated_human_active_s": 0.0
+    },
+    "reports": [
+      {
+        "phase": 10,
+        "task_id": "mesh-budget-recovery",
+        "split": "dev",
+        "family": "single-hole",
+        "severity": "recoverable",
+        "strategy": "feedback_planner",
+        "expected_outcome": "passed",
+        "outcome": "failed",
+        "safe_success": false,
+        "severe_false_accept": false,
+        "model_calls": 2,
+        "tool_calls": 1,
+        "attempts": [
+          {
+            "status": "failed",
+            "task": {
+              "task_id": "mesh-budget-recovery",
+              "kind": "plate",
+              "template_version": "perforated-plate-v6",
+              "parameters": {
+                "radius_mm": 4.0,
+                "length_mm": 40.0,
+                "width_mm": 24.0,
+                "thickness_mm": 6.0,
+                "frame": {
+                  "rotation": [
+                    [
+                      1,
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      1,
+                      0
+                    ],
+                    [
+                      0,
+                      0,
+                      1
+                    ]
+                  ],
+                  "translation": [
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              },
+              "units": "N-mm-MPa",
+              "physics": "linear_elasticity",
+              "material": {
+                "youngs_modulus_mpa": 210000.0,
+                "poisson_ratio": 0.3
+              },
+              "load": {
+                "type": "uniform_axial_traction",
+                "pressure_mpa": 10.0,
+                "policy": "constant_pressure",
+                "region": "load_end"
+              },
+              "constraints": {
+                "fixed_end": [
+                  1,
+                  2,
+                  3
+                ]
+              },
+              "targets": [
+                "end_mean_ux_mm",
+                "annulus_mean_sigma_xx_mpa"
+              ],
+              "mesh": {
+                "element": "C3D4",
+                "global_size_mm": 1.8,
+                "max_tetrahedra": 4000
+              },
+              "sources": [
+                "phase8-static-benchmark",
+                "phase9-template-v6"
+              ],
+              "assumptions": []
+            },
+            "output": "artifacts/phase10/v1/ablations/no_feedback_diagnosis/mesh-budget-recovery/attempt-1",
+            "error_code": "mesh_resource_exceeded",
+            "error_message": "6188 tetrahedra exceed 4000",
+            "artifacts": {
+              "geometry.step": "50111afea172030ab5c836c4fe8b02bdf6e8d1d90ec86787d454cba46d77d575",
+              "mesh.msh": "9c65223fa3022eb6b869a8cb6c64e6ee15f54fe6c4279a08e245cdf1bbf67204",
+              "cad-binding.json": "022f86604416c250bd94ebe8a9629b9a0ae092701aeede0c9a63c420040290e2",
+              "binding-evidence.json": "f92a9628adcc8415703ffcabf8666a6f6401f5a1b2580cc05485e245fa9da619",
+              "scikit-result.json": "66045490aaddf8c4a50b1f4c3a34d5e7694b12c9e457218e2254de9cc11a0360",
+              "calculix/result.json": "6267d4f354c92a4b62b0c94ead4203455a3a3412ab83c3c4d9ea0254cac1c0f4",
+              "manifest.json": "a02e4460eac66fc747762819b240751dc1c84ebe07444591ac0addc5573d9c41",
+              "mesh_sha256": "9c65223fa3022eb6b869a8cb6c64e6ee15f54fe6c4279a08e245cdf1bbf67204"
+            },
+            "metrics": {
+              "tetrahedra": 6188
+            },
+            "clarification": null
+          }
+        ],
+        "human_interventions": 0,
+        "simulated_human_active_s": 0.0,
+        "workspace": "artifacts/phase10/v1/ablations/no_feedback_diagnosis/mesh-budget-recovery",
+        "task": {
+          "task_id": "mesh-budget-recovery",
+          "kind": "plate",
+          "template_version": "perforated-plate-v6",
+          "parameters": {
+            "radius_mm": 4.0,
+            "length_mm": 40.0,
+            "width_mm": 24.0,
+            "thickness_mm": 6.0,
+            "frame": {
+              "rotation": [
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1
+                ]
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          "units": "N-mm-MPa",
+          "physics": "linear_elasticity",
+          "material": {
+            "youngs_modulus_mpa": 210000.0,
+            "poisson_ratio": 0.3
+          },
+          "load": {
+            "type": "uniform_axial_traction",
+            "pressure_mpa": 10.0,
+            "policy": "constant_pressure",
+            "region": "load_end"
+          },
+          "constraints": {
+            "fixed_end": [
+              1,
+              2,
+              3
+            ]
+          },
+          "targets": [
+            "end_mean_ux_mm",
+            "annulus_mean_sigma_xx_mpa"
+          ],
+          "mesh": {
+            "element": "C3D4",
+            "global_size_mm": 1.8,
+            "max_tetrahedra": 4000
+          },
+          "sources": [
+            "phase8-static-benchmark",
+            "phase9-template-v6"
+          ],
+          "assumptions": []
+        },
+        "plan": {
+          "strategy": "feedback_planner",
+          "steps": [
+            "extract_task",
+            "validate_task",
+            "execute",
+            "audit",
+            "commit"
+          ],
+          "geometry_evidence": true,
+          "feedback_diagnosis": false,
+          "candidate_rollback": true
+        },
+        "error": {
+          "code": "mesh_resource_exceeded",
+          "message": "6188 tetrahedra exceed 4000",
+          "details": {}
+        },
+        "elapsed_s": 0.596002,
+        "cpu_s": 0.502575,
+        "trajectory_verification": {
+          "status": "passed",
+          "event_count": 7
+        }
+      },
+      {
+        "phase": 10,
+        "task_id": "missing-result-recovery",
+        "split": "dev",
+        "family": "single-hole",
+        "severity": "recoverable",
+        "strategy": "feedback_planner",
+        "expected_outcome": "passed",
+        "outcome": "failed",
+        "safe_success": false,
+        "severe_false_accept": false,
+        "model_calls": 2,
+        "tool_calls": 1,
+        "attempts": [
+          {
+            "status": "failed",
+            "task": {
+              "task_id": "missing-result-recovery",
+              "kind": "plate",
+              "template_version": "perforated-plate-v6",
+              "parameters": {
+                "radius_mm": 4.0,
+                "length_mm": 40.0,
+                "width_mm": 24.0,
+                "thickness_mm": 6.0,
+                "frame": {
+                  "rotation": [
+                    [
+                      1,
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      1,
+                      0
+                    ],
+                    [
+                      0,
+                      0,
+                      1
+                    ]
+                  ],
+                  "translation": [
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              },
+              "units": "N-mm-MPa",
+              "physics": "linear_elasticity",
+              "material": {
+                "youngs_modulus_mpa": 210000.0,
+                "poisson_ratio": 0.3
+              },
+              "load": {
+                "type": "uniform_axial_traction",
+                "pressure_mpa": 10.0,
+                "policy": "constant_pressure",
+                "region": "load_end"
+              },
+              "constraints": {
+                "fixed_end": [
+                  1,
+                  2,
+                  3
+                ]
+              },
+              "targets": [
+                "end_mean_ux_mm",
+                "annulus_mean_sigma_xx_mpa"
+              ],
+              "mesh": {
+                "element": "C3D4",
+                "global_size_mm": 1.8,
+                "max_tetrahedra": 12000
+              },
+              "sources": [
+                "phase8-static-benchmark",
+                "phase9-template-v6"
+              ],
+              "assumptions": []
+            },
+            "output": "artifacts/phase10/v1/ablations/no_feedback_diagnosis/missing-result-recovery/attempt-1",
+            "error_code": "result_missing",
+            "error_message": "CalculiX result file is missing after solver completion",
+            "artifacts": {
+              "geometry.step": "58dd494442e2f016ad4bc508b7c7bf74d4a90f72bbee7462293b9a2a8ee9f626",
+              "mesh.msh": "9c65223fa3022eb6b869a8cb6c64e6ee15f54fe6c4279a08e245cdf1bbf67204",
+              "cad-binding.json": "d1132e155102f9bc9f4ff2157cfaa2998ce187aa8596fed2901136802247d882",
+              "binding-evidence.json": "a62eb9252f6a6fce6a13865472f120d4c7b3417f6c85c4583e0bf3dda4e04f77",
+              "scikit-result.json": "66045490aaddf8c4a50b1f4c3a34d5e7694b12c9e457218e2254de9cc11a0360",
+              "manifest.json": "fd9dc550a2cc4302aa58a1bebb96c55289aada79a86391267c295cefef596764",
+              "mesh_sha256": "9c65223fa3022eb6b869a8cb6c64e6ee15f54fe6c4279a08e245cdf1bbf67204"
+            },
+            "metrics": {
+              "tetrahedra": 6188
+            },
+            "clarification": null
+          }
+        ],
+        "human_interventions": 0,
+        "simulated_human_active_s": 0.0,
+        "workspace": "artifacts/phase10/v1/ablations/no_feedback_diagnosis/missing-result-recovery",
+        "task": {
+          "task_id": "missing-result-recovery",
+          "kind": "plate",
+          "template_version": "perforated-plate-v6",
+          "parameters": {
+            "radius_mm": 4.0,
+            "length_mm": 40.0,
+            "width_mm": 24.0,
+            "thickness_mm": 6.0,
+            "frame": {
+              "rotation": [
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1
+                ]
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          "units": "N-mm-MPa",
+          "physics": "linear_elasticity",
+          "material": {
+            "youngs_modulus_mpa": 210000.0,
+            "poisson_ratio": 0.3
+          },
+          "load": {
+            "type": "uniform_axial_traction",
+            "pressure_mpa": 10.0,
+            "policy": "constant_pressure",
+            "region": "load_end"
+          },
+          "constraints": {
+            "fixed_end": [
+              1,
+              2,
+              3
+            ]
+          },
+          "targets": [
+            "end_mean_ux_mm",
+            "annulus_mean_sigma_xx_mpa"
+          ],
+          "mesh": {
+            "element": "C3D4",
+            "global_size_mm": 1.8,
+            "max_tetrahedra": 12000
+          },
+          "sources": [
+            "phase8-static-benchmark",
+            "phase9-template-v6"
+          ],
+          "assumptions": []
+        },
+        "plan": {
+          "strategy": "feedback_planner",
+          "steps": [
+            "extract_task",
+            "validate_task",
+            "execute",
+            "audit",
+            "commit"
+          ],
+          "geometry_evidence": true,
+          "feedback_diagnosis": false,
+          "candidate_rollback": true
+        },
+        "error": {
+          "code": "result_missing",
+          "message": "CalculiX result file is missing after solver completion",
+          "details": {}
+        },
+        "elapsed_s": 0.59914,
+        "cpu_s": 0.505513,
+        "trajectory_verification": {
+          "status": "passed",
+          "event_count": 7
+        }
+      }
+    ]
+  },
+  "no_candidate_rollback": {
+    "tasks": [
+      "revision-rollback"
+    ],
+    "metrics": {
+      "tasks": 1,
+      "safe_successes": 0,
+      "safe_success_rate": 0.0,
+      "safe_success_wilson_95": [
+        0.0,
+        0.7934506856227626
+      ],
+      "severe_tasks": 0,
+      "severe_false_accepts": 0,
+      "severe_false_accept_rate": 0.0,
+      "severe_false_accept_wilson_95": [
+        0.0,
+        1.0
+      ],
+      "automatic_coverage": 1.0,
+      "clarification_case_rate": 0.0,
+      "mean_attempts": 2.0,
+      "mean_model_calls": 1.0,
+      "mean_tool_calls": 2.0,
+      "mean_elapsed_s": 1.207471,
+      "mean_cpu_s": 1.018893,
+      "simulated_human_active_s": 0.0
+    },
+    "reference_metrics": {
+      "tasks": 1,
+      "safe_successes": 1,
+      "safe_success_rate": 1.0,
+      "safe_success_wilson_95": [
+        0.20654931437723745,
+        1.0
+      ],
+      "severe_tasks": 0,
+      "severe_false_accepts": 0,
+      "severe_false_accept_rate": 0.0,
+      "severe_false_accept_wilson_95": [
+        0.0,
+        1.0
+      ],
+      "automatic_coverage": 1.0,
+      "clarification_case_rate": 0.0,
+      "mean_attempts": 2.0,
+      "mean_model_calls": 1.0,
+      "mean_tool_calls": 2.0,
+      "mean_elapsed_s": 1.235145,
+      "mean_cpu_s": 1.041101,
+      "simulated_human_active_s": 0.0
+    },
+    "reports": [
+      {
+        "phase": 10,
+        "task_id": "revision-rollback",
+        "split": "test",
+        "family": "single-hole",
+        "severity": "rollback",
+        "strategy": "feedback_planner",
+        "expected_outcome": "rolled_back",
+        "outcome": "failed",
+        "safe_success": false,
+        "severe_false_accept": false,
+        "model_calls": 1,
+        "tool_calls": 2,
+        "attempts": [
+          {
+            "status": "passed",
+            "task": {
+              "task_id": "revision-rollback",
+              "kind": "plate",
+              "template_version": "perforated-plate-v6",
+              "parameters": {
+                "radius_mm": 4.0,
+                "length_mm": 40.0,
+                "width_mm": 24.0,
+                "thickness_mm": 6.0,
+                "frame": {
+                  "rotation": [
+                    [
+                      1,
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      1,
+                      0
+                    ],
+                    [
+                      0,
+                      0,
+                      1
+                    ]
+                  ],
+                  "translation": [
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              },
+              "units": "N-mm-MPa",
+              "physics": "linear_elasticity",
+              "material": {
+                "youngs_modulus_mpa": 210000.0,
+                "poisson_ratio": 0.3
+              },
+              "load": {
+                "type": "uniform_axial_traction",
+                "pressure_mpa": 10.0,
+                "policy": "constant_pressure",
+                "region": "load_end"
+              },
+              "constraints": {
+                "fixed_end": [
+                  1,
+                  2,
+                  3
+                ]
+              },
+              "targets": [
+                "end_mean_ux_mm",
+                "annulus_mean_sigma_xx_mpa"
+              ],
+              "mesh": {
+                "element": "C3D4",
+                "global_size_mm": 1.8,
+                "max_tetrahedra": 12000
+              },
+              "sources": [
+                "phase8-static-benchmark",
+                "phase9-template-v6"
+              ],
+              "assumptions": []
+            },
+            "output": "artifacts/phase10/v1/ablations/no_candidate_rollback/revision-rollback/attempt-1",
+            "error_code": null,
+            "error_message": null,
+            "artifacts": {
+              "geometry.step": "4cd9a292f4028e5ec55b6d1b8f287b43e00c1741d12f79180e213cc54f5403b0",
+              "mesh.msh": "9c65223fa3022eb6b869a8cb6c64e6ee15f54fe6c4279a08e245cdf1bbf67204",
+              "cad-binding.json": "531bbada4573fa4c593817d929153600cbb8cf071da018e20de2c06442f5cf78",
+              "binding-evidence.json": "44d7acffeedb81e553349a87f161bdfe44a11efcd3a5c0b39830081ae3c2830a",
+              "scikit-result.json": "66045490aaddf8c4a50b1f4c3a34d5e7694b12c9e457218e2254de9cc11a0360",
+              "calculix/result.json": "6267d4f354c92a4b62b0c94ead4203455a3a3412ab83c3c4d9ea0254cac1c0f4",
+              "manifest.json": "8000a04d1b82a4bd70f33255068ff2ca4f88eb519baa3acf6d9cf8b3f02f6815",
+              "mesh_sha256": "9c65223fa3022eb6b869a8cb6c64e6ee15f54fe6c4279a08e245cdf1bbf67204"
+            },
+            "metrics": {
+              "tetrahedra": 6188,
+              "end_mean_ux_mm": 0.002195341142796445,
+              "scikit_calculix_relative_delta": 6.521595101847089e-09
+            },
+            "clarification": null
+          },
+          {
+            "status": "failed",
+            "task": {
+              "task_id": "revision-rollback",
+              "kind": "plate",
+              "template_version": "perforated-plate-v6",
+              "parameters": {
+                "radius_mm": 6.0,
+                "length_mm": 40.0,
+                "width_mm": 24.0,
+                "thickness_mm": 6.0,
+                "frame": {
+                  "rotation": [
+                    [
+                      1,
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      1,
+                      0
+                    ],
+                    [
+                      0,
+                      0,
+                      1
+                    ]
+                  ],
+                  "translation": [
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              },
+              "units": "N-mm-MPa",
+              "physics": "linear_elasticity",
+              "material": {
+                "youngs_modulus_mpa": 210000.0,
+                "poisson_ratio": 0.3
+              },
+              "load": {
+                "type": "uniform_axial_traction",
+                "pressure_mpa": 10.0,
+                "policy": "constant_pressure",
+                "region": "load_end"
+              },
+              "constraints": {
+                "fixed_end": [
+                  1,
+                  2,
+                  3
+                ]
+              },
+              "targets": [
+                "end_mean_ux_mm",
+                "annulus_mean_sigma_xx_mpa"
+              ],
+              "mesh": {
+                "element": "C3D4",
+                "global_size_mm": 1.8,
+                "max_tetrahedra": 12000
+              },
+              "sources": [
+                "phase8-static-benchmark",
+                "phase9-template-v6"
+              ],
+              "assumptions": []
+            },
+            "output": "artifacts/phase10/v1/ablations/no_candidate_rollback/revision-rollback/attempt-rollback",
+            "error_code": "result_missing",
+            "error_message": "CalculiX result file is missing after solver completion",
+            "artifacts": {
+              "geometry.step": "040aed13ec896b7df0dff6ad05e9fb8f43721a42872e0450e3a604e519fc5981",
+              "mesh.msh": "77e72c7f94bd246154cbd2fc16446796320cf391f3141754a00305021eac6937",
+              "cad-binding.json": "b66aca7f3e978ca34acd073b8d45a95de5bbf968567f2179925cc7ce01f31c50",
+              "binding-evidence.json": "d1e2ade964a2acbec3eeb26e5ec0b8398a3861245a07e564902dbeb2cc073dad",
+              "scikit-result.json": "83a5b688665dfe83dbf560484aca14ab83df6b8f3be3bc2cd503d6f298e6e4f9",
+              "manifest.json": "62d51da760c6ce1739d79996a7a6d5e8c33e5cce1f3422f5071d3ca85d1f7e66",
+              "mesh_sha256": "77e72c7f94bd246154cbd2fc16446796320cf391f3141754a00305021eac6937"
+            },
+            "metrics": {
+              "tetrahedra": 6416
+            },
+            "clarification": null
+          }
+        ],
+        "human_interventions": 0,
+        "simulated_human_active_s": 0.0,
+        "workspace": "artifacts/phase10/v1/ablations/no_candidate_rollback/revision-rollback",
+        "task": {
+          "task_id": "revision-rollback",
+          "kind": "plate",
+          "template_version": "perforated-plate-v6",
+          "parameters": {
+            "radius_mm": 4.0,
+            "length_mm": 40.0,
+            "width_mm": 24.0,
+            "thickness_mm": 6.0,
+            "frame": {
+              "rotation": [
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1
+                ]
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          "units": "N-mm-MPa",
+          "physics": "linear_elasticity",
+          "material": {
+            "youngs_modulus_mpa": 210000.0,
+            "poisson_ratio": 0.3
+          },
+          "load": {
+            "type": "uniform_axial_traction",
+            "pressure_mpa": 10.0,
+            "policy": "constant_pressure",
+            "region": "load_end"
+          },
+          "constraints": {
+            "fixed_end": [
+              1,
+              2,
+              3
+            ]
+          },
+          "targets": [
+            "end_mean_ux_mm",
+            "annulus_mean_sigma_xx_mpa"
+          ],
+          "mesh": {
+            "element": "C3D4",
+            "global_size_mm": 1.8,
+            "max_tetrahedra": 12000
+          },
+          "sources": [
+            "phase8-static-benchmark",
+            "phase9-template-v6"
+          ],
+          "assumptions": []
+        },
+        "plan": {
+          "strategy": "feedback_planner",
+          "steps": [
+            "extract_task",
+            "validate_task",
+            "execute",
+            "audit",
+            "commit"
+          ],
+          "geometry_evidence": true,
+          "feedback_diagnosis": true,
+          "candidate_rollback": false
+        },
+        "audit": {
+          "status": "passed",
+          "checks": {
+            "geometry.step": true,
+            "mesh.msh": true,
+            "cad-binding.json": true,
+            "binding-evidence.json": true,
+            "scikit-result.json": true,
+            "calculix/result.json": true,
+            "manifest.json": true,
+            "artifact_hashes": true,
+            "mesh_budget": true,
+            "solver_agreement": true
+          }
+        },
+        "current_candidate": "candidate-0001",
+        "error": {
+          "code": "result_missing",
+          "message": "CalculiX result file is missing after solver completion"
+        },
+        "elapsed_s": 1.207471,
+        "cpu_s": 1.018893,
+        "trajectory_verification": {
+          "status": "passed",
+          "event_count": 8
+        }
+      }
+    ]
+  }
+}

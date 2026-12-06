@@ -1,0 +1,11 @@
+{
+  "status": "pruned",
+  "full_solver_artifacts": false,
+  "files": [
+    {
+      "path": "attempt-1/symmetric-local.step",
+      "size_bytes": 22627,
+      "sha256": "71e9fca89ece2f55ea7a56fab45025f14433f8d52af8808edcd2928a6a5f4081"
+    }
+  ]
+}

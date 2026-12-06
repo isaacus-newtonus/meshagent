@@ -1,0 +1,91 @@
+{
+  "template_version": "perforated-plate-v6",
+  "parameters": {
+    "radius_mm": 6.0,
+    "length_mm": 40.0,
+    "width_mm": 24.0,
+    "thickness_mm": 6.0,
+    "frame": {
+      "rotation": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "translation": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "dependencies": {
+    "geometry": [
+      "design"
+    ],
+    "cad_binding": [
+      "design",
+      "geometry"
+    ],
+    "mesh_world": [
+      "geometry",
+      "cad_binding"
+    ],
+    "mesh": [
+      "mesh_world",
+      "design"
+    ],
+    "binding_evidence": [
+      "cad_binding",
+      "mesh"
+    ],
+    "scikit_result": [
+      "mesh",
+      "task"
+    ],
+    "calculix_result": [
+      "mesh",
+      "task"
+    ]
+  },
+  "artifacts": {
+    "design": {
+      "sha256": "c4af893163bdf595157055537a1977fb3180ceb7ddf4c8272a5a294bfa054c9b"
+    },
+    "geometry": {
+      "sha256": "f8590156fdaefe3884f5bf808f4b51977edad1e0a4d2321a6ebfe9c72cffda88"
+    },
+    "cad_binding": {
+      "sha256": "e2e9fcaec189da17824587888e5ab689cc25f1cd162a3b8dc7fbbeeb26d6469b"
+    },
+    "mesh_world": {
+      "sha256": "00a15df948833636026779dd8487de729a54626d0be35886372a3126115e51e4"
+    },
+    "mesh": {
+      "sha256": "77e72c7f94bd246154cbd2fc16446796320cf391f3141754a00305021eac6937"
+    },
+    "binding_evidence": {
+      "sha256": "dcc07bd55192d74b5742ba501b9a96969724cafd455f79cf33dcb41d8d212546"
+    },
+    "scikit_result": {
+      "sha256": "83a5b688665dfe83dbf560484aca14ab83df6b8f3be3bc2cd503d6f298e6e4f9"
+    },
+    "calculix_result": {
+      "sha256": "ea0142fe8fca554e39d68350337af663204f1ea7b7919b35922e7a6e7a2ff4f2"
+    },
+    "task": {
+      "sha256": "2dcd714f3bdbd5ab01c7a22f0f6443fb184d67f4d7c1f84184fe5f2800c97289"
+    }
+  }
+}

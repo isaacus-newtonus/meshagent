@@ -1,0 +1,61 @@
+{
+  "status": "pruned",
+  "full_solver_artifacts": false,
+  "files": [
+    {
+      "path": "attempt-1/symmetric-local.step",
+      "size_bytes": 22627,
+      "sha256": "3eaa2a146a793cc1b315ab9764978f7d0e4d5aa499ff1e49f9dbfdfee237b279"
+    },
+    {
+      "path": "attempt-2/design/calculix/job.12d",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "attempt-2/design/calculix/job.cvg",
+      "size_bytes": 274,
+      "sha256": "65086dedb4572132b815ace04b294909c7f6f337111f9704fc310b02320f67f7"
+    },
+    {
+      "path": "attempt-2/design/calculix/job.dat",
+      "size_bytes": 803037,
+      "sha256": "5a9de7f82d7c81637a1f393a1c3b1c993e0b832282ccffcd8a4c7b7aa9215d57"
+    },
+    {
+      "path": "attempt-2/design/calculix/job.frd",
+      "size_bytes": 611262,
+      "sha256": "c96357f30c3e4fc0bec6df73d910d8541e269c7a790cbb1784d37aaa1059a52e"
+    },
+    {
+      "path": "attempt-2/design/calculix/job.inp",
+      "size_bytes": 314496,
+      "sha256": "4670ac986c9969c0ed7b94be66599c145a94cb377ae380a8769f560d13974aba"
+    },
+    {
+      "path": "attempt-2/design/calculix/job.sta",
+      "size_bytes": 170,
+      "sha256": "01e324ec0ea28f4d1fd7f5e2da1277af53812b873e218be1604c17a4c8e4990d"
+    },
+    {
+      "path": "attempt-2/design/mesh-world.msh",
+      "size_bytes": 445777,
+      "sha256": "ab45f3a59998d20cd15f1831ec155c4f39a4619525900b8d251d6769637b28fa"
+    },
+    {
+      "path": "attempt-2/design/mesh.msh",
+      "size_bytes": 445633,
+      "sha256": "71e3f0eb789d61e5afec73cbf53d25b103649ff666ddd39644fc7c40f941fbc1"
+    },
+    {
+      "path": "attempt-2/design/symmetric-local.step",
+      "size_bytes": 22627,
+      "sha256": "2aa83a2e5a5a6e4cdcb55cc47892cfc12dad8fc2a65e6d718339494e8965fe81"
+    },
+    {
+      "path": "attempt-2/symmetric-local.step",
+      "size_bytes": 22627,
+      "sha256": "28abb70044e98cf59622236dcec41a9660879bb95fb99f58beb2f36c5a1f5519"
+    }
+  ]
+}

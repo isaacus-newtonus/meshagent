@@ -1,0 +1,37 @@
+{
+  "form_rule": {
+    "blocked": 1,
+    "clarified": 1,
+    "internal_error": 1,
+    "passed": 2,
+    "task_clarification_required": 4,
+    "underconstrained": 1,
+    "unit_mismatch": 1
+  },
+  "extract_only": {
+    "blocked": 2,
+    "clarified": 1,
+    "mesh_resource_exceeded": 1,
+    "model_output_error": 1,
+    "passed": 3,
+    "result_missing": 1,
+    "rolled_back": 1,
+    "unit_mismatch": 1
+  },
+  "feedback_planner": {
+    "blocked": 2,
+    "clarified": 1,
+    "model_output_error": 1,
+    "passed": 5,
+    "rolled_back": 1,
+    "unit_mismatch": 1
+  },
+  "verified_reference": {
+    "blocked": 2,
+    "clarified": 1,
+    "passed": 5,
+    "rolled_back": 1,
+    "underconstrained": 1,
+    "unit_mismatch": 1
+  }
+}

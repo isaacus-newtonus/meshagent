@@ -1,0 +1,328 @@
+"""Structured CAE task extraction, validation, and clarification for Phase 10."""
+
+from dataclasses import asdict, dataclass, fields
+from hashlib import sha256
+import json
+import re
+from typing import Any
+
+from ..errors import MeshAgentError, ModelOutputError, TaskClarificationError
+from .models import ModelClient
+
+
+class CAETaskError(MeshAgentError):
+    def __init__(self, code: str, message: str, details: dict[str, Any] | None = None):
+        super().__init__(code, message, details or {})
+
+
+def _fail(code: str, message: str, details=None):
+    raise CAETaskError(code, message, details or {})
+
+
+def _finite(value: Any, name: str, *, positive: bool = False) -> float:
+    if type(value) not in (int, float) or not __import__("math").isfinite(value):
+        _fail("validation_error", f"{name} must be a finite number")
+    if positive and value <= 0:
+        _fail("validation_error", f"{name} must be positive")
+    return float(value)
+
+
+def _positive_int(value: Any, name: str) -> int:
+    if type(value) is not int or value <= 0:
+        _fail("validation_error", f"{name} must be a positive integer")
+    return value
+
+
+def _string_tuple(value: Any, name: str) -> tuple[str, ...]:
+    if not isinstance(value, (list, tuple)) or any(
+        not isinstance(item, str) or not item.strip() for item in value
+    ):
+        _fail("validation_error", f"{name} must be an array of nonempty strings")
+    return tuple(value)
+
+
+@dataclass(frozen=True)
+class CAETaskSpec:
+    task_id: str
+    kind: str
+    template_version: str
+    parameters: dict[str, Any]
+    units: str
+    physics: str
+    material: dict[str, Any]
+    load: dict[str, Any]
+    constraints: dict[str, tuple[int, ...]]
+    targets: tuple[str, ...]
+    mesh: dict[str, Any]
+    sources: tuple[str, ...]
+    assumptions: tuple[str, ...] = ()
+
+    def __post_init__(self):
+        if not isinstance(self.task_id, str) or not self.task_id.strip():
+            _fail("validation_error", "task_id must be a nonempty string")
+        if self.kind not in {"plate", "symmetric", "external"}:
+            _fail("unsupported_task", f"Unsupported CAE task kind: {self.kind}")
+        if not isinstance(self.template_version, str) or not self.template_version:
+            _fail("validation_error", "template_version is required")
+        if not isinstance(self.parameters, dict) or not isinstance(self.material, dict):
+            _fail("validation_error", "parameters and material must be objects")
+        if not isinstance(self.load, dict) or not isinstance(self.mesh, dict):
+            _fail("validation_error", "load and mesh must be objects")
+        if not isinstance(self.constraints, dict):
+            _fail("validation_error", "constraints must be an object")
+        object.__setattr__(self, "targets", _string_tuple(self.targets, "targets"))
+        object.__setattr__(self, "sources", _string_tuple(self.sources, "sources"))
+        object.__setattr__(self, "assumptions", _string_tuple(self.assumptions, "assumptions"))
+        self.validate()
+
+    def validate(self):
+        if self.units != "N-mm-MPa":
+            _fail("unit_mismatch", f"Unsupported or mixed unit system: {self.units}")
+        if self.physics != "linear_elasticity":
+            _fail("unsupported_physics", f"Unsupported physics: {self.physics}")
+        if not self.sources:
+            _fail("validation_error", "At least one task source is required")
+
+        radius = _finite(self.parameters.get("radius_mm"), "radius_mm", positive=True)
+        if not 2.0 <= radius <= 8.0:
+            _fail("validation_error", "radius_mm must be within the frozen 2–8 mm domain")
+        for name, expected in (("length_mm", 40.0), ("width_mm", 24.0), ("thickness_mm", 6.0)):
+            if not __import__("math").isclose(
+                _finite(self.parameters.get(name), name, positive=True), expected, abs_tol=1e-12
+            ):
+                _fail("unsupported_geometry", f"Phase 10 only supports the frozen {expected:g} mm {name}")
+        if self.kind == "symmetric":
+            centers = self.parameters.get("hole_centers")
+            if not isinstance(centers, list) or len(centers) != 2:
+                _fail("validation_error", "symmetric tasks require exactly two hole centers")
+            left, right = centers
+            if not __import__("math").isclose(left[0] + right[0], 40.0, abs_tol=1e-9):
+                _fail("validation_error", "hole centers must be symmetric about the plate mid-plane")
+            if not all(__import__("math").isclose(center[1], 12.0, abs_tol=1e-9) for center in centers):
+                _fail("validation_error", "hole centers must lie on the plate mid-width")
+
+        young = _finite(self.material.get("youngs_modulus_mpa"), "youngs_modulus_mpa", positive=True)
+        poisson = _finite(self.material.get("poisson_ratio"), "poisson_ratio")
+        if not __import__("math").isclose(young, 210000.0, rel_tol=1e-12) or not __import__("math").isclose(
+            poisson, 0.3, abs_tol=1e-12
+        ):
+            _fail("unsupported_material", "Phase 10 currently supports only the frozen steel material")
+        if self.load.get("type") != "uniform_axial_traction" or self.load.get("region") != "load_end":
+            _fail("unsupported_load", "Only uniform axial traction on load_end is supported")
+        _finite(self.load.get("pressure_mpa"), "pressure_mpa", positive=True)
+        if self.load.get("policy") not in {"constant_pressure", "constant_force"}:
+            _fail("unsupported_load", "Unsupported load policy")
+
+        if not self.constraints:
+            _fail("underconstrained", "At least one physical constraint is required")
+        normalized = {}
+        for name, dofs in self.constraints.items():
+            if name != "fixed_end" or list(dofs) != [1, 2, 3]:
+                _fail("unsupported_constraint", f"Unsupported or incomplete constraint: {name}")
+            normalized[name] = (1, 2, 3)
+        object.__setattr__(self, "constraints", normalized)
+
+        supported = {
+            "plate": {"end_mean_ux_mm", "annulus_mean_sigma_xx_mpa"},
+            "external": {"end_mean_ux_mm", "annulus_mean_sigma_xx_mpa"},
+            "symmetric": {"end_mean_ux_mm", "left_annulus_sigma_xx_mpa", "right_annulus_sigma_xx_mpa"},
+        }[self.kind]
+        if not self.targets or not set(self.targets) <= supported:
+            _fail("unsupported_target", f"Targets must be a nonempty subset of {sorted(supported)}")
+        if self.mesh.get("element") != "C3D4":
+            _fail("unsupported_mesh", "Only C3D4 is supported")
+        _finite(self.mesh.get("global_size_mm"), "global_size_mm", positive=True)
+        _positive_int(self.mesh.get("max_tetrahedra"), "max_tetrahedra")
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]):
+        if not isinstance(data, dict):
+            _fail("validation_error", "CAE task must be an object")
+        allowed = {field.name for field in fields(cls)}
+        unknown = sorted(set(data) - allowed)
+        if unknown:
+            _fail("validation_error", f"Unknown CAE task fields: {unknown}")
+        required = {
+            "task_id", "kind", "template_version", "parameters", "units", "physics",
+            "material", "load", "constraints", "targets", "mesh", "sources",
+        }
+        missing = sorted(required - set(data))
+        if missing:
+            raise TaskClarificationError(missing, "CAE task is missing required fields")
+        return cls(
+            task_id=data["task_id"], kind=data["kind"], template_version=data["template_version"],
+            parameters=data["parameters"], units=data["units"], physics=data["physics"],
+            material=data["material"], load=data["load"], constraints=data["constraints"],
+            targets=data["targets"], mesh=data["mesh"], sources=data["sources"],
+            assumptions=data.get("assumptions", ()),
+        )
+
+    def to_dict(self):
+        return asdict(self)
+
+
+def cae_task_schema() -> dict[str, Any]:
+    return {
+        "type": "object",
+        "additionalProperties": False,
+        "required": [
+            "task_id", "kind", "template_version", "parameters", "units", "physics",
+            "material", "load", "constraints", "targets", "mesh", "sources",
+        ],
+        "properties": {
+            "task_id": {"type": "string", "minLength": 1},
+            "kind": {"type": "string", "enum": ["plate", "symmetric", "external"]},
+            "template_version": {"type": "string", "minLength": 1},
+            "parameters": {"type": "object"},
+            "units": {"type": "string", "enum": ["N-mm-MPa"]},
+            "physics": {"type": "string", "enum": ["linear_elasticity"]},
+            "material": {"type": "object"},
+            "load": {"type": "object"},
+            "constraints": {"type": "object"},
+            "targets": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+            "mesh": {"type": "object"},
+            "sources": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+            "assumptions": {"type": "array", "items": {"type": "string"}},
+        },
+    }
+
+
+def _number(text: str, pattern: str, label: str, missing: list[str], default=None):
+    match = re.search(pattern, text, re.IGNORECASE)
+    if match:
+        return float(match.group(1))
+    if default is not None:
+        return default
+    missing.append(label)
+    return None
+
+
+def parse_cae_natural_language(text: str, task_id: str | None = None) -> CAETaskSpec:
+    if not isinstance(text, str) or not text.strip():
+        _fail("validation_error", "Natural-language CAE task must be nonempty")
+    if "GPa" in text and "MPa" in text:
+        _fail("unit_mismatch", "The request mixes GPa and MPa in one task")
+
+    lowered = text.lower()
+    if "双孔" in text or "两孔" in text or "double-hole" in lowered:
+        kind = "symmetric"
+    elif "外部" in text and "step" in lowered:
+        kind = "external"
+    elif "单孔" in text or "带孔" in text or "孔径" in text or "single-hole" in lowered:
+        kind = "plate"
+    else:
+        raise TaskClarificationError(["geometry"], "Could not identify exactly one supported geometry")
+
+    missing: list[str] = []
+    assumptions: list[str] = []
+    radius = _number(text, r"(?:孔径|两孔半径|孔半径|半径)\s*([0-9]+(?:\.[0-9]+)?)\s*mm", "radius_mm", missing)
+    young = _number(text, r"弹性模量\s*([0-9]+(?:\.[0-9]+)?)\s*MPa", "youngs_modulus_mpa", missing, 210000.0)
+    poisson = _number(text, r"泊松比\s*([0-9]+(?:\.[0-9]+)?)", "poisson_ratio", missing, 0.3)
+    pressure = _number(text, r"(?:拉应力|压力|载荷)[^0-9]{0,12}([0-9]+(?:\.[0-9]+)?)\s*MPa", "pressure_mpa", missing, 10.0)
+    mesh_size = _number(text, r"(?:全局)?网格尺寸\s*([0-9]+(?:\.[0-9]+)?)\s*mm", "global_size_mm", missing, 1.8)
+    if young == 210000.0 and "弹性模量" not in text:
+        assumptions.append("youngs_modulus_mpa uses the frozen steel default 210000 MPa")
+    if poisson == 0.3 and "泊松比" not in text:
+        assumptions.append("poisson_ratio uses the frozen steel default 0.3")
+    if pressure == 10.0 and "MPa" not in text:
+        assumptions.append("pressure_mpa uses the frozen default 10 MPa")
+    if mesh_size == 1.8 and "网格尺寸" not in text:
+        assumptions.append("global_size_mm uses the frozen default 1.8 mm")
+
+    max_match = re.search(r"上限\s*([0-9]+)\s*个四面体", text)
+    max_tetrahedra = int(max_match.group(1)) if max_match else (16000 if kind == "symmetric" else 12000)
+    if re.search(r"没有(?:给出任何)?约束|无约束", text):
+        constraints = {}
+    elif re.search(r"右端(?:面)?固定|右端固支", text):
+        constraints = {"fixed_end": [1, 2, 3]}
+    else:
+        constraints = {"fixed_end": [1, 2, 3]}
+        assumptions.append("fixed_end uses the frozen three-DOF support default")
+
+    if kind == "symmetric":
+        targets = ["end_mean_ux_mm", "left_annulus_sigma_xx_mpa", "right_annulus_sigma_xx_mpa"]
+        parameters = {
+            "radius_mm": radius, "length_mm": 40.0, "width_mm": 24.0, "thickness_mm": 6.0,
+            "frame": {"rotation": [[1, 0, 0], [0, 1, 0], [0, 0, 1]], "translation": [0, 0, 0]},
+            "hole_centers": [[12.0, 12.0], [28.0, 12.0]],
+        }
+    else:
+        targets = ["end_mean_ux_mm"]
+        if "孔边" in text or "环带" in text:
+            targets.append("annulus_mean_sigma_xx_mpa")
+        parameters = {
+            "radius_mm": radius, "length_mm": 40.0, "width_mm": 24.0, "thickness_mm": 6.0,
+            "frame": {"rotation": [[1, 0, 0], [0, 1, 0], [0, 0, 1]], "translation": [0, 0, 0]},
+        }
+    if not constraints:
+        _fail("underconstrained", "At least one physical constraint is required")
+    if missing:
+        raise TaskClarificationError(missing, "CAE task has missing required numeric fields")
+    if task_id is None:
+        task_id = "cae-" + sha256(text.encode("utf-8")).hexdigest()[:10]
+    return CAETaskSpec(
+        task_id=task_id,
+        kind=kind,
+        template_version="symmetric-plate-v1" if kind == "symmetric" else "perforated-plate-v6",
+        parameters=parameters,
+        units="N-mm-MPa",
+        physics="linear_elasticity",
+        material={"youngs_modulus_mpa": young, "poisson_ratio": poisson},
+        load={"type": "uniform_axial_traction", "pressure_mpa": pressure,
+              "policy": "constant_pressure", "region": "load_end"},
+        constraints=constraints,
+        targets=targets,
+        mesh={"element": "C3D4", "global_size_mm": mesh_size, "max_tetrahedra": max_tetrahedra},
+        sources=["natural_language"],
+        assumptions=assumptions,
+    )
+
+
+def extract_cae_task(text: str, task_id: str | None = None,
+                     model: ModelClient | None = None) -> CAETaskSpec:
+    if model is None:
+        return parse_cae_natural_language(text, task_id)
+    schema = cae_task_schema()
+    prompt = (
+        "Extract a complete CAE analysis task from the request. Preserve units and sources. "
+        "Do not solve the task and do not invent unsupported physics. Return only JSON.\n"
+        f"Schema: {json.dumps(schema, ensure_ascii=False)}\nRequest: {text}"
+    )
+    response = model.complete(prompt, schema)
+    try:
+        task = CAETaskSpec.from_dict(response)
+    except CAETaskError as error:
+        if error.error.code in {
+            "missing_semantic_region", "underconstrained", "empty_solver_set",
+            "unit_mismatch", "ambiguous_region",
+        }:
+            raise
+        raise ModelOutputError(f"Model returned an invalid CAE task: {error}") from error
+    except MeshAgentError as error:
+        raise ModelOutputError(f"Model returned an invalid CAE task: {error}") from error
+    if task_id is not None and task.task_id != task_id:
+        _fail("model_output_error", f"Model changed task_id to {task.task_id}")
+    return task
+
+
+def clarification_request(missing_info: list[str] | tuple[str, ...], *,
+                          candidates: dict[str, Any] | None = None) -> dict[str, Any]:
+    if not missing_info and not candidates:
+        _fail("validation_error", "Clarification request requires missing fields or candidates")
+    return {
+        "status": "requires_human",
+        "missing_info": list(missing_info),
+        "candidates": candidates or {},
+        "automatic": False,
+    }
+
+
+def resolve_clarification(request: dict[str, Any], answers: dict[str, Any]) -> dict[str, Any]:
+    if request.get("status") != "requires_human":
+        _fail("validation_error", "Clarification is not pending")
+    if not isinstance(answers, dict) or not answers:
+        _fail("validation_error", "At least one clarification answer is required")
+    resolved = dict(request)
+    resolved["status"] = "resolved"
+    resolved["answers"] = answers
+    return resolved

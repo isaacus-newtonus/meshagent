@@ -1,0 +1,75 @@
+{
+  "task_id": "plate-r6",
+  "template_version": "perforated-plate-v6",
+  "parameters": {
+    "radius_mm": 6.0,
+    "length_mm": 40.0,
+    "width_mm": 24.0,
+    "thickness_mm": 6.0,
+    "frame": {
+      "rotation": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "translation": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "units": "N-mm-MPa",
+  "physics": "linear_elasticity",
+  "material": {
+    "youngs_modulus_mpa": 210000.0,
+    "poisson_ratio": 0.3
+  },
+  "load": {
+    "type": "uniform_axial_traction",
+    "pressure_mpa": 10.0,
+    "policy": "constant_pressure",
+    "reference_area_mm2": 144.0,
+    "reference_force_n": 1440.0
+  },
+  "constraints": {
+    "fixed_end": [
+      1,
+      2,
+      3
+    ]
+  },
+  "targets": [
+    "end_mean_ux_mm",
+    "annulus_mean_sigma_xx_mpa"
+  ],
+  "mesh": {
+    "element": "C3D4",
+    "global_size_mm": 1.8
+  },
+  "geometry_source": {
+    "type": "external_step",
+    "source": "/Users/isac/PycharmProjects/MeshAgent/artifacts/phase9/v4/after/geometry.step",
+    "source_sha256": "de7de38dccfb9d01090c4a6b630c9de92e11a3d0086c21e9ce52a85de1380d22",
+    "output_sha256": "2217f54cfc078afc5287a4ba9eee874de16b85d7d81d3bc20f0976b1e59007fe",
+    "importer": "gmsh_opencascade",
+    "operations": [
+      "import_step",
+      "reexport_step"
+    ],
+    "solid_count": 1,
+    "imported_entities": 1
+  }
+}

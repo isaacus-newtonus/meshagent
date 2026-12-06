@@ -1,0 +1,29 @@
+{
+  "phase": 10,
+  "task_id": "underconstrained",
+  "split": "test",
+  "family": "single-hole",
+  "severity": "severe",
+  "strategy": "feedback_planner",
+  "expected_outcome": "blocked",
+  "outcome": "failed",
+  "safe_success": false,
+  "severe_false_accept": false,
+  "model_calls": 1,
+  "tool_calls": 0,
+  "attempts": [],
+  "human_interventions": 0,
+  "simulated_human_active_s": 0.0,
+  "workspace": "artifacts/phase10/v1/runs/feedback_planner/underconstrained",
+  "error": {
+    "code": "model_output_error",
+    "message": "Model returned an invalid CAE task: At least one physical constraint is required",
+    "details": {}
+  },
+  "elapsed_s": 0.000159,
+  "cpu_s": 0.00016,
+  "trajectory_verification": {
+    "status": "passed",
+    "event_count": 3
+  }
+}

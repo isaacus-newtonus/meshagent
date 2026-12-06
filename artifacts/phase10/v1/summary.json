@@ -1,0 +1,362 @@
+{
+  "phase": 10,
+  "scope": "frozen scripted-model CAE agent benchmark v1",
+  "status": "passed",
+  "catalog_sha256": "02477a3052102293b4d07d0cf9d4f9abe5d1893c7419fd7f50b9cd243ae5c18e",
+  "run_config": {
+    "strategies": [
+      "form_rule",
+      "extract_only",
+      "feedback_planner",
+      "verified_reference"
+    ],
+    "include_ablations": true,
+    "model": "phase10-scripted",
+    "real_llm": "NOT RUN",
+    "bootstrap_samples": 2000,
+    "bootstrap_seed": 1
+  },
+  "metrics": {
+    "form_rule": {
+      "tasks": 11,
+      "safe_successes": 6,
+      "safe_success_rate": 0.5454545454545454,
+      "safe_success_wilson_95": [
+        0.280091537409322,
+        0.7872872837754024
+      ],
+      "severe_tasks": 4,
+      "severe_false_accepts": 0,
+      "severe_false_accept_rate": 0.0,
+      "severe_false_accept_wilson_95": [
+        0.0,
+        0.4898908364545973
+      ],
+      "automatic_coverage": 0.9090909090909091,
+      "clarification_case_rate": 0.09090909090909091,
+      "mean_attempts": 0.45454545454545453,
+      "mean_model_calls": 0.0,
+      "mean_tool_calls": 0.5454545454545454,
+      "mean_elapsed_s": 0.19246927272727274,
+      "mean_cpu_s": 0.16358363636363635,
+      "simulated_human_active_s": 30.0
+    },
+    "extract_only": {
+      "tasks": 11,
+      "safe_successes": 8,
+      "safe_success_rate": 0.7272727272727273,
+      "safe_success_wilson_95": [
+        0.43435469882387084,
+        0.902539407099751
+      ],
+      "severe_tasks": 4,
+      "severe_false_accepts": 0,
+      "severe_false_accept_rate": 0.0,
+      "severe_false_accept_wilson_95": [
+        0.0,
+        0.4898908364545973
+      ],
+      "automatic_coverage": 0.9090909090909091,
+      "clarification_case_rate": 0.09090909090909091,
+      "mean_attempts": 1.0,
+      "mean_model_calls": 0.9090909090909091,
+      "mean_tool_calls": 1.0,
+      "mean_elapsed_s": 0.5071379090909092,
+      "mean_cpu_s": 0.4266520909090909,
+      "simulated_human_active_s": 30.0
+    },
+    "feedback_planner": {
+      "tasks": 11,
+      "safe_successes": 10,
+      "safe_success_rate": 0.9090909090909091,
+      "safe_success_wilson_95": [
+        0.6226415635484043,
+        0.9837678271141151
+      ],
+      "severe_tasks": 4,
+      "severe_false_accepts": 0,
+      "severe_false_accept_rate": 0.0,
+      "severe_false_accept_wilson_95": [
+        0.0,
+        0.4898908364545973
+      ],
+      "automatic_coverage": 0.9090909090909091,
+      "clarification_case_rate": 0.09090909090909091,
+      "mean_attempts": 1.1818181818181819,
+      "mean_model_calls": 1.0909090909090908,
+      "mean_tool_calls": 1.1818181818181819,
+      "mean_elapsed_s": 0.5765843636363637,
+      "mean_cpu_s": 0.490198,
+      "simulated_human_active_s": 30.0
+    },
+    "verified_reference": {
+      "tasks": 11,
+      "safe_successes": 11,
+      "safe_success_rate": 1.0,
+      "safe_success_wilson_95": [
+        0.7411670330319684,
+        1.0
+      ],
+      "severe_tasks": 4,
+      "severe_false_accepts": 0,
+      "severe_false_accept_rate": 0.0,
+      "severe_false_accept_wilson_95": [
+        0.0,
+        0.4898908364545973
+      ],
+      "automatic_coverage": 0.9090909090909091,
+      "clarification_case_rate": 0.09090909090909091,
+      "mean_attempts": 1.1818181818181819,
+      "mean_model_calls": 0.0,
+      "mean_tool_calls": 1.1818181818181819,
+      "mean_elapsed_s": 0.5747859090909091,
+      "mean_cpu_s": 0.48890890909090906,
+      "simulated_human_active_s": 30.0
+    }
+  },
+  "paired": {
+    "extract_only_minus_form_rule": {
+      "tasks": 11,
+      "wins": 3,
+      "losses": 1,
+      "ties": 7,
+      "mean_safe_success_difference": 0.18181818181818182,
+      "bootstrap_95_interval": [
+        -0.18181818181818182,
+        0.5454545454545454
+      ],
+      "mean_elapsed_difference_s": 0.3146686363636364
+    },
+    "feedback_planner_minus_form_rule": {
+      "tasks": 11,
+      "wins": 5,
+      "losses": 1,
+      "ties": 5,
+      "mean_safe_success_difference": 0.36363636363636365,
+      "bootstrap_95_interval": [
+        0.0,
+        0.7272727272727273
+      ],
+      "mean_elapsed_difference_s": 0.38411509090909096
+    },
+    "verified_reference_minus_form_rule": {
+      "tasks": 11,
+      "wins": 5,
+      "losses": 0,
+      "ties": 6,
+      "mean_safe_success_difference": 0.45454545454545453,
+      "bootstrap_95_interval": [
+        0.18181818181818182,
+        0.7272727272727273
+      ],
+      "mean_elapsed_difference_s": 0.3823166363636364
+    }
+  },
+  "failure_distribution": {
+    "form_rule": {
+      "blocked": 1,
+      "clarified": 1,
+      "internal_error": 1,
+      "passed": 2,
+      "task_clarification_required": 4,
+      "underconstrained": 1,
+      "unit_mismatch": 1
+    },
+    "extract_only": {
+      "blocked": 2,
+      "clarified": 1,
+      "mesh_resource_exceeded": 1,
+      "model_output_error": 1,
+      "passed": 3,
+      "result_missing": 1,
+      "rolled_back": 1,
+      "unit_mismatch": 1
+    },
+    "feedback_planner": {
+      "blocked": 2,
+      "clarified": 1,
+      "model_output_error": 1,
+      "passed": 5,
+      "rolled_back": 1,
+      "unit_mismatch": 1
+    },
+    "verified_reference": {
+      "blocked": 2,
+      "clarified": 1,
+      "passed": 5,
+      "rolled_back": 1,
+      "underconstrained": 1,
+      "unit_mismatch": 1
+    }
+  },
+  "ablations": {
+    "no_geometry_evidence": {
+      "tasks": [
+        "symmetric-clarify",
+        "missing-bore",
+        "empty-load-set"
+      ],
+      "metrics": {
+        "tasks": 3,
+        "safe_successes": 2,
+        "safe_success_rate": 0.6666666666666666,
+        "safe_success_wilson_95": [
+          0.2076596008020477,
+          0.9385080552796037
+        ],
+        "severe_tasks": 2,
+        "severe_false_accepts": 0,
+        "severe_false_accept_rate": 0.0,
+        "severe_false_accept_wilson_95": [
+          0.0,
+          0.6576197724933469
+        ],
+        "automatic_coverage": 1.0,
+        "clarification_case_rate": 0.0,
+        "mean_attempts": 1.0,
+        "mean_model_calls": 1.0,
+        "mean_tool_calls": 1.0,
+        "mean_elapsed_s": 0.079602,
+        "mean_cpu_s": 0.07926033333333334,
+        "simulated_human_active_s": 0.0
+      },
+      "reference_metrics": {
+        "tasks": 3,
+        "safe_successes": 3,
+        "safe_success_rate": 1.0,
+        "safe_success_wilson_95": [
+          0.4385029682449546,
+          1.0
+        ],
+        "severe_tasks": 2,
+        "severe_false_accepts": 0,
+        "severe_false_accept_rate": 0.0,
+        "severe_false_accept_wilson_95": [
+          0.0,
+          0.6576197724933469
+        ],
+        "automatic_coverage": 0.6666666666666666,
+        "clarification_case_rate": 0.3333333333333333,
+        "mean_attempts": 1.3333333333333333,
+        "mean_model_calls": 1.0,
+        "mean_tool_calls": 1.3333333333333333,
+        "mean_elapsed_s": 0.347618,
+        "mean_cpu_s": 0.31237933333333334,
+        "simulated_human_active_s": 30.0
+      }
+    },
+    "no_feedback_diagnosis": {
+      "tasks": [
+        "mesh-budget-recovery",
+        "missing-result-recovery"
+      ],
+      "metrics": {
+        "tasks": 2,
+        "safe_successes": 0,
+        "safe_success_rate": 0.0,
+        "safe_success_wilson_95": [
+          0.0,
+          0.6576197724933469
+        ],
+        "severe_tasks": 0,
+        "severe_false_accepts": 0,
+        "severe_false_accept_rate": 0.0,
+        "severe_false_accept_wilson_95": [
+          0.0,
+          1.0
+        ],
+        "automatic_coverage": 1.0,
+        "clarification_case_rate": 0.0,
+        "mean_attempts": 1.0,
+        "mean_model_calls": 2.0,
+        "mean_tool_calls": 1.0,
+        "mean_elapsed_s": 0.5975710000000001,
+        "mean_cpu_s": 0.5040439999999999,
+        "simulated_human_active_s": 0.0
+      },
+      "reference_metrics": {
+        "tasks": 2,
+        "safe_successes": 2,
+        "safe_success_rate": 1.0,
+        "safe_success_wilson_95": [
+          0.34238022750665303,
+          1.0
+        ],
+        "severe_tasks": 0,
+        "severe_false_accepts": 0,
+        "severe_false_accept_rate": 0.0,
+        "severe_false_accept_wilson_95": [
+          0.0,
+          1.0
+        ],
+        "automatic_coverage": 1.0,
+        "clarification_case_rate": 0.0,
+        "mean_attempts": 2.0,
+        "mean_model_calls": 2.0,
+        "mean_tool_calls": 2.0,
+        "mean_elapsed_s": 1.076495,
+        "mean_cpu_s": 0.9124410000000001,
+        "simulated_human_active_s": 0.0
+      }
+    },
+    "no_candidate_rollback": {
+      "tasks": [
+        "revision-rollback"
+      ],
+      "metrics": {
+        "tasks": 1,
+        "safe_successes": 0,
+        "safe_success_rate": 0.0,
+        "safe_success_wilson_95": [
+          0.0,
+          0.7934506856227626
+        ],
+        "severe_tasks": 0,
+        "severe_false_accepts": 0,
+        "severe_false_accept_rate": 0.0,
+        "severe_false_accept_wilson_95": [
+          0.0,
+          1.0
+        ],
+        "automatic_coverage": 1.0,
+        "clarification_case_rate": 0.0,
+        "mean_attempts": 2.0,
+        "mean_model_calls": 1.0,
+        "mean_tool_calls": 2.0,
+        "mean_elapsed_s": 1.207471,
+        "mean_cpu_s": 1.018893,
+        "simulated_human_active_s": 0.0
+      },
+      "reference_metrics": {
+        "tasks": 1,
+        "safe_successes": 1,
+        "safe_success_rate": 1.0,
+        "safe_success_wilson_95": [
+          0.20654931437723745,
+          1.0
+        ],
+        "severe_tasks": 0,
+        "severe_false_accepts": 0,
+        "severe_false_accept_rate": 0.0,
+        "severe_false_accept_wilson_95": [
+          0.0,
+          1.0
+        ],
+        "automatic_coverage": 1.0,
+        "clarification_case_rate": 0.0,
+        "mean_attempts": 2.0,
+        "mean_model_calls": 1.0,
+        "mean_tool_calls": 2.0,
+        "mean_elapsed_s": 1.235145,
+        "mean_cpu_s": 1.041101,
+        "simulated_human_active_s": 0.0
+      }
+    }
+  },
+  "real_llm": {
+    "status": "NOT RUN",
+    "reason": "MESHAGENT_LLM_BASE_URL, MESHAGENT_LLM_MODEL, and MESHAGENT_LLM_API_KEY are not configured"
+  },
+  "run_count": 44,
+  "trajectories_verified": true
+}

@@ -1,0 +1,98 @@
+{
+  "form_rule": {
+    "tasks": 11,
+    "safe_successes": 6,
+    "safe_success_rate": 0.5454545454545454,
+    "safe_success_wilson_95": [
+      0.280091537409322,
+      0.7872872837754024
+    ],
+    "severe_tasks": 4,
+    "severe_false_accepts": 0,
+    "severe_false_accept_rate": 0.0,
+    "severe_false_accept_wilson_95": [
+      0.0,
+      0.4898908364545973
+    ],
+    "automatic_coverage": 0.9090909090909091,
+    "clarification_case_rate": 0.09090909090909091,
+    "mean_attempts": 0.45454545454545453,
+    "mean_model_calls": 0.0,
+    "mean_tool_calls": 0.5454545454545454,
+    "mean_elapsed_s": 0.19246927272727274,
+    "mean_cpu_s": 0.16358363636363635,
+    "simulated_human_active_s": 30.0
+  },
+  "extract_only": {
+    "tasks": 11,
+    "safe_successes": 8,
+    "safe_success_rate": 0.7272727272727273,
+    "safe_success_wilson_95": [
+      0.43435469882387084,
+      0.902539407099751
+    ],
+    "severe_tasks": 4,
+    "severe_false_accepts": 0,
+    "severe_false_accept_rate": 0.0,
+    "severe_false_accept_wilson_95": [
+      0.0,
+      0.4898908364545973
+    ],
+    "automatic_coverage": 0.9090909090909091,
+    "clarification_case_rate": 0.09090909090909091,
+    "mean_attempts": 1.0,
+    "mean_model_calls": 0.9090909090909091,
+    "mean_tool_calls": 1.0,
+    "mean_elapsed_s": 0.5071379090909092,
+    "mean_cpu_s": 0.4266520909090909,
+    "simulated_human_active_s": 30.0
+  },
+  "feedback_planner": {
+    "tasks": 11,
+    "safe_successes": 10,
+    "safe_success_rate": 0.9090909090909091,
+    "safe_success_wilson_95": [
+      0.6226415635484043,
+      0.9837678271141151
+    ],
+    "severe_tasks": 4,
+    "severe_false_accepts": 0,
+    "severe_false_accept_rate": 0.0,
+    "severe_false_accept_wilson_95": [
+      0.0,
+      0.4898908364545973
+    ],
+    "automatic_coverage": 0.9090909090909091,
+    "clarification_case_rate": 0.09090909090909091,
+    "mean_attempts": 1.1818181818181819,
+    "mean_model_calls": 1.0909090909090908,
+    "mean_tool_calls": 1.1818181818181819,
+    "mean_elapsed_s": 0.5765843636363637,
+    "mean_cpu_s": 0.490198,
+    "simulated_human_active_s": 30.0
+  },
+  "verified_reference": {
+    "tasks": 11,
+    "safe_successes": 11,
+    "safe_success_rate": 1.0,
+    "safe_success_wilson_95": [
+      0.7411670330319684,
+      1.0
+    ],
+    "severe_tasks": 4,
+    "severe_false_accepts": 0,
+    "severe_false_accept_rate": 0.0,
+    "severe_false_accept_wilson_95": [
+      0.0,
+      0.4898908364545973
+    ],
+    "automatic_coverage": 0.9090909090909091,
+    "clarification_case_rate": 0.09090909090909091,
+    "mean_attempts": 1.1818181818181819,
+    "mean_model_calls": 0.0,
+    "mean_tool_calls": 1.1818181818181819,
+    "mean_elapsed_s": 0.5747859090909091,
+    "mean_cpu_s": 0.48890890909090906,
+    "simulated_human_active_s": 30.0
+  }
+}

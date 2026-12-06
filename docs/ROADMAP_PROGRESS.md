@@ -6,7 +6,7 @@
 
 ## 1. 结论摘要
 
-当前项目已完成 **Phase 1 首批二维参数化工况验收**、**Phase 2 本地工具/Skill/运行时验收**、**Phase 3 自然语言 Agent MVP 验收**、**Phase 4 冻结研究基准验收**、**Phase 5 强化学习实验**、**Phase 6 Poisson 物理基准验收**、**Phase 7 工业与双后端契约验收**、**Phase 8 冻结静力基准验收** 和 **Phase 9 冻结改版重绑基准验收**。Phase 9 已通过正式 Gate，但任意结构 CAD 的通用语义选择仍未完成；Phase 10–13 尚未形成阶段交付物。
+当前项目已完成 **Phase 1 首批二维参数化工况验收**、**Phase 2 本地工具/Skill/运行时验收**、**Phase 3 自然语言 Agent MVP 验收**、**Phase 4 冻结研究基准验收**、**Phase 5 强化学习实验**、**Phase 6 Poisson 物理基准验收**、**Phase 7 工业与双后端契约验收**、**Phase 8 冻结静力基准验收** 和 **Phase 9 冻结改版重绑基准验收**。Phase 10 已完成冻结脚本化基准与正式 Gate，但真实 LLM 尚未运行；Phase 11–13 尚未形成阶段交付物。
 
 - **M1 可信网格环境：在首批参数化二维工况范围内达成。** 六个工况的 G1–G7 全部 PASS，具备独立重读、异常拒绝、重复生成和 SHA-256 归档证据。
 - **Phase 1 仍有范围偏差：** 测试采用 `unittest` 风格，但已由 `pytest` 运行；没有通用二维 CAD 导入；没有独立的通用几何特征提取模块。
@@ -18,6 +18,7 @@
 - **M7 工业扩展：限定范围达成。** 三维 STEP 特征分析、保守修复、Gmsh/结构化盒子双后端、能力契约和 5 个工业案例已通过 Phase 7 G1–G5；Netgen/snappyHexMesh 和复杂生产 CAD 为 NOT RUN。
 - **Phase 8 确定性静力仿真：PASS（冻结基准范围）。** 矩形件和两种孔径带孔板已完成 STEP → Gmsh → scikit-fem/CalculiX 双求解器 → 独立核验 → 细化参考与复跑；正式 Gate 的正例和七类故障注入全部通过。
 - **Phase 9 CAD 改版与重绑：PASS（冻结基准范围）。** 单孔板与对称双孔板已实现参数重建、语义重绑、版本依赖、双求解器复跑、刚体变换、面分裂/合并、外部 STEP 重导出和对称澄清。8 个案例、15 个设计版本、108 个区域绑定通过正式 Gate；自动覆盖率 98.15%，故障拒绝率 100%，错误绑定率 0%。
+- **Phase 10 智能体与盲测：PARTIAL（脚本化基准通过）。** 11 个冻结任务、4 个策略、44 条运行和 3 个消融已通过正式 Gate；严重负例全部阻断。反馈规划与强规则基线均为 11/11，未表现出增益；真实 LLM 为 NOT RUN。
 - **研究问题：部分回答。** RL 相对强基线的价值已得到负结果；二维 Poisson 与首条三维线弹性已有初步证据；真实 LLM-only、目标量驱动三维自适应、跨后端策略迁移和设计优化仍未回答。
 
 ## 2. Phase 状态矩阵
@@ -33,7 +34,7 @@
 | 7 Industrial Geometry & Multi-Backend | **PASS（限定范围）** | STEP 特征分析、保守修复、Gmsh/结构化盒子双后端、能力契约和 5 个工业案例通过 G1–G5；Netgen/snappyHexMesh 为 NOT RUN |
 | 8 Deterministic Static Simulation | **PASS（冻结基准范围）** | 三维线弹性解析核验、独立装配、单位换算、细化参考、复跑、CalculiX 七档交叉验证和七类故障注入 Gate 全部通过 |
 | 9 CAD Revision & Rebinding | **PASS（冻结基准范围）** | 单孔板/对称双孔板改版、刚体变换、面分裂/合并、外部重导出、澄清、特征消失负例、双求解器对比和基准统计通过正式 Gate |
-| 10 Agent & Blind Benchmark | **NOT STARTED** | 尚未在 CAD 到 CAE 冻结任务上完成真实模型盲测 |
+| 10 Agent & Blind Benchmark | **PARTIAL（脚本化基准通过）** | 11 任务、4 策略、44 运行、3 消融和正式 Gate 完成；严重负例全部阻断；反馈规划未优于强规则基线；真实 LLM 为 NOT RUN |
 | 11 Goal-Oriented Adaptivity | **NOT STARTED** | 尚无三维目标量误差估计与匹配成本比较 |
 | 12 Cross-Backend & Second Physics | **NOT STARTED** | 尚无静力交叉求解或稳态导热独立核验 |
 | 13 Simulation-Driven Design | **NOT STARTED** | 尚无仿真驱动候选搜索与统一高精度复算 |
@@ -251,9 +252,25 @@
 
 证据入口：[PHASE9_REPORT.md](PHASE9_REPORT.md)、[PHASE9_GATE.md](PHASE9_GATE.md)、[基准报告](../artifacts/phase9/benchmark-v1/report.json)、[Gate 报告](../artifacts/phase9/gate-v1/report.json)、[对称完整求解](../artifacts/phase9/symmetric-v2/report.json)、[v1–v6 证据](../artifacts/phase9/v6/report.json)。
 
-## 12. 与路线图的整体偏差
+## 12. Phase 10 — 智能体与盲测（脚本化基准）
 
-1. **进展文档已同步至长期路线：** 原 Phase 1–7 在各自声明范围内 PASS；Phase 8–9 冻结基准通过，Phase 10–13 为 NOT STARTED。
+**结论：冻结脚本化基准与正式 Gate 已通过；Phase 10 整体仍为 PARTIAL，真实 LLM 尚未验证。**
+
+| 工作包 | 当前状态 | 证据与缺口 |
+|---|---|---|
+| CAE 任务契约与抽取 | **PASS** | 单位、来源、材料、载荷、约束、目标量和预算进入 `CAETaskSpec`；规则与模型输出均经确定性校验 |
+| 澄清与严重负例 | **PASS** | 对称候选请求人工澄清；缺孔、欠约束、空集合和单位冲突全部阻断 |
+| 规划、诊断与回退 | **PASS** | 白名单恢复动作、重划网格、重试、候选提交和第二版回退已实现 |
+| 冻结基准 v1 | **PASS（v2 目录）** | 11 任务、4 策略、44 运行；轨迹哈希和 SHA-256 清单一致 |
+| 消融与统计 | **PASS** | Wilson 区间、配对 bootstrap、失败分布和 3 个定向消融完成 |
+| 真实模型盲测 | **NOT RUN** | 当前环境没有 LLM 配置；不得用脚本化结果替代真实模型结论 |
+| 研究增益 | **负结果** | 反馈规划相对强规则基线 0 胜 0 负 11 平；仅提取策略低 18.18% |
+
+证据入口：[PHASE10_REPORT.md](PHASE10_REPORT.md)、[PHASE10_PROTOCOL.md](PHASE10_PROTOCOL.md)、[基准摘要](../artifacts/phase10/v2/summary.json)、[Gate 报告](../artifacts/phase10/gate-v1/report.json)、[v2 SHA256SUMS](../artifacts/phase10/v2/SHA256SUMS)。
+
+## 13. 与路线图的整体偏差
+
+1. **进展文档已同步至长期路线：** 原 Phase 1–7 在各自声明范围内 PASS；Phase 8–9 冻结基准通过；Phase 10 脚本化基准通过但真实 LLM 为 NOT RUN；Phase 11–13 为 NOT STARTED。
 2. **入口命名容易误解：** `scripts.meshagent` 是确定性 STEP CLI；自然语言 Agent 入口是 `scripts.mesh_agent_run`。安装后对应 `meshagent` 与 `mesh-agent-run` console scripts。
 3. **工程化基础已补齐：** 已有 [pyproject.toml](../pyproject.toml)、pytest 配置、开发依赖、console scripts、[Makefile](../Makefile) 和 [GitHub Actions CI](../.github/workflows/ci.yml)；测试主体仍使用 `unittest` 风格，但已由 pytest 运行。本次 `make check` 通过，未实际触发远端 CI。
 4. **二维能力范围较窄：** 仅支持代码内声明的参数化参考几何，不支持外部二维 CAD 导入。
@@ -262,8 +279,9 @@
 7. **物理证据已超出二维 Poisson，但仍有限：** 三维线弹性静力流程和 CalculiX 交叉求解已建立；目标量驱动自适应、CFD、复杂物理和固定精度成本优势尚未建立。
 8. **工业范围仍有限：** 当前第二后端为内置结构化盒子；Netgen、snappyHexMesh、复杂生产 CAD 和跨后端迁移尚未建立。
 9. **Phase 9 范围仍有限：** 当前通过冻结板类几何与线弹性工况；任意结构外部 STEP、多材料、接触和非线性工况尚未覆盖。
+10. **Phase 10 仅为脚本化基准：** 任务契约、执行器、诊断、回退和统计已验证；真实 LLM 的提取/规划质量、重复波动和真实人工用时均未测量。
 
-## 13. 已执行优先级与下一步
+## 14. 已执行优先级与下一步
 
 ### P0：冻结 Phase 1 范围 — 已完成
 
@@ -356,31 +374,41 @@
 - 完成 8 案例、15 设计版本、108 区域绑定的基准统计；
 - 正式 Gate 通过，证据包归档于 `artifacts/phase9/gate-v1/`。
 
-### 下一步建议：进入 Phase 10
+### P11：Phase 10 智能体与盲测 — 部分完成
 
-1. **冻结 CAD 到 CAE 智能体基准：** 将 Phase 8–9 的执行器、任务契约和负例组织为冻结任务集。
-2. **真实模型对照：** 比较表单/规则、需求提取模型和带工具反馈的规划模型。
-3. **盲测与消融：** 控制输入信息、工具和预算，报告澄清、返工、严重误接受和工程师活跃用时。
-4. **条件投入研究扩展：** 再按证据选择三维目标量自适应、第二后端/导热或设计优化。任何扩展先冻结协议、负向测试和资源预算。
+- 完成 CAE 任务契约、规则/模型抽取校验和澄清；
+- 完成白名单规划、诊断、重划网格、重试、候选提交和回退；
+- 冻结 11 任务、4 策略、44 运行和 3 个消融；
+- 正式 Gate 通过，严重负例全部阻断；
+- 反馈规划未优于强规则基线，负结果已归档；
+- 真实 LLM 与真实人工用时为 NOT RUN。
 
-## 14. 当前可宣称的成果
+### 下一步建议：进入 Phase 11
+
+1. **配置真实模型复测：** 使用同一 v2 目录、独立终审和重复运行，比较需求提取与反馈规划。
+2. **冻结目标量精度协议：** 以 Phase 8–9 的端面位移和环带应力为目标，定义参考误差、容差和匹配成本。
+3. **实现三维误差指示：** 从均匀细化、几何加密和残差/应力恢复基线开始，再评估目标导向方法。
+4. **条件投入研究扩展：** 按证据选择第二后端、导热或设计优化；任何扩展先冻结协议、负向测试和资源预算。
+
+## 15. 当前可宣称的成果
 
 可以准确宣称：
 
-> 项目已完成首批二维参数化几何的确定性网格生成、独立评价、异常测试、重复生成和审计归档，Phase 1 的 G1–G7 在声明范围内全部通过；已实现 Schema 驱动的原子工具、组合 Skill、状态机、候选事务、回退和轨迹重放，Phase 2 本地切片 G1–G5 全部通过；已实现自然语言任务解析、模型无关 Agent 闭环、预算停止、恢复重试和 CLI，Phase 3 MVP G1–G5 在离线规则与脚本化模型范围内全部通过；已冻结 8 任务、5 基线、2 轮重复和 148 条轨迹的研究基准，Phase 4 G1–G5 全部通过；已实现 Gymnasium 环境、NumPy DQN、3 种子训练、消融和强基线比较，Phase 5 G1–G5 全部通过，并获得 RL 未优于强基线的负结果；已实现 scikit-fem Poisson 制造解、L2/H1 误差、残差估计、自适应细化和均匀基线，Phase 6 G1–G5 在 Poisson 范围内全部通过；已实现三维 STEP 特征分析、保守修复、Gmsh/结构化盒子双后端、能力契约和 5 个工业案例，Phase 7 G1–G5 在限定范围内全部通过；Phase 8 冻结静力基准和 Phase 9 冻结改版重绑基准均已通过正式 Gate。
+> 项目已完成首批二维参数化几何的确定性网格生成、独立评价、异常测试、重复生成和审计归档，Phase 1 的 G1–G7 在声明范围内全部通过；已实现 Schema 驱动的原子工具、组合 Skill、状态机、候选事务、回退和轨迹重放，Phase 2 本地切片 G1–G5 全部通过；已实现自然语言任务解析、模型无关 Agent 闭环、预算停止、恢复重试和 CLI，Phase 3 MVP G1–G5 在离线规则与脚本化模型范围内全部通过；已冻结 8 任务、5 基线、2 轮重复和 148 条轨迹的研究基准，Phase 4 G1–G5 全部通过；已实现 Gymnasium 环境、NumPy DQN、3 种子训练、消融和强基线比较，Phase 5 G1–G5 全部通过，并获得 RL 未优于强基线的负结果；已实现 scikit-fem Poisson 制造解、L2/H1 误差、残差估计、自适应细化和均匀基线，Phase 6 G1–G5 在 Poisson 范围内全部通过；已实现三维 STEP 特征分析、保守修复、Gmsh/结构化盒子双后端、能力契约和 5 个工业案例，Phase 7 G1–G5 在限定范围内全部通过；Phase 8 冻结静力基准和 Phase 9 冻结改版重绑基准均已通过正式 Gate；Phase 10 脚本化 CAE 智能体基准已通过正式 Gate，并获得反馈规划未优于强规则基线的负结果。
 
 目前不能宣称：
 
-> 已验证任意结构 CAD 的通用语义选择、真实 LLM 的规划增益、RL 质量收益、三维目标量驱动自适应、CFD、固定精度成本优势、Netgen/snappyHexMesh、复杂生产 CAD 或跨后端迁移能力。
+> 已验证任意结构 CAD 的通用语义选择、真实 LLM 的规划增益、RL 质量收益、三维目标量驱动自适应、CFD、固定精度成本优势、Netgen/snappyHexMesh、复杂生产 CAD 或跨后端迁移能力。Phase 10 的脚本化模型结果不得外推为真实 LLM 结论。
 
-## 15. 本次复核记录
+## 16. 本次复核记录
 
-- `make check PYTHON=.venv/bin/python`：编译检查通过，**94 tests passed，33 subtests passed**，`pip check` 无冲突。
-- `.venv/bin/python -m build`：成功生成 sdist 与 wheel；本次未验证 wheel 安装后的入口，也未触发远端 CI。
-- 既有 11 份 SHA-256 清单共 **2,772 个归档文件**校验一致；CalculiX 证据包 **71 个文件**、Phase 8 Gate 证据包 **42 个文件**、Phase 9 v1–v6 共 **275 个文件**、对称完整求解 **43 个文件**、对称澄清求解 **24 个文件**、基准报告 **1 个文件**、Gate 报告 **1 个文件**校验一致。
+- `make check PYTHON=.venv/bin/python`：编译检查通过，**113 tests passed，44 subtests passed**，`pip check` 无冲突。
+- `.venv/bin/python -m build`：成功生成 sdist 与 wheel；本次未验证 wheel 安装后的入口。
+- 既有 SHA-256 清单继续校验一致；Phase 10 开发包 **724 个文件**、正式 v2 包 **818 个文件**、Phase 10 Gate **1 个文件**校验一致。
 - CalculiX 七档网格与 scikit-fem 的最大相对差为 **5.0×10⁻⁸**，力/力矩平衡残差低于 **3×10⁻⁸**。
 - Phase 8 Gate 的 2 个正例和 7 个负例全部通过；超时与求解告警分别触发 `TimeoutError` 和 `ValueError`。
 - Phase 9 正式 Gate 通过：8 案例、15 设计版本、108 区域绑定，自动覆盖率 98.15%，故障拒绝率 100%，错误绑定率 0%。
+- Phase 10 正式 Gate 通过：11 任务、4 策略、44 运行、3 消融；严重负例全部阻断；反馈规划未优于强规则基线；真实 LLM 为 NOT RUN。
 - Git 仓库已初始化并推送至 `https://github.com/isaacus-newtonus/meshagent`；本次变更在提交前完成差异与空白检查。
 
 
