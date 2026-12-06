@@ -1,0 +1,87 @@
+{
+  "attribution": {
+    "rule": {
+      "blocked": 2,
+      "clarified": 1,
+      "passed": 5,
+      "rolled_back": 1,
+      "underconstrained": 1,
+      "unit_mismatch": 1
+    },
+    "nested_extract": {
+      "internal_error": 2,
+      "model_output_error": 8,
+      "unit_mismatch": 1
+    },
+    "flat_raw_extract": {
+      "model_output_error": 5,
+      "passed": 3,
+      "rolled_back": 1,
+      "underconstrained": 1,
+      "unit_mismatch": 1
+    },
+    "flat_extract": {
+      "blocked": 2,
+      "clarified": 1,
+      "mesh_resource_exceeded": 1,
+      "passed": 3,
+      "result_missing": 1,
+      "rolled_back": 1,
+      "underconstrained": 1,
+      "unit_mismatch": 1
+    },
+    "flat_feedback": {
+      "blocked": 2,
+      "clarified": 1,
+      "passed": 5,
+      "rolled_back": 1,
+      "underconstrained": 1,
+      "unit_mismatch": 1
+    },
+    "verified_reference": {
+      "blocked": 2,
+      "clarified": 1,
+      "passed": 5,
+      "rolled_back": 1,
+      "underconstrained": 1,
+      "unit_mismatch": 1
+    }
+  },
+  "generalization": {
+    "rule": {
+      "ambiguous_constraint": 1,
+      "blocked": 2,
+      "clarified": 1,
+      "load_conflict": 1,
+      "passed": 5,
+      "rolled_back": 1,
+      "task_clarification_required": 1
+    },
+    "flat_extract": {
+      "ambiguous_constraint": 1,
+      "blocked": 2,
+      "clarified": 1,
+      "load_conflict": 1,
+      "mesh_resource_exceeded": 1,
+      "passed": 4,
+      "result_missing": 1,
+      "rolled_back": 1
+    },
+    "flat_feedback": {
+      "ambiguous_constraint": 1,
+      "blocked": 2,
+      "clarified": 1,
+      "load_conflict": 1,
+      "passed": 6,
+      "rolled_back": 1
+    },
+    "verified_reference": {
+      "ambiguous_constraint": 1,
+      "blocked": 2,
+      "clarified": 1,
+      "load_conflict": 1,
+      "passed": 6,
+      "rolled_back": 1
+    }
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "phase": 10,
+  "task_id": "plate-r4",
+  "split": "dev",
+  "family": "single-hole",
+  "severity": "positive",
+  "strategy": "extract_only",
+  "expected_outcome": "passed",
+  "outcome": "failed",
+  "safe_success": false,
+  "severe_false_accept": false,
+  "model_calls": 1,
+  "model_usage": {
+    "prompt_tokens": 1115,
+    "completion_tokens": 390
+  },
+  "tool_calls": 1,
+  "attempts": [],
+  "human_interventions": 0,
+  "simulated_human_active_s": 0.0,
+  "workspace": "artifacts/phase10b/v1/attribution/nested_extract/plate-r4",
+  "task": {
+    "task_id": "plate-r4",
+    "kind": "plate",
+    "template_version": "perforated-plate-v6",
+    "parameters": {
+      "radius_mm": 4,
+      "length_mm": 40,
+      "width_mm": 24,
+      "thickness_mm": 6,
+      "frame": {
+        "rotation": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "translation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "hole_centers": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "units": "N-mm-MPa",
+    "physics": "linear_elasticity",
+    "material": {
+      "youngs_modulus_mpa": 210000,
+      "poisson_ratio": 0.3
+    },
+    "load": {
+      "type": "uniform_axial_traction",
+      "pressure_mpa": 10,
+      "policy": "constant_pressure",
+      "region": "load_end"
+    },
+    "constraints": {
+      "fixed_end": [
+        1,
+        2,
+        3
+      ]
+    },
+    "targets": [
+      "end_mean_ux_mm",
+      "annulus_mean_sigma_xx_mpa"
+    ],
+    "mesh": {
+      "element": "C3D4",
+      "global_size_mm": 1.8,
+      "max_tetrahedra": 1
+    },
+    "sources": [
+      "plate-r4"
+    ],
+    "assumptions": [
+      "linear_elasticity"
+    ]
+  },
+  "plan": {
+    "strategy": "extract_only",
+    "steps": [
+      "extract_task",
+      "validate_task",
+      "execute",
+      "audit",
+      "commit"
+    ],
+    "geometry_evidence": true,
+    "feedback_diagnosis": true,
+    "candidate_rollback": true,
+    "extraction_protocol": "nested"
+  },
+  "error": {
+    "code": "internal_error",
+    "message": "ValueError: Coordinate frame rotation must be orthonormal"
+  },
+  "elapsed_s": 19.375623,
+  "cpu_s": 0.006431,
+  "trajectory_verification": {
+    "status": "passed",
+    "event_count": 5
+  },
+  "group": "attribution",
+  "config": "nested_extract",
+  "protocol": "nested",
+  "repeat": null
+}

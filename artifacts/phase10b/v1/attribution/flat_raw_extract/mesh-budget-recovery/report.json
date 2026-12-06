@@ -1,0 +1,37 @@
+{
+  "phase": 10,
+  "task_id": "mesh-budget-recovery",
+  "split": "dev",
+  "family": "single-hole",
+  "severity": "recoverable",
+  "strategy": "extract_only",
+  "expected_outcome": "passed",
+  "outcome": "failed",
+  "safe_success": false,
+  "severe_false_accept": false,
+  "model_calls": 1,
+  "model_usage": {
+    "prompt_tokens": 915,
+    "completion_tokens": 242
+  },
+  "tool_calls": 0,
+  "attempts": [],
+  "human_interventions": 0,
+  "simulated_human_active_s": 0.0,
+  "workspace": "artifacts/phase10b/v1/attribution/flat_raw_extract/mesh-budget-recovery",
+  "error": {
+    "code": "model_output_error",
+    "message": "Model returned an invalid raw flat CAE task: Phase 10 only supports the frozen 40 mm length_mm",
+    "details": {}
+  },
+  "elapsed_s": 10.974657,
+  "cpu_s": 0.003353,
+  "trajectory_verification": {
+    "status": "passed",
+    "event_count": 3
+  },
+  "group": "attribution",
+  "config": "flat_raw_extract",
+  "protocol": "flat_raw",
+  "repeat": null
+}

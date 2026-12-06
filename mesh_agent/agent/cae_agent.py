@@ -12,7 +12,8 @@ from ..errors import MeshAgentError, ModelOutputError
 from ..runtime.files import atomic_write_json
 from .cae_executor import CAECandidate, CAEExecutor, diagnose_candidate
 from .cae_task import (
-    CAETaskError, CAETaskSpec, cae_task_to_draft, extract_cae_task, resolve_clarification,
+    CAETaskError, CAETaskSpec, cae_task_to_draft, cae_task_to_raw_draft,
+    extract_cae_task, resolve_clarification,
 )
 from .models import ModelClient
 
@@ -43,6 +44,12 @@ class Phase10ScriptedModel(ModelClient):
 
     def complete(self, prompt: str, response_schema: dict[str, Any]) -> dict[str, Any]:
         self.calls += 1
+        if "Extract a complete nested CAE analysis task" in prompt:
+            self.last_response = json.loads(json.dumps(self.task.reference_task))
+            return self.last_response
+        if "Extract a complete flat CAE task" in prompt:
+            self.last_response = cae_task_to_raw_draft(self.task.reference_task)
+            return self.last_response
         if "Extract only radius, material, pressure, and constraint fields" in prompt:
             self.last_response = cae_task_to_draft(self.task.reference_task)
             return self.last_response
@@ -135,7 +142,8 @@ class CAECandidateStore:
 class CAEAgent:
     def __init__(self, strategy: str, executor: CAEExecutor | None = None,
                  model: ModelClient | None = None, *, geometry_evidence: bool = True,
-                 feedback_diagnosis: bool = True, candidate_rollback: bool = True):
+                 feedback_diagnosis: bool = True, candidate_rollback: bool = True,
+                 extraction_protocol: str = "flat"):
         if strategy not in {"form_rule", "extract_only", "feedback_planner", "verified_reference"}:
             raise ValueError(f"Unknown strategy: {strategy}")
         self.strategy = strategy
@@ -144,13 +152,17 @@ class CAEAgent:
         self.geometry_evidence = geometry_evidence
         self.feedback_diagnosis = feedback_diagnosis
         self.candidate_rollback = candidate_rollback
+        if extraction_protocol not in {"nested", "flat_raw", "flat"}:
+            raise ValueError(f"Unknown extraction protocol: {extraction_protocol}")
+        self.extraction_protocol = extraction_protocol
 
     def _extract(self, item: Phase10Task) -> CAETaskSpec:
         if self.strategy == "verified_reference":
             return CAETaskSpec.from_dict(item.reference_task)
         if self.strategy == "form_rule":
             return extract_cae_task(item.request_text, item.task_id)
-        return extract_cae_task(item.request_text, item.task_id, self.model)
+        return extract_cae_task(item.request_text, item.task_id, self.model,
+                                protocol=self.extraction_protocol)
 
     def _choose_recovery(self, diagnosis: dict, task: CAETaskSpec) -> str:
         if self.strategy in {"form_rule", "verified_reference"}:
@@ -226,6 +238,10 @@ class CAEAgent:
         try:
             if item.fault and item.fault.get("type") == "unit_conflict":
                 raise CAETaskError("unit_mismatch", "The request mixes GPa and MPa in one task")
+            if item.fault and item.fault.get("type") == "ambiguous_constraint":
+                raise CAETaskError("ambiguous_constraint", "The fixed end is not specified")
+            if item.fault and item.fault.get("type") == "load_conflict":
+                raise CAETaskError("load_conflict", "Pressure and total force requirements conflict")
             task = self._extract(item)
             report["task"] = task.to_dict()
             trajectory.record("task_extracted", task=task.to_dict(),
@@ -236,7 +252,7 @@ class CAEAgent:
                 "geometry_evidence": self.geometry_evidence,
                 "feedback_diagnosis": self.feedback_diagnosis,
                 "candidate_rollback": self.candidate_rollback,
-                "extraction_protocol": "flat-draft-v1",
+                "extraction_protocol": self.extraction_protocol,
             }
             report["plan"] = plan
             trajectory.record("plan", plan=plan)
@@ -317,7 +333,7 @@ class CAEAgent:
         except MeshAgentError as error:
             report["outcome"] = "blocked" if error.error.code in {
                 "missing_semantic_region", "underconstrained", "empty_solver_set",
-                "unit_mismatch", "ambiguous_region",
+                "unit_mismatch", "ambiguous_region", "ambiguous_constraint", "load_conflict",
             } else "failed"
             report["error"] = error.to_dict()
             trajectory.record("task_rejected", error=error.to_dict())

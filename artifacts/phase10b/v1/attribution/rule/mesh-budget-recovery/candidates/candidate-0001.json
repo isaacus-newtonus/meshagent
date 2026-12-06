@@ -1,0 +1,95 @@
+{
+  "candidate_id": "candidate-0001",
+  "status": "passed",
+  "task": {
+    "task_id": "mesh-budget-recovery",
+    "kind": "plate",
+    "template_version": "perforated-plate-v6",
+    "parameters": {
+      "radius_mm": 4.0,
+      "length_mm": 40.0,
+      "width_mm": 24.0,
+      "thickness_mm": 6.0,
+      "frame": {
+        "rotation": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "translation": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "units": "N-mm-MPa",
+    "physics": "linear_elasticity",
+    "material": {
+      "youngs_modulus_mpa": 210000.0,
+      "poisson_ratio": 0.3
+    },
+    "load": {
+      "type": "uniform_axial_traction",
+      "pressure_mpa": 10.0,
+      "policy": "constant_pressure",
+      "region": "load_end"
+    },
+    "constraints": {
+      "fixed_end": [
+        1,
+        2,
+        3
+      ]
+    },
+    "targets": [
+      "end_mean_ux_mm"
+    ],
+    "mesh": {
+      "element": "C3D4",
+      "global_size_mm": 1.8,
+      "max_tetrahedra": 4000
+    },
+    "sources": [
+      "natural_language"
+    ],
+    "assumptions": [
+      "youngs_modulus_mpa uses the frozen steel default 210000 MPa",
+      "poisson_ratio uses the frozen steel default 0.3",
+      "pressure_mpa uses the frozen default 10 MPa",
+      "global_size_mm uses the frozen default 1.8 mm",
+      "fixed_end uses the frozen three-DOF support default"
+    ]
+  },
+  "output": "artifacts/phase10b/v1/attribution/rule/mesh-budget-recovery/attempt-2",
+  "error_code": null,
+  "error_message": null,
+  "artifacts": {
+    "geometry.step": "0792cd4e9d0454a420c926bb9fededb7d373aaa4aecdf814dccf9a5139850310",
+    "mesh.msh": "42322ea6af8da43a9ca60bbfdb3871f99ce76c33af48a9a4189bcd717106af83",
+    "cad-binding.json": "cc78a34ee92a68343d40da4fc0ff36514f99fd62d1d0b41403307c1bf0814500",
+    "binding-evidence.json": "9ef5c039baffb7f41c551e1f8ad7ce807fb4d08a36b62adf1670f4e0e679af37",
+    "scikit-result.json": "b8cc8d45e2bbaf975355cc4ffa80788822a44503b47ce4b7b9206d3354750256",
+    "calculix/result.json": "e8781b746c078e7044618610673d0d8976b755b4248f62a0b0ac5e4efd6e5158",
+    "manifest.json": "0c5a41e6bf9e4377f0c26c12777e43785792e4c4bbd0190a949ade2ac4d0d0ff",
+    "mesh_sha256": "42322ea6af8da43a9ca60bbfdb3871f99ce76c33af48a9a4189bcd717106af83"
+  },
+  "metrics": {
+    "tetrahedra": 2807,
+    "end_mean_ux_mm": 0.0021821554222872896,
+    "scikit_calculix_relative_delta": 5.744815478655877e-09
+  },
+  "clarification": null
+}

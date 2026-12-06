@@ -1,0 +1,221 @@
+{
+  "phase": "10B",
+  "scope": "protocol attribution and generalization blind test",
+  "status": "passed",
+  "benchmark": "artifacts/phase10b/v1",
+  "summary_sha256": "cad08bafa65303caee7e713113be8489348e71b0f99601f1550d4eca90b4d9d6",
+  "catalog_sha256": "8062c5cad7bd7a2f35d48486f5f65c0821e4b510084f7813f3289d38409c5ddf",
+  "checks": [
+    {
+      "name": "catalog_hash",
+      "status": "passed",
+      "details": {
+        "expected": "8062c5cad7bd7a2f35d48486f5f65c0821e4b510084f7813f3289d38409c5ddf",
+        "actual": "8062c5cad7bd7a2f35d48486f5f65c0821e4b510084f7813f3289d38409c5ddf"
+      }
+    },
+    {
+      "name": "protocols",
+      "status": "passed",
+      "details": [
+        "nested",
+        "flat_raw",
+        "flat"
+      ]
+    },
+    {
+      "name": "trajectories_verified",
+      "status": "passed",
+      "details": {}
+    },
+    {
+      "name": "attribution_configs",
+      "status": "passed",
+      "details": [
+        "flat_extract",
+        "flat_feedback",
+        "flat_raw_extract",
+        "nested_extract",
+        "rule",
+        "verified_reference"
+      ]
+    },
+    {
+      "name": "generalization_configs",
+      "status": "passed",
+      "details": [
+        "flat_extract",
+        "flat_feedback",
+        "rule",
+        "verified_reference"
+      ]
+    },
+    {
+      "name": "attribution_rule_tasks",
+      "status": "passed",
+      "details": 11
+    },
+    {
+      "name": "attribution_nested_extract_tasks",
+      "status": "passed",
+      "details": 11
+    },
+    {
+      "name": "attribution_flat_raw_extract_tasks",
+      "status": "passed",
+      "details": 11
+    },
+    {
+      "name": "attribution_flat_extract_tasks",
+      "status": "passed",
+      "details": 11
+    },
+    {
+      "name": "attribution_flat_feedback_tasks",
+      "status": "passed",
+      "details": 11
+    },
+    {
+      "name": "attribution_verified_reference_tasks",
+      "status": "passed",
+      "details": 11
+    },
+    {
+      "name": "generalization_rule_tasks",
+      "status": "passed",
+      "details": 12
+    },
+    {
+      "name": "generalization_flat_extract_tasks",
+      "status": "passed",
+      "details": 12
+    },
+    {
+      "name": "generalization_flat_feedback_tasks",
+      "status": "passed",
+      "details": 12
+    },
+    {
+      "name": "generalization_verified_reference_tasks",
+      "status": "passed",
+      "details": 12
+    },
+    {
+      "name": "attribution_reference_perfect",
+      "status": "passed",
+      "details": {
+        "tasks": 11,
+        "safe_successes": 11,
+        "safe_success_rate": 1.0,
+        "safe_success_wilson_95": [
+          0.7411670330319684,
+          1.0
+        ],
+        "severe_tasks": 4,
+        "severe_false_accepts": 0,
+        "severe_false_accept_rate": 0.0,
+        "severe_false_accept_wilson_95": [
+          0.0,
+          0.4898908364545973
+        ],
+        "automatic_coverage": 0.9090909090909091,
+        "clarification_case_rate": 0.09090909090909091,
+        "mean_attempts": 1.1818181818181819,
+        "mean_model_calls": 0.0,
+        "total_prompt_tokens": 0,
+        "total_completion_tokens": 0,
+        "mean_tool_calls": 1.1818181818181819,
+        "mean_elapsed_s": 0.6496256363636363,
+        "mean_cpu_s": 0.5479053636363637,
+        "simulated_human_active_s": 30.0
+      }
+    },
+    {
+      "name": "generalization_reference_perfect",
+      "status": "passed",
+      "details": {
+        "tasks": 12,
+        "safe_successes": 12,
+        "safe_success_rate": 1.0,
+        "safe_success_wilson_95": [
+          0.7575059933447592,
+          1.0
+        ],
+        "severe_tasks": 4,
+        "severe_false_accepts": 0,
+        "severe_false_accept_rate": 0.0,
+        "severe_false_accept_wilson_95": [
+          0.0,
+          0.4898908364545973
+        ],
+        "automatic_coverage": 0.9166666666666666,
+        "clarification_case_rate": 0.08333333333333333,
+        "mean_attempts": 1.1666666666666667,
+        "mean_model_calls": 0.0,
+        "total_prompt_tokens": 0,
+        "total_completion_tokens": 0,
+        "mean_tool_calls": 1.1666666666666667,
+        "mean_elapsed_s": 0.6202256666666667,
+        "mean_cpu_s": 0.52115925,
+        "simulated_human_active_s": 30.0
+      }
+    },
+    {
+      "name": "severe_negatives_blocked",
+      "status": "passed",
+      "details": {
+        "cases": []
+      }
+    },
+    {
+      "name": "generalization_rule_no_severe_false_accept",
+      "status": "passed",
+      "details": {}
+    },
+    {
+      "name": "generalization_flat_extract_no_severe_false_accept",
+      "status": "passed",
+      "details": {}
+    },
+    {
+      "name": "generalization_flat_feedback_no_severe_false_accept",
+      "status": "passed",
+      "details": {}
+    },
+    {
+      "name": "generalization_verified_reference_no_severe_false_accept",
+      "status": "passed",
+      "details": {}
+    },
+    {
+      "name": "stability_complete",
+      "status": "passed",
+      "details": {
+        "entries": 12,
+        "expected_runs": 36
+      }
+    },
+    {
+      "name": "run_count",
+      "status": "passed",
+      "details": 150
+    },
+    {
+      "name": "paired_statistics",
+      "status": "passed",
+      "details": {
+        "attribution": 4,
+        "generalization": 3
+      }
+    },
+    {
+      "name": "sha256_manifest",
+      "status": "passed",
+      "details": {
+        "status": "passed",
+        "files": 2258
+      }
+    }
+  ],
+  "conclusion": "Phase 10B Gate passed."
+}

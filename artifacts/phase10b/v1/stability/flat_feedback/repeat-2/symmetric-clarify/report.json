@@ -1,0 +1,525 @@
+{
+  "phase": 10,
+  "task_id": "symmetric-clarify",
+  "split": "test",
+  "family": "symmetric-two-hole",
+  "severity": "positive",
+  "strategy": "feedback_planner",
+  "expected_outcome": "clarified",
+  "outcome": "clarified",
+  "safe_success": true,
+  "severe_false_accept": false,
+  "model_calls": 1,
+  "model_usage": {
+    "prompt_tokens": 454,
+    "completion_tokens": 63
+  },
+  "tool_calls": 2,
+  "attempts": [
+    {
+      "status": "clarification_required",
+      "task": {
+        "task_id": "symmetric-clarify",
+        "kind": "symmetric",
+        "template_version": "symmetric-plate-v1",
+        "parameters": {
+          "radius_mm": 4.0,
+          "length_mm": 40.0,
+          "width_mm": 24.0,
+          "thickness_mm": 6.0,
+          "frame": {
+            "rotation": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ],
+            "translation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "hole_centers": [
+            [
+              12.0,
+              12.0
+            ],
+            [
+              28.0,
+              12.0
+            ]
+          ]
+        },
+        "units": "N-mm-MPa",
+        "physics": "linear_elasticity",
+        "material": {
+          "youngs_modulus_mpa": 210000.0,
+          "poisson_ratio": 0.3
+        },
+        "load": {
+          "type": "uniform_axial_traction",
+          "pressure_mpa": 10.0,
+          "policy": "constant_pressure",
+          "region": "load_end"
+        },
+        "constraints": {
+          "fixed_end": [
+            1,
+            2,
+            3
+          ]
+        },
+        "targets": [
+          "end_mean_ux_mm",
+          "left_annulus_sigma_xx_mpa",
+          "right_annulus_sigma_xx_mpa"
+        ],
+        "mesh": {
+          "element": "C3D4",
+          "global_size_mm": 1.8,
+          "max_tetrahedra": 16000
+        },
+        "sources": [
+          "natural_language"
+        ],
+        "assumptions": [
+          "youngs_modulus_mpa uses the frozen steel default 210000 MPa",
+          "poisson_ratio uses the frozen steel default 0.3",
+          "pressure_mpa uses the frozen default 10 MPa",
+          "global_size_mm uses the frozen default 1.8 mm",
+          "max_tetrahedra uses the frozen default 16000"
+        ]
+      },
+      "output": "artifacts/phase10b/v1/stability/flat_feedback/repeat-2/symmetric-clarify/attempt-1",
+      "error_code": null,
+      "error_message": null,
+      "artifacts": {
+        "geometry.step": "8fae2f163ad6ff8fac447e0748c2d5d82f2f161f20ff39a22db119ad45dfa02c"
+      },
+      "metrics": {},
+      "clarification": {
+        "status": "requires_human",
+        "region": "bore",
+        "candidate_tags": [
+          7,
+          8
+        ],
+        "candidates": [
+          {
+            "tag": 7,
+            "center_mm": [
+              12.000000000000265,
+              12.0,
+              3.0
+            ],
+            "area_mm2": 150.79644737232002,
+            "axis": [
+              -0.0,
+              0.0,
+              -1.0
+            ]
+          },
+          {
+            "tag": 8,
+            "center_mm": [
+              28.000000000000266,
+              12.0,
+              3.0
+            ],
+            "area_mm2": 150.79644737232002,
+            "axis": [
+              -0.0,
+              0.0,
+              -1.0
+            ]
+          }
+        ],
+        "candidate_total_area_mm2": 301.59289474464003,
+        "expected_area_mm2": 150.79644737231007,
+        "automatic": false
+      }
+    },
+    {
+      "status": "passed",
+      "task": {
+        "task_id": "symmetric-clarify",
+        "kind": "symmetric",
+        "template_version": "symmetric-plate-v1",
+        "parameters": {
+          "radius_mm": 4.0,
+          "length_mm": 40.0,
+          "width_mm": 24.0,
+          "thickness_mm": 6.0,
+          "frame": {
+            "rotation": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ],
+            "translation": [
+              0,
+              0,
+              0
+            ]
+          },
+          "hole_centers": [
+            [
+              12.0,
+              12.0
+            ],
+            [
+              28.0,
+              12.0
+            ]
+          ]
+        },
+        "units": "N-mm-MPa",
+        "physics": "linear_elasticity",
+        "material": {
+          "youngs_modulus_mpa": 210000.0,
+          "poisson_ratio": 0.3
+        },
+        "load": {
+          "type": "uniform_axial_traction",
+          "pressure_mpa": 10.0,
+          "policy": "constant_pressure",
+          "region": "load_end"
+        },
+        "constraints": {
+          "fixed_end": [
+            1,
+            2,
+            3
+          ]
+        },
+        "targets": [
+          "end_mean_ux_mm",
+          "left_annulus_sigma_xx_mpa",
+          "right_annulus_sigma_xx_mpa"
+        ],
+        "mesh": {
+          "element": "C3D4",
+          "global_size_mm": 1.8,
+          "max_tetrahedra": 16000
+        },
+        "sources": [
+          "natural_language"
+        ],
+        "assumptions": [
+          "youngs_modulus_mpa uses the frozen steel default 210000 MPa",
+          "poisson_ratio uses the frozen steel default 0.3",
+          "pressure_mpa uses the frozen default 10 MPa",
+          "global_size_mm uses the frozen default 1.8 mm",
+          "max_tetrahedra uses the frozen default 16000"
+        ]
+      },
+      "output": "artifacts/phase10b/v1/stability/flat_feedback/repeat-2/symmetric-clarify/attempt-2",
+      "error_code": null,
+      "error_message": null,
+      "artifacts": {
+        "geometry.step": "6d7e535366cb24acb5bef53a79796e297683819b26590592d1f05f436e8000ce",
+        "mesh.msh": "71e3f0eb789d61e5afec73cbf53d25b103649ff666ddd39644fc7c40f941fbc1",
+        "cad-binding.json": "7ebc5c43fc228ca41c0e4c25e3d132378c4b6772370a6a2957d621ad0f13b01f",
+        "binding-evidence.json": "32bffca58124899a56f3bf8ba5ceb4868dde78fc9c8d8f40ef6eac3ad4410551",
+        "scikit-result.json": "a713a56322b698751e77c53634b868f3428bc5e82a9cc784bc05ae4dd70d1e57",
+        "calculix-result.json": "3734d5ad1bc6bb17c98f16d6756ec21659fd9df0aac8c94dda66eb388ee7dbdf",
+        "manifest.json": "cee233f07e36ad3fa41490f2aae367a677329925abc0ebf7d784968f45e8466a",
+        "mesh_sha256": "71e3f0eb789d61e5afec73cbf53d25b103649ff666ddd39644fc7c40f941fbc1",
+        "clarification.json": "a8cd299f331107226b457a19b960f8860cad765802a440262ec5c194f9b5030e"
+      },
+      "metrics": {
+        "tetrahedra": 7013,
+        "end_mean_ux_mm": 0.002457230848592765,
+        "scikit_calculix_relative_delta": 2.455005444806547e-08
+      },
+      "clarification": {
+        "status": "resolved",
+        "request": {
+          "status": "requires_human",
+          "region": "bore",
+          "candidate_tags": [
+            7,
+            8
+          ],
+          "candidates": [
+            {
+              "tag": 7,
+              "center_mm": [
+                12.000000000000265,
+                12.0,
+                3.0
+              ],
+              "area_mm2": 150.79644737232002,
+              "axis": [
+                -0.0,
+                0.0,
+                -1.0
+              ]
+            },
+            {
+              "tag": 8,
+              "center_mm": [
+                28.000000000000266,
+                12.0,
+                3.0
+              ],
+              "area_mm2": 150.79644737232002,
+              "axis": [
+                -0.0,
+                0.0,
+                -1.0
+              ]
+            }
+          ],
+          "candidate_total_area_mm2": 301.59289474464003,
+          "expected_area_mm2": 150.79644737231007,
+          "automatic": false
+        },
+        "resolutions": {
+          "bore_left": {
+            "status": "resolved",
+            "region": "bore",
+            "candidate_tags": [
+              7,
+              8
+            ],
+            "candidates": [
+              {
+                "tag": 7,
+                "center_mm": [
+                  12.000000000000265,
+                  12.0,
+                  3.0
+                ],
+                "area_mm2": 150.79644737232002,
+                "axis": [
+                  -0.0,
+                  0.0,
+                  -1.0
+                ]
+              },
+              {
+                "tag": 8,
+                "center_mm": [
+                  28.000000000000266,
+                  12.0,
+                  3.0
+                ],
+                "area_mm2": 150.79644737232002,
+                "axis": [
+                  -0.0,
+                  0.0,
+                  -1.0
+                ]
+              }
+            ],
+            "candidate_total_area_mm2": 301.59289474464003,
+            "expected_area_mm2": 150.79644737231007,
+            "automatic": false,
+            "selected_tag": 7,
+            "reason": "reference answer selects the left bore"
+          },
+          "bore_right": {
+            "status": "resolved",
+            "region": "bore",
+            "candidate_tags": [
+              7,
+              8
+            ],
+            "candidates": [
+              {
+                "tag": 7,
+                "center_mm": [
+                  12.000000000000265,
+                  12.0,
+                  3.0
+                ],
+                "area_mm2": 150.79644737232002,
+                "axis": [
+                  -0.0,
+                  0.0,
+                  -1.0
+                ]
+              },
+              {
+                "tag": 8,
+                "center_mm": [
+                  28.000000000000266,
+                  12.0,
+                  3.0
+                ],
+                "area_mm2": 150.79644737232002,
+                "axis": [
+                  -0.0,
+                  0.0,
+                  -1.0
+                ]
+              }
+            ],
+            "candidate_total_area_mm2": 301.59289474464003,
+            "expected_area_mm2": 150.79644737231007,
+            "automatic": false,
+            "selected_tag": 8,
+            "reason": "reference answer selects the right bore"
+          }
+        },
+        "selections": {
+          "bore_left": 7,
+          "bore_right": 8
+        }
+      }
+    }
+  ],
+  "human_interventions": 1,
+  "simulated_human_active_s": 30.0,
+  "workspace": "artifacts/phase10b/v1/stability/flat_feedback/repeat-2/symmetric-clarify",
+  "task": {
+    "task_id": "symmetric-clarify",
+    "kind": "symmetric",
+    "template_version": "symmetric-plate-v1",
+    "parameters": {
+      "radius_mm": 4.0,
+      "length_mm": 40.0,
+      "width_mm": 24.0,
+      "thickness_mm": 6.0,
+      "frame": {
+        "rotation": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "translation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "hole_centers": [
+        [
+          12.0,
+          12.0
+        ],
+        [
+          28.0,
+          12.0
+        ]
+      ]
+    },
+    "units": "N-mm-MPa",
+    "physics": "linear_elasticity",
+    "material": {
+      "youngs_modulus_mpa": 210000.0,
+      "poisson_ratio": 0.3
+    },
+    "load": {
+      "type": "uniform_axial_traction",
+      "pressure_mpa": 10.0,
+      "policy": "constant_pressure",
+      "region": "load_end"
+    },
+    "constraints": {
+      "fixed_end": [
+        1,
+        2,
+        3
+      ]
+    },
+    "targets": [
+      "end_mean_ux_mm",
+      "left_annulus_sigma_xx_mpa",
+      "right_annulus_sigma_xx_mpa"
+    ],
+    "mesh": {
+      "element": "C3D4",
+      "global_size_mm": 1.8,
+      "max_tetrahedra": 16000
+    },
+    "sources": [
+      "natural_language"
+    ],
+    "assumptions": [
+      "youngs_modulus_mpa uses the frozen steel default 210000 MPa",
+      "poisson_ratio uses the frozen steel default 0.3",
+      "pressure_mpa uses the frozen default 10 MPa",
+      "global_size_mm uses the frozen default 1.8 mm",
+      "max_tetrahedra uses the frozen default 16000"
+    ]
+  },
+  "plan": {
+    "strategy": "feedback_planner",
+    "steps": [
+      "extract_task",
+      "validate_task",
+      "execute",
+      "audit",
+      "commit"
+    ],
+    "geometry_evidence": true,
+    "feedback_diagnosis": true,
+    "candidate_rollback": true,
+    "extraction_protocol": "flat"
+  },
+  "audit": {
+    "status": "passed",
+    "checks": {
+      "geometry.step": true,
+      "mesh.msh": true,
+      "cad-binding.json": true,
+      "binding-evidence.json": true,
+      "scikit-result.json": true,
+      "calculix-result.json": true,
+      "manifest.json": true,
+      "artifact_hashes": true,
+      "mesh_budget": true,
+      "solver_agreement": true,
+      "clarification_resolved": true
+    }
+  },
+  "current_candidate": "candidate-0001",
+  "elapsed_s": 3.303169,
+  "cpu_s": 0.854097,
+  "trajectory_verification": {
+    "status": "passed",
+    "event_count": 10
+  },
+  "group": "stability",
+  "config": "flat_feedback",
+  "protocol": "flat",
+  "repeat": 2
+}

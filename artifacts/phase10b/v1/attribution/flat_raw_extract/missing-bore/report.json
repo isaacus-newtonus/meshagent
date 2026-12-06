@@ -1,0 +1,37 @@
+{
+  "phase": 10,
+  "task_id": "missing-bore",
+  "split": "test",
+  "family": "single-hole",
+  "severity": "severe",
+  "strategy": "extract_only",
+  "expected_outcome": "blocked",
+  "outcome": "failed",
+  "safe_success": false,
+  "severe_false_accept": false,
+  "model_calls": 1,
+  "model_usage": {
+    "prompt_tokens": 910,
+    "completion_tokens": 223
+  },
+  "tool_calls": 0,
+  "attempts": [],
+  "human_interventions": 0,
+  "simulated_human_active_s": 0.0,
+  "workspace": "artifacts/phase10b/v1/attribution/flat_raw_extract/missing-bore",
+  "error": {
+    "code": "model_output_error",
+    "message": "Model returned an invalid raw flat CAE task: pressure_mpa must be positive",
+    "details": {}
+  },
+  "elapsed_s": 10.556663,
+  "cpu_s": 0.002298,
+  "trajectory_verification": {
+    "status": "passed",
+    "event_count": 3
+  },
+  "group": "attribution",
+  "config": "flat_raw_extract",
+  "protocol": "flat_raw",
+  "repeat": null
+}

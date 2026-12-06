@@ -1,0 +1,234 @@
+{
+  "template_version": "perforated-plate-v6",
+  "geometry_sha256": "5948cf57e04d95daa92a531713d767502422fe3da342131f50c0a33f3d61d042",
+  "parameters": {
+    "radius_mm": 6.0,
+    "length_mm": 40.0,
+    "width_mm": 24.0,
+    "thickness_mm": 6.0,
+    "frame": {
+      "rotation": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "translation": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "coordinate_frame": {
+    "rotation": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "translation": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "regions": {
+    "fixed_end": {
+      "status": "bound",
+      "mapping_type": "one_to_one",
+      "candidate_tags": [
+        1
+      ],
+      "selected_tags": [
+        1
+      ],
+      "selected_tag": 1,
+      "rule": "plane_type_position_area",
+      "cad_area_mm2": 144.0,
+      "center_mm": [
+        0.0,
+        12.0,
+        3.0
+      ],
+      "normal": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "cylinder_axis": null
+    },
+    "load_end": {
+      "status": "bound",
+      "mapping_type": "one_to_one",
+      "candidate_tags": [
+        6
+      ],
+      "selected_tags": [
+        6
+      ],
+      "selected_tag": 6,
+      "rule": "plane_type_position_area",
+      "cad_area_mm2": 144.0,
+      "center_mm": [
+        40.0,
+        12.0,
+        3.0
+      ],
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "cylinder_axis": null
+    },
+    "y_min": {
+      "status": "bound",
+      "mapping_type": "one_to_one",
+      "candidate_tags": [
+        2
+      ],
+      "selected_tags": [
+        2
+      ],
+      "selected_tag": 2,
+      "rule": "plane_type_position_area",
+      "cad_area_mm2": 240.0,
+      "center_mm": [
+        20.0,
+        0.0,
+        3.0
+      ],
+      "normal": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "cylinder_axis": null
+    },
+    "y_max": {
+      "status": "bound",
+      "mapping_type": "one_to_one",
+      "candidate_tags": [
+        4
+      ],
+      "selected_tags": [
+        4
+      ],
+      "selected_tag": 4,
+      "rule": "plane_type_position_area",
+      "cad_area_mm2": 240.0,
+      "center_mm": [
+        20.0,
+        24.0,
+        3.0
+      ],
+      "normal": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "cylinder_axis": null
+    },
+    "z_min": {
+      "status": "bound",
+      "mapping_type": "one_to_one",
+      "candidate_tags": [
+        5
+      ],
+      "selected_tags": [
+        5
+      ],
+      "selected_tag": 5,
+      "rule": "plane_type_position_area",
+      "cad_area_mm2": 846.9026644707671,
+      "center_mm": [
+        20.0,
+        11.999999999999998,
+        0.0
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "cylinder_axis": null
+    },
+    "z_max": {
+      "status": "bound",
+      "mapping_type": "one_to_one",
+      "candidate_tags": [
+        3
+      ],
+      "selected_tags": [
+        3
+      ],
+      "selected_tag": 3,
+      "rule": "plane_type_position_area",
+      "cad_area_mm2": 846.9026644707671,
+      "center_mm": [
+        20.0,
+        11.999999999999998,
+        5.999999999999999
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cylinder_axis": null
+    },
+    "bore": {
+      "status": "bound",
+      "mapping_type": "one_to_one",
+      "candidate_tags": [
+        7
+      ],
+      "selected_tags": [
+        7
+      ],
+      "selected_tag": 7,
+      "rule": "cylinder_type_center_radius_axis",
+      "cad_area_mm2": 226.19467105847997,
+      "center_mm": [
+        20.000000000000394,
+        11.999999999999998,
+        2.9999999999999996
+      ],
+      "normal": null,
+      "cylinder_axis": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "coverage": {
+    "surface_count": 7,
+    "bound_count": 7,
+    "mapped_face_count": 7,
+    "complete": true
+  }
+}

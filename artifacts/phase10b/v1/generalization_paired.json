@@ -1,0 +1,38 @@
+{
+  "flat_extract_minus_rule": {
+    "tasks": 12,
+    "wins": 1,
+    "losses": 2,
+    "ties": 9,
+    "mean_safe_success_difference": -0.08333333333333333,
+    "bootstrap_95_interval": [
+      -0.3333333333333333,
+      0.16666666666666666
+    ],
+    "mean_elapsed_difference_s": 2.1132287499999998
+  },
+  "flat_feedback_minus_rule": {
+    "tasks": 12,
+    "wins": 1,
+    "losses": 0,
+    "ties": 11,
+    "mean_safe_success_difference": 0.08333333333333333,
+    "bootstrap_95_interval": [
+      0.0,
+      0.25
+    ],
+    "mean_elapsed_difference_s": 2.8586638333333334
+  },
+  "flat_feedback_minus_flat_extract": {
+    "tasks": 12,
+    "wins": 2,
+    "losses": 0,
+    "ties": 10,
+    "mean_safe_success_difference": 0.16666666666666666,
+    "bootstrap_95_interval": [
+      0.0,
+      0.4166666666666667
+    ],
+    "mean_elapsed_difference_s": 0.7454350833333336
+  }
+}

@@ -329,6 +329,32 @@ Phase 10 已实现带单位和来源的 CAE 任务抽取、对称候选澄清、
 
 脚本化基准 Gate 已通过。本机 Ollama `qwen3:4b` 的真实复测也已完成：扁平草稿协议下反馈规划达到 **11/11**、仅提取达到 **9/11**，真实模型 Gate 通过；反馈规划与强规则基线持平，未表现出额外增益。真实模型结果见 [Qwen3 4B 摘要](artifacts/phase10/real-qwen3-4b-v6/summary.json) 与 [Gate 通过报告](artifacts/phase10/real-qwen3-4b-gate-v2/report.json)。详见 [Phase 10 报告](docs/PHASE10_REPORT.md) 与 [评价协议](docs/PHASE10_PROTOCOL.md)。
 
+## Phase 10B 协议归因与泛化盲测
+
+Phase 10B 比较 nested、flat_raw、flat 三种抽取协议，并运行 12 个未见泛化任务和 6 个任务的三次重复稳定性实验：
+
+```sh
+.venv/bin/python -m mesh_agent.benchmarks.phase10b_runner \
+  --output demo-output/phase10b/benchmark \
+  --model ollama --model-name qwen3:4b --base-url http://localhost:11434
+.venv/bin/python -m mesh_agent.benchmarks.phase10b_gate \
+  --output demo-output/phase10b/gate \
+  --benchmark demo-output/phase10b/benchmark
+```
+
+Qwen3 4B 结果：
+
+| 配置 | 协议归因 | 泛化盲测 |
+|---|---:|---:|
+| rule | 11/11 | 11/12 |
+| nested_extract | 1/11 | — |
+| flat_raw_extract | 6/11 | — |
+| flat_extract | 9/11 | 10/12 |
+| flat_feedback | 11/11 | 12/12 |
+| verified_reference | 11/11 | 12/12 |
+
+扁平化与确定性归一化贡献最大；反馈规划补齐恢复任务。泛化集上反馈规划比规则流程多完成 1 个任务，但 95% 区间包含 0，默认流程仍保留规则基线。详见 [Phase 10B 报告](docs/PHASE10B_REPORT.md)、[协议](docs/PHASE10B_PROTOCOL.md)、[基准摘要](artifacts/phase10b/v1/summary.json) 与 [Gate](artifacts/phase10b/gate-v2/report.json)。
+
 ## 运行带孔板示例
 
 在项目目录使用 Python 3.12 或更新版本。已有 `.venv` 时可以直接安装依赖并运行。

@@ -290,6 +290,135 @@ def cae_extraction_schema() -> dict[str, Any]:
     }
 
 
+def cae_raw_flat_schema() -> dict[str, Any]:
+    """Strict flat schema: the model must supply every variable field."""
+    positive = {"type": "number", "exclusiveMinimum": 0}
+    number = {"type": "number"}
+    target_names = [
+        "end_mean_ux_mm", "annulus_mean_sigma_xx_mpa",
+        "left_annulus_sigma_xx_mpa", "right_annulus_sigma_xx_mpa",
+    ]
+    return {
+        "type": "object",
+        "additionalProperties": False,
+        "required": [
+            "task_id", "kind", "template_version", "radius_mm", "dimensions_mm",
+            "hole_centers_mm", "frame_rotation", "frame_translation",
+            "youngs_modulus_mpa", "poisson_ratio", "pressure_mpa", "fixed_end_dofs",
+            "targets", "global_size_mm", "max_tetrahedra", "assumptions",
+        ],
+        "properties": {
+            "task_id": {"type": "string", "minLength": 1},
+            "kind": {"type": "string", "enum": ["plate", "symmetric", "external"]},
+            "template_version": {
+                "type": "string", "enum": ["perforated-plate-v6", "symmetric-plate-v1"],
+            },
+            "radius_mm": positive,
+            "dimensions_mm": {"type": "array", "minItems": 3, "maxItems": 3,
+                              "items": positive},
+            "hole_centers_mm": {
+                "type": "array",
+                "items": {"type": "array", "minItems": 2, "maxItems": 2,
+                          "items": number},
+            },
+            "frame_rotation": {
+                "type": "array", "minItems": 3, "maxItems": 3,
+                "items": {"type": "array", "minItems": 3, "maxItems": 3,
+                          "items": number},
+            },
+            "frame_translation": {"type": "array", "minItems": 3, "maxItems": 3,
+                                  "items": number},
+            "youngs_modulus_mpa": positive,
+            "poisson_ratio": {"type": "number", "minimum": 0, "maximum": 0.5},
+            "pressure_mpa": positive,
+            "fixed_end_dofs": {"type": "array",
+                               "items": {"type": "integer", "enum": [1, 2, 3]}},
+            "targets": {"type": "array", "minItems": 1,
+                        "items": {"type": "string", "enum": target_names}},
+            "global_size_mm": positive,
+            "max_tetrahedra": {"type": "integer", "minimum": 1},
+            "assumptions": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        },
+    }
+
+
+def cae_task_to_raw_draft(task: dict[str, Any]) -> dict[str, Any]:
+    parameters = task["parameters"]
+    return {
+        "task_id": task["task_id"],
+        "kind": task["kind"],
+        "template_version": task["template_version"],
+        "radius_mm": parameters["radius_mm"],
+        "dimensions_mm": [parameters["length_mm"], parameters["width_mm"],
+                          parameters["thickness_mm"]],
+        "hole_centers_mm": parameters.get("hole_centers", []),
+        "frame_rotation": parameters["frame"]["rotation"],
+        "frame_translation": parameters["frame"]["translation"],
+        "youngs_modulus_mpa": task["material"]["youngs_modulus_mpa"],
+        "poisson_ratio": task["material"]["poisson_ratio"],
+        "pressure_mpa": task["load"]["pressure_mpa"],
+        "fixed_end_dofs": list(task["constraints"].get("fixed_end", [])),
+        "targets": list(task["targets"]),
+        "global_size_mm": task["mesh"]["global_size_mm"],
+        "max_tetrahedra": task["mesh"]["max_tetrahedra"],
+        "assumptions": list(task.get("assumptions", [])),
+    }
+
+
+def cae_task_from_raw_draft(draft: dict[str, Any], task_id: str) -> CAETaskSpec:
+    if not isinstance(draft, dict):
+        _fail("validation_error", "Raw flat CAE draft must be an object")
+    allowed = set(cae_raw_flat_schema()["required"])
+    unknown = sorted(set(draft) - allowed)
+    missing = sorted(allowed - set(draft))
+    if unknown:
+        _fail("validation_error", f"Unknown raw flat fields: {unknown}")
+    if missing:
+        _fail("validation_error", f"Missing raw flat fields: {missing}")
+    if draft["task_id"] != task_id:
+        _fail("model_output_error", f"Model changed task_id to {draft['task_id']}")
+    kind = draft["kind"]
+    if kind not in {"plate", "symmetric", "external"}:
+        _fail("unsupported_task", f"Unsupported CAE task kind: {kind}")
+    dimensions = draft["dimensions_mm"]
+    if not isinstance(dimensions, list) or len(dimensions) != 3:
+        _fail("validation_error", "dimensions_mm must contain length, width, and thickness")
+    length, width, thickness = [_finite(value, "dimensions_mm", positive=True)
+                                for value in dimensions]
+    dofs = draft["fixed_end_dofs"]
+    constraints = {} if dofs == [] else {"fixed_end": [1, 2, 3]} if dofs == [1, 2, 3] else None
+    if constraints is None:
+        _fail("unsupported_constraint", f"Unsupported fixed-end DOFs: {dofs}")
+    parameters = {
+        "radius_mm": _finite(draft["radius_mm"], "radius_mm", positive=True),
+        "length_mm": length, "width_mm": width, "thickness_mm": thickness,
+        "frame": {"rotation": draft["frame_rotation"],
+                  "translation": draft["frame_translation"]},
+    }
+    if kind == "symmetric":
+        parameters["hole_centers"] = draft["hole_centers_mm"]
+    elif draft["hole_centers_mm"]:
+        _fail("validation_error", "hole_centers_mm must be empty for plate/external tasks")
+    return CAETaskSpec(
+        task_id=task_id,
+        kind=kind,
+        template_version=draft["template_version"],
+        parameters=parameters,
+        units="N-mm-MPa",
+        physics="linear_elasticity",
+        material={"youngs_modulus_mpa": draft["youngs_modulus_mpa"],
+                  "poisson_ratio": draft["poisson_ratio"]},
+        load={"type": "uniform_axial_traction", "pressure_mpa": draft["pressure_mpa"],
+              "policy": "constant_pressure", "region": "load_end"},
+        constraints=constraints,
+        targets=draft["targets"],
+        mesh={"element": "C3D4", "global_size_mm": draft["global_size_mm"],
+              "max_tetrahedra": draft["max_tetrahedra"]},
+        sources=["natural_language"],
+        assumptions=draft["assumptions"],
+    )
+
+
 def cae_task_to_draft(task: dict[str, Any]) -> dict[str, Any]:
     """Convert a verified task to the minimal draft used by scripted models."""
     parameters = task["parameters"]
@@ -358,7 +487,7 @@ def cae_task_from_draft(draft: dict[str, Any], task_id: str, kind: str,
                ["end_mean_ux_mm", "annulus_mean_sigma_xx_mpa"])
     mesh_match = re.search(r"(?:全局)?网格尺寸\s*([0-9]+(?:\.[0-9]+)?)\s*mm", text)
     mesh_size = float(mesh_match.group(1)) if mesh_match else 1.8
-    max_match = re.search(r"上限\s*([0-9]+)\s*个四面体", text)
+    max_match = re.search(r"(?:上限|最多|不超过)\s*([0-9]+)\s*个四面体", text)
     max_tetrahedra = (int(max_match.group(1)) if max_match else
                       16000 if kind == "symmetric" else 12000)
     if not mesh_match:
@@ -423,7 +552,7 @@ def parse_cae_natural_language(text: str, task_id: str | None = None) -> CAETask
 
     missing: list[str] = []
     assumptions: list[str] = []
-    radius = _number(text, r"(?:孔径|两孔半径|孔半径|半径)\s*([0-9]+(?:\.[0-9]+)?)\s*mm", "radius_mm", missing)
+    radius = _number(text, r"(?:孔径|两孔半径|孔半径|半径)(?:改成|改为|设为|设置为)?\s*([0-9]+(?:\.[0-9]+)?)\s*mm", "radius_mm", missing)
     young = _number(text, r"弹性模量\s*([0-9]+(?:\.[0-9]+)?)\s*MPa", "youngs_modulus_mpa", missing, 210000.0)
     poisson = _number(text, r"泊松比\s*([0-9]+(?:\.[0-9]+)?)", "poisson_ratio", missing, 0.3)
     pressure = _number(text, r"(?:拉应力|压力|载荷)[^0-9]{0,12}([0-9]+(?:\.[0-9]+)?)\s*MPa", "pressure_mpa", missing, 10.0)
@@ -437,7 +566,7 @@ def parse_cae_natural_language(text: str, task_id: str | None = None) -> CAETask
     if mesh_size == 1.8 and "网格尺寸" not in text:
         assumptions.append("global_size_mm uses the frozen default 1.8 mm")
 
-    max_match = re.search(r"上限\s*([0-9]+)\s*个四面体", text)
+    max_match = re.search(r"(?:上限|最多|不超过)\s*([0-9]+)\s*个四面体", text)
     max_tetrahedra = int(max_match.group(1)) if max_match else (16000 if kind == "symmetric" else 12000)
     if re.search(r"没有(?:给出任何)?约束|无约束", text):
         constraints = {}
@@ -487,12 +616,76 @@ def parse_cae_natural_language(text: str, task_id: str | None = None) -> CAETask
 
 
 def extract_cae_task(text: str, task_id: str | None = None,
-                     model: ModelClient | None = None) -> CAETaskSpec:
+                     model: ModelClient | None = None,
+                     protocol: str = "flat") -> CAETaskSpec:
     if model is None:
         return parse_cae_natural_language(text, task_id)
-    schema = cae_extraction_schema()
-    kind = _detect_cae_kind(text)
+    if protocol not in {"nested", "flat_raw", "flat"}:
+        raise ValueError(f"Unknown extraction protocol: {protocol}")
     resolved_task_id = task_id or "cae-" + sha256(text.encode("utf-8")).hexdigest()[:10]
+    kind = _detect_cae_kind(text)
+
+    if protocol == "nested":
+        schema = cae_task_schema()
+        prompt = (
+            "Extract a complete nested CAE analysis task from the request. Return only JSON matching "
+            "the schema. Include geometry kind, dimensions, frame, hole centers, targets, mesh, "
+            "material, load, constraints, and sources. Do not solve the task. Do not omit fields or "
+            "use null; deterministic code will not fill defaults in this protocol.\n"
+            f"Use task_id exactly {resolved_task_id!r}.\n"
+            f"Schema: {json.dumps(schema, ensure_ascii=False)}\nRequest: {text}"
+        )
+        response = model.complete(prompt, schema)
+        try:
+            task = CAETaskSpec.from_dict(response)
+        except CAETaskError as error:
+            if error.error.code in {
+                "missing_semantic_region", "underconstrained", "empty_solver_set",
+                "unit_mismatch", "ambiguous_region", "ambiguous_constraint", "load_conflict",
+            }:
+                raise
+            raise ModelOutputError(f"Model returned an invalid nested CAE task: {error}") from error
+        except MeshAgentError as error:
+            raise ModelOutputError(f"Model returned an invalid nested CAE task: {error}") from error
+        if task.task_id != resolved_task_id:
+            _fail("model_output_error", f"Model changed task_id to {task.task_id}")
+        return task
+
+    if protocol == "flat_raw":
+        schema = cae_raw_flat_schema()
+        example = {
+            "task_id": "example-only", "kind": "plate",
+            "template_version": "perforated-plate-v6", "radius_mm": 5.0,
+            "dimensions_mm": [40.0, 24.0, 6.0], "hole_centers_mm": [],
+            "frame_rotation": [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+            "frame_translation": [0, 0, 0],
+            "youngs_modulus_mpa": 210000.0, "poisson_ratio": 0.3, "pressure_mpa": 10.0,
+            "fixed_end_dofs": [1, 2, 3],
+            "targets": ["end_mean_ux_mm", "annulus_mean_sigma_xx_mpa"],
+            "global_size_mm": 1.8, "max_tetrahedra": 12000, "assumptions": [],
+        }
+        prompt = (
+            "Extract a complete flat CAE task from the request. Return only JSON matching the schema. "
+            "Every field is required; do not use null and do not omit geometry, targets, mesh, or "
+            "frame. Deterministic code only assembles the task and does not fill defaults.\n"
+            f"Use task_id exactly {resolved_task_id!r}.\n"
+            f"Example for a different request: {json.dumps(example, ensure_ascii=False)}\n"
+            f"Schema: {json.dumps(schema, ensure_ascii=False)}\nRequest: {text}"
+        )
+        response = model.complete(prompt, schema)
+        try:
+            return cae_task_from_raw_draft(response, resolved_task_id)
+        except CAETaskError as error:
+            if error.error.code in {
+                "missing_semantic_region", "underconstrained", "empty_solver_set",
+                "unit_mismatch", "ambiguous_region", "ambiguous_constraint", "load_conflict",
+            }:
+                raise
+            raise ModelOutputError(f"Model returned an invalid raw flat CAE task: {error}") from error
+        except MeshAgentError as error:
+            raise ModelOutputError(f"Model returned an invalid raw flat CAE task: {error}") from error
+
+    schema = cae_extraction_schema()
     example = {
         "radius_mm": 5.0, "youngs_modulus_mpa": 210000.0, "poisson_ratio": 0.3,
         "pressure_mpa": 10.0, "fixed_end_dofs": [1, 2, 3], "assumptions": [],
@@ -512,19 +705,19 @@ def extract_cae_task(text: str, task_id: str | None = None,
     try:
         if "template_version" in response and "parameters" in response:
             task = CAETaskSpec.from_dict(response)
-        else:
-            task = cae_task_from_draft(response, resolved_task_id, kind, text)
+            if task.task_id != resolved_task_id:
+                _fail("model_output_error", f"Model changed task_id to {task.task_id}")
+            return task
+        task = cae_task_from_draft(response, resolved_task_id, kind, text)
     except CAETaskError as error:
         if error.error.code in {
             "missing_semantic_region", "underconstrained", "empty_solver_set",
-            "unit_mismatch", "ambiguous_region",
+            "unit_mismatch", "ambiguous_region", "ambiguous_constraint", "load_conflict",
         }:
             raise
         raise ModelOutputError(f"Model returned an invalid CAE task: {error}") from error
     except MeshAgentError as error:
         raise ModelOutputError(f"Model returned an invalid CAE task: {error}") from error
-    if task.task_id != resolved_task_id:
-        _fail("model_output_error", f"Model changed task_id to {task.task_id}")
     return task
 
 

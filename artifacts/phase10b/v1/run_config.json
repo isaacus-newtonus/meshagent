@@ -1,0 +1,14 @@
+{
+  "model": "ollama",
+  "model_name": "qwen3:4b",
+  "base_url": "http://localhost:11434",
+  "protocols": [
+    "nested",
+    "flat_raw",
+    "flat"
+  ],
+  "include_stability": true,
+  "stability_repeats": 3,
+  "bootstrap_samples": 2000,
+  "bootstrap_seed": 1
+}

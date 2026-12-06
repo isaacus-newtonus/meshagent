@@ -1,0 +1,136 @@
+{
+  "status": "resolved",
+  "request": {
+    "status": "requires_human",
+    "region": "bore",
+    "candidate_tags": [
+      7,
+      8
+    ],
+    "candidates": [
+      {
+        "tag": 7,
+        "center_mm": [
+          12.00000000000033,
+          12.0,
+          3.0
+        ],
+        "area_mm2": 188.49555921540002,
+        "axis": [
+          -0.0,
+          0.0,
+          -1.0
+        ]
+      },
+      {
+        "tag": 8,
+        "center_mm": [
+          28.000000000000327,
+          12.0,
+          3.0
+        ],
+        "area_mm2": 188.49555921540002,
+        "axis": [
+          -0.0,
+          0.0,
+          -1.0
+        ]
+      }
+    ],
+    "candidate_total_area_mm2": 376.99111843080004,
+    "expected_area_mm2": 188.49555921538757,
+    "automatic": false
+  },
+  "resolutions": {
+    "bore_left": {
+      "status": "resolved",
+      "region": "bore",
+      "candidate_tags": [
+        7,
+        8
+      ],
+      "candidates": [
+        {
+          "tag": 7,
+          "center_mm": [
+            12.00000000000033,
+            12.0,
+            3.0
+          ],
+          "area_mm2": 188.49555921540002,
+          "axis": [
+            -0.0,
+            0.0,
+            -1.0
+          ]
+        },
+        {
+          "tag": 8,
+          "center_mm": [
+            28.000000000000327,
+            12.0,
+            3.0
+          ],
+          "area_mm2": 188.49555921540002,
+          "axis": [
+            -0.0,
+            0.0,
+            -1.0
+          ]
+        }
+      ],
+      "candidate_total_area_mm2": 376.99111843080004,
+      "expected_area_mm2": 188.49555921538757,
+      "automatic": false,
+      "selected_tag": 7,
+      "reason": "reference answer selects the left bore"
+    },
+    "bore_right": {
+      "status": "resolved",
+      "region": "bore",
+      "candidate_tags": [
+        7,
+        8
+      ],
+      "candidates": [
+        {
+          "tag": 7,
+          "center_mm": [
+            12.00000000000033,
+            12.0,
+            3.0
+          ],
+          "area_mm2": 188.49555921540002,
+          "axis": [
+            -0.0,
+            0.0,
+            -1.0
+          ]
+        },
+        {
+          "tag": 8,
+          "center_mm": [
+            28.000000000000327,
+            12.0,
+            3.0
+          ],
+          "area_mm2": 188.49555921540002,
+          "axis": [
+            -0.0,
+            0.0,
+            -1.0
+          ]
+        }
+      ],
+      "candidate_total_area_mm2": 376.99111843080004,
+      "expected_area_mm2": 188.49555921538757,
+      "automatic": false,
+      "selected_tag": 8,
+      "reason": "reference answer selects the right bore"
+    }
+  },
+  "selections": {
+    "bore_left": 7,
+    "bore_right": 8
+  }
+}

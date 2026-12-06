@@ -1,0 +1,260 @@
+{
+  "template_version": "symmetric-plate-v1",
+  "geometry_sha256": "93c7040c7a392f3a337bbfbeca2640f18f9b64dedb15040e693a2a37ed619b56",
+  "parameters": {
+    "radius_mm": 4.0,
+    "length_mm": 40.0,
+    "width_mm": 24.0,
+    "thickness_mm": 6.0,
+    "frame": {
+      "rotation": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "translation": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "hole_centers": [
+      [
+        12.0,
+        12.0
+      ],
+      [
+        28.0,
+        12.0
+      ]
+    ]
+  },
+  "coordinate_frame": {
+    "rotation": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "translation": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "regions": {
+    "fixed_end": {
+      "status": "bound",
+      "mapping_type": "one_to_one",
+      "candidate_tags": [
+        1
+      ],
+      "selected_tags": [
+        1
+      ],
+      "selected_tag": 1,
+      "cad_area_mm2": 144.0,
+      "center_mm": [
+        0.0,
+        12.0,
+        3.0
+      ],
+      "normal": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "cylinder_axis": null
+    },
+    "load_end": {
+      "status": "bound",
+      "mapping_type": "one_to_one",
+      "candidate_tags": [
+        6
+      ],
+      "selected_tags": [
+        6
+      ],
+      "selected_tag": 6,
+      "cad_area_mm2": 144.0,
+      "center_mm": [
+        40.0,
+        12.0,
+        3.0
+      ],
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "cylinder_axis": null
+    },
+    "y_min": {
+      "status": "bound",
+      "mapping_type": "one_to_one",
+      "candidate_tags": [
+        2
+      ],
+      "selected_tags": [
+        2
+      ],
+      "selected_tag": 2,
+      "cad_area_mm2": 240.0,
+      "center_mm": [
+        20.0,
+        0.0,
+        3.0
+      ],
+      "normal": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "cylinder_axis": null
+    },
+    "y_max": {
+      "status": "bound",
+      "mapping_type": "one_to_one",
+      "candidate_tags": [
+        4
+      ],
+      "selected_tags": [
+        4
+      ],
+      "selected_tag": 4,
+      "cad_area_mm2": 240.0,
+      "center_mm": [
+        20.0,
+        24.0,
+        3.0
+      ],
+      "normal": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "cylinder_axis": null
+    },
+    "z_min": {
+      "status": "bound",
+      "mapping_type": "one_to_one",
+      "candidate_tags": [
+        5
+      ],
+      "selected_tags": [
+        5
+      ],
+      "selected_tag": 5,
+      "cad_area_mm2": 859.4690350851265,
+      "center_mm": [
+        20.000000000000004,
+        12.0,
+        0.0
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "cylinder_axis": null
+    },
+    "z_max": {
+      "status": "bound",
+      "mapping_type": "one_to_one",
+      "candidate_tags": [
+        3
+      ],
+      "selected_tags": [
+        3
+      ],
+      "selected_tag": 3,
+      "cad_area_mm2": 859.4690350851265,
+      "center_mm": [
+        20.000000000000004,
+        12.0,
+        6.0
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cylinder_axis": null
+    },
+    "bore_left": {
+      "status": "bound",
+      "mapping_type": "one_to_one",
+      "candidate_tags": [
+        7
+      ],
+      "selected_tags": [
+        7
+      ],
+      "selected_tag": 7,
+      "cad_area_mm2": 150.79644737232002,
+      "center_mm": [
+        12.000000000000265,
+        12.0,
+        3.0
+      ],
+      "normal": null,
+      "cylinder_axis": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "bore_right": {
+      "status": "bound",
+      "mapping_type": "one_to_one",
+      "candidate_tags": [
+        8
+      ],
+      "selected_tags": [
+        8
+      ],
+      "selected_tag": 8,
+      "cad_area_mm2": 150.79644737232002,
+      "center_mm": [
+        28.000000000000266,
+        12.0,
+        3.0
+      ],
+      "normal": null,
+      "cylinder_axis": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "coverage": {
+    "surface_count": 8,
+    "bound_count": 8,
+    "mapped_face_count": 8,
+    "complete": true
+  }
+}
