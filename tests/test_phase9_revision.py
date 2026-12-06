@@ -11,7 +11,7 @@ from mesh_agent.geometry3d import analyze_step
 from mesh_agent.physics.calculix import find_ccx
 from mesh_agent.physics.static_revision import (
     PlateTemplate, REGIONS, RigidFrame, analysis_task, bind_template,
-    downstream_artifacts, export_transformed_step, resolve_load, run,
+    downstream_artifacts, export_split_face_step, export_transformed_step, resolve_load, run,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -57,6 +57,24 @@ class Phase9UnitTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Missing semantic region"):
             bind_template(analysis, PlateTemplate(4.0))
 
+    def test_split_load_end_rebinds_as_one_to_many(self):
+        template = PlateTemplate(4.0)
+        with TemporaryDirectory() as directory:
+            step = export_split_face_step(Path(directory) / "geometry.step", template)
+            analysis = analyze_step(step)
+            binding = bind_template(analysis, template)
+        load_end = binding["regions"]["load_end"]
+        self.assertEqual(load_end["mapping_type"], "one_to_many")
+        self.assertEqual(len(load_end["selected_tags"]), 2)
+        self.assertAlmostEqual(load_end["cad_area_mm2"], 144.0)
+        self.assertEqual(binding["coverage"]["mapped_face_count"], 8)
+
+        invalid = copy.deepcopy(analysis)
+        duplicate = next(s for s in invalid["surfaces"] if s["tag"] == load_end["selected_tags"][0])
+        invalid["surfaces"].append({**duplicate, "tag": 999})
+        with self.assertRaisesRegex(ValueError, "Ambiguous semantic region load_end"):
+            bind_template(invalid, template)
+
     def test_semantic_binding_covers_each_face_once(self):
         binding = bind_template(self.analysis, PlateTemplate(4.0))
         self.assertTrue(binding["coverage"]["complete"])
@@ -79,7 +97,7 @@ class Phase9UnitTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Ambiguous semantic region bore"):
             bind_template(ambiguous, template)
 
-        with self.assertRaisesRegex(ValueError, "Missing semantic region"):
+        with self.assertRaisesRegex(ValueError, "Missing semantic region|Ambiguous semantic region"):
             bind_template(self.analysis, PlateTemplate(5.0))
 
     def test_load_policy_resolution(self):
@@ -105,12 +123,16 @@ class Phase9IntegrationTests(unittest.TestCase):
     def test_two_revisions_run_rebind_and_compare(self):
         frame = RigidFrame.from_axis_angle([1.0, 2.0, 3.0], 35.0, [80.0, -40.0, 25.0])
         with TemporaryDirectory() as directory:
-            report = run(Path(directory) / "phase9", executable=CCX, after_frame=frame)
+            report = run(Path(directory) / "phase9", executable=CCX, after_frame=frame,
+                         after_split_region="load_end")
         self.assertEqual(report["status"], "passed")
         self.assertEqual(report["summary"]["design_versions"], 2)
         self.assertTrue(report["summary"]["all_expected_failures_observed"])
         self.assertTrue(report["comparison"]["coordinate_frame_changed"])
         self.assertEqual(report["negative"]["wrong_frame"]["status"], "passed")
+        self.assertEqual(report["negative"]["invalid_split"]["status"], "passed")
+        self.assertEqual(report["after"]["binding_summary"]["load_end"]["mapping_type"], "one_to_many")
+        self.assertEqual(report["comparison"]["mapping_delta"]["load_end"]["after_faces"], 2)
         self.assertGreater(report["comparison"]["target_delta"]["scikit_result"]
                            ["end_mean_ux_mm"]["relative_change"], 0.0)
 

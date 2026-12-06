@@ -24,7 +24,7 @@ from .static_milestone import (
     require, verified_mesh, write_json,
 )
 
-TEMPLATE_VERSION = "perforated-plate-v2"
+TEMPLATE_VERSION = "perforated-plate-v3"
 RADIUS_DOMAIN_MM = (2.0, 8.0)
 REGIONS = ("fixed_end", "load_end", "y_min", "y_max", "z_min", "z_max", "bore")
 TARGETS = ("end_mean_ux_mm", "annulus_mean_sigma_xx_mpa")
@@ -147,11 +147,10 @@ def _plane_candidates(analysis, template, axis, coordinate, area):
     for surface in analysis["surfaces"]:
         if surface["type"] != "Plane":
             continue
-        if (math.isclose(surface["area_mm2"], area, rel_tol=1e-6)
-                and _parallel(surface.get("normal"), world_normal)
+        if (_parallel(surface.get("normal"), world_normal)
                 and _close(float(np.dot(surface["center_mm"], world_normal)), offset, 1e-5)):
             candidates.append(surface)
-    return candidates, world_normal
+    return candidates, world_normal, area
 
 
 def _bore_candidates(analysis, template):
@@ -166,11 +165,10 @@ def _bore_candidates(analysis, template):
     for surface in analysis["surfaces"]:
         if surface["type"] != "Cylinder":
             continue
-        if (math.isclose(surface["area_mm2"], expected_area, rel_tol=1e-6)
-                and np.linalg.norm(np.array(surface["center_mm"]) - world_center) < 1e-5
+        if (np.linalg.norm(np.array(surface["center_mm"]) - world_center) < 1e-5
                 and _parallel(surface.get("axis"), world_axis)):
             candidates.append(surface)
-    return candidates, world_axis
+    return candidates, world_axis, expected_area
 
 
 def bind_template(analysis, template):
@@ -185,29 +183,36 @@ def bind_template(analysis, template):
     regions = {}
     for name in REGIONS:
         if name == "bore":
-            candidates, cylinder_axis = _bore_candidates(analysis, template)
+            candidates, cylinder_axis, expected_area = _bore_candidates(analysis, template)
             normal = None
         else:
-            candidates, normal = _plane_candidates(
+            candidates, normal, expected_area = _plane_candidates(
                 analysis, template, *planes[name], areas[name],
             )
             cylinder_axis = None
         require(candidates, f"Missing semantic region: {name}")
-        require(len(candidates) == 1, f"Ambiguous semantic region {name}: {len(candidates)} candidates")
-        selected = candidates[0]
+        total_area = sum(candidate["area_mm2"] for candidate in candidates)
+        require(math.isclose(total_area, expected_area, rel_tol=1e-6),
+                f"Ambiguous semantic region {name}: candidate area {total_area} != {expected_area}")
+        selected_tags = [candidate["tag"] for candidate in candidates]
+        center = np.average([candidate["center_mm"] for candidate in candidates], axis=0,
+                            weights=[candidate["area_mm2"] for candidate in candidates])
         regions[name] = {
             "status": "bound",
-            "candidate_tags": [candidate["tag"] for candidate in candidates],
-            "selected_tag": selected["tag"],
+            "mapping_type": "one_to_one" if len(candidates) == 1 else "one_to_many",
+            "candidate_tags": selected_tags,
+            "selected_tags": selected_tags,
+            "selected_tag": selected_tags[0] if len(selected_tags) == 1 else None,
             "rule": ("cylinder_type_center_radius_axis" if name == "bore"
                      else "plane_type_position_area"),
-            "cad_area_mm2": selected["area_mm2"],
-            "center_mm": selected["center_mm"],
+            "cad_area_mm2": total_area,
+            "center_mm": center.tolist(),
             "normal": normal.tolist() if normal is not None else None,
             "cylinder_axis": cylinder_axis.tolist() if cylinder_axis is not None else None,
         }
-    selected_tags = [region["selected_tag"] for region in regions.values()]
-    require(len(set(selected_tags)) == len(analysis["surfaces"]) == len(regions),
+    selected_tags = [tag for region in regions.values() for tag in region["selected_tags"]]
+    require(len(selected_tags) == len(set(selected_tags)) == len(analysis["surfaces"])
+            and set(selected_tags) == {surface["tag"] for surface in analysis["surfaces"]},
             "Semantic binding does not cover the CAD boundary exactly once")
     return {
         "template_version": TEMPLATE_VERSION,
@@ -216,26 +221,17 @@ def bind_template(analysis, template):
         "coordinate_frame": template.frame.to_dict(),
         "regions": regions,
         "coverage": {"surface_count": len(analysis["surfaces"]),
-                     "bound_count": len(regions), "complete": True},
+                     "bound_count": len(regions), "mapped_face_count": len(selected_tags),
+                     "complete": True},
     }
 
 
-def export_transformed_step(path, template):
-    """Export a template STEP in its requested rigid coordinate frame."""
-    template.validate()
-    path = Path(path)
-    local_path = path.with_name("geometry-local.step")
-    gmsh.initialize([], readConfigFiles=False)
-    try:
-        gmsh.option.setNumber("General.Terminal", 0)
-        export_step(local_path, template.radius_mm)
-    finally:
-        gmsh.finalize()
-    rotation = template.frame.matrix()
-    translation = np.array(template.frame.translation)
+def _transform_step_file(local_path, path, frame):
+    rotation = frame.matrix()
+    translation = np.array(frame.translation)
     if np.allclose(rotation, np.eye(3)) and np.allclose(translation, 0.0):
         shutil.copyfile(local_path, path)
-        return path
+        return Path(path)
 
     gmsh.initialize([], readConfigFiles=False)
     try:
@@ -254,7 +250,67 @@ def export_transformed_step(path, template):
         gmsh.write(str(path))
     finally:
         gmsh.finalize()
-    return path
+    return Path(path)
+
+
+def export_transformed_step(path, template):
+    """Export a template STEP in its requested rigid coordinate frame."""
+    template.validate()
+    path = Path(path)
+    local_path = path.with_name("geometry-local.step")
+    gmsh.initialize([], readConfigFiles=False)
+    try:
+        gmsh.option.setNumber("General.Terminal", 0)
+        export_step(local_path, template.radius_mm)
+    finally:
+        gmsh.finalize()
+    return _transform_step_file(local_path, path, template.frame)
+
+
+def export_split_face_step(path, template, region="load_end"):
+    """Split one planar semantic region while keeping a single solid."""
+    template.validate()
+    require(region == "load_end", "Phase 9 v3 only supports splitting the load_end face")
+    path = Path(path)
+    local_path = path.with_name("geometry-local.step")
+    split_local_path = path.with_name("geometry-split-local.step")
+    gmsh.initialize([], readConfigFiles=False)
+    try:
+        gmsh.option.setNumber("General.Terminal", 0)
+        export_step(local_path, template.radius_mm)
+    finally:
+        gmsh.finalize()
+
+    gmsh.initialize([], readConfigFiles=False)
+    try:
+        gmsh.option.setNumber("General.Terminal", 0)
+        gmsh.model.add("split_plate")
+        gmsh.model.occ.importShapes(str(local_path))
+        gmsh.model.occ.synchronize()
+        tool = gmsh.model.occ.addBox(
+            template.length_mm, 0.0, 0.0, 1.0,
+            template.width_mm / 2, template.thickness_mm,
+        )
+        gmsh.model.occ.synchronize()
+        gmsh.model.occ.fragment([(3, 1)], [(3, tool)], removeObject=True, removeTool=True)
+        gmsh.model.occ.synchronize()
+        solids = gmsh.model.getEntities(3)
+        require(len(solids) == 2, "Face split did not produce one plate and one tool solid")
+        volumes = {tag: float(gmsh.model.occ.getMass(3, tag)) for _, tag in solids}
+        tool_tag = min(volumes, key=volumes.get)
+        plate_tag = max(volumes, key=volumes.get)
+        expected_volume = ((template.length_mm * template.width_mm
+                            - math.pi * template.radius_mm**2) * template.thickness_mm)
+        require(math.isclose(volumes[plate_tag], expected_volume, rel_tol=1e-7),
+                "Face split changed the plate volume")
+        gmsh.model.occ.remove([(3, tool_tag)], recursive=True)
+        gmsh.model.occ.synchronize()
+        require(gmsh.model.getEntities(3) == [(3, plate_tag)],
+                "Face split did not preserve a single plate solid")
+        gmsh.write(str(split_local_path))
+    finally:
+        gmsh.finalize()
+    return _transform_step_file(split_local_path, path, template.frame)
 
 
 def generate_semantic_mesh(step, world_mesh_path, cad_binding, mesh_size):
@@ -264,7 +320,7 @@ def generate_semantic_mesh(step, world_mesh_path, cad_binding, mesh_size):
         gmsh.option.setNumber("General.Terminal", 0)
         gmsh.option.setNumber("Mesh.RandomSeed", 1)
         solid, _ = load_step(step)
-        groups = {name: [cad_binding["regions"][name]["selected_tag"]] for name in REGIONS}
+        groups = {name: list(cad_binding["regions"][name]["selected_tags"]) for name in REGIONS}
         configure_mesh(
             MeshSettings(global_size_mm=mesh_size, local_size_mm=mesh_size * 0.52,
                          transition_distance_mm=BAND),
@@ -292,7 +348,8 @@ def build_binding_evidence(cad_binding, mesh_binding):
         cad = cad_binding["regions"][name]
         mesh = mesh_binding[name]
         mapping[name] = {
-            "cad_face_tag": cad["selected_tag"],
+            "mapping_type": cad["mapping_type"],
+            "cad_face_tags": cad["selected_tags"],
             "cad_area_mm2": cad["cad_area_mm2"],
             "normal": cad["normal"],
             "cylinder_axis": cad["cylinder_axis"],
@@ -360,7 +417,7 @@ def _write_manifest(output, template):
 
 
 def run_design(template, output, load_policy="constant_pressure", executable=None,
-               timeout=300, mesh_size=1.8):
+               timeout=300, mesh_size=1.8, split_region=None):
     template.validate()
     output = Path(output)
     output.mkdir(parents=True)
@@ -370,7 +427,10 @@ def run_design(template, output, load_policy="constant_pressure", executable=Non
     write_json(output / "design.json", template.to_dict())
 
     step = output / "geometry.step"
-    export_transformed_step(step, template)
+    if split_region:
+        export_split_face_step(step, template, split_region)
+    else:
+        export_transformed_step(step, template)
 
     analysis = analyze_step(step)
     write_json(output / "geometry.json", analysis)
@@ -414,6 +474,15 @@ def compare_revisions(before, after):
         for key in numeric_keys
     }
     frame_changed = before["template"]["frame"] != after["template"]["frame"]
+    mapping_delta = {
+        name: {
+            "before_type": before["cad_binding"]["regions"][name]["mapping_type"],
+            "after_type": after["cad_binding"]["regions"][name]["mapping_type"],
+            "before_faces": len(before["cad_binding"]["regions"][name]["selected_tags"]),
+            "after_faces": len(after["cad_binding"]["regions"][name]["selected_tags"]),
+        }
+        for name in REGIONS
+    }
     region_delta = {}
     for name in REGIONS:
         old = before["cad_binding"]["regions"][name]["cad_area_mm2"]
@@ -437,9 +506,10 @@ def compare_revisions(before, after):
     return {
         "parameter_delta": parameter_delta,
         "coordinate_frame_changed": frame_changed,
+        "mapping_delta": mapping_delta,
         "region_area_delta": region_delta,
         "target_delta": target_delta,
-        "binding_policy": "automatic_only_when_single_candidate_and_exact_coverage",
+        "binding_policy": "automatic_only_when_candidate_area_partition_and_exact_coverage",
         "dependency_invalidation": {
             "geometry_change": downstream_artifacts(before["manifest"], "geometry"),
             "task_change": downstream_artifacts(before["manifest"], "task"),
@@ -488,19 +558,34 @@ def rebinding_negative_cases(before, after):
             report["wrong_frame"] = {"status": "passed", "error": str(error)}
         else:
             report["wrong_frame"] = {"status": "failed", "error": "wrong coordinate frame accepted"}
+
+    if after["cad_binding"]["regions"]["load_end"]["mapping_type"] == "one_to_many":
+        invalid = json.loads(json.dumps(plate_analysis))
+        load_tags = set(after["cad_binding"]["regions"]["load_end"]["selected_tags"])
+        duplicate = next(surface for surface in invalid["surfaces"] if surface["tag"] in load_tags)
+        invalid["surfaces"].append({**duplicate, "tag": max(s["tag"] for s in invalid["surfaces"]) + 1})
+        try:
+            bind_template(invalid, template)
+        except ValueError as error:
+            report["invalid_split"] = {"status": "passed", "error": str(error)}
+        else:
+            report["invalid_split"] = {"status": "failed", "error": "invalid split area accepted"}
     return report
 
 
 def run(output, before_radius=4.0, after_radius=6.0, executable=None, timeout=300,
-        mesh_size=1.8, before_frame=None, after_frame=None):
+        mesh_size=1.8, before_frame=None, after_frame=None,
+        before_split_region=None, after_split_region=None):
     output = Path(output)
     output.mkdir(parents=True)
     before = run_design(PlateTemplate(before_radius, frame=before_frame or RigidFrame()),
                         output / "before", executable=executable,
-                        timeout=timeout, mesh_size=mesh_size)
+                        timeout=timeout, mesh_size=mesh_size,
+                        split_region=before_split_region)
     after = run_design(PlateTemplate(after_radius, frame=after_frame or RigidFrame()),
                        output / "after", executable=executable,
-                       timeout=timeout, mesh_size=mesh_size)
+                       timeout=timeout, mesh_size=mesh_size,
+                       split_region=after_split_region)
     comparison = compare_revisions(before, after)
     negative = rebinding_negative_cases(before, after)
     require(all(case["status"] == "passed" for case in negative.values()),
@@ -508,15 +593,25 @@ def run(output, before_radius=4.0, after_radius=6.0, executable=None, timeout=30
     report = {
         "status": "passed",
         "phase": 9,
-        "scope": "single perforated plate parameter revision with optional rigid frame",
+        "scope": "single perforated plate revision with optional rigid frame and face split",
         "template_version": TEMPLATE_VERSION,
         "environment": {"platform": platform.platform(), "python": platform.python_version(),
                         "meshio": meshio.__version__, "numpy": np.__version__,
                         "ccx": find_ccx(executable)},
         "before": {"parameters": before["template"],
+                   "binding_summary": {
+                       name: {"mapping_type": before["cad_binding"]["regions"][name]["mapping_type"],
+                              "face_count": len(before["cad_binding"]["regions"][name]["selected_tags"])}
+                       for name in REGIONS
+                   },
                    "scikit_result": before["scikit_result"],
                    "calculix_result": before["calculix_result"]},
         "after": {"parameters": after["template"],
+                  "binding_summary": {
+                      name: {"mapping_type": after["cad_binding"]["regions"][name]["mapping_type"],
+                             "face_count": len(after["cad_binding"]["regions"][name]["selected_tags"])}
+                      for name in REGIONS
+                  },
                   "scikit_result": after["scikit_result"],
                   "calculix_result": after["calculix_result"]},
         "comparison": comparison,
@@ -551,6 +646,8 @@ def main():
     parser.add_argument("--after-axis", type=float, nargs=3, default=[0.0, 0.0, 1.0])
     parser.add_argument("--after-angle-deg", type=float, default=0.0)
     parser.add_argument("--after-translation", type=float, nargs=3, default=[0.0, 0.0, 0.0])
+    parser.add_argument("--before-split-region", choices=["none", "load_end"], default="none")
+    parser.add_argument("--after-split-region", choices=["none", "load_end"], default="none")
     parser.add_argument("--ccx", help="Path to the CalculiX ccx executable")
     parser.add_argument("--timeout", type=float, default=300)
     args = parser.parse_args()
@@ -559,8 +656,11 @@ def main():
                                         args.before_translation)
         after_frame = _frame_from_args(args.after_axis, args.after_angle_deg,
                                        args.after_translation)
+        before_split = None if args.before_split_region == "none" else args.before_split_region
+        after_split = None if args.after_split_region == "none" else args.after_split_region
         run(args.output, args.before_radius, args.after_radius, args.ccx,
-            args.timeout, args.mesh_size, before_frame, after_frame)
+            args.timeout, args.mesh_size, before_frame, after_frame,
+            before_split, after_split)
     except (OSError, ValueError, TimeoutError) as error:
         parser.exit(1, f"{error}\n")
     print(f"Phase 9 revision comparison passed: {args.output}")

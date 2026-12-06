@@ -1,0 +1,21 @@
+{
+  "dofs": 5298,
+  "applied_force_n": [
+    1439.9999999996246,
+    0.0,
+    0.0
+  ],
+  "reaction_force_n": [
+    -1439.999999999589,
+    6.203926261605375e-12,
+    1.7568169141668477e-12
+  ],
+  "relative_force_residual": 2.4657141300066157e-14,
+  "relative_moment_residual": 1.8863559971660626e-15,
+  "relative_free_dof_residual": 4.02637542765799e-15,
+  "end_mean_ux_mm": 0.002760577384239405,
+  "annulus_mean_sigma_xx_mpa": 12.933578657384722,
+  "annulus_integrated_volume_mm3": 522.805579256782,
+  "mesh_sha256": "a206e13ff60bfc9d3b18396a2320089befc45c2e16519334908ba1eb8b241344",
+  "tetrahedra": 6291
+}

@@ -1,0 +1,91 @@
+{
+  "template_version": "perforated-plate-v3",
+  "parameters": {
+    "radius_mm": 6.0,
+    "length_mm": 40.0,
+    "width_mm": 24.0,
+    "thickness_mm": 6.0,
+    "frame": {
+      "rotation": [
+        [
+          0.8320697554112068,
+          -0.4340488298882199,
+          0.34534263478841104
+        ],
+        [
+          0.4857196743770794,
+          0.8708228887778513,
+          -0.07578848397759398
+        ],
+        [
+          -0.26783636805512184,
+          0.23080101744417247,
+          0.9354114443889257
+        ]
+      ],
+      "translation": [
+        80.0,
+        -40.0,
+        25.0
+      ]
+    }
+  },
+  "dependencies": {
+    "geometry": [
+      "design"
+    ],
+    "cad_binding": [
+      "design",
+      "geometry"
+    ],
+    "mesh_world": [
+      "geometry",
+      "cad_binding"
+    ],
+    "mesh": [
+      "mesh_world",
+      "design"
+    ],
+    "binding_evidence": [
+      "cad_binding",
+      "mesh"
+    ],
+    "scikit_result": [
+      "mesh",
+      "task"
+    ],
+    "calculix_result": [
+      "mesh",
+      "task"
+    ]
+  },
+  "artifacts": {
+    "design": {
+      "sha256": "c529e1a302c82c5ce0de62c778bdffb2e9d93505c071302dc16968325cba98a8"
+    },
+    "geometry": {
+      "sha256": "ff5d66aec64055cd472f5829685c5d8d72c85e2c02cb0527c1b3d6a53ff8d0a3"
+    },
+    "cad_binding": {
+      "sha256": "39ed09bae55578aa978b00809a303a7e2d2fadea86b9d6572941cbfbeb64273a"
+    },
+    "mesh_world": {
+      "sha256": "ef780a620b209d9cadffbd94ab149b75b41c45960e42da3cf5ceeb717d804792"
+    },
+    "mesh": {
+      "sha256": "a206e13ff60bfc9d3b18396a2320089befc45c2e16519334908ba1eb8b241344"
+    },
+    "binding_evidence": {
+      "sha256": "246cc8f252bb4d711d6377870e9eba725a267f58daa93e3fa61aaf83725e403e"
+    },
+    "scikit_result": {
+      "sha256": "b3217a1ad2a9e8df3d1ad9deb09a07118ecc78613059aa8ed91303332a0ea0f0"
+    },
+    "calculix_result": {
+      "sha256": "d8b9c232221327a0997762e8f5d4aaa29ca0507fd77b6e89cf7a3a68c66391a9"
+    },
+    "task": {
+      "sha256": "f96d8a48acaf3d210b9f60a9fa36cdd63a30143f35e2747672fb9b0ee2050f83"
+    }
+  }
+}
