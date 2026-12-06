@@ -272,7 +272,7 @@
 
 1. **进展文档已同步至长期路线：** 原 Phase 1–7 在各自声明范围内 PASS；Phase 8–9 冻结基准通过；Phase 10 脚本化基准通过但真实 LLM 为 NOT RUN；Phase 11–13 为 NOT STARTED。
 2. **入口命名容易误解：** `scripts.meshagent` 是确定性 STEP CLI；自然语言 Agent 入口是 `scripts.mesh_agent_run`。安装后对应 `meshagent` 与 `mesh-agent-run` console scripts。
-3. **工程化基础已补齐：** 已有 [pyproject.toml](../pyproject.toml)、pytest 配置、开发依赖、console scripts、[Makefile](../Makefile) 和 [GitHub Actions CI](../.github/workflows/ci.yml)；测试主体仍使用 `unittest` 风格，但已由 pytest 运行。本次 `make check` 通过，未实际触发远端 CI。
+3. **工程化基础已补齐：** 已有 [pyproject.toml](../pyproject.toml)、pytest 配置、开发依赖、console scripts、[Makefile](../Makefile) 和 [GitHub Actions CI](../.github/workflows/ci.yml)；测试主体仍使用 `unittest` 风格，但已由 pytest 运行。本次 `make check` 通过；远端 CI 的 Ubuntu/macOS × Python 3.12/3.13 四个任务全部成功。
 4. **二维能力范围较窄：** 仅支持代码内声明的参数化参考几何，不支持外部二维 CAD 导入。
 5. **真实 LLM 尚未验证：** OpenAI-compatible 接口已实现，但真实模型调用为 NOT RUN；当前验收使用离线规则和脚本化模型。
 6. **RL 未带来质量收益：** 当前 DQN 成功率持平，但质量低于强基线，默认策略仍为专家/贝叶斯。
@@ -409,6 +409,7 @@
 - Phase 8 Gate 的 2 个正例和 7 个负例全部通过；超时与求解告警分别触发 `TimeoutError` 和 `ValueError`。
 - Phase 9 正式 Gate 通过：8 案例、15 设计版本、108 区域绑定，自动覆盖率 98.15%，故障拒绝率 100%，错误绑定率 0%。
 - Phase 10 正式 Gate 通过：11 任务、4 策略、44 运行、3 消融；严重负例全部阻断；反馈规划未优于强规则基线；真实 LLM 为 NOT RUN。
+- GitHub Actions run `47602861289` 的 Ubuntu/macOS × Python 3.12/3.13 四个任务全部成功。
 - Git 仓库已初始化并推送至 `https://github.com/isaacus-newtonus/meshagent`；本次变更在提交前完成差异与空白检查。
 
 
