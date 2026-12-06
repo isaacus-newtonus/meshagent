@@ -411,7 +411,7 @@
 - Phase 9 正式 Gate 通过：8 案例、15 设计版本、108 区域绑定，自动覆盖率 98.15%，故障拒绝率 100%，错误绑定率 0%。
 - Phase 10 脚本化 Gate 通过：11 任务、4 策略、44 运行、3 消融；严重负例全部阻断；反馈规划未优于强规则基线。
 - Phase 10 Qwen3 4B 扁平草稿协议复测完成：反馈规划 11/11、仅提取 9/11，真实 Gate 通过；反馈规划与规则基线持平，默认流程保留强规则基线。
-- GitHub Actions run `47606554681` 的 Ubuntu/macOS × Python 3.12/3.13 四个任务全部成功。
+- GitHub Actions run `47622520279` 的 Ubuntu/macOS × Python 3.12/3.13 四个任务全部成功。
 - Git 仓库已初始化并推送至 `https://github.com/isaacus-newtonus/meshagent`；本次变更在提交前完成差异与空白检查。
 
 
