@@ -1,0 +1,71 @@
+{
+  "task_id": "symmetric-plate-r4",
+  "template_version": "symmetric-plate-v1",
+  "parameters": {
+    "radius_mm": 4.0,
+    "length_mm": 40.0,
+    "width_mm": 24.0,
+    "thickness_mm": 6.0,
+    "frame": {
+      "rotation": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "translation": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "hole_centers": [
+      [
+        12.0,
+        12.0
+      ],
+      [
+        28.0,
+        12.0
+      ]
+    ]
+  },
+  "units": "N-mm-MPa",
+  "physics": "linear_elasticity",
+  "material": {
+    "youngs_modulus_mpa": 210000.0,
+    "poisson_ratio": 0.3
+  },
+  "load": {
+    "type": "uniform_axial_traction",
+    "pressure_mpa": 10.0,
+    "policy": "constant_pressure"
+  },
+  "constraints": {
+    "fixed_end": [
+      1,
+      2,
+      3
+    ]
+  },
+  "targets": [
+    "end_mean_ux_mm",
+    "left_annulus_sigma_xx_mpa",
+    "right_annulus_sigma_xx_mpa"
+  ],
+  "mesh": {
+    "element": "C3D4",
+    "global_size_mm": 1.8
+  }
+}

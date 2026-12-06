@@ -1,0 +1,390 @@
+{
+  "status": "passed",
+  "phase": 9,
+  "scope": "Phase 9 revision benchmark v1",
+  "case_count": 8,
+  "cases": [
+    {
+      "id": "parameter_revision",
+      "status": "passed",
+      "report": "artifacts/phase9/v1/report.json",
+      "report_sha256": "690bfd4a442d3075dd4446ed2419bd8d8f07ac95b3eec18ce17039abbe44c7e3",
+      "design_versions": 2,
+      "semantic_regions": 7,
+      "automatic_regions": 14,
+      "manual_regions": 0,
+      "clarification_required": false,
+      "negative_cases": 3,
+      "target_delta": {
+        "scikit_result": {
+          "end_mean_ux_mm": {
+            "before": 0.002195341142796445,
+            "after": 0.0027626425216776516,
+            "absolute_change": 0.0005673013788812064,
+            "relative_change": 0.25841149141794556
+          },
+          "annulus_mean_sigma_xx_mpa": {
+            "before": 11.545868416197173,
+            "after": 12.852734341300758,
+            "absolute_change": 1.306865925103585,
+            "relative_change": 0.11318905412695006
+          }
+        },
+        "calculix_result": {
+          "end_mean_ux_mm": {
+            "before": 0.0021953411571135712,
+            "after": 0.002762642494795351,
+            "absolute_change": 0.0005673013376817798,
+            "relative_change": 0.2584114709659368
+          },
+          "annulus_mean_sigma_xx_mpa": {
+            "before": 11.5458683696295,
+            "after": 12.852734367348718,
+            "absolute_change": 1.3068659977192176,
+            "relative_change": 0.11318906087279029
+          }
+        }
+      }
+    },
+    {
+      "id": "rigid_frame",
+      "status": "passed",
+      "report": "artifacts/phase9/v2/report.json",
+      "report_sha256": "a11c7c30e3c379d14afe985a8301f92fc152e7ddcb46bb7499052b11445b6d7c",
+      "design_versions": 2,
+      "semantic_regions": 7,
+      "automatic_regions": 14,
+      "manual_regions": 0,
+      "clarification_required": false,
+      "negative_cases": 4,
+      "target_delta": {
+        "scikit_result": {
+          "end_mean_ux_mm": {
+            "before": 0.002195341142796445,
+            "after": 0.0027602666658794422,
+            "absolute_change": 0.000564925523082997,
+            "relative_change": 0.25732926517442745
+          },
+          "annulus_mean_sigma_xx_mpa": {
+            "before": 11.545868416197173,
+            "after": 12.935707395592305,
+            "absolute_change": 1.3898389793951313,
+            "relative_change": 0.12037543901378518
+          }
+        },
+        "calculix_result": {
+          "end_mean_ux_mm": {
+            "before": 0.0021953411571135712,
+            "after": 0.002760266631000617,
+            "absolute_change": 0.0005649254738870459,
+            "relative_change": 0.25732924108697913
+          },
+          "annulus_mean_sigma_xx_mpa": {
+            "before": 11.5458683696295,
+            "after": 12.93570739602345,
+            "absolute_change": 1.3898390263939486,
+            "relative_change": 0.12037544356991034
+          }
+        }
+      }
+    },
+    {
+      "id": "face_split",
+      "status": "passed",
+      "report": "artifacts/phase9/v3/report.json",
+      "report_sha256": "0ec6c3a6d3a56f2bb94fa40a3984e03ac60b468288aa31ede50438f454a891c2",
+      "design_versions": 2,
+      "semantic_regions": 7,
+      "automatic_regions": 14,
+      "manual_regions": 0,
+      "clarification_required": false,
+      "negative_cases": 5,
+      "target_delta": {
+        "scikit_result": {
+          "end_mean_ux_mm": {
+            "before": 0.002195341142796445,
+            "after": 0.002760577384239405,
+            "absolute_change": 0.0005652362414429596,
+            "relative_change": 0.2574708005166598
+          },
+          "annulus_mean_sigma_xx_mpa": {
+            "before": 11.545868416197173,
+            "after": 12.933578657384722,
+            "absolute_change": 1.3877102411875484,
+            "relative_change": 0.1201910667231226
+          }
+        },
+        "calculix_result": {
+          "end_mean_ux_mm": {
+            "before": 0.0021953411571135712,
+            "after": 0.002760577395519821,
+            "absolute_change": 0.0005652362384062498,
+            "relative_change": 0.25747079745428764
+          },
+          "annulus_mean_sigma_xx_mpa": {
+            "before": 11.5458683696295,
+            "after": 12.93357878079812,
+            "absolute_change": 1.3877104111686194,
+            "relative_change": 0.12019108193012858
+          }
+        }
+      }
+    },
+    {
+      "id": "external_reexport",
+      "status": "passed",
+      "report": "artifacts/phase9/v4/report.json",
+      "report_sha256": "df1ae031b1457ad00612a44b97c825ec4b1901be87ec3fbd48ba7ad78cef3c7e",
+      "design_versions": 2,
+      "semantic_regions": 7,
+      "automatic_regions": 14,
+      "manual_regions": 0,
+      "clarification_required": false,
+      "negative_cases": 6,
+      "target_delta": {
+        "scikit_result": {
+          "end_mean_ux_mm": {
+            "before": 0.002195341142796445,
+            "after": 0.002760543672654847,
+            "absolute_change": 0.0005652025298584018,
+            "relative_change": 0.2574554445503817
+          },
+          "annulus_mean_sigma_xx_mpa": {
+            "before": 11.545868416197173,
+            "after": 12.933522232764451,
+            "absolute_change": 1.387653816567278,
+            "relative_change": 0.12018617972647269
+          }
+        },
+        "calculix_result": {
+          "end_mean_ux_mm": {
+            "before": 0.0021953411571135712,
+            "after": 0.0027605436467580706,
+            "absolute_change": 0.0005652024896444993,
+            "relative_change": 0.2574554245535241
+          },
+          "annulus_mean_sigma_xx_mpa": {
+            "before": 11.5458683696295,
+            "after": 12.933522245682155,
+            "absolute_change": 1.3876538760526547,
+            "relative_change": 0.12018618536330876
+          }
+        }
+      }
+    },
+    {
+      "id": "face_merge",
+      "status": "passed",
+      "report": "artifacts/phase9/v5/report.json",
+      "report_sha256": "3edba8565a2311084d59ad13e871a150fcd078807acf40a06b0bbe0726fa1065",
+      "design_versions": 2,
+      "semantic_regions": 7,
+      "automatic_regions": 14,
+      "manual_regions": 0,
+      "clarification_required": false,
+      "negative_cases": 4,
+      "target_delta": {
+        "scikit_result": {
+          "end_mean_ux_mm": {
+            "before": 0.002195341142796445,
+            "after": 0.002760412371024294,
+            "absolute_change": 0.0005650712282278488,
+            "relative_change": 0.2573956353353156
+          },
+          "annulus_mean_sigma_xx_mpa": {
+            "before": 11.545868416197173,
+            "after": 12.940570088569086,
+            "absolute_change": 1.3947016723719123,
+            "relative_change": 0.12079660204817065
+          }
+        },
+        "calculix_result": {
+          "end_mean_ux_mm": {
+            "before": 0.0021953411571135712,
+            "after": 0.0027604123731505914,
+            "absolute_change": 0.0005650712160370202,
+            "relative_change": 0.2573956281036403
+          },
+          "annulus_mean_sigma_xx_mpa": {
+            "before": 11.5458683696295,
+            "after": 12.940570155089224,
+            "absolute_change": 1.3947017854597235,
+            "relative_change": 0.12079661233003287
+          }
+        }
+      }
+    },
+    {
+      "id": "symmetric_probe",
+      "status": "passed",
+      "report": "artifacts/phase9/v6/report.json",
+      "report_sha256": "58169fdde329ceaf4000376cecee77d5427b0527214eb02ecd18ff2c1140b929",
+      "design_versions": 2,
+      "semantic_regions": 7,
+      "automatic_regions": 14,
+      "manual_regions": 0,
+      "clarification_required": true,
+      "negative_cases": 4,
+      "target_delta": {
+        "scikit_result": {
+          "end_mean_ux_mm": {
+            "before": 0.002195341142796445,
+            "after": 0.002760412371024294,
+            "absolute_change": 0.0005650712282278488,
+            "relative_change": 0.2573956353353156
+          },
+          "annulus_mean_sigma_xx_mpa": {
+            "before": 11.545868416197173,
+            "after": 12.940570088569086,
+            "absolute_change": 1.3947016723719123,
+            "relative_change": 0.12079660204817065
+          }
+        },
+        "calculix_result": {
+          "end_mean_ux_mm": {
+            "before": 0.0021953411571135712,
+            "after": 0.0027604123731505914,
+            "absolute_change": 0.0005650712160370202,
+            "relative_change": 0.2573956281036403
+          },
+          "annulus_mean_sigma_xx_mpa": {
+            "before": 11.5458683696295,
+            "after": 12.940570155089224,
+            "absolute_change": 1.3947017854597235,
+            "relative_change": 0.12079661233003287
+          }
+        }
+      }
+    },
+    {
+      "id": "symmetric_full_solve",
+      "status": "passed",
+      "report": "artifacts/phase9/symmetric-v2/report.json",
+      "report_sha256": "95277bf73fd81857a2dd460d8295c45d9d269c5526cae521b9435826182a9462",
+      "design_versions": 2,
+      "semantic_regions": 8,
+      "automatic_regions": 16,
+      "manual_regions": 0,
+      "clarification_required": false,
+      "negative_cases": 4,
+      "target_delta": {
+        "scikit_result": {
+          "end_mean_ux_mm": {
+            "before": 0.002457230848592765,
+            "after": 0.0034047217492978363,
+            "relative_change": 0.3855929536484906
+          },
+          "left_annulus_sigma_xx_mpa": {
+            "before": 10.3981808944907,
+            "after": 10.630485732104013,
+            "relative_change": 0.022340911354638556
+          },
+          "right_annulus_sigma_xx_mpa": {
+            "before": 11.403493493177859,
+            "after": 13.299949452638547,
+            "relative_change": 0.16630482234196417
+          }
+        },
+        "calculix_result": {
+          "end_mean_ux_mm": {
+            "before": 0.002457230788267614,
+            "after": 0.0034047216528450136,
+            "relative_change": 0.38559294841222286
+          },
+          "left_annulus_sigma_xx_mpa": {
+            "before": 10.398180838611038,
+            "after": 10.630485775314533,
+            "relative_change": 0.022340921004267232
+          },
+          "right_annulus_sigma_xx_mpa": {
+            "before": 11.403493555195432,
+            "after": 13.29994949352045,
+            "relative_change": 0.16630481958408191
+          }
+        }
+      }
+    },
+    {
+      "id": "symmetric_clarified_solve",
+      "status": "passed",
+      "report": "artifacts/phase9/symmetric-clarified-v1/clarification.json",
+      "report_sha256": "ece91b280fa52ce8148dc48b83ebf63f826dfbf2509142854b79714c038f6cd6",
+      "design_versions": 1,
+      "semantic_regions": 8,
+      "automatic_regions": 6,
+      "manual_regions": 2,
+      "clarification_required": true,
+      "negative_cases": 0,
+      "target_delta": {}
+    }
+  ],
+  "metrics": {
+    "case_success_rate": {
+      "numerator": 8,
+      "denominator": 8,
+      "value": 1.0,
+      "wilson_95": [
+        0.6755924351161198,
+        1.0
+      ]
+    },
+    "automatic_region_coverage": {
+      "numerator": 106,
+      "denominator": 108,
+      "value": 0.9814814814814815,
+      "wilson_95": [
+        0.9349809519962323,
+        0.9949067756552313
+      ]
+    },
+    "manual_region_rate": {
+      "numerator": 2,
+      "denominator": 108,
+      "value": 0.018518518518518517,
+      "wilson_95": [
+        0.0050932243447687105,
+        0.06501904800376768
+      ]
+    },
+    "clarification_case_rate": {
+      "numerator": 2,
+      "denominator": 8,
+      "value": 0.25,
+      "wilson_95": [
+        0.071479212752109,
+        0.5907245696898311
+      ]
+    },
+    "fault_rejection_rate": {
+      "numerator": 30,
+      "denominator": 30,
+      "value": 1.0,
+      "wilson_95": [
+        0.8864866068260312,
+        0.9999999999999999
+      ]
+    },
+    "error_binding_rate": {
+      "numerator": 0,
+      "denominator": 108,
+      "value": 0.0,
+      "wilson_95": [
+        0.0,
+        0.034347359746557025
+      ]
+    }
+  },
+  "summary": {
+    "design_versions": 15,
+    "semantic_region_bindings": 108,
+    "automatic_region_bindings": 106,
+    "manual_region_bindings": 2,
+    "rejected_faults": 30,
+    "accepted_faults": 0
+  },
+  "limitations": [
+    "Small development case set; intervals are descriptive, not a powered external benchmark.",
+    "Cases share one plate family and one solver stack.",
+    "Symmetric full solve and clarified solve are separate cases."
+  ]
+}

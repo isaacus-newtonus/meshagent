@@ -1,6 +1,6 @@
 # Phase 9 CAD 改版与工况重绑
 
-本阶段完成单孔板孔径改版的最小闭环：从参数化模板重建 STEP，按几何证据重新绑定语义区域，生成网格并分别用 scikit-fem 和 CalculiX 复算两个设计版本。模板版本已升级为 `perforated-plate-v6`，支持可选刚体坐标帧、载荷面分裂/合并、外部 STEP 重导出和对称候选澄清。实现见 [static_revision.py](../mesh_agent/physics/static_revision.py)，原始报告见 [v1](../artifacts/phase9/v1/report.json)、[v2](../artifacts/phase9/v2/report.json)、[v3](../artifacts/phase9/v3/report.json)、[v4](../artifacts/phase9/v4/report.json)、[v5](../artifacts/phase9/v5/report.json) 和 [v6](../artifacts/phase9/v6/report.json)。
+本阶段完成单孔板与对称双孔板的改版重绑闭环：从参数化模板重建 STEP，按几何证据重新绑定语义区域，生成网格并分别用 scikit-fem 和 CalculiX 复算设计版本。模板版本已升级为 `perforated-plate-v6`，支持可选刚体坐标帧、载荷面分裂/合并、外部 STEP 重导出、对称候选澄清和完整双孔求解。实现见 [static_revision.py](../mesh_agent/physics/static_revision.py) 与 [symmetric_static.py](../mesh_agent/physics/symmetric_static.py)，原始报告见 [v1](../artifacts/phase9/v1/report.json) 至 [v6](../artifacts/phase9/v6/report.json)、[对称完整求解](../artifacts/phase9/symmetric-v2/report.json) 和 [正式 Gate](PHASE9_GATE.md)。
 
 ## 冻结范围
 
@@ -10,6 +10,7 @@
 - 拓扑变化：v3 将载荷面分裂为两个共面候选；v5 将分裂面合并回单一载荷面。
 - 外部来源：v4 将 v3 的变换+分裂 STEP 作为外部输入，经 OpenCASCADE 重导出后重新绑定。
 - 对称歧义：v6 生成双孔对称板，检测两个同半径孔壁候选并要求人工澄清。
+- 对称完整求解：独立绑定左右孔壁，完成双孔板两版静力复算与左右环带应力提取。
 - 材料：210 GPa，泊松比 0.3。
 - 工况：右端 10 MPa 轴向面力，左端固定三个方向。
 - 目标量：端面平均轴向位移、孔边外 2 mm 环带内平均轴向应力。
@@ -101,6 +102,32 @@ v6 生成 40 × 24 × 6 mm 双孔板，两孔半径均为 4 mm，中心分别位
 
 本次探针人工选择左侧孔壁标签 `7`，理由为 `human selected the left bore for the clarification probe`。解析后的记录状态为 `resolved`。测试确认非法候选标签和空理由都会被拒绝。证据见 [v6 报告](../artifacts/phase9/v6/report.json) 与 [对称探针报告](../artifacts/phase9/v6/symmetric-probe/report.json)。
 
+## 对称双孔完整求解
+
+对称双孔板使用 `bore_left` 和 `bore_right` 两个独立语义区域，左右孔壁分别绑定、划分和提取环带应力。孔径由 4 mm 增至 6 mm 时：
+
+| 目标量 | 变化 |
+|---|---:|
+| scikit-fem 端面位移 | +38.56% |
+| scikit-fem 左孔环带应力 | +2.23% |
+| scikit-fem 右孔环带应力 | +16.63% |
+| CalculiX 端面位移 | +38.56% |
+| CalculiX 左孔环带应力 | +2.23% |
+| CalculiX 右孔环带应力 | +16.63% |
+
+两个求解器结果一致。证据见 [对称完整求解报告](../artifacts/phase9/symmetric-v2/report.json)。
+
+## 改版基准与正式 Gate
+
+Phase 9 基准汇总 8 个案例、15 个设计版本和 108 个语义区域绑定：
+
+- 案例通过率：100%（8/8）
+- 自动覆盖率：98.15%（106/108）
+- 故障拒绝率：100%（30/30）
+- 错误绑定率：0%（0/108）
+
+正式 Gate 已通过，详见 [PHASE9_GATE.md](PHASE9_GATE.md)、[基准报告](../artifacts/phase9/benchmark-v1/report.json) 和 [Gate 报告](../artifacts/phase9/gate-v1/report.json)。
+
 ## 依赖失效
 
 - 几何或设计参数变化：绑定、网格、绑定证据和两个求解器结果全部失效。
@@ -119,6 +146,7 @@ v6 生成 40 × 24 × 6 mm 双孔板，两孔半径均为 4 mm，中心分别位
 | 对未分裂几何执行面合并 | 明确失败：`Expected exactly two split load_end faces` |
 | 对称多候选无人工选择 | 明确失败：`AmbiguousRegionError`，生成 `requires_human` 请求 |
 | 人工选择非法标签或空理由 | 明确失败：候选校验或理由校验 |
+| 左右孔壁、载荷面或约束面消失 | 明确失败：对应语义区域缺失 |
 
 ## 载荷策略
 
@@ -150,6 +178,15 @@ v6 生成 40 × 24 × 6 mm 双孔板，两孔半径均为 4 mm，中心分别位
   --output demo-output/phase9/revision-merged \
   --after-axis 1 2 3 --after-angle-deg 35 \
   --after-translation 80 -40 25 --after-merge-region load_end
+
+.venv/bin/python -m mesh_agent.physics.symmetric_static \
+  --output demo-output/phase9/symmetric
+
+.venv/bin/python -m mesh_agent.physics.phase9_benchmark \
+  --output demo-output/phase9/benchmark
+
+.venv/bin/python -m mesh_agent.physics.phase9_gate \
+  --output demo-output/phase9/gate
 ```
 
 输出目录必须为新目录。证据包包含两个设计版本的 STEP、网格、求解器输入/结果、绑定证据、依赖清单、对称澄清探针和 SHA-256 校验清单。
@@ -157,9 +194,7 @@ v6 生成 40 × 24 × 6 mm 双孔板，两孔半径均为 4 mm，中心分别位
 ## 尚未覆盖
 
 - 任意结构外部 STEP 的通用语义选择；
+- 更多几何家族、真实外部案例和更大规模盲测；
+- 多材料、接触和非线性工况。
 
-- 特征消失和多候选人工澄清流程；
-- 对称多孔板的完整工况求解与基准统计；
-- 自动覆盖率、错误绑定率和置信区间统计。
-
-因此当前结论限于单孔板参数改版，不能宣称通用 CAD 工况重绑能力。
+因此当前结论限于冻结的板类几何与线弹性工况，不能宣称通用 CAD 工况重绑能力。

@@ -1,0 +1,106 @@
+{
+  "status": "passed",
+  "phase": 9,
+  "gate": "cad_revision_and_rebinding",
+  "scope": "single perforated plate family with rigid frames, face split/merge, external re-export and symmetric clarification",
+  "benchmark_report": "artifacts/phase9/benchmark-v1/report.json",
+  "benchmark_report_sha256": "a2273d320b016febc9c4055043c5a46a2b61fe5dd684cd59412d0c2263692883",
+  "thresholds": {
+    "case_success_rate": 1.0,
+    "automatic_region_coverage": 0.95,
+    "fault_rejection_rate": 0.99,
+    "error_binding_rate": 0.0
+  },
+  "metric_checks": {
+    "case_success_rate": {
+      "value": 1.0,
+      "threshold": 1.0,
+      "comparison": ">=",
+      "status": "passed"
+    },
+    "automatic_region_coverage": {
+      "value": 0.9814814814814815,
+      "threshold": 0.95,
+      "comparison": ">=",
+      "status": "passed"
+    },
+    "fault_rejection_rate": {
+      "value": 1.0,
+      "threshold": 0.99,
+      "comparison": ">=",
+      "status": "passed"
+    },
+    "error_binding_rate": {
+      "value": 0.0,
+      "threshold": 0.0,
+      "comparison": "<=",
+      "status": "passed"
+    }
+  },
+  "case_checks": [
+    {
+      "id": "parameter_revision",
+      "status": "passed",
+      "report": "artifacts/phase9/v1/report.json",
+      "report_sha256": "690bfd4a442d3075dd4446ed2419bd8d8f07ac95b3eec18ce17039abbe44c7e3"
+    },
+    {
+      "id": "rigid_frame",
+      "status": "passed",
+      "report": "artifacts/phase9/v2/report.json",
+      "report_sha256": "a11c7c30e3c379d14afe985a8301f92fc152e7ddcb46bb7499052b11445b6d7c"
+    },
+    {
+      "id": "face_split",
+      "status": "passed",
+      "report": "artifacts/phase9/v3/report.json",
+      "report_sha256": "0ec6c3a6d3a56f2bb94fa40a3984e03ac60b468288aa31ede50438f454a891c2"
+    },
+    {
+      "id": "external_reexport",
+      "status": "passed",
+      "report": "artifacts/phase9/v4/report.json",
+      "report_sha256": "df1ae031b1457ad00612a44b97c825ec4b1901be87ec3fbd48ba7ad78cef3c7e"
+    },
+    {
+      "id": "face_merge",
+      "status": "passed",
+      "report": "artifacts/phase9/v5/report.json",
+      "report_sha256": "3edba8565a2311084d59ad13e871a150fcd078807acf40a06b0bbe0726fa1065"
+    },
+    {
+      "id": "symmetric_probe",
+      "status": "passed",
+      "report": "artifacts/phase9/v6/report.json",
+      "report_sha256": "58169fdde329ceaf4000376cecee77d5427b0527214eb02ecd18ff2c1140b929"
+    },
+    {
+      "id": "symmetric_full_solve",
+      "status": "passed",
+      "report": "artifacts/phase9/symmetric-v2/report.json",
+      "report_sha256": "95277bf73fd81857a2dd460d8295c45d9d269c5526cae521b9435826182a9462"
+    },
+    {
+      "id": "symmetric_clarified_solve",
+      "status": "passed",
+      "report": "artifacts/phase9/symmetric-clarified-v1/clarification.json",
+      "report_sha256": "ece91b280fa52ce8148dc48b83ebf63f826dfbf2509142854b79714c038f6cd6"
+    }
+  ],
+  "clarification_check": {
+    "status": "passed"
+  },
+  "summary": {
+    "design_versions": 15,
+    "semantic_region_bindings": 108,
+    "automatic_region_bindings": 106,
+    "manual_region_bindings": 2,
+    "rejected_faults": 30,
+    "accepted_faults": 0
+  },
+  "limitations": [
+    "Small development case set; intervals are descriptive, not a powered external benchmark.",
+    "Cases share one plate family and one solver stack.",
+    "Symmetric full solve and clarified solve are separate cases."
+  ]
+}

@@ -525,18 +525,21 @@ def reexport_step(source_path, output_path):
     }
 
 
-def generate_semantic_mesh(step, world_mesh_path, cad_binding, mesh_size):
+def generate_semantic_mesh(step, world_mesh_path, cad_binding, mesh_size, regions=REGIONS):
     """Generate a world-coordinate mesh using the rebound semantic face tags."""
     gmsh.initialize([], readConfigFiles=False)
     try:
         gmsh.option.setNumber("General.Terminal", 0)
         gmsh.option.setNumber("Mesh.RandomSeed", 1)
         solid, _ = load_step(step)
-        groups = {name: list(cad_binding["regions"][name]["selected_tags"]) for name in REGIONS}
+        groups = {name: list(cad_binding["regions"][name]["selected_tags"]) for name in regions}
+        refinement_surfaces = [
+            tag for name, tags in groups.items() if name.startswith("bore") for tag in tags
+        ]
         configure_mesh(
             MeshSettings(global_size_mm=mesh_size, local_size_mm=mesh_size * 0.52,
                          transition_distance_mm=BAND),
-            solid, groups["bore"], (), boundary_groups=groups,
+            solid, refinement_surfaces, (), boundary_groups=groups,
         )
         gmsh.option.setNumber("Mesh.Binary", 1)
         gmsh.model.mesh.generate(3)
@@ -554,9 +557,9 @@ def world_mesh_to_local(world_mesh_path, local_mesh_path, frame):
     meshio.write(local_mesh_path, data, file_format="gmsh", binary=True)
 
 
-def build_binding_evidence(cad_binding, mesh_binding):
+def build_binding_evidence(cad_binding, mesh_binding, regions=REGIONS):
     mapping = {}
-    for name in REGIONS:
+    for name in regions:
         cad = cad_binding["regions"][name]
         mesh = mesh_binding[name]
         mapping[name] = {
