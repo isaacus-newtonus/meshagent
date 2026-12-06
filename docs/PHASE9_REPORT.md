@@ -1,13 +1,13 @@
 # Phase 9 CAD 改版与工况重绑
 
-本阶段完成单孔板孔径改版的最小闭环：从参数化模板重建 STEP，按几何证据重新绑定语义区域，生成网格并分别用 scikit-fem 和 CalculiX 复算两个设计版本。模板版本已升级为 `perforated-plate-v4`，支持可选刚体坐标帧、载荷面分裂和外部 STEP 重导出。实现见 [static_revision.py](../mesh_agent/physics/static_revision.py)，原始报告见 [v1](../artifacts/phase9/v1/report.json)、[v2](../artifacts/phase9/v2/report.json)、[v3](../artifacts/phase9/v3/report.json) 和 [v4](../artifacts/phase9/v4/report.json)。
+本阶段完成单孔板孔径改版的最小闭环：从参数化模板重建 STEP，按几何证据重新绑定语义区域，生成网格并分别用 scikit-fem 和 CalculiX 复算两个设计版本。模板版本已升级为 `perforated-plate-v5`，支持可选刚体坐标帧、载荷面分裂/合并和外部 STEP 重导出。实现见 [static_revision.py](../mesh_agent/physics/static_revision.py)，原始报告见 [v1](../artifacts/phase9/v1/report.json)、[v2](../artifacts/phase9/v2/report.json)、[v3](../artifacts/phase9/v3/report.json)、[v4](../artifacts/phase9/v4/report.json) 和 [v5](../artifacts/phase9/v5/report.json)。
 
 ## 冻结范围
 
-- 模板：40 × 24 × 6 mm 单孔板，版本 `perforated-plate-v4`。
+- 模板：40 × 24 × 6 mm 单孔板，版本 `perforated-plate-v5`。
 - 改版参数：孔径，取值域 2–8 mm；本阶段验证 4 mm → 6 mm。
 - 坐标帧：可选旋转和平移；v2 验证绕轴 `(1,2,3)` 旋转 35°，并平移 `(80,-40,25)` mm。
-- 拓扑变化：v3 在刚体变换基础上将载荷面分裂为两个共面候选。
+- 拓扑变化：v3 将载荷面分裂为两个共面候选；v5 将分裂面合并回单一载荷面。
 - 外部来源：v4 将 v3 的变换+分裂 STEP 作为外部输入，经 OpenCASCADE 重导出后重新绑定。
 - 材料：210 GPa，泊松比 0.3。
 - 工况：右端 10 MPa 轴向面力，左端固定三个方向。
@@ -18,7 +18,7 @@
 
 每个设计版本独立归档：
 
-- `task.json`：物理模型、单位、材料、载荷策略、约束、目标量、网格预算和几何来源溯源。
+- `task.json`：物理模型、单位、材料、载荷策略、约束、目标量、网格预算、几何来源溯源和面合并记录。
 - `design.json`：模板参数。
 - `geometry.json`：STEP 哈希、实体、曲面类型、面积、中心、包围盒、法向和圆柱轴向。
 - `cad-binding.json`：语义区域候选、选中面、规则、面积、世界坐标法向/轴向和覆盖检查。
@@ -79,6 +79,19 @@ v4 将 v3 的变换+分裂 STEP 作为外部来源，记录源文件 SHA-256、�
 
 外部来源与模板不匹配时会被明确拒绝。证据见 [v4 报告](../artifacts/phase9/v4/report.json)。
 
+## v5 面合并重绑
+
+v5 将载荷面先分裂再合并：显式融合两个共面候选，移除旧面，并用 `sewing=True` 的面环重建单实体。合并记录包含源/输出哈希、合并前面数、合并后面数、合并面积、实体体积和 sewing 标志。
+
+| 目标量 | 孔径 4 mm | 孔径 6 mm + 刚体变换 + 面合并 | 变化 |
+|---|---:|---:|---:|
+| scikit-fem 端面位移 | 0.00219534 mm | 0.00276041 mm | +25.74% |
+| scikit-fem 环带应力 | 11.5459 MPa | 12.9406 MPa | +12.08% |
+| CalculiX 端面位移 | 0.00219534 mm | 0.00276041 mm | +25.74% |
+| CalculiX 环带应力 | 11.5459 MPa | 12.9406 MPa | +12.08% |
+
+合并后载荷面恢复为 `one_to_one`，面积保持 144 mm²，实体体积保持不变。对未分裂几何执行合并会被拒绝。证据见 [v5 报告](../artifacts/phase9/v5/report.json)。
+
 ## 依赖失效
 
 - 几何或设计参数变化：绑定、网格、绑定证据和两个求解器结果全部失效。
@@ -94,6 +107,7 @@ v4 将 v3 的变换+分裂 STEP 作为外部来源，记录源文件 SHA-256、�
 | 坐标帧与几何不匹配 | 明确失败：`Missing semantic region: fixed_end` |
 | 分裂候选总面积不匹配 | 明确失败：`Ambiguous semantic region load_end` |
 | 外部 STEP 与模板不匹配 | 明确失败：语义区域缺失或面积不匹配 |
+| 对未分裂几何执行面合并 | 明确失败：`Expected exactly two split load_end faces` |
 
 ## 载荷策略
 
@@ -120,6 +134,11 @@ v4 将 v3 的变换+分裂 STEP 作为外部来源，记录源文件 SHA-256、�
   --after-source-step artifacts/phase9/v3/after/geometry.step \
   --after-axis 1 2 3 --after-angle-deg 35 \
   --after-translation 80 -40 25
+
+.venv/bin/python -m mesh_agent.physics.static_revision \
+  --output demo-output/phase9/revision-merged \
+  --after-axis 1 2 3 --after-angle-deg 35 \
+  --after-translation 80 -40 25 --after-merge-region load_end
 ```
 
 输出目录必须为新目录。证据包包含两个设计版本的 STEP、网格、求解器输入/结果、绑定证据、依赖清单和 SHA-256 校验清单。
@@ -127,7 +146,7 @@ v4 将 v3 的变换+分裂 STEP 作为外部来源，记录源文件 SHA-256、�
 ## 尚未覆盖
 
 - 任意结构外部 STEP 的通用语义选择；
-- 面合并；
+
 - 特征消失和多候选人工澄清流程；
 - 对称多孔板的歧义基准；
 - 自动覆盖率、错误绑定率和置信区间统计。

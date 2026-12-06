@@ -1,0 +1,86 @@
+{
+  "task_id": "plate-r6",
+  "template_version": "perforated-plate-v5",
+  "parameters": {
+    "radius_mm": 6.0,
+    "length_mm": 40.0,
+    "width_mm": 24.0,
+    "thickness_mm": 6.0,
+    "frame": {
+      "rotation": [
+        [
+          0.8320697554112068,
+          -0.4340488298882199,
+          0.34534263478841104
+        ],
+        [
+          0.4857196743770794,
+          0.8708228887778513,
+          -0.07578848397759398
+        ],
+        [
+          -0.26783636805512184,
+          0.23080101744417247,
+          0.9354114443889257
+        ]
+      ],
+      "translation": [
+        80.0,
+        -40.0,
+        25.0
+      ]
+    }
+  },
+  "units": "N-mm-MPa",
+  "physics": "linear_elasticity",
+  "material": {
+    "youngs_modulus_mpa": 210000.0,
+    "poisson_ratio": 0.3
+  },
+  "load": {
+    "type": "uniform_axial_traction",
+    "pressure_mpa": 10.0,
+    "policy": "constant_pressure",
+    "reference_area_mm2": 144.0,
+    "reference_force_n": 1440.0
+  },
+  "constraints": {
+    "fixed_end": [
+      1,
+      2,
+      3
+    ]
+  },
+  "targets": [
+    "end_mean_ux_mm",
+    "annulus_mean_sigma_xx_mpa"
+  ],
+  "mesh": {
+    "element": "C3D4",
+    "global_size_mm": 1.8
+  },
+  "geometry_source": {
+    "type": "parameterized_template",
+    "operations": [
+      "build_occ",
+      "export_step",
+      "merge_load_end",
+      "rigid_transform"
+    ],
+    "output_sha256": "c440e9b92351fbff34e7a0975ce64c5c5e66d6f6815c9d0844a989751b7c3b42",
+    "merge": {
+      "operation": "merge_coplanar_load_end",
+      "source_sha256": "9f3f8b643fc095703ec9fcffbec7735786552dac352300d1aeafa0a0b1c09289",
+      "output_sha256": "c440e9b92351fbff34e7a0975ce64c5c5e66d6f6815c9d0844a989751b7c3b42",
+      "source_face_count": 8,
+      "output_face_count": 7,
+      "merged_face_tags": [
+        6,
+        7
+      ],
+      "merged_area_mm2": 144.0,
+      "solid_volume_mm3": 5081.415986824605,
+      "sewing": true
+    }
+  }
+}

@@ -24,7 +24,7 @@ from .static_milestone import (
     require, verified_mesh, write_json,
 )
 
-TEMPLATE_VERSION = "perforated-plate-v4"
+TEMPLATE_VERSION = "perforated-plate-v5"
 RADIUS_DOMAIN_MM = (2.0, 8.0)
 REGIONS = ("fixed_end", "load_end", "y_min", "y_max", "z_min", "z_max", "bore")
 TARGETS = ("end_mean_ux_mm", "annulus_mean_sigma_xx_mpa")
@@ -313,6 +313,83 @@ def export_split_face_step(path, template, region="load_end"):
     return _transform_step_file(split_local_path, path, template.frame)
 
 
+def _merge_split_local_step(source_path, output_path, template):
+    source_path = Path(source_path)
+    output_path = Path(output_path)
+    source_hash = digest(source_path)
+    gmsh.initialize([], readConfigFiles=False)
+    try:
+        gmsh.option.setNumber("General.Terminal", 0)
+        gmsh.model.add("merge_faces")
+        gmsh.model.occ.importShapes(str(source_path))
+        gmsh.model.occ.synchronize()
+        load_faces = []
+        for dim, tag in gmsh.model.getEntities(2):
+            bounds = gmsh.model.getBoundingBox(dim, tag)
+            if (gmsh.model.getType(dim, tag) == "Plane"
+                    and abs(bounds[0] - template.length_mm) < 1e-5
+                    and abs(bounds[3] - template.length_mm) < 1e-5):
+                load_faces.append(tag)
+        require(len(load_faces) == 2,
+                f"Expected exactly two split load_end faces, found {len(load_faces)}")
+        before_area = sum(float(gmsh.model.occ.getMass(2, tag)) for tag in load_faces)
+        merged, _ = gmsh.model.occ.fuse(
+            [(2, load_faces[0])], [(2, load_faces[1])],
+            removeObject=False, removeTool=False,
+        )
+        require(len(merged) == 1 and merged[0][0] == 2,
+                "Coplanar face fusion did not produce one merged face")
+        merged_tag = merged[0][1]
+        merged_area = float(gmsh.model.occ.getMass(2, merged_tag))
+        expected_area = template.width_mm * template.thickness_mm
+        require(math.isclose(before_area, expected_area, rel_tol=1e-7)
+                and math.isclose(merged_area, expected_area, rel_tol=1e-7),
+                "Face merge changed the load_end area")
+        gmsh.model.occ.remove([(3, 1)], recursive=False)
+        gmsh.model.occ.remove([(2, tag) for tag in load_faces], recursive=False)
+        gmsh.model.occ.synchronize()
+        surfaces = [tag for _, tag in gmsh.model.getEntities(2)]
+        require(len(surfaces) == 7 and merged_tag in surfaces,
+                "Face merge did not preserve the expected seven boundary faces")
+        loop = gmsh.model.occ.addSurfaceLoop(surfaces, sewing=True)
+        volume = gmsh.model.occ.addVolume([loop])
+        gmsh.model.occ.synchronize()
+        expected_volume = ((template.length_mm * template.width_mm
+                            - math.pi * template.radius_mm**2) * template.thickness_mm)
+        require(gmsh.model.getEntities(3) == [(3, volume)]
+                and math.isclose(float(gmsh.model.occ.getMass(3, volume)),
+                                 expected_volume, rel_tol=1e-7),
+                "Face merge did not preserve a valid single solid")
+        gmsh.write(str(output_path))
+    finally:
+        gmsh.finalize()
+    return {
+        "operation": "merge_coplanar_load_end",
+        "source_sha256": source_hash,
+        "output_sha256": digest(output_path),
+        "source_face_count": 8,
+        "output_face_count": 7,
+        "merged_face_tags": load_faces,
+        "merged_area_mm2": merged_area,
+        "solid_volume_mm3": expected_volume,
+        "sewing": True,
+    }
+
+
+def export_merged_face_step(path, template, region="load_end"):
+    """Merge a split planar region and export it in the requested frame."""
+    template.validate()
+    require(region == "load_end", "Phase 9 v5 only supports merging the load_end face")
+    path = Path(path)
+    split_path = path.with_name("geometry-split-source.step")
+    merged_path = path.with_name("geometry-merged-local.step")
+    export_split_face_step(split_path, PlateTemplate(template.radius_mm), region)
+    evidence = _merge_split_local_step(split_path, merged_path, template)
+    _transform_step_file(merged_path, path, template.frame)
+    evidence["output_sha256"] = digest(path)
+    return path, evidence
+
+
 def reexport_step(source_path, output_path):
     """Re-export an external STEP through OpenCASCADE with provenance."""
     source_path = Path(source_path)
@@ -491,13 +568,19 @@ def _run_from_step(template, output, step, geometry_source, load_policy,
 
 
 def run_design(template, output, load_policy="constant_pressure", executable=None,
-               timeout=300, mesh_size=1.8, split_region=None):
+               timeout=300, mesh_size=1.8, split_region=None, merge_region=None):
     template.validate()
     output = Path(output)
     output.mkdir(parents=True)
     step = output / "geometry.step"
     operations = ["build_occ", "export_step"]
-    if split_region:
+    merge_evidence = None
+    require(not (split_region and merge_region),
+            "split_region and merge_region are mutually exclusive")
+    if merge_region:
+        step, merge_evidence = export_merged_face_step(step, template, merge_region)
+        operations.append(f"merge_{merge_region}")
+    elif split_region:
         export_split_face_step(step, template, split_region)
         operations.append(f"split_{split_region}")
     else:
@@ -509,6 +592,8 @@ def run_design(template, output, load_policy="constant_pressure", executable=Non
         "operations": operations,
         "output_sha256": digest(step),
     }
+    if merge_evidence:
+        geometry_source["merge"] = merge_evidence
     return _run_from_step(template, output, step, geometry_source, load_policy,
                           executable, timeout, mesh_size)
 
@@ -533,6 +618,8 @@ def compare_revisions(before, after):
     frame_changed = before["template"]["frame"] != after["template"]["frame"]
     external_source_changed = (before["geometry_source"]["type"] !=
                                after["geometry_source"]["type"])
+    merge_changed = ("merge" in after["geometry_source"]
+                     and "merge" not in before["geometry_source"])
     mapping_delta = {
         name: {
             "before_type": before["cad_binding"]["regions"][name]["mapping_type"],
@@ -566,6 +653,7 @@ def compare_revisions(before, after):
         "parameter_delta": parameter_delta,
         "coordinate_frame_changed": frame_changed,
         "external_source_changed": external_source_changed,
+        "face_merge_changed": merge_changed,
         "mapping_delta": mapping_delta,
         "region_area_delta": region_delta,
         "target_delta": target_delta,
@@ -646,13 +734,14 @@ def rebinding_negative_cases(before, after):
 def run(output, before_radius=4.0, after_radius=6.0, executable=None, timeout=300,
         mesh_size=1.8, before_frame=None, after_frame=None,
         before_split_region=None, after_split_region=None,
-        before_source_step=None, after_source_step=None):
+        before_source_step=None, after_source_step=None,
+        before_merge_region=None, after_merge_region=None):
     output = Path(output)
     output.mkdir(parents=True)
-    require(not (before_source_step and before_split_region),
-            "External STEP source cannot be combined with before_split_region")
-    require(not (after_source_step and after_split_region),
-            "External STEP source cannot be combined with after_split_region")
+    require(not (before_source_step and (before_split_region or before_merge_region)),
+            "External STEP source cannot be combined with before topology operations")
+    require(not (after_source_step and (after_split_region or after_merge_region)),
+            "External STEP source cannot be combined with after topology operations")
     before_template = PlateTemplate(before_radius, frame=before_frame or RigidFrame())
     after_template = PlateTemplate(after_radius, frame=after_frame or RigidFrame())
     if before_source_step:
@@ -662,7 +751,7 @@ def run(output, before_radius=4.0, after_radius=6.0, executable=None, timeout=30
     else:
         before = run_design(before_template, output / "before", executable=executable,
                             timeout=timeout, mesh_size=mesh_size,
-                            split_region=before_split_region)
+                            split_region=before_split_region, merge_region=before_merge_region)
     if after_source_step:
         after = run_external_design(after_source_step, after_template, output / "after",
                                     executable=executable, timeout=timeout,
@@ -670,7 +759,7 @@ def run(output, before_radius=4.0, after_radius=6.0, executable=None, timeout=30
     else:
         after = run_design(after_template, output / "after", executable=executable,
                            timeout=timeout, mesh_size=mesh_size,
-                           split_region=after_split_region)
+                           split_region=after_split_region, merge_region=after_merge_region)
     comparison = compare_revisions(before, after)
     negative = rebinding_negative_cases(before, after)
     require(all(case["status"] == "passed" for case in negative.values()),
@@ -678,7 +767,7 @@ def run(output, before_radius=4.0, after_radius=6.0, executable=None, timeout=30
     report = {
         "status": "passed",
         "phase": 9,
-        "scope": "single perforated plate revision with optional external STEP, rigid frame and face split",
+        "scope": "single perforated plate revision with optional external STEP, rigid frame, face split and merge",
         "template_version": TEMPLATE_VERSION,
         "environment": {"platform": platform.platform(), "python": platform.python_version(),
                         "meshio": meshio.__version__, "numpy": np.__version__,
@@ -735,6 +824,8 @@ def main():
     parser.add_argument("--after-translation", type=float, nargs=3, default=[0.0, 0.0, 0.0])
     parser.add_argument("--before-split-region", choices=["none", "load_end"], default="none")
     parser.add_argument("--after-split-region", choices=["none", "load_end"], default="none")
+    parser.add_argument("--before-merge-region", choices=["none", "load_end"], default="none")
+    parser.add_argument("--after-merge-region", choices=["none", "load_end"], default="none")
     parser.add_argument("--before-source-step", type=Path, help="External STEP for the before design")
     parser.add_argument("--after-source-step", type=Path, help="External STEP for the after design")
     parser.add_argument("--ccx", help="Path to the CalculiX ccx executable")
@@ -747,9 +838,12 @@ def main():
                                        args.after_translation)
         before_split = None if args.before_split_region == "none" else args.before_split_region
         after_split = None if args.after_split_region == "none" else args.after_split_region
+        before_merge = None if args.before_merge_region == "none" else args.before_merge_region
+        after_merge = None if args.after_merge_region == "none" else args.after_merge_region
         run(args.output, args.before_radius, args.after_radius, args.ccx,
             args.timeout, args.mesh_size, before_frame, after_frame,
-            before_split, after_split, args.before_source_step, args.after_source_step)
+            before_split, after_split, args.before_source_step, args.after_source_step,
+            before_merge, after_merge)
     except (OSError, ValueError, TimeoutError) as error:
         parser.exit(1, f"{error}\n")
     print(f"Phase 9 revision comparison passed: {args.output}")

@@ -12,8 +12,8 @@ from mesh_agent.physics.calculix import find_ccx
 from mesh_agent.physics.static_milestone import digest
 from mesh_agent.physics.static_revision import (
     PlateTemplate, REGIONS, RigidFrame, analysis_task, bind_template,
-    downstream_artifacts, export_split_face_step, export_transformed_step,
-    reexport_step, resolve_load, run,
+    _merge_split_local_step, downstream_artifacts, export_merged_face_step,
+    export_split_face_step, export_transformed_step, reexport_step, resolve_load, run,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -76,6 +76,27 @@ class Phase9UnitTests(unittest.TestCase):
         invalid["surfaces"].append({**duplicate, "tag": 999})
         with self.assertRaisesRegex(ValueError, "Ambiguous semantic region load_end"):
             bind_template(invalid, template)
+
+    def test_merge_load_end_restores_single_face(self):
+        frame = RigidFrame.from_axis_angle([1.0, 2.0, 3.0], 35.0, [80.0, -40.0, 25.0])
+        template = PlateTemplate(4.0, frame=frame)
+        with TemporaryDirectory() as directory:
+            step, evidence = export_merged_face_step(Path(directory) / "geometry.step", template)
+            analysis = analyze_step(step)
+            binding = bind_template(analysis, template)
+        self.assertEqual(evidence["source_face_count"], 8)
+        self.assertEqual(evidence["output_face_count"], 7)
+        self.assertAlmostEqual(evidence["merged_area_mm2"], 144.0)
+        self.assertEqual(binding["regions"]["load_end"]["mapping_type"], "one_to_one")
+        self.assertEqual(binding["coverage"]["mapped_face_count"], 7)
+        self.assertEqual(binding["coordinate_frame"], frame.to_dict())
+
+    def test_merge_rejects_unsplit_geometry(self):
+        template = PlateTemplate(4.0)
+        with TemporaryDirectory() as directory:
+            source = export_transformed_step(Path(directory) / "source.step", template)
+            with self.assertRaisesRegex(ValueError, "exactly two split load_end faces"):
+                _merge_split_local_step(source, Path(directory) / "merged.step", template)
 
     def test_external_reexport_preserves_split_and_frame(self):
         frame = RigidFrame.from_axis_angle([1.0, 2.0, 3.0], 35.0, [80.0, -40.0, 25.0])
@@ -160,6 +181,19 @@ class Phase9IntegrationTests(unittest.TestCase):
         self.assertTrue(report["comparison"]["external_source_changed"])
         self.assertEqual(report["after"]["binding_summary"]["load_end"]["mapping_type"], "one_to_many")
         self.assertEqual(report["comparison"]["mapping_delta"]["load_end"]["after_faces"], 2)
+        self.assertGreater(report["comparison"]["target_delta"]["scikit_result"]
+                           ["end_mean_ux_mm"]["relative_change"], 0.0)
+
+    def test_face_merge_run_rebinds_and_solves(self):
+        frame = RigidFrame.from_axis_angle([1.0, 2.0, 3.0], 35.0, [80.0, -40.0, 25.0])
+        with TemporaryDirectory() as directory:
+            report = run(Path(directory) / "phase9", executable=CCX, after_frame=frame,
+                         after_merge_region="load_end")
+        self.assertEqual(report["status"], "passed")
+        self.assertTrue(report["comparison"]["face_merge_changed"])
+        self.assertEqual(report["after"]["geometry_source"]["merge"]["operation"],
+                         "merge_coplanar_load_end")
+        self.assertEqual(report["after"]["binding_summary"]["load_end"]["mapping_type"], "one_to_one")
         self.assertGreater(report["comparison"]["target_delta"]["scikit_result"]
                            ["end_mean_ux_mm"]["relative_change"], 0.0)
 

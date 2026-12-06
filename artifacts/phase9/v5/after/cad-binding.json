@@ -1,0 +1,234 @@
+{
+  "template_version": "perforated-plate-v5",
+  "geometry_sha256": "c440e9b92351fbff34e7a0975ce64c5c5e66d6f6815c9d0844a989751b7c3b42",
+  "parameters": {
+    "radius_mm": 6.0,
+    "length_mm": 40.0,
+    "width_mm": 24.0,
+    "thickness_mm": 6.0,
+    "frame": {
+      "rotation": [
+        [
+          0.8320697554112068,
+          -0.4340488298882199,
+          0.34534263478841104
+        ],
+        [
+          0.4857196743770794,
+          0.8708228887778513,
+          -0.07578848397759398
+        ],
+        [
+          -0.26783636805512184,
+          0.23080101744417247,
+          0.9354114443889257
+        ]
+      ],
+      "translation": [
+        80.0,
+        -40.0,
+        25.0
+      ]
+    }
+  },
+  "coordinate_frame": {
+    "rotation": [
+      [
+        0.8320697554112068,
+        -0.4340488298882199,
+        0.34534263478841104
+      ],
+      [
+        0.4857196743770794,
+        0.8708228887778513,
+        -0.07578848397759398
+      ],
+      [
+        -0.26783636805512184,
+        0.23080101744417247,
+        0.9354114443889257
+      ]
+    ],
+    "translation": [
+      80.0,
+      -40.0,
+      25.0
+    ]
+  },
+  "regions": {
+    "fixed_end": {
+      "status": "bound",
+      "mapping_type": "one_to_one",
+      "candidate_tags": [
+        1
+      ],
+      "selected_tags": [
+        1
+      ],
+      "selected_tag": 1,
+      "rule": "plane_type_position_area",
+      "cad_area_mm2": 144.00000000000338,
+      "center_mm": [
+        75.82744194570331,
+        -29.77749078659434,
+        30.575846542497068
+      ],
+      "normal": [
+        -0.8320697554112068,
+        -0.4857196743770794,
+        0.26783636805512184
+      ],
+      "cylinder_axis": null
+    },
+    "load_end": {
+      "status": "bound",
+      "mapping_type": "one_to_one",
+      "candidate_tags": [
+        7
+      ],
+      "selected_tags": [
+        7
+      ],
+      "selected_tag": 7,
+      "rule": "plane_type_position_area",
+      "cad_area_mm2": 143.99999999998232,
+      "center_mm": [
+        109.11023216214865,
+        -10.348703811514783,
+        19.862391820289663
+      ],
+      "normal": [
+        0.8320697554112068,
+        0.4857196743770794,
+        -0.26783636805512184
+      ],
+      "cylinder_axis": null
+    },
+    "y_min": {
+      "status": "bound",
+      "mapping_type": "one_to_one",
+      "candidate_tags": [
+        2
+      ],
+      "selected_tags": [
+        2
+      ],
+      "selected_tag": 2,
+      "rule": "plane_type_position_area",
+      "cad_area_mm2": 239.99999999994316,
+      "center_mm": [
+        97.6774230125914,
+        -30.512971964396698,
+        22.44950697206409
+      ],
+      "normal": [
+        0.4340488298882199,
+        -0.8708228887778513,
+        -0.23080101744417247
+      ],
+      "cylinder_axis": null
+    },
+    "y_max": {
+      "status": "bound",
+      "mapping_type": "one_to_one",
+      "candidate_tags": [
+        4
+      ],
+      "selected_tags": [
+        4
+      ],
+      "selected_tag": 4,
+      "rule": "plane_type_position_area",
+      "cad_area_mm2": 239.99999999996658,
+      "center_mm": [
+        87.26025109527602,
+        -9.613222633725755,
+        27.988731390723576
+      ],
+      "normal": [
+        -0.4340488298882199,
+        0.8708228887778513,
+        0.23080101744417247
+      ],
+      "cylinder_axis": null
+    },
+    "z_min": {
+      "status": "bound",
+      "mapping_type": "one_to_one",
+      "candidate_tags": [
+        5
+      ],
+      "selected_tags": [
+        5
+      ],
+      "selected_tag": 5,
+      "rule": "plane_type_position_area",
+      "cad_area_mm2": 846.902664470331,
+      "center_mm": [
+        91.43280914956684,
+        -19.835731847120027,
+        22.41288484823263
+      ],
+      "normal": [
+        -0.34534263478841104,
+        0.07578848397759398,
+        -0.9354114443889257
+      ],
+      "cylinder_axis": null
+    },
+    "z_max": {
+      "status": "bound",
+      "mapping_type": "one_to_one",
+      "candidate_tags": [
+        3
+      ],
+      "selected_tags": [
+        3
+      ],
+      "selected_tag": 3,
+      "rule": "plane_type_position_area",
+      "cad_area_mm2": 846.9026644703539,
+      "center_mm": [
+        93.50486495829794,
+        -20.2904627509869,
+        28.025353514565655
+      ],
+      "normal": [
+        0.34534263478841104,
+        -0.07578848397759398,
+        0.9354114443889257
+      ],
+      "cylinder_axis": null
+    },
+    "bore": {
+      "status": "bound",
+      "mapping_type": "one_to_one",
+      "candidate_tags": [
+        6
+      ],
+      "selected_tags": [
+        6
+      ],
+      "selected_tag": 6,
+      "rule": "cylinder_type_center_radius_axis",
+      "cad_area_mm2": 226.19467105843847,
+      "center_mm": [
+        92.4688370539294,
+        -20.063097299050185,
+        25.21911918139508
+      ],
+      "normal": null,
+      "cylinder_axis": [
+        0.34534263478841104,
+        -0.07578848397759398,
+        0.9354114443889257
+      ]
+    }
+  },
+  "coverage": {
+    "surface_count": 7,
+    "bound_count": 7,
+    "mapped_face_count": 7,
+    "complete": true
+  }
+}

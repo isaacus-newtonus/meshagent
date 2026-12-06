@@ -276,7 +276,16 @@ Phase 9 已实现单孔板孔径改版的最小闭环：参数重建、语义区
   --after-translation 80 -40 25
 ```
 
-缺面、歧义候选、模板/几何不匹配、坐标帧不匹配、无效分裂面积和外部来源错配会被明确拒绝。当前尚未覆盖面合并和对称多候选。详见 [Phase 9 报告](docs/PHASE9_REPORT.md)、[v1 证据包](artifacts/phase9/v1/report.json)、[v2 刚体变换证据包](artifacts/phase9/v2/report.json)、[v3 面分裂证据包](artifacts/phase9/v3/report.json) 与 [v4 外部重导出证据包](artifacts/phase9/v4/report.json)。
+可通过 `--after-merge-region load_end` 将分裂的共面载荷面合并回单一语义面：
+
+```sh
+.venv/bin/python -m mesh_agent.physics.static_revision \
+  --output demo-output/phase9/revision-merged \
+  --after-axis 1 2 3 --after-angle-deg 35 \
+  --after-translation 80 -40 25 --after-merge-region load_end
+```
+
+缺面、歧义候选、模板/几何不匹配、坐标帧不匹配、无效分裂面积、外部来源错配和无效合并会被明确拒绝。当前尚未覆盖对称多候选。详见 [Phase 9 报告](docs/PHASE9_REPORT.md)、[v1 证据包](artifacts/phase9/v1/report.json)、[v2 刚体变换证据包](artifacts/phase9/v2/report.json)、[v3 面分裂证据包](artifacts/phase9/v3/report.json)、[v4 外部重导出证据包](artifacts/phase9/v4/report.json) 与 [v5 面合并证据包](artifacts/phase9/v5/report.json)。
 
 ## 运行带孔板示例
 
