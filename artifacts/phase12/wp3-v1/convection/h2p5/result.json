@@ -1,0 +1,53 @@
+{
+  "status": "passed",
+  "level": "h2p5",
+  "mesh_sha256": "3990993a848a494601a7ef46a37d46ff41acdf7e895c9b87f561c74f44d646f1",
+  "tetrahedra": 2024,
+  "scikit_result": {
+    "dofs": 636,
+    "temperature_l2_error_k": 4.402848829091477e-12,
+    "temperature_min_k": 10.112359550561802,
+    "temperature_max_k": 100.0,
+    "hot_reaction_w": 14.56179775280896,
+    "convection_heat_flow_w": 14.561797752809007,
+    "energy_balance_residual_w": -4.618527782440651e-14,
+    "analytic_heat_flux_w_per_mm2": 0.10112359550561797,
+    "analytic_total_heat_flow_w": 14.561797752808987,
+    "relative_heat_flow_error": 1.829812022067388e-15,
+    "solve_time_s": 0.008903875001124106,
+    "mesh_sha256": "3990993a848a494601a7ef46a37d46ff41acdf7e895c9b87f561c74f44d646f1",
+    "tetrahedra": 2024
+  },
+  "calculix_result": {
+    "solver": "CalculiX DC3D4",
+    "dofs": 636,
+    "temperature_min_k": 10.11236,
+    "temperature_max_k": 100.0,
+    "mean_heat_flux_x_w_per_mm2": 0.10112359999999998,
+    "total_heat_flow_w": 14.561798399999997,
+    "mesh_sha256": "3990993a848a494601a7ef46a37d46ff41acdf7e895c9b87f561c74f44d646f1",
+    "tetrahedra": 2024,
+    "solve_time_s": 0.0399319159987499
+  },
+  "calculix_metadata": {
+    "mesh_sha256": "3990993a848a494601a7ef46a37d46ff41acdf7e895c9b87f561c74f44d646f1",
+    "tetrahedra": 2024,
+    "nodes": 636,
+    "cold_boundary_nodes": 48,
+    "film_face_count": 68,
+    "film_coefficient_w_per_mm2_k": 0.01,
+    "sink_temperature_k": 0.0,
+    "hot_temperature_k": 100.0,
+    "input_validation": {
+      "film_face_count": 68,
+      "film_coefficient_w_per_mm2_k": 0.01,
+      "sink_temperature_k": 0.0
+    }
+  },
+  "comparison": {
+    "temperature_max_abs_difference_k": 4.974771997012795e-06,
+    "heat_flux_max_relative_difference": 4.444448050638658e-08,
+    "heat_flux_scikit_max_norm": 0.10112359550562182,
+    "heat_flux_calculix_max_norm": 0.1011236
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "status": "passed",
+  "level": "h1p5",
+  "body_flux_w_per_mm3": 2e-05,
+  "mesh_sha256": "4414e23d67521d69999f68aeaccaec800e009f62c09fee1fe3a05ca5444bdcdb",
+  "tetrahedra": 8577,
+  "scikit_result": {
+    "dofs": 2177,
+    "temperature_l2_error_k": 0.005517060203572546,
+    "temperature_h1_error_k_per_mm": 0.007299841325376135,
+    "heat_flux_l2_error_w_per_mm2": 0.00032849285964192606,
+    "total_source_w": 0.11520000000000001,
+    "boundary_reaction_w": -0.11519999999985797,
+    "energy_balance_residual_w": 1.4203915821298096e-13,
+    "temperature_min_k": 18.757333333333335,
+    "temperature_max_k": 23.998814814814814,
+    "solve_time_s": 0.02990529200178571,
+    "mesh_sha256": "4414e23d67521d69999f68aeaccaec800e009f62c09fee1fe3a05ca5444bdcdb",
+    "tetrahedra": 8577
+  },
+  "calculix_result": {
+    "solver": "CalculiX DC3D4",
+    "dofs": 2177,
+    "temperature_min_k": 18.75733,
+    "temperature_max_k": 23.99881,
+    "mean_heat_flux_x_w_per_mm2": -0.0043666666581552195,
+    "total_heat_flow_w": -0.6287999987743517,
+    "mesh_sha256": "4414e23d67521d69999f68aeaccaec800e009f62c09fee1fe3a05ca5444bdcdb",
+    "tetrahedra": 8577,
+    "solve_time_s": 0.10629408399836393
+  },
+  "calculix_metadata": {
+    "mesh_sha256": "4414e23d67521d69999f68aeaccaec800e009f62c09fee1fe3a05ca5444bdcdb",
+    "tetrahedra": 8577,
+    "nodes": 2177,
+    "boundary_nodes": 1467,
+    "conductivity_w_per_mm_k": 0.045,
+    "body_flux_w_per_mm3": 2e-05,
+    "element_type": "DC3D4",
+    "temperature_dof": 11,
+    "input_validation": {
+      "body_flux_w_per_mm3": 2e-05,
+      "boundary_node_count": 1467
+    }
+  },
+  "comparison": {
+    "temperature_max_abs_difference_k": 4.99668990983082e-06,
+    "heat_flux_max_relative_difference": 1.4125506883176347e-07,
+    "heat_flux_scikit_max_norm": 0.005179486494269508,
+    "heat_flux_calculix_max_norm": 0.005179486224018942
+  }
+}

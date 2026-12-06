@@ -1,0 +1,68 @@
+{
+  "status": "passed",
+  "case": "plate-r6",
+  "analytic_bar": false,
+  "mesh_sha256": "0cb8e7bfee0032d1dd18e3e15f8f389b435b2df6e99e3e60fb45582d61dbcdca",
+  "tetrahedra": 6416,
+  "scikit_result": {
+    "dofs": 1797,
+    "temperature_min_k": 0.0,
+    "temperature_max_k": 100.0,
+    "temperature_l2_error_k": null,
+    "temperature_max_error_k": null,
+    "mean_dT_dx_k_per_mm": -2.194841137003567,
+    "heat_flux_x_w_per_mm2": 0.09876785116516051,
+    "total_heat_flow_w": 12.552189423794013,
+    "hot_reaction_w": 12.552189423794092,
+    "cold_reaction_w": -12.552189423793886,
+    "energy_balance_residual_w": 2.0605739337042905e-13,
+    "analytic_heat_flux_w_per_mm2": null,
+    "analytic_total_heat_flow_w": null,
+    "relative_heat_flow_error": null,
+    "solve_time_s": 0.020012458000564948,
+    "mesh_sha256": "0cb8e7bfee0032d1dd18e3e15f8f389b435b2df6e99e3e60fb45582d61dbcdca",
+    "tetrahedra": 6416
+  },
+  "calculix_result": {
+    "solver": "CalculiX DC3D4",
+    "dofs": 1797,
+    "temperature_min_k": 0.0,
+    "temperature_max_k": 100.0,
+    "mean_heat_flux_x_w_per_mm2": 0.09876785078113301,
+    "total_heat_flow_w": 12.552189374988801,
+    "mesh_sha256": "0cb8e7bfee0032d1dd18e3e15f8f389b435b2df6e99e3e60fb45582d61dbcdca",
+    "tetrahedra": 6416,
+    "solve_time_s": 0.0958477500025765
+  },
+  "calculix_metadata": {
+    "mesh_sha256": "0cb8e7bfee0032d1dd18e3e15f8f389b435b2df6e99e3e60fb45582d61dbcdca",
+    "tetrahedra": 6416,
+    "nodes": 1797,
+    "conductivity_w_per_mm_k": 0.045,
+    "hot_temperature_k": 100.0,
+    "cold_temperature_k": 0.0,
+    "element_type": "DC3D4",
+    "temperature_dof": 11,
+    "input_validation": {
+      "conductivity_w_per_mm_k": 0.045,
+      "boundary": {
+        "HOT_END": [
+          11,
+          11,
+          100.0
+        ],
+        "COLD_END": [
+          11,
+          11,
+          0.0
+        ]
+      }
+    }
+  },
+  "comparison": {
+    "temperature_max_abs_difference_k": 4.996953506974933e-06,
+    "heat_flux_max_relative_difference": 4.957971789312611e-07,
+    "heat_flux_scikit_max_norm": 0.23420163105637493,
+    "heat_flux_calculix_max_norm": 0.23420167342929213
+  }
+}

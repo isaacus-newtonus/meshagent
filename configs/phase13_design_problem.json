@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "phase": 13,
+  "work_package": "WP1",
+  "status": "protocol_frozen_not_run",
+  "problem_id": "perforated-plate-mass-minimization-v1",
+  "units": "N-mm-MPa",
+  "geometry": {
+    "template": "centered-through-hole-plate",
+    "length_mm": 40.0,
+    "width_mm": 24.0,
+    "hole_center_mm": [20.0, 12.0],
+    "variables": {
+      "radius_mm": {"min": 3.0, "max": 6.0},
+      "thickness_mm": {"min": 4.0, "max": 8.0}
+    },
+    "fixed": {
+      "hole_axis": "z",
+      "hole_type": "through",
+      "outer_profile": "rectangle"
+    },
+    "volume_formula_mm3": "(length_mm * width_mm - pi * radius_mm^2) * thickness_mm"
+  },
+  "material": {
+    "name": "nominal structural steel",
+    "youngs_modulus_mpa": 210000.0,
+    "poisson_ratio": 0.3,
+    "density_tonne_per_mm3": 7.85e-9,
+    "density_source": "declared nominal engineering assumption; not measured validation data"
+  },
+  "load_case": {
+    "physics": "linear_elasticity",
+    "element": "C3D4",
+    "fixed_end": {"dofs": [1, 2, 3]},
+    "load_end": {"type": "uniform_axial_traction", "pressure_mpa": 10.0, "policy": "constant_pressure"},
+    "other_surfaces": "free",
+    "assumptions": ["small_deformation", "single_material", "isotropic", "no_contact", "no_buckling", "no_fatigue"]
+  },
+  "objective": {
+    "type": "minimize",
+    "quantity": "mass_g",
+    "formula": "density_tonne_per_mm3 * volume_mm3 * 1e6",
+    "baseline": {"radius_mm": 4.0, "thickness_mm": 6.0, "volume_mm3": 5458.407105255379, "mass_g": 42.84849577625473}
+  },
+  "constraints": [
+    {"name": "end_mean_ux_mm", "operator": "<=", "limit": 0.0025, "unit": "mm"},
+    {"name": "annulus_mean_sigma_xx_mpa", "operator": "<=", "limit": 12.0, "unit": "MPa"}
+  ],
+  "recommendation": {
+    "minimum_mass_reduction_fraction": 0.02,
+    "feasibility_rule": "conservative_upper_bound",
+    "tie_break": "larger_minimum_normalized_constraint_margin"
+  },
+  "high_precision_rerun": {
+    "mesh_sizes_mm": [1.25, 0.85, 0.75],
+    "mesh": {"backend": "gmsh", "random_seed": 1, "local_size_factor": 0.52, "bore_band_mm": 2.0, "max_tetrahedra_per_level": 120000},
+    "solvers": {"primary": "CalculiX C3D4", "crosscheck": "scikit-fem P1 tetrahedra"},
+    "targets": {
+      "end_mean_ux_mm": {"tolerance": 0.01, "integration_uncertainty": 0.0},
+      "annulus_mean_sigma_xx_mpa": {"tolerance": 0.02, "integration_orders": [8, 12], "formal_order": 12, "bore_band_mm": 2.0}
+    },
+    "integration_gates": {"volume_relative_error": 0.002, "volume_refinement_delta": 0.0025, "stress_refinement_delta": 0.0005},
+    "cross_solver_relative_tolerance": 1e-6,
+    "force_balance_relative_tolerance": 0.001,
+    "reference_uncertainty_rule": "max(abs(v_finer-v_fine), abs(v_finest-v_finer)) / abs(v_finest)",
+    "candidate_feasibility": "value_finest + reference_uncertainty + integration_uncertainty <= limit",
+    "performance_claim_rule": "claim improvement only when uncertainty intervals are separated"
+  },
+  "pilot_budget": {
+    "screening_mesh_size_mm": 1.8,
+    "max_screening_evaluations": 24,
+    "max_high_precision_candidates_per_pilot": 3,
+    "note": "Pilot budget only; formal search-strategy comparison is deferred to WP2 and requires a separate frozen budget."
+  },
+  "evidence": {
+    "output_root": "artifacts/phase13/wp1-v1",
+    "required": ["design.json", "geometry.step", "binding-evidence.json", "mesh", "solver-input", "solver-output", "targets.json", "uncertainty.json", "report.json", "SHA256SUMS"],
+    "immutable_archives": true
+  },
+  "exclusions": ["nonuniform_material", "thermal_coupling", "contact", "nonlinear_geometry", "buckling", "fatigue", "manufacturing_constraints"]
+}

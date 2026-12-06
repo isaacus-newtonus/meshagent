@@ -1,0 +1,27 @@
+{
+  "metadata": {
+    "mesh_sha256": "4414e23d67521d69999f68aeaccaec800e009f62c09fee1fe3a05ca5444bdcdb",
+    "tetrahedra": 8577,
+    "nodes": 2177,
+    "cold_boundary_nodes": 106,
+    "film_face_count": 170,
+    "film_coefficient_w_per_mm2_k": 0.01,
+    "sink_temperature_k": 0.0,
+    "hot_temperature_k": 100.0,
+    "input_validation": {
+      "film_face_count": 170,
+      "film_coefficient_w_per_mm2_k": 0.01,
+      "sink_temperature_k": 0.0
+    }
+  },
+  "result": {
+    "solver": "CalculiX DC3D4",
+    "dofs": 2177,
+    "temperature_min_k": 10.11236,
+    "temperature_max_k": 100.0,
+    "mean_heat_flux_x_w_per_mm2": 0.10112359999999998,
+    "total_heat_flow_w": 14.561798399999997,
+    "mesh_sha256": "4414e23d67521d69999f68aeaccaec800e009f62c09fee1fe3a05ca5444bdcdb",
+    "tetrahedra": 8577
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "hot_end": {
+    "cad_region": "fixed_end",
+    "cad_face_tags": [
+      1
+    ],
+    "cad_area_mm2": 144.0,
+    "mapping_type": "one_to_one",
+    "mesh_physical_group": 2,
+    "mesh_area_mm2": 144.0,
+    "solver_facet_count": 120
+  },
+  "cold_end": {
+    "cad_region": "load_end",
+    "cad_face_tags": [
+      6
+    ],
+    "cad_area_mm2": 144.0,
+    "mapping_type": "one_to_one",
+    "mesh_physical_group": 3,
+    "mesh_area_mm2": 144.0,
+    "solver_facet_count": 120
+  },
+  "y_min": {
+    "cad_region": "y_min",
+    "cad_face_tags": [
+      2
+    ],
+    "cad_area_mm2": 240.0,
+    "mapping_type": "one_to_one",
+    "mesh_physical_group": 4,
+    "mesh_area_mm2": 240.0,
+    "solver_facet_count": 192
+  },
+  "y_max": {
+    "cad_region": "y_max",
+    "cad_face_tags": [
+      4
+    ],
+    "cad_area_mm2": 240.0,
+    "mapping_type": "one_to_one",
+    "mesh_physical_group": 5,
+    "mesh_area_mm2": 240.0,
+    "solver_facet_count": 192
+  },
+  "z_min": {
+    "cad_region": "z_min",
+    "cad_face_tags": [
+      5
+    ],
+    "cad_area_mm2": 909.7345175425631,
+    "mapping_type": "one_to_one",
+    "mesh_physical_group": 6,
+    "mesh_area_mm2": 910.1869719198777,
+    "solver_facet_count": 765
+  },
+  "z_max": {
+    "cad_region": "z_max",
+    "cad_face_tags": [
+      3
+    ],
+    "cad_area_mm2": 909.7345175425631,
+    "mapping_type": "one_to_one",
+    "mesh_physical_group": 7,
+    "mesh_area_mm2": 910.1869719198776,
+    "solver_facet_count": 765
+  },
+  "bore": {
+    "cad_region": "bore",
+    "cad_face_tags": [
+      7
+    ],
+    "cad_area_mm2": 150.79644737232002,
+    "mapping_type": "one_to_one",
+    "mesh_physical_group": 8,
+    "mesh_area_mm2": 150.55128395197676,
+    "solver_facet_count": 428
+  }
+}

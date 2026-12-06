@@ -1,0 +1,71 @@
+{
+  "case": "symmetric-r4",
+  "strategy": "geometric",
+  "level": "ref-h0p85",
+  "repeat": 0,
+  "used_size_field": false,
+  "mesh_sha256": "f8e1cee523f5c4cd1191d6b53826b19952f1bfa88217634a7845f0e2f0910c4d",
+  "tetrahedra": 53078,
+  "dofs": 35595,
+  "targets": {
+    "end_mean_ux_mm": 0.00249902603656838,
+    "left_annulus_sigma_xx_mpa": 10.124709117744162,
+    "right_annulus_sigma_xx_mpa": 11.163302530291272
+  },
+  "integration": {
+    "left": {
+      "radius_mm": 4.0,
+      "band_mm": 2.0,
+      "center_mm": [
+        12.0,
+        12.0
+      ],
+      "exact_volume_mm3": 376.99111843077515,
+      "volume_n8_mm3": 377.3570413384082,
+      "volume_n12_mm3": 377.27887373124184,
+      "stress_n8_mpa": 10.12518593292555,
+      "stress_n12_mpa": 10.124709117744162,
+      "volume_relative_error": 0.0007632946411694796,
+      "volume_refinement_delta": 0.0002071449545212964,
+      "stress_refinement_delta": 4.709199263566714e-05,
+      "gates": {
+        "volume_relative_error": true,
+        "volume_refinement_delta": true,
+        "stress_refinement_delta": true
+      }
+    },
+    "right": {
+      "radius_mm": 4.0,
+      "band_mm": 2.0,
+      "center_mm": [
+        28.0,
+        12.0
+      ],
+      "exact_volume_mm3": 376.99111843077515,
+      "volume_n8_mm3": 377.34629671395544,
+      "volume_n12_mm3": 377.30649812469727,
+      "stress_n8_mpa": 11.1642488434752,
+      "stress_n12_mpa": 11.163302530291272,
+      "volume_relative_error": 0.0008365706206419201,
+      "volume_refinement_delta": 0.0001054696696502569,
+      "stress_refinement_delta": 8.476281720293545e-05,
+      "gates": {
+        "volume_relative_error": true,
+        "volume_refinement_delta": true,
+        "stress_refinement_delta": true
+      }
+    }
+  },
+  "indicator": null,
+  "next_size_field": null,
+  "cost": {
+    "mesh_wall_time_s": 0.867160874993715,
+    "solve_wall_time_s": 1.3707165000014356,
+    "total_wall_time_s": 3.7489650420029648,
+    "cpu_time_s": 2.732618,
+    "process_peak_rss_mb": 415.171875,
+    "mesh_file_bytes": 2916329,
+    "subprocess_wall_time_s": 4.222558583001955
+  },
+  "status": "passed"
+}

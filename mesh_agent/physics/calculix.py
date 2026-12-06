@@ -291,7 +291,7 @@ def _annulus_stress(data, radius, stress_by_element):
     locations = vertices.transpose(0, 2, 1) @ barycentric
     distance = np.hypot(locations[:, 0] - CENTER[0], locations[:, 1] - CENTER[1])
     in_annulus = (distance >= radius) & (distance <= radius + BAND)
-    volume = determinant / 6 * (in_annulus @ quadrature_weights)
+    volume = determinant * (in_annulus @ quadrature_weights)
     stress = np.array([np.mean([row[0] for row in stress_by_element[i + 1]])
                        for i in range(len(tetra))])
     total_volume = float(volume.sum())

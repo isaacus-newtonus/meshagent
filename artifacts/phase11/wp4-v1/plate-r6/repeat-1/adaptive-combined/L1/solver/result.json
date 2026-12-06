@@ -1,0 +1,152 @@
+{
+  "audit": {
+    "status": "passed",
+    "mesh_file": "mesh.msh",
+    "failures": [],
+    "mesh_sha256": "c7af4d46ef356141ed4e34ed0c9beb5fd700bf2f15141248d703b0999cd3269c",
+    "metrics": {
+      "nodes": 11212,
+      "tetrahedra": 54392,
+      "boundary_triangles": 9446,
+      "exterior_triangles": 9446,
+      "missing_boundary_faces": 0,
+      "unexpected_boundary_faces": 0,
+      "duplicate_boundary_faces": 0,
+      "invalid_face_incidence": 0,
+      "nonpositive_or_nonfinite_jacobians": 0,
+      "min_volume_mm3": 0.009613767578744862,
+      "max_volume_mm3": 0.4756040672554116,
+      "bounding_box_mm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          40.0,
+          24.0,
+          6.0
+        ]
+      ],
+      "physical_groups": {
+        "fixed_end": {
+          "tag": 2,
+          "dimension": 2
+        },
+        "load_end": {
+          "tag": 3,
+          "dimension": 2
+        },
+        "y_min": {
+          "tag": 4,
+          "dimension": 2
+        },
+        "y_max": {
+          "tag": 5,
+          "dimension": 2
+        },
+        "z_min": {
+          "tag": 6,
+          "dimension": 2
+        },
+        "z_max": {
+          "tag": 7,
+          "dimension": 2
+        },
+        "bore": {
+          "tag": 8,
+          "dimension": 2
+        },
+        "solid": {
+          "tag": 1,
+          "dimension": 3
+        }
+      }
+    }
+  },
+  "solver_result": {
+    "solver": "CalculiX C3D4",
+    "dofs": 33636,
+    "applied_force_n": 1440.0,
+    "reaction_force_n": [
+      -1439.9999940000002,
+      1.8066999966925845e-06,
+      -3.1853000111992102e-06
+    ],
+    "relative_force_residual": 4.881421152098618e-09,
+    "relative_moment_residual": 1.878660340332957e-09,
+    "end_mean_ux_mm": 0.0028109530976711174,
+    "load_area_mm2": 144.0,
+    "annulus_mean_sigma_xx_mpa": 12.67280438998381,
+    "annulus_integrated_volume_mm3": 524.7306790612265,
+    "mesh_sha256": "c7af4d46ef356141ed4e34ed0c9beb5fd700bf2f15141248d703b0999cd3269c",
+    "tetrahedra": 54392
+  },
+  "targets": {
+    "end_mean_ux_mm": 0.0028109530976711174,
+    "annulus_mean_sigma_xx_mpa": 12.679818309772461
+  },
+  "integration": {
+    "annulus": {
+      "radius_mm": 6.0,
+      "band_mm": 2.0,
+      "center_mm": [
+        20.0,
+        12.0
+      ],
+      "exact_volume_mm3": 527.7875658030853,
+      "volume_n8_mm3": 528.71520263634,
+      "volume_n12_mm3": 528.408645142905,
+      "stress_n8_mpa": 12.678172984002494,
+      "stress_n12_mpa": 12.679818309772461,
+      "volume_relative_error": 0.0011767600831495625,
+      "volume_refinement_delta": 0.0005798159234052431,
+      "stress_refinement_delta": 0.00012977625183403313,
+      "gates": {
+        "volume_relative_error": true,
+        "volume_refinement_delta": true,
+        "stress_refinement_delta": true
+      }
+    }
+  },
+  "indicator": {
+    "stress_recovery": {
+      "global_indicator": 74.01543435640502,
+      "relative_indicator": 0.08110869761585746,
+      "max_cell_indicator": 2.8968233594212265,
+      "marked_fraction_top_30pct": 0.3000073540226504,
+      "recovered_stress_energy": 912.5462069056125
+    },
+    "traction_jump": {
+      "global_indicator": 227.63907088050746,
+      "max_cell_indicator": 8.586268790123272,
+      "marked_fraction_top_30pct": 0.3000073540226504,
+      "interior_face_count": 104061
+    },
+    "stress_normalization": 0.17288643176398777,
+    "residual_normalization": 0.5873569291223093,
+    "global_indicator": 577.485915025683,
+    "max_cell_indicator": 20.492824805625794
+  },
+  "next_size_field": {
+    "file": "next-size-field.json",
+    "reference_indicator": 1.4409916558725118,
+    "quantile": 0.5,
+    "exponent": 1.0,
+    "h_min_mm": 0.55,
+    "h_max_mm": 1.0,
+    "target_size_min_mm": 0.55,
+    "target_size_mean_mm": 0.8463650314543294,
+    "target_size_max_mm": 1.0,
+    "refined_fraction": 0.5,
+    "point_count": 54392
+  },
+  "cost": {
+    "mesh_wall_time_s": 0.6791659590016934,
+    "solve_wall_time_s": 1.4800001249968773,
+    "total_wall_time_s": 6.036507542004983,
+    "cpu_time_s": 5.048077,
+    "process_peak_rss_mb": 466.484375,
+    "mesh_file_bytes": 2840119
+  }
+}

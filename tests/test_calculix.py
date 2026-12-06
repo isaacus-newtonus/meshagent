@@ -129,6 +129,11 @@ class CalculiXIntegrationTests(unittest.TestCase):
             )
         for field in ("end_mean_ux_mm", "annulus_mean_sigma_xx_mpa"):
             self.assertLess(abs(result[field] - expected[field]) / abs(expected[field]), 1e-6)
+        self.assertLess(
+            abs(result["annulus_integrated_volume_mm3"] - expected["annulus_integrated_volume_mm3"])
+            / expected["annulus_integrated_volume_mm3"],
+            1e-6,
+        )
 
 
 if __name__ == "__main__":

@@ -15,7 +15,7 @@ python -m pip install --upgrade pip
 python -m pip install -e ".[dev]"
 ```
 
-安装后会提供 `meshagent`、`mesh2d`、`mesh2d-evaluate`、`mesh-view`、`mesh-skill`、`mesh-agent-run`、`mesh-benchmark`、`mesh-train-rl`、`mesh-physics`、`mesh-industrial`、`mesh-phase8-calculix`、`mesh-phase8-gate`、`mesh-phase9-revision` 等 console scripts。开发与质量检查命令见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+安装后会提供 `meshagent`、`mesh2d`、`mesh2d-evaluate`、`mesh-view`、`mesh-skill`、`mesh-agent-run`、`mesh-benchmark`、`mesh-train-rl`、`mesh-physics`、`mesh-industrial`、`mesh-phase8-calculix`、`mesh-phase8-gate`、`mesh-phase9-revision`、`mesh-phase11-reference`、`mesh-phase11-baseline`、`mesh-phase11-adaptive`、`mesh-phase11-wp4`、`mesh-phase12-conduction`、`mesh-phase12-wp2`、`mesh-phase12-wp3`、`mesh-phase12-wp4` 等 console scripts。开发与质量检查命令见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 ## 代码结构
 
@@ -354,6 +354,116 @@ Qwen3 4B 结果：
 | verified_reference | 11/11 | 12/12 |
 
 扁平化与确定性归一化贡献最大；反馈规划补齐恢复任务。泛化集上反馈规划比规则流程多完成 1 个任务，但 95% 区间包含 0，默认流程仍保留规则基线。详见 [Phase 10B 报告](docs/PHASE10B_REPORT.md)、[协议](docs/PHASE10B_PROTOCOL.md)、[基准摘要](artifacts/phase10b/v1/summary.json) 与 [Gate](artifacts/phase10b/gate-v2/report.json)。
+
+## Phase 11 WP1 目标量参考精度
+
+Phase 11 WP1 已冻结目标量精度协议，并为矩形拉伸件和两种孔径带孔板建立 1.25、0.85、0.75 mm 三档参考：
+
+```sh
+.venv/bin/python -m mesh_agent.physics.phase11_reference \
+  --output demo-output/phase11/reference
+```
+
+正式环带应力使用 Duffy 变换 `N=12` 积分，并用 `N=8` 诊断积分敏感性。当前参考不确定性为：孔径 4 mm 位移 0.480%、应力 0.917%；孔径 6 mm 位移 0.717%、应力 0.944%。1.25 mm 档在保守判定式下未达到 1%/2% 精度要求，0.85 mm 与 0.75 mm 档通过。
+
+本版仅完成参考精度与积分诊断，不宣称自适应收益或固定精度成本优势。详见 [Phase 11 协议](docs/PHASE11_PROTOCOL.md)、[WP1 报告](docs/PHASE11_REPORT.md) 与 [证据包](artifacts/phase11/v1/report.json)。
+
+## Phase 11 WP2 基线与应力恢复指示量
+
+WP2 在独立进程中比较均匀细化与孔缘几何加密，并计算三维体积加权应力恢复指示量：
+
+```sh
+.venv/bin/python -m mesh_agent.physics.phase11_baseline \
+  --output demo-output/phase11/baseline
+```
+
+pilot 结果：plate-r4 的均匀/几何加密分别在 0.75/0.85 mm 达到精度，原始成本为 3.552/3.118 s；plate-r6 均匀细化到 0.75 mm 仍未通过，几何加密在 0.85 mm 通过。应力恢复相对指示量与目标量误差的对数相关约为 0.998–0.999。
+
+每个档位仅运行一次，因此这些结果只用于方法验证，不构成统计显著的成本结论。详见 [WP2 协议](docs/PHASE11_WP2_PROTOCOL.md)、[WP2 报告](docs/PHASE11_WP2_REPORT.md) 与 [证据包](artifacts/phase11/wp2-v1/report.json)。
+
+## Phase 11 WP3 自适应重划闭环
+
+WP3 将应力恢复指示量映射为 Gmsh `PostView` 局部尺寸场，并与孔缘几何加密场取 `Min`，然后从 STEP 重新绑定、重划、求解和判定：
+
+```sh
+.venv/bin/python -m mesh_agent.physics.phase11_adaptive \
+  --output demo-output/phase11/adaptive
+```
+
+当前 pilot：plate-r4 在首次自适应后达到位移与应力精度；plate-r6 的应力从 L1 起满足要求，但位移在 4 层预算内仍未通过。所有重划层均通过边界重绑和积分 Gate。
+
+结果表明闭环可复跑，但纯应力恢复指示量不能保证位移目标，也不能宣称自适应普遍优于几何加密基线。详见 [WP3 协议](docs/PHASE11_WP3_PROTOCOL.md)、[WP3 报告](docs/PHASE11_WP3_REPORT.md) 与 [证据包](artifacts/phase11/wp3-v1/report.json)。
+
+## Phase 11 WP4 组合指示量与重复成本
+
+WP4 将应力恢复与内部面 traction-jump 残差组合，并把尺寸场全局上限收紧到 1.0 mm；同时扩展到对称双孔板，执行 3 次独立重复的几何基线/组合自适应对照：
+
+```sh
+.venv/bin/python -m mesh_agent.physics.phase11_wp4 \
+  --output demo-output/phase11/wp4
+```
+
+组合自适应在 plate-r4/r6 均 3/3 于 L1 达到精度，并成功迁移到 symmetric-r4。但累计成本比几何基线分别高 **2.981 s** 和 **2.071 s**，配对 95% 区间均高于 0，因此当前默认流程仍保留几何加密基线。
+
+详见 [WP4 协议](docs/PHASE11_WP4_PROTOCOL.md)、[WP4 报告](docs/PHASE11_WP4_REPORT.md) 与 [证据包](artifacts/phase11/wp4-v1/report.json)。
+
+## Phase 12 WP1 稳态导热最小闭环
+
+Phase 12 WP1 在现有 STEP → Gmsh → meshio → scikit-fem 链路上实现了三维单材料稳态导热：
+
+```sh
+.venv/bin/python -m mesh_agent.physics.conduction \
+  --output demo-output/phase12/conduction
+```
+
+40 × 24 × 6 mm 解析板件在 2.5/1.5 mm 两档网格上均得到 `q_x=0.1125 W/mm²`、`Q=16.2 W`，温度 L2 误差低于 `1.5×10⁻¹¹ K`，能量平衡残差低于 `4.5×10⁻¹³ W`。热/冷端物理组互换会被明确拒绝。
+
+本版仅完成解析导热闭环，尚未包含 CalculiX 导热交叉求解、带孔改版迁移或制造解。详见 [Phase 12 协议](docs/PHASE12_PROTOCOL.md)、[WP1 报告](docs/PHASE12_REPORT.md) 与 [证据包](artifacts/phase12/v1/report.json)。
+
+## Phase 12 WP2 导热跨求解器与改版迁移
+
+WP2 使用 CalculiX `DC3D4` 和 scikit-fem P1 在公共网格上交叉求解稳态导热，并把热语义迁移到孔径 4/6 mm 带孔板：
+
+```sh
+.venv/bin/python -m mesh_agent.physics.phase12_wp2 \
+  --output demo-output/phase12/wp2
+```
+
+矩形板两档网格的温度最大差约 `5×10⁻⁶ K`；带孔板温度最大差约 `5×10⁻⁶ K`，热流最大相对差约 `5×10⁻⁷`。`fixed_end → hot_end`、`load_end → cold_end`、`bore` 绝热的绑定在两版中均完整通过。
+
+详见 [WP2 协议](docs/PHASE12_WP2_PROTOCOL.md)、[WP2 报告](docs/PHASE12_WP2_REPORT.md) 与 [证据包](artifacts/phase12/wp2-v1/report.json)。
+
+## Phase 12 WP3 导热制造解与对流边界
+
+WP3 加入非零体源项和 Robin 对流边界，并继续与 CalculiX 交叉求解：
+
+```sh
+.venv/bin/python -m mesh_agent.physics.phase12_wp3 \
+  --output demo-output/phase12/wp3
+```
+
+制造解在 2.5/1.5 mm 网格上的温度 L2 误差为 `0.0158/0.0055 K`；对流算例温度 L2 误差低于 `7×10⁻¹² K`，总热流 `14.5618 W`。两求解器温度最大差约 `5×10⁻⁶ K`。
+
+详见 [WP3 协议](docs/PHASE12_WP3_PROTOCOL.md)、[WP3 报告](docs/PHASE12_WP3_REPORT.md) 与 [证据包](artifacts/phase12/wp3-v1/report.json)。
+
+## Phase 12 WP4 辐射边界与扩展评估
+
+WP4 实现非线性表面辐射，并与 CalculiX `*RADIATE` 交叉求解：
+
+```sh
+.venv/bin/python -m mesh_agent.physics.phase12_wp4 \
+  --output demo-output/phase12/wp4
+```
+
+解析冷端表面温度为 `372.6986 K`，总热流 `0.0731248 W`；两档网格温度 L2 误差低于 `4.2×10⁻¹⁰ K`，两求解器温度最大差约 `7.6×10⁻⁵ K`。
+
+本版还确认：当前 `netgen` 包不是 Netgen FEM 绑定，snappyHexMesh 未安装，Gmsh 继续作为主后端；NIST FTC-11 AP203 geometry-only 文件已选定并冻结，正式外部复跑尚未运行。详见 [WP4 协议](docs/PHASE12_WP4_PROTOCOL.md)、[WP4 报告](docs/PHASE12_WP4_REPORT.md)、[扩展评估](docs/PHASE12_EXTENSION_ASSESSMENT.md) 与 [外部 CAD 准入记录](docs/PHASE12_EXTERNAL_CAD_CASE.md)。
+
+## Phase 12 收口与 Phase 13 协议
+
+Phase 12 WP1–WP4 已冻结结论：静力交叉求解、稳态导热、带孔迁移、体源制造解、对流和辐射在声明范围内通过；完整 Phase 12 仍为 PARTIAL，外部 CAD 正式复跑和第二后端尚未运行。见 [Phase 12 收口](docs/PHASE12_CLOSEOUT.md)。
+
+Phase 13 已冻结首个设计问题：中心通孔板以孔半径 `r∈[3,6] mm` 和板厚 `t∈[4,8] mm` 为变量，最小化质量，并约束端面位移 ≤ `0.0025 mm`、孔边环带应力 ≤ `12 MPa`。高精度复算采用 `1.25/0.85/0.75 mm` 三档网格、Duffy `N=12` 环带积分、参考不确定性和 CalculiX/scikit-fem 交叉核验。当前仅完成协议与配置，尚未运行 Phase 13 求解。见 [Phase 13 协议](docs/PHASE13_PROTOCOL.md) 与 [机器可读设计问题](configs/phase13_design_problem.json)。
 
 ## 运行带孔板示例
 

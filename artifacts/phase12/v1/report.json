@@ -1,0 +1,68 @@
+{
+  "status": "passed",
+  "phase": 12,
+  "work_package": "WP1 steady conduction analytic benchmark",
+  "protocol_sha256": "4b5c767ff09b872137531f4847e666a99e78e52a1c6b4ddc0576aba985690730",
+  "environment": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "python": "3.13.13",
+    "gmsh": "4.15.2",
+    "scikit_fem": "12.0.2",
+    "meshio": "5.3.5",
+    "numpy": "2.4.4"
+  },
+  "spec": {
+    "units": "mm-W-K",
+    "conductivity_w_per_mm_k": 0.045,
+    "hot_temperature_k": 100.0,
+    "cold_temperature_k": 0.0,
+    "box_mm": [
+      40.0,
+      24.0,
+      6.0
+    ],
+    "levels_mm": [
+      2.5,
+      1.5
+    ],
+    "element": "P1 tetrahedra",
+    "solver": "scikit-fem"
+  },
+  "levels": {
+    "h2p5": {
+      "dofs": 636,
+      "temperature_l2_error_k": 2.9424016001045687e-12,
+      "temperature_max_error_k": 1.2789769243681803e-13,
+      "mean_dT_dx_k_per_mm": -2.5,
+      "heat_flux_x_w_per_mm2": 0.11249999999999999,
+      "total_heat_flow_w": 16.2,
+      "hot_reaction_w": 16.19999999999996,
+      "cold_reaction_w": -16.19999999999999,
+      "energy_balance_residual_w": -2.842170943040401e-14,
+      "analytic_heat_flux_w_per_mm2": 0.1125,
+      "analytic_total_heat_flow_w": 16.200000000000003,
+      "relative_heat_flow_error": 2.1930331350620372e-16,
+      "solve_time_s": 0.008230833998823073,
+      "mesh_sha256": "3990993a848a494601a7ef46a37d46ff41acdf7e895c9b87f561c74f44d646f1",
+      "tetrahedra": 2024
+    },
+    "h1p5": {
+      "dofs": 2177,
+      "temperature_l2_error_k": 1.48209069701885e-11,
+      "temperature_max_error_k": 3.979039320256561e-13,
+      "mean_dT_dx_k_per_mm": -2.4999999999999996,
+      "heat_flux_x_w_per_mm2": 0.11249999999999998,
+      "total_heat_flow_w": 16.199999999999996,
+      "hot_reaction_w": 16.200000000000347,
+      "cold_reaction_w": -16.199999999999907,
+      "energy_balance_residual_w": 4.405364961712621e-13,
+      "analytic_heat_flux_w_per_mm2": 0.1125,
+      "analytic_total_heat_flow_w": 16.200000000000003,
+      "relative_heat_flow_error": 4.3860662701240745e-16,
+      "solve_time_s": 0.03508158300246578,
+      "mesh_sha256": "4414e23d67521d69999f68aeaccaec800e009f62c09fee1fe3a05ca5444bdcdb",
+      "tetrahedra": 8577
+    }
+  },
+  "step_sha256": "78db0ccb73c07485786781fd5ba0665e040cf2d67e2990effff3d306fe5a8d2e"
+}

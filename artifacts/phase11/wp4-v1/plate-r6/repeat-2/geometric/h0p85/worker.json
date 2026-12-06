@@ -1,0 +1,49 @@
+{
+  "case": "plate-r6",
+  "strategy": "geometric",
+  "level": "h0p85",
+  "repeat": 2,
+  "used_size_field": false,
+  "mesh_sha256": "98c901e5cb92f487d6ed40d910f2f053eee8479963f6fcf8c25f4aa6f09f0f5f",
+  "tetrahedra": 48347,
+  "dofs": 32412,
+  "targets": {
+    "end_mean_ux_mm": 0.002812411131888766,
+    "annulus_mean_sigma_xx_mpa": 12.673143658812323
+  },
+  "integration": {
+    "annulus": {
+      "radius_mm": 6.0,
+      "band_mm": 2.0,
+      "center_mm": [
+        20.0,
+        12.0
+      ],
+      "exact_volume_mm3": 527.7875658030853,
+      "volume_n8_mm3": 528.1114876770995,
+      "volume_n12_mm3": 528.1221779395732,
+      "stress_n8_mpa": 12.673598913645206,
+      "stress_n12_mpa": 12.673143658812323,
+      "volume_relative_error": 0.0006339901850071595,
+      "volume_refinement_delta": 2.0242435022157454e-05,
+      "stress_refinement_delta": 3.592151179664438e-05,
+      "gates": {
+        "volume_relative_error": true,
+        "volume_refinement_delta": true,
+        "stress_refinement_delta": true
+      }
+    }
+  },
+  "indicator": null,
+  "next_size_field": null,
+  "cost": {
+    "mesh_wall_time_s": 0.5822460830022465,
+    "solve_wall_time_s": 1.3426154579938157,
+    "total_wall_time_s": 2.818467208002403,
+    "cpu_time_s": 1.9151390000000001,
+    "process_peak_rss_mb": 408.15625,
+    "mesh_file_bytes": 2653615,
+    "subprocess_wall_time_s": 3.286874916004308
+  },
+  "status": "passed"
+}

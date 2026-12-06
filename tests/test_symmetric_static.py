@@ -57,6 +57,11 @@ class SymmetricStaticIntegrationTests(unittest.TestCase):
             expected = result["scikit_result"][field]
             actual = result["calculix_result"][field]
             self.assertLess(abs(actual - expected) / abs(expected), 1e-6)
+        for field in ("left_annulus_integrated_volume_mm3",
+                      "right_annulus_integrated_volume_mm3"):
+            expected = result["scikit_result"][field]
+            actual = result["calculix_result"][field]
+            self.assertLess(abs(actual - expected) / expected, 1e-6)
         self.assertLess(result["scikit_result"]["relative_force_residual"], 1e-6)
         self.assertLess(result["calculix_result"]["relative_force_residual"], 1e-6)
 

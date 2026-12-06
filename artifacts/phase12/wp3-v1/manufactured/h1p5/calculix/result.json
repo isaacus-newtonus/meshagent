@@ -1,0 +1,26 @@
+{
+  "metadata": {
+    "mesh_sha256": "4414e23d67521d69999f68aeaccaec800e009f62c09fee1fe3a05ca5444bdcdb",
+    "tetrahedra": 8577,
+    "nodes": 2177,
+    "boundary_nodes": 1467,
+    "conductivity_w_per_mm_k": 0.045,
+    "body_flux_w_per_mm3": 2e-05,
+    "element_type": "DC3D4",
+    "temperature_dof": 11,
+    "input_validation": {
+      "body_flux_w_per_mm3": 2e-05,
+      "boundary_node_count": 1467
+    }
+  },
+  "result": {
+    "solver": "CalculiX DC3D4",
+    "dofs": 2177,
+    "temperature_min_k": 18.75733,
+    "temperature_max_k": 23.99881,
+    "mean_heat_flux_x_w_per_mm2": -0.0043666666581552195,
+    "total_heat_flow_w": -0.6287999987743517,
+    "mesh_sha256": "4414e23d67521d69999f68aeaccaec800e009f62c09fee1fe3a05ca5444bdcdb",
+    "tetrahedra": 8577
+  }
+}

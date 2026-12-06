@@ -1,0 +1,65 @@
+{
+  "status": "passed",
+  "case": "bar",
+  "radius_mm": 0.0,
+  "step_sha256": "28148e3441a8889bc6daa24ef8f002f467cced40cf525469c83282f7f1ba6908",
+  "levels": [
+    {
+      "level": "fine",
+      "global_size_mm": 1.25,
+      "mesh_sha256": "3525b40d5fda54f7dccd3a0a6598d5e009445cd9548452b840b4751266456118",
+      "tetrahedra": 16705,
+      "dofs": 11976,
+      "targets": {
+        "end_mean_ux_mm": 0.001904762
+      },
+      "integration": null,
+      "cost": {
+        "mesh_wall_time_s": 0.1532504169990716,
+        "solve_wall_time_s": 0.25699545799943735,
+        "total_wall_time_s": 0.605419208000967,
+        "cpu_time_s": 0.349143,
+        "process_peak_rss_mb": 126.1875,
+        "mesh_file_bytes": 957880
+      }
+    }
+  ],
+  "crosscheck": {
+    "scikit_result": {
+      "dofs": 11976,
+      "applied_force_n": [
+        1440.0000000000002,
+        0.0,
+        0.0
+      ],
+      "reaction_force_n": [
+        -1439.999999999952,
+        -9.402847595046652e-12,
+        5.604796487944645e-13
+      ],
+      "relative_force_residual": 3.371402097699889e-14,
+      "relative_moment_residual": 2.0321258148211158e-14,
+      "relative_free_dof_residual": 2.7985241915117285e-15,
+      "end_mean_ux_mm": 0.0019047619047618512,
+      "analytic_end_ux_mm": 0.0019047619047619048,
+      "relative_analytic_error": 2.8118783343411557e-14
+    },
+    "relative_differences": {
+      "end_mean_ux_mm": 5.0000028092466954e-08
+    }
+  },
+  "summary": {
+    "end_mean_ux_mm": {
+      "reference_value": 0.0019047619047619048,
+      "analytic_relative_error": 4.999999997368221e-08,
+      "tolerance": 1e-06,
+      "levels": {
+        "fine": {
+          "value": 0.001904762,
+          "relative_error_to_reference": 4.999999997368221e-08,
+          "accuracy_met": true
+        }
+      }
+    }
+  }
+}

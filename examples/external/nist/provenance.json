@@ -1,0 +1,41 @@
+{
+  "case_id": "nist-ftc-11-ap203-geometry-only",
+  "file": "nist_ftc_11_asme1_rb.stp",
+  "file_sha256": "a5abfea460499dc31bc812aca68917948a117565fea4f5a080e36eb32f39650d",
+  "file_bytes": 7634,
+  "source_page": "https://www.nist.gov/ctl/smart-connected-systems-division/smart-connected-manufacturing-systems-group/mbe-pmi-0",
+  "download_url": "https://www.nist.gov/document/nist-pmi-step-files",
+  "archive_sha256": "8fa78429e6d8d9b0d7681d223b6aa9ec98c3772185c55b1a0e3679b21c181911",
+  "archive_member": "NIST-PMI-STEP-Files/AP203 geometry only/nist_ftc_11_asme1_rb.stp",
+  "retrieved_utc_date": "2026-12-06",
+  "license": {
+    "statement": "NIST information is public information and may be distributed or copied except for material marked as copyrighted; this download page and file carry no contrary copyright notice.",
+    "reference": "https://www.nist.gov/copyrights-disclaimers",
+    "attribution": "National Institute of Standards and Technology (NIST), MBE PMI Validation and Conformance Testing Project.",
+    "endorsement": "Use of NIST data does not imply NIST endorsement."
+  },
+  "format": {
+    "schema": "AP203 / CONFIG_CONTROL_DESIGN",
+    "content": "geometry only; no graphical or semantic PMI",
+    "length_unit": "mm",
+    "uncertainty_mm": 1e-6
+  },
+  "geometry_reference": {
+    "solid_count": 1,
+    "surface_count": 6,
+    "curve_count": 12,
+    "point_count": 8,
+    "bounding_box_mm": [
+      -34.095354409210415,
+      -34.095354409210415,
+      -1.5000100000000012,
+      34.095354409210415,
+      34.095354409210415,
+      1.5348122545462823
+    ],
+    "volume_mm3": 5129.38613642268,
+    "surface_area_mm2": 5474.478682976481
+  },
+  "usage": "External CAD import, semantic registration, mesh audit and solver-adapter smoke test only; not a physical validation reference.",
+  "status": "selected_not_run"
+}

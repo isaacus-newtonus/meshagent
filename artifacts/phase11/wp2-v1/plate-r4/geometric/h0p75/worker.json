@@ -1,0 +1,46 @@
+{
+  "level": "h0p75",
+  "global_size_mm": 0.75,
+  "mesh_sha256": "57c07aab00fe6a8efbffcf94ef33d6cb2cb30df2ec967b74f5f730f66662e984",
+  "tetrahedra": 70010,
+  "dofs": 44343,
+  "targets": {
+    "end_mean_ux_mm": 0.0022245786372793275,
+    "annulus_mean_sigma_xx_mpa": 11.284637954864273
+  },
+  "integration": {
+    "radius_mm": 4.0,
+    "band_mm": 2.0,
+    "exact_volume_mm3": 376.99111843077515,
+    "volume_n8_mm3": 377.2811980194398,
+    "volume_n12_mm3": 377.2658471840964,
+    "stress_n8_mpa": 11.285137465711296,
+    "stress_n12_mpa": 11.284637954864273,
+    "volume_relative_error": 0.0007287406516758634,
+    "volume_refinement_delta": 4.0688047599426314e-05,
+    "stress_refinement_delta": 4.426271709499718e-05,
+    "gates": {
+      "volume_relative_error": true,
+      "volume_refinement_delta": true,
+      "stress_refinement_delta": true
+    }
+  },
+  "cost": {
+    "mesh_wall_time_s": 0.8185260829995968,
+    "solve_wall_time_s": 1.5063643329995102,
+    "total_wall_time_s": 4.022730208998837,
+    "cpu_time_s": 2.5189980000000003,
+    "process_peak_rss_mb": 418.5625,
+    "mesh_file_bytes": 3717607,
+    "subprocess_wall_time_s": 4.484431000004406
+  },
+  "strategy": "geometric",
+  "indicator": {
+    "global_indicator": 49.6166417501913,
+    "relative_indicator": 0.06048699215552939,
+    "max_cell_indicator": 1.2720684749702722,
+    "marked_fraction_top_30pct": 0.3,
+    "recovered_stress_energy": 820.2861471870298
+  },
+  "status": "passed"
+}

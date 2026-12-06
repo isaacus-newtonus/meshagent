@@ -1,0 +1,28 @@
+{
+  "metadata": {
+    "mesh_sha256": "3990993a848a494601a7ef46a37d46ff41acdf7e895c9b87f561c74f44d646f1",
+    "tetrahedra": 2024,
+    "nodes": 636,
+    "radiation_face_count": 68,
+    "emissivity": 0.8,
+    "sink_temperature_k": 300.0,
+    "hot_temperature_k": 373.15,
+    "stefan_boltzmann_w_per_mm2_k4": 5.670374419e-14,
+    "input_validation": {
+      "radiation_face_count": 68,
+      "emissivity": 0.8,
+      "sink_temperature_k": 300.0,
+      "stefan_boltzmann_w_per_mm2_k4": 5.670374419e-14
+    }
+  },
+  "result": {
+    "solver": "CalculiX DC3D4",
+    "dofs": 636,
+    "temperature_min_k": 372.6986,
+    "temperature_max_k": 373.15,
+    "mean_heat_flux_x_w_per_mm2": 0.0005077779,
+    "total_heat_flow_w": 0.0731200176,
+    "mesh_sha256": "3990993a848a494601a7ef46a37d46ff41acdf7e895c9b87f561c74f44d646f1",
+    "tetrahedra": 2024
+  }
+}

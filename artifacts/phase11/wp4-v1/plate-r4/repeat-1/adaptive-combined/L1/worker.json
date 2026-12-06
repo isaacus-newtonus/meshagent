@@ -1,0 +1,79 @@
+{
+  "case": "plate-r4",
+  "strategy": "adaptive",
+  "level": "L1",
+  "repeat": 1,
+  "used_size_field": true,
+  "mesh_sha256": "43fd9a9228429d6d76b8f69a1371b1dfc4fffb4df20185ce06ef951b8385ea93",
+  "tetrahedra": 63227,
+  "dofs": 38793,
+  "targets": {
+    "end_mean_ux_mm": 0.002223134783888826,
+    "annulus_mean_sigma_xx_mpa": 11.297922708558715
+  },
+  "integration": {
+    "annulus": {
+      "radius_mm": 4.0,
+      "band_mm": 2.0,
+      "center_mm": [
+        20.0,
+        12.0
+      ],
+      "exact_volume_mm3": 376.99111843077515,
+      "volume_n8_mm3": 377.5768605217821,
+      "volume_n12_mm3": 377.3676132629339,
+      "stress_n8_mpa": 11.297884926574286,
+      "stress_n12_mpa": 11.297922708558715,
+      "volume_relative_error": 0.00099868355977699,
+      "volume_refinement_delta": 0.0005541845402259524,
+      "stress_refinement_delta": 3.3441643878910628e-06,
+      "gates": {
+        "volume_relative_error": true,
+        "volume_refinement_delta": true,
+        "stress_refinement_delta": true
+      }
+    }
+  },
+  "indicator": {
+    "stress_recovery": {
+      "global_indicator": 52.19855668619977,
+      "relative_indicator": 0.06367325381046349,
+      "max_cell_indicator": 2.1004880265313006,
+      "marked_fraction_top_30pct": 0.30001423442516645,
+      "recovered_stress_energy": 819.7878004095644
+    },
+    "traction_jump": {
+      "global_indicator": 158.16729990615192,
+      "max_cell_indicator": 5.782246334318525,
+      "marked_fraction_top_30pct": 0.30001423442516645,
+      "interior_face_count": 121122
+    },
+    "stress_normalization": 0.09698019990907618,
+    "residual_normalization": 0.3291602612648851,
+    "global_indicator": 721.5252809214147,
+    "max_cell_indicator": 26.638192295080167
+  },
+  "next_size_field": {
+    "file": "next-size-field.json",
+    "reference_indicator": 1.4409090146795789,
+    "quantile": 0.5,
+    "exponent": 1.0,
+    "h_min_mm": 0.55,
+    "h_max_mm": 1.0,
+    "target_size_min_mm": 0.55,
+    "target_size_mean_mm": 0.8428336037110914,
+    "target_size_max_mm": 1.0,
+    "refined_fraction": 0.4999920919860186,
+    "point_count": 63227
+  },
+  "cost": {
+    "mesh_wall_time_s": 0.6870687920018099,
+    "solve_wall_time_s": 1.816528625000501,
+    "total_wall_time_s": 6.943509249998897,
+    "cpu_time_s": 5.6887490000000005,
+    "process_peak_rss_mb": 501.75,
+    "mesh_file_bytes": 3287503,
+    "subprocess_wall_time_s": 7.412184209002589
+  },
+  "status": "passed"
+}

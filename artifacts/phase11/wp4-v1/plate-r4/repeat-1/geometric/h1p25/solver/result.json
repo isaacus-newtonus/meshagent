@@ -1,0 +1,122 @@
+{
+  "audit": {
+    "status": "passed",
+    "mesh_file": "mesh.msh",
+    "failures": [],
+    "mesh_sha256": "6808614ed0614d5d0cbbe5d6ab3aed4152dbba3b06124f03225ed1661f4219a7",
+    "metrics": {
+      "nodes": 4014,
+      "tetrahedra": 16491,
+      "boundary_triangles": 5156,
+      "exterior_triangles": 5156,
+      "missing_boundary_faces": 0,
+      "unexpected_boundary_faces": 0,
+      "duplicate_boundary_faces": 0,
+      "invalid_face_incidence": 0,
+      "nonpositive_or_nonfinite_jacobians": 0,
+      "min_volume_mm3": 0.021852814434333876,
+      "max_volume_mm3": 0.9465136784932153,
+      "bounding_box_mm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          40.0,
+          24.0,
+          6.0
+        ]
+      ],
+      "physical_groups": {
+        "fixed_end": {
+          "tag": 2,
+          "dimension": 2
+        },
+        "load_end": {
+          "tag": 3,
+          "dimension": 2
+        },
+        "y_min": {
+          "tag": 4,
+          "dimension": 2
+        },
+        "y_max": {
+          "tag": 5,
+          "dimension": 2
+        },
+        "z_min": {
+          "tag": 6,
+          "dimension": 2
+        },
+        "z_max": {
+          "tag": 7,
+          "dimension": 2
+        },
+        "bore": {
+          "tag": 8,
+          "dimension": 2
+        },
+        "solid": {
+          "tag": 1,
+          "dimension": 3
+        }
+      }
+    }
+  },
+  "solver_result": {
+    "solver": "CalculiX C3D4",
+    "dofs": 12042,
+    "applied_force_n": 1440.0000000000002,
+    "reaction_force_n": [
+      -1440.0000280000002,
+      1.2300000034604075e-06,
+      -1.539999883171106e-07
+    ],
+    "relative_force_residual": 1.946349068545888e-08,
+    "relative_moment_residual": 1.1762074105334829e-08,
+    "end_mean_ux_mm": 0.0022114376616713997,
+    "load_area_mm2": 144.0,
+    "annulus_mean_sigma_xx_mpa": 11.412026532951229,
+    "annulus_integrated_volume_mm3": 374.31894815098497,
+    "mesh_sha256": "6808614ed0614d5d0cbbe5d6ab3aed4152dbba3b06124f03225ed1661f4219a7",
+    "tetrahedra": 16491
+  },
+  "targets": {
+    "end_mean_ux_mm": 0.0022114376616713997,
+    "annulus_mean_sigma_xx_mpa": 11.41034009374677
+  },
+  "integration": {
+    "annulus": {
+      "radius_mm": 4.0,
+      "band_mm": 2.0,
+      "center_mm": [
+        20.0,
+        12.0
+      ],
+      "exact_volume_mm3": 376.99111843077515,
+      "volume_n8_mm3": 377.68277589529305,
+      "volume_n12_mm3": 377.46408356975314,
+      "stress_n8_mpa": 11.41109991355052,
+      "stress_n12_mpa": 11.41034009374677,
+      "volume_relative_error": 0.001254578996308226,
+      "volume_refinement_delta": 0.0005790370636349441,
+      "stress_refinement_delta": 6.65860267202061e-05,
+      "gates": {
+        "volume_relative_error": true,
+        "volume_refinement_delta": true,
+        "stress_refinement_delta": true
+      }
+    }
+  },
+  "indicator": null,
+  "next_size_field": null,
+  "cost": {
+    "mesh_wall_time_s": 0.3131351660049404,
+    "solve_wall_time_s": 0.394273833000625,
+    "total_wall_time_s": 1.0079720419962541,
+    "cpu_time_s": 0.763577,
+    "process_peak_rss_mb": 356.328125,
+    "mesh_file_bytes": 956463
+  }
+}

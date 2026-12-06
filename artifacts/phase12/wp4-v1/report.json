@@ -1,0 +1,191 @@
+{
+  "status": "passed",
+  "phase": 12,
+  "work_package": "WP4 radiation and extension assessment",
+  "protocol_version": "1.1",
+  "protocol_sha256": "5b5620f6367950a655e2200953e0cf9c2fb4ebe0a19e069ff51c5228c10b8433",
+  "environment": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "python": "3.13.13",
+    "meshio": "5.3.5",
+    "numpy": "2.4.4",
+    "calculix": "/Users/isac/.micromamba/envs/calculix/bin/ccx"
+  },
+  "spec": {
+    "levels": [
+      "h2p5",
+      "h1p5"
+    ],
+    "temperature_tolerance_k": 0.001,
+    "heat_flux_tolerance": 0.0001
+  },
+  "radiation": {
+    "h2p5": {
+      "status": "passed",
+      "level": "h2p5",
+      "mesh_sha256": "3990993a848a494601a7ef46a37d46ff41acdf7e895c9b87f561c74f44d646f1",
+      "tetrahedra": 2024,
+      "scikit_result": {
+        "dofs": 636,
+        "newton_iterations": 1,
+        "temperature_l2_error_k": 2.1238504291652715e-11,
+        "temperature_min_k": 372.69861229995803,
+        "temperature_max_k": 373.15,
+        "analytic_surface_temperature_k": 372.6986122999589,
+        "hot_reaction_w": 0.0731248074065126,
+        "radiation_heat_flow_w": 0.07312480740665962,
+        "energy_balance_residual_w": -1.4702128403598635e-13,
+        "analytic_heat_flux_w_per_mm2": 0.0005078111625462327,
+        "analytic_total_heat_flow_w": 0.07312480740665751,
+        "relative_heat_flow_error": 1.9817058728554726e-12,
+        "solve_time_s": 0.009712500002933666,
+        "mesh_sha256": "3990993a848a494601a7ef46a37d46ff41acdf7e895c9b87f561c74f44d646f1",
+        "tetrahedra": 2024
+      },
+      "calculix_result": {
+        "solver": "CalculiX DC3D4",
+        "dofs": 636,
+        "temperature_min_k": 372.6986,
+        "temperature_max_k": 373.15,
+        "mean_heat_flux_x_w_per_mm2": 0.0005077779,
+        "total_heat_flow_w": 0.0731200176,
+        "mesh_sha256": "3990993a848a494601a7ef46a37d46ff41acdf7e895c9b87f561c74f44d646f1",
+        "tetrahedra": 2024,
+        "solve_time_s": 0.04318254200188676
+      },
+      "calculix_metadata": {
+        "mesh_sha256": "3990993a848a494601a7ef46a37d46ff41acdf7e895c9b87f561c74f44d646f1",
+        "tetrahedra": 2024,
+        "nodes": 636,
+        "radiation_face_count": 68,
+        "emissivity": 0.8,
+        "sink_temperature_k": 300.0,
+        "hot_temperature_k": 373.15,
+        "stefan_boltzmann_w_per_mm2_k4": 5.670374419e-14,
+        "input_validation": {
+          "radiation_face_count": 68,
+          "emissivity": 0.8,
+          "sink_temperature_k": 300.0,
+          "stefan_boltzmann_w_per_mm2_k4": 5.670374419e-14
+        }
+      },
+      "comparison": {
+        "temperature_max_abs_difference_k": 7.596878913318506e-05,
+        "heat_flux_max_relative_difference": 6.5501814796197e-05,
+        "heat_flux_scikit_max_norm": 0.000507811162552721,
+        "heat_flux_calculix_max_norm": 0.0005077779
+      }
+    },
+    "h1p5": {
+      "status": "passed",
+      "level": "h1p5",
+      "mesh_sha256": "4414e23d67521d69999f68aeaccaec800e009f62c09fee1fe3a05ca5444bdcdb",
+      "tetrahedra": 8577,
+      "scikit_result": {
+        "dofs": 2177,
+        "newton_iterations": 1,
+        "temperature_l2_error_k": 4.136189454752596e-10,
+        "temperature_min_k": 372.6986122999507,
+        "temperature_max_k": 373.15,
+        "analytic_surface_temperature_k": 372.6986122999589,
+        "hot_reaction_w": 0.0731248074089579,
+        "radiation_heat_flow_w": 0.07312480740664933,
+        "energy_balance_residual_w": 2.308570001829935e-12,
+        "analytic_heat_flux_w_per_mm2": 0.0005078111625462327,
+        "analytic_total_heat_flow_w": 0.07312480740665751,
+        "relative_heat_flow_error": 3.145829970163983e-11,
+        "solve_time_s": 0.038639541002339683,
+        "mesh_sha256": "4414e23d67521d69999f68aeaccaec800e009f62c09fee1fe3a05ca5444bdcdb",
+        "tetrahedra": 8577
+      },
+      "calculix_result": {
+        "solver": "CalculiX DC3D4",
+        "dofs": 2177,
+        "temperature_min_k": 372.6986,
+        "temperature_max_k": 373.15,
+        "mean_heat_flux_x_w_per_mm2": 0.0005077779,
+        "total_heat_flow_w": 0.0731200176,
+        "mesh_sha256": "4414e23d67521d69999f68aeaccaec800e009f62c09fee1fe3a05ca5444bdcdb",
+        "tetrahedra": 8577,
+        "solve_time_s": 0.15291270799934864
+      },
+      "calculix_metadata": {
+        "mesh_sha256": "4414e23d67521d69999f68aeaccaec800e009f62c09fee1fe3a05ca5444bdcdb",
+        "tetrahedra": 8577,
+        "nodes": 2177,
+        "radiation_face_count": 170,
+        "emissivity": 0.8,
+        "sink_temperature_k": 300.0,
+        "hot_temperature_k": 373.15,
+        "stefan_boltzmann_w_per_mm2_k4": 5.670374419e-14,
+        "input_validation": {
+          "radiation_face_count": 170,
+          "emissivity": 0.8,
+          "sink_temperature_k": 300.0,
+          "stefan_boltzmann_w_per_mm2_k4": 5.670374419e-14
+        }
+      },
+      "comparison": {
+        "temperature_max_abs_difference_k": 7.61818576506812e-05,
+        "heat_flux_max_relative_difference": 6.550185692203044e-05,
+        "heat_flux_scikit_max_norm": 0.0005078111625741144,
+        "heat_flux_calculix_max_norm": 0.0005077779
+      }
+    }
+  },
+  "second_backend_assessment": {
+    "gmsh": {
+      "status": "available",
+      "version": "4.15.2",
+      "role": "current primary backend"
+    },
+    "netgen": {
+      "status": "not_usable",
+      "module_found": true,
+      "meshing_module_found": false,
+      "occ_module_found": false,
+      "reason": "Installed 'netgen' distribution does not expose netgen.meshing/netgen.occ; it is not the Netgen FEM Python binding.",
+      "license_review": "GPL; compatibility and redistribution review required before adoption."
+    },
+    "snappyhexmesh": {
+      "status": "not_installed",
+      "executable": null,
+      "reason": "No executable on PATH; hex-dominant workflow not evaluated."
+    },
+    "structured_box": {
+      "status": "available_limited",
+      "reason": "Existing backend supports only structured boxes, not STEP or local refinement."
+    },
+    "recommendation": "Keep Gmsh as primary; validate a genuine Netgen FEM binding in an isolated environment before integration."
+  },
+  "external_case_candidates": [
+    {
+      "name": "NIST STEP test resources",
+      "status": "candidate_not_run",
+      "strength": "Public geometry corpus with varied topology.",
+      "blockers": [
+        "Select a specific model",
+        "Verify dataset license",
+        "Define independent reference quantity"
+      ]
+    },
+    {
+      "name": "NAFEMS elasticity benchmarks",
+      "status": "candidate_not_run",
+      "strength": "Published structural reference data.",
+      "blockers": [
+        "Confirm benchmark redistribution terms",
+        "Match geometry, units and boundary conditions"
+      ]
+    },
+    {
+      "name": "CalculiX example problems",
+      "status": "candidate_not_run",
+      "strength": "Solver-native input/output examples.",
+      "blockers": [
+        "Review example license",
+        "Avoid solver-specific circular validation"
+      ]
+    }
+  ]
+}
