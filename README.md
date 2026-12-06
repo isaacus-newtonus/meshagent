@@ -15,7 +15,7 @@ python -m pip install --upgrade pip
 python -m pip install -e ".[dev]"
 ```
 
-安装后会提供 `meshagent`、`mesh2d`、`mesh2d-evaluate`、`mesh-view`、`mesh-skill`、`mesh-agent-run`、`mesh-benchmark`、`mesh-train-rl`、`mesh-physics`、`mesh-industrial`、`mesh-phase8-calculix`、`mesh-phase8-gate` 等 console scripts。开发与质量检查命令见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+安装后会提供 `meshagent`、`mesh2d`、`mesh2d-evaluate`、`mesh-view`、`mesh-skill`、`mesh-agent-run`、`mesh-benchmark`、`mesh-train-rl`、`mesh-physics`、`mesh-industrial`、`mesh-phase8-calculix`、`mesh-phase8-gate`、`mesh-phase9-revision` 等 console scripts。开发与质量检查命令见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 ## 代码结构
 
@@ -238,6 +238,17 @@ CalculiX 可通过 `MESHAGENT_CCX` 环境变量、`PATH` 中的 `ccx`，或默�
 ```
 
 结果见 [Phase 8 报告](docs/PHASE8_REPORT.md)、[CalculiX 证据包](artifacts/phase8/calculix-v1/report.json) 与 [Gate 证据包](artifacts/phase8/gate-v2/report.json)。
+
+## Phase 9 CAD 改版与工况重绑
+
+Phase 9 已实现单孔板孔径改版的最小闭环：参数重建、语义区域重绑、CAD→网格→求解器映射、版本依赖和双求解器结果对比。
+
+```sh
+.venv/bin/python -m mesh_agent.physics.static_revision \
+  --output demo-output/phase9/revision
+```
+
+默认对比孔径 4 mm 与 6 mm。缺面、歧义候选和模板/几何不匹配会被明确拒绝。当前尚未覆盖外部 STEP、面分裂/合并和对称多候选。详见 [Phase 9 报告](docs/PHASE9_REPORT.md) 与 [证据包](artifacts/phase9/v1/report.json)。
 
 ## 运行带孔板示例
 

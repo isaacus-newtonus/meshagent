@@ -1,0 +1,94 @@
+"""Regression checks for Phase 9 CAD revision and semantic rebinding."""
+
+import copy
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+
+from mesh_agent.geometry3d import analyze_step
+from mesh_agent.physics.calculix import find_ccx
+from mesh_agent.physics.static_revision import (
+    PlateTemplate, REGIONS, analysis_task, bind_template,
+    downstream_artifacts, resolve_load, run,
+)
+
+ROOT = Path(__file__).resolve().parents[1]
+ARCHIVE = ROOT / "artifacts/phase8/v1"
+try:
+    CCX = find_ccx()
+except FileNotFoundError:
+    CCX = None
+
+
+class Phase9UnitTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.analysis = analyze_step(ARCHIVE / "plate-r4/geometry.step")
+
+    def test_template_domain_and_task_contract(self):
+        with self.assertRaisesRegex(ValueError, "outside"):
+            PlateTemplate(1.0).validate()
+        with self.assertRaisesRegex(ValueError, "frozen 40 x 24 x 6"):
+            PlateTemplate(4.0, length_mm=50.0).validate()
+        task = analysis_task(PlateTemplate(4.0), "constant_force")
+        self.assertEqual(task["constraints"]["fixed_end"], [1, 2, 3])
+        self.assertEqual(task["load"]["policy"], "constant_force")
+        self.assertEqual(set(task["targets"]), {"end_mean_ux_mm", "annulus_mean_sigma_xx_mpa"})
+
+    def test_semantic_binding_covers_each_face_once(self):
+        binding = bind_template(self.analysis, PlateTemplate(4.0))
+        self.assertTrue(binding["coverage"]["complete"])
+        self.assertEqual(set(binding["regions"]), set(REGIONS))
+        self.assertEqual(binding["regions"]["fixed_end"]["normal"], [-1.0, 0.0, 0.0])
+        self.assertEqual(binding["regions"]["load_end"]["normal"], [1.0, 0.0, 0.0])
+        self.assertIsNone(binding["regions"]["bore"]["normal"])
+        self.assertEqual(binding["regions"]["bore"]["cylinder_axis"], [0.0, 0.0, 1.0])
+
+    def test_missing_ambiguous_and_wrong_geometry_are_rejected(self):
+        template = PlateTemplate(4.0)
+        missing = copy.deepcopy(self.analysis)
+        missing["surfaces"] = [s for s in missing["surfaces"] if s["type"] != "Cylinder"]
+        with self.assertRaisesRegex(ValueError, "Missing semantic region: bore"):
+            bind_template(missing, template)
+
+        ambiguous = copy.deepcopy(self.analysis)
+        cylinder = next(s for s in ambiguous["surfaces"] if s["type"] == "Cylinder")
+        ambiguous["surfaces"].append({**cylinder, "tag": 999})
+        with self.assertRaisesRegex(ValueError, "Ambiguous semantic region bore"):
+            bind_template(ambiguous, template)
+
+        with self.assertRaisesRegex(ValueError, "Missing semantic region"):
+            bind_template(self.analysis, PlateTemplate(5.0))
+
+    def test_load_policy_resolution(self):
+        pressure = resolve_load(100.0, "constant_pressure")
+        force = resolve_load(200.0, "constant_force")
+        self.assertAlmostEqual(pressure["force_n"], 1000.0)
+        self.assertAlmostEqual(force["force_n"], 1440.0)
+        self.assertAlmostEqual(force["pressure_mpa"], 7.2)
+
+    def test_dependency_invalidation(self):
+        manifest = {"dependencies": {
+            "geometry": {"design"}, "cad_binding": {"design", "geometry"},
+            "mesh": {"geometry", "cad_binding"},
+            "scikit_result": {"mesh", "task"},
+        }}
+        self.assertEqual(downstream_artifacts(manifest, "geometry"),
+                         ["cad_binding", "mesh", "scikit_result"])
+        self.assertEqual(downstream_artifacts(manifest, "task"), ["scikit_result"])
+
+
+@unittest.skipIf(CCX is None, "CalculiX ccx executable is not installed")
+class Phase9IntegrationTests(unittest.TestCase):
+    def test_two_revisions_run_rebind_and_compare(self):
+        with TemporaryDirectory() as directory:
+            report = run(Path(directory) / "phase9", executable=CCX)
+        self.assertEqual(report["status"], "passed")
+        self.assertEqual(report["summary"]["design_versions"], 2)
+        self.assertTrue(report["summary"]["all_expected_failures_observed"])
+        self.assertGreater(report["comparison"]["target_delta"]["scikit_result"]
+                           ["end_mean_ux_mm"]["relative_change"], 0.0)
+
+
+if __name__ == "__main__":
+    unittest.main()
