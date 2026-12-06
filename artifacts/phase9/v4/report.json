@@ -1,0 +1,411 @@
+{
+  "status": "passed",
+  "phase": 9,
+  "scope": "single perforated plate revision with optional external STEP, rigid frame and face split",
+  "template_version": "perforated-plate-v4",
+  "environment": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "python": "3.13.13",
+    "meshio": "5.3.5",
+    "numpy": "2.4.4",
+    "ccx": "/Users/isac/.micromamba/envs/calculix/bin/ccx"
+  },
+  "before": {
+    "parameters": {
+      "radius_mm": 4.0,
+      "length_mm": 40.0,
+      "width_mm": 24.0,
+      "thickness_mm": 6.0,
+      "frame": {
+        "rotation": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "geometry_source": {
+      "type": "parameterized_template",
+      "operations": [
+        "build_occ",
+        "export_step"
+      ],
+      "output_sha256": "9eec0a6e4a79750c94f7c2f7da9ec35833ca23a2043fc9ea605c29d72978bae3"
+    },
+    "binding_summary": {
+      "fixed_end": {
+        "mapping_type": "one_to_one",
+        "face_count": 1
+      },
+      "load_end": {
+        "mapping_type": "one_to_one",
+        "face_count": 1
+      },
+      "y_min": {
+        "mapping_type": "one_to_one",
+        "face_count": 1
+      },
+      "y_max": {
+        "mapping_type": "one_to_one",
+        "face_count": 1
+      },
+      "z_min": {
+        "mapping_type": "one_to_one",
+        "face_count": 1
+      },
+      "z_max": {
+        "mapping_type": "one_to_one",
+        "face_count": 1
+      },
+      "bore": {
+        "mapping_type": "one_to_one",
+        "face_count": 1
+      }
+    },
+    "scikit_result": {
+      "dofs": 5109,
+      "applied_force_n": [
+        1439.9999999999998,
+        0.0,
+        0.0
+      ],
+      "reaction_force_n": [
+        -1440.000000000007,
+        4.814371123984529e-12,
+        1.1368683772161603e-12
+      ],
+      "relative_force_residual": 6.3255281385449465e-15,
+      "relative_moment_residual": 4.549473520964655e-15,
+      "relative_free_dof_residual": 4.944874681002151e-15,
+      "end_mean_ux_mm": 0.002195341142796445,
+      "annulus_mean_sigma_xx_mpa": 11.545868416197173,
+      "annulus_integrated_volume_mm3": 377.12803270316033,
+      "mesh_sha256": "9c65223fa3022eb6b869a8cb6c64e6ee15f54fe6c4279a08e245cdf1bbf67204",
+      "tetrahedra": 6188
+    },
+    "calculix_result": {
+      "solver": "CalculiX C3D4",
+      "dofs": 5109,
+      "applied_force_n": 1440.0,
+      "reaction_force_n": [
+        -1439.9999899999998,
+        -1.1119999938635772e-06,
+        1.31999997421417e-06
+      ],
+      "relative_force_residual": 7.047121035621389e-09,
+      "relative_moment_residual": 5.019186459996295e-09,
+      "end_mean_ux_mm": 0.0021953411571135712,
+      "load_area_mm2": 144.0,
+      "annulus_mean_sigma_xx_mpa": 11.5458683696295,
+      "annulus_integrated_volume_mm3": 62.854672117193395,
+      "mesh_sha256": "9c65223fa3022eb6b869a8cb6c64e6ee15f54fe6c4279a08e245cdf1bbf67204",
+      "tetrahedra": 6188
+    }
+  },
+  "after": {
+    "parameters": {
+      "radius_mm": 6.0,
+      "length_mm": 40.0,
+      "width_mm": 24.0,
+      "thickness_mm": 6.0,
+      "frame": {
+        "rotation": [
+          [
+            0.8320697554112068,
+            -0.4340488298882199,
+            0.34534263478841104
+          ],
+          [
+            0.4857196743770794,
+            0.8708228887778513,
+            -0.07578848397759398
+          ],
+          [
+            -0.26783636805512184,
+            0.23080101744417247,
+            0.9354114443889257
+          ]
+        ],
+        "translation": [
+          80.0,
+          -40.0,
+          25.0
+        ]
+      }
+    },
+    "geometry_source": {
+      "type": "external_step",
+      "source": "/Users/isac/PycharmProjects/MeshAgent/artifacts/phase9/v3/after/geometry.step",
+      "source_sha256": "0ef2ab8aac4e87254bd32e0c347a29f5c342ef8f50126b4506f78a823e674036",
+      "output_sha256": "de7de38dccfb9d01090c4a6b630c9de92e11a3d0086c21e9ce52a85de1380d22",
+      "importer": "gmsh_opencascade",
+      "operations": [
+        "import_step",
+        "reexport_step"
+      ],
+      "solid_count": 1,
+      "imported_entities": 1
+    },
+    "binding_summary": {
+      "fixed_end": {
+        "mapping_type": "one_to_one",
+        "face_count": 1
+      },
+      "load_end": {
+        "mapping_type": "one_to_many",
+        "face_count": 2
+      },
+      "y_min": {
+        "mapping_type": "one_to_one",
+        "face_count": 1
+      },
+      "y_max": {
+        "mapping_type": "one_to_one",
+        "face_count": 1
+      },
+      "z_min": {
+        "mapping_type": "one_to_one",
+        "face_count": 1
+      },
+      "z_max": {
+        "mapping_type": "one_to_one",
+        "face_count": 1
+      },
+      "bore": {
+        "mapping_type": "one_to_one",
+        "face_count": 1
+      }
+    },
+    "scikit_result": {
+      "dofs": 5298,
+      "applied_force_n": [
+        1439.9999999996255,
+        0.0,
+        0.0
+      ],
+      "reaction_force_n": [
+        -1439.9999999996533,
+        5.0037751719855805e-12,
+        1.2962964035523328e-12
+      ],
+      "relative_force_residual": 2.0194098023732118e-14,
+      "relative_moment_residual": 8.920252233953432e-15,
+      "relative_free_dof_residual": 3.9802500440465424e-15,
+      "end_mean_ux_mm": 0.002760543672654847,
+      "annulus_mean_sigma_xx_mpa": 12.933522232764451,
+      "annulus_integrated_volume_mm3": 522.805579256772,
+      "mesh_sha256": "251ad9b3045b511e8bb1b852653b1778912df875dee398285d90a1a1801b91a4",
+      "tetrahedra": 6291
+    },
+    "calculix_result": {
+      "solver": "CalculiX C3D4",
+      "dofs": 5298,
+      "applied_force_n": 1439.999999999625,
+      "reaction_force_n": [
+        -1440.0000899999998,
+        -9.999999184273634e-08,
+        5.690000007163576e-06
+      ],
+      "relative_force_residual": 6.262508167181686e-08,
+      "relative_moment_residual": 2.1101227450847832e-08,
+      "end_mean_ux_mm": 0.0027605436467580706,
+      "load_area_mm2": 143.99999999996254,
+      "annulus_mean_sigma_xx_mpa": 12.933522245682155,
+      "annulus_integrated_volume_mm3": 87.134263209462,
+      "mesh_sha256": "251ad9b3045b511e8bb1b852653b1778912df875dee398285d90a1a1801b91a4",
+      "tetrahedra": 6291
+    }
+  },
+  "comparison": {
+    "parameter_delta": {
+      "radius_mm": 2.0,
+      "length_mm": 0.0,
+      "width_mm": 0.0,
+      "thickness_mm": 0.0
+    },
+    "coordinate_frame_changed": true,
+    "external_source_changed": true,
+    "mapping_delta": {
+      "fixed_end": {
+        "before_type": "one_to_one",
+        "after_type": "one_to_one",
+        "before_faces": 1,
+        "after_faces": 1
+      },
+      "load_end": {
+        "before_type": "one_to_one",
+        "after_type": "one_to_many",
+        "before_faces": 1,
+        "after_faces": 2
+      },
+      "y_min": {
+        "before_type": "one_to_one",
+        "after_type": "one_to_one",
+        "before_faces": 1,
+        "after_faces": 1
+      },
+      "y_max": {
+        "before_type": "one_to_one",
+        "after_type": "one_to_one",
+        "before_faces": 1,
+        "after_faces": 1
+      },
+      "z_min": {
+        "before_type": "one_to_one",
+        "after_type": "one_to_one",
+        "before_faces": 1,
+        "after_faces": 1
+      },
+      "z_max": {
+        "before_type": "one_to_one",
+        "after_type": "one_to_one",
+        "before_faces": 1,
+        "after_faces": 1
+      },
+      "bore": {
+        "before_type": "one_to_one",
+        "after_type": "one_to_one",
+        "before_faces": 1,
+        "after_faces": 1
+      }
+    },
+    "region_area_delta": {
+      "fixed_end": {
+        "before_mm2": 144.0,
+        "after_mm2": 144.00000000000335,
+        "absolute_change_mm2": 3.353761712787673e-12,
+        "relative_change": 2.329001189435884e-14
+      },
+      "load_end": {
+        "before_mm2": 144.0,
+        "after_mm2": 143.99999999998232,
+        "absolute_change_mm2": -1.7678303265711293e-11,
+        "relative_change": -1.2276599490077287e-13
+      },
+      "y_min": {
+        "before_mm2": 240.0,
+        "after_mm2": 239.99999999994324,
+        "absolute_change_mm2": -5.67581537325168e-11,
+        "relative_change": -2.3649230721882e-13
+      },
+      "y_max": {
+        "before_mm2": 240.0,
+        "after_mm2": 239.9999999999666,
+        "absolute_change_mm2": -3.339550858072471e-11,
+        "relative_change": -1.3914795241968628e-13
+      },
+      "z_min": {
+        "before_mm2": 909.7345175425631,
+        "after_mm2": 846.9026644703315,
+        "absolute_change_mm2": -62.83185307223164,
+        "relative_change": -0.06906614167170146
+      },
+      "z_max": {
+        "before_mm2": 909.7345175425631,
+        "after_mm2": 846.9026644703542,
+        "absolute_change_mm2": -62.8318530722089,
+        "relative_change": -0.06906614167167646
+      },
+      "bore": {
+        "before_mm2": 150.79644737232002,
+        "after_mm2": 226.19467105843844,
+        "absolute_change_mm2": 75.39822368611843,
+        "relative_change": 0.4999999999997243
+      }
+    },
+    "target_delta": {
+      "scikit_result": {
+        "end_mean_ux_mm": {
+          "before": 0.002195341142796445,
+          "after": 0.002760543672654847,
+          "absolute_change": 0.0005652025298584018,
+          "relative_change": 0.2574554445503817
+        },
+        "annulus_mean_sigma_xx_mpa": {
+          "before": 11.545868416197173,
+          "after": 12.933522232764451,
+          "absolute_change": 1.387653816567278,
+          "relative_change": 0.12018617972647269
+        }
+      },
+      "calculix_result": {
+        "end_mean_ux_mm": {
+          "before": 0.0021953411571135712,
+          "after": 0.0027605436467580706,
+          "absolute_change": 0.0005652024896444993,
+          "relative_change": 0.2574554245535241
+        },
+        "annulus_mean_sigma_xx_mpa": {
+          "before": 11.5458683696295,
+          "after": 12.933522245682155,
+          "absolute_change": 1.3876538760526547,
+          "relative_change": 0.12018618536330876
+        }
+      }
+    },
+    "binding_policy": "automatic_only_when_candidate_area_partition_and_exact_coverage",
+    "dependency_invalidation": {
+      "geometry_change": [
+        "binding_evidence",
+        "cad_binding",
+        "calculix_result",
+        "mesh",
+        "mesh_world",
+        "scikit_result"
+      ],
+      "task_change": [
+        "calculix_result",
+        "scikit_result"
+      ]
+    }
+  },
+  "negative": {
+    "missing_region": {
+      "status": "passed",
+      "error": "Missing semantic region: bore"
+    },
+    "ambiguous_region": {
+      "status": "passed",
+      "error": "Ambiguous semantic region bore: candidate area 452.3893421168769 != 226.1946710584651"
+    },
+    "wrong_geometry": {
+      "status": "passed",
+      "error": "Ambiguous semantic region z_min: candidate area 909.7345175425631 != 881.4601836602552"
+    },
+    "wrong_frame": {
+      "status": "passed",
+      "error": "Missing semantic region: fixed_end"
+    },
+    "external_source_mismatch": {
+      "status": "passed",
+      "error": "Missing semantic region: fixed_end"
+    },
+    "invalid_split": {
+      "status": "passed",
+      "error": "Ambiguous semantic region load_end: candidate area 215.99999999999704 != 144.0"
+    }
+  },
+  "summary": {
+    "design_versions": 2,
+    "semantic_regions": 7,
+    "negative_cases": 6,
+    "all_expected_failures_observed": true
+  }
+}

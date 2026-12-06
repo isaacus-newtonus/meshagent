@@ -9,9 +9,11 @@ import numpy as np
 
 from mesh_agent.geometry3d import analyze_step
 from mesh_agent.physics.calculix import find_ccx
+from mesh_agent.physics.static_milestone import digest
 from mesh_agent.physics.static_revision import (
     PlateTemplate, REGIONS, RigidFrame, analysis_task, bind_template,
-    downstream_artifacts, export_split_face_step, export_transformed_step, resolve_load, run,
+    downstream_artifacts, export_split_face_step, export_transformed_step,
+    reexport_step, resolve_load, run,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -75,6 +77,24 @@ class Phase9UnitTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Ambiguous semantic region load_end"):
             bind_template(invalid, template)
 
+    def test_external_reexport_preserves_split_and_frame(self):
+        frame = RigidFrame.from_axis_angle([1.0, 2.0, 3.0], 35.0, [80.0, -40.0, 25.0])
+        template = PlateTemplate(4.0, frame=frame)
+        with TemporaryDirectory() as directory:
+            source = export_split_face_step(Path(directory) / "source.step", template)
+            output = Path(directory) / "reexport.step"
+            provenance = reexport_step(source, output)
+            source_hash = digest(source)
+            output_hash = digest(output)
+            analysis = analyze_step(output)
+            binding = bind_template(analysis, template)
+        self.assertEqual(provenance["type"], "external_step")
+        self.assertEqual(provenance["operations"], ["import_step", "reexport_step"])
+        self.assertEqual(provenance["source_sha256"], source_hash)
+        self.assertEqual(provenance["output_sha256"], output_hash)
+        self.assertEqual(binding["regions"]["load_end"]["mapping_type"], "one_to_many")
+        self.assertEqual(binding["coordinate_frame"], frame.to_dict())
+
     def test_semantic_binding_covers_each_face_once(self):
         binding = bind_template(self.analysis, PlateTemplate(4.0))
         self.assertTrue(binding["coverage"]["complete"])
@@ -123,14 +143,21 @@ class Phase9IntegrationTests(unittest.TestCase):
     def test_two_revisions_run_rebind_and_compare(self):
         frame = RigidFrame.from_axis_angle([1.0, 2.0, 3.0], 35.0, [80.0, -40.0, 25.0])
         with TemporaryDirectory() as directory:
+            source = export_split_face_step(
+                Path(directory) / "external-source.step",
+                PlateTemplate(6.0, frame=frame),
+            )
             report = run(Path(directory) / "phase9", executable=CCX, after_frame=frame,
-                         after_split_region="load_end")
+                         after_source_step=source)
         self.assertEqual(report["status"], "passed")
         self.assertEqual(report["summary"]["design_versions"], 2)
         self.assertTrue(report["summary"]["all_expected_failures_observed"])
         self.assertTrue(report["comparison"]["coordinate_frame_changed"])
         self.assertEqual(report["negative"]["wrong_frame"]["status"], "passed")
         self.assertEqual(report["negative"]["invalid_split"]["status"], "passed")
+        self.assertEqual(report["negative"]["external_source_mismatch"]["status"], "passed")
+        self.assertEqual(report["after"]["geometry_source"]["type"], "external_step")
+        self.assertTrue(report["comparison"]["external_source_changed"])
         self.assertEqual(report["after"]["binding_summary"]["load_end"]["mapping_type"], "one_to_many")
         self.assertEqual(report["comparison"]["mapping_delta"]["load_end"]["after_faces"], 2)
         self.assertGreater(report["comparison"]["target_delta"]["scikit_result"]

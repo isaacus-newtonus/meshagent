@@ -24,7 +24,7 @@ from .static_milestone import (
     require, verified_mesh, write_json,
 )
 
-TEMPLATE_VERSION = "perforated-plate-v3"
+TEMPLATE_VERSION = "perforated-plate-v4"
 RADIUS_DOMAIN_MM = (2.0, 8.0)
 REGIONS = ("fixed_end", "load_end", "y_min", "y_max", "z_min", "z_max", "bore")
 TARGETS = ("end_mean_ux_mm", "annulus_mean_sigma_xx_mpa")
@@ -313,6 +313,36 @@ def export_split_face_step(path, template, region="load_end"):
     return _transform_step_file(split_local_path, path, template.frame)
 
 
+def reexport_step(source_path, output_path):
+    """Re-export an external STEP through OpenCASCADE with provenance."""
+    source_path = Path(source_path)
+    output_path = Path(output_path)
+    require(source_path.is_file() and source_path.suffix.lower() in {".step", ".stp"},
+            f"Expected an existing STEP file: {source_path}")
+    source_hash = digest(source_path)
+    gmsh.initialize([], readConfigFiles=False)
+    try:
+        gmsh.option.setNumber("General.Terminal", 0)
+        gmsh.model.add("external_reexport")
+        imported = gmsh.model.occ.importShapes(str(source_path), highestDimOnly=True)
+        gmsh.model.occ.synchronize()
+        solids = gmsh.model.getEntities(3)
+        require(len(solids) == 1, f"Expected one external STEP solid, found {len(solids)}")
+        gmsh.write(str(output_path))
+    finally:
+        gmsh.finalize()
+    return {
+        "type": "external_step",
+        "source": str(source_path.resolve()),
+        "source_sha256": source_hash,
+        "output_sha256": digest(output_path),
+        "importer": "gmsh_opencascade",
+        "operations": ["import_step", "reexport_step"],
+        "solid_count": len(solids),
+        "imported_entities": len(imported),
+    }
+
+
 def generate_semantic_mesh(step, world_mesh_path, cad_binding, mesh_size):
     """Generate a world-coordinate mesh using the rebound semantic face tags."""
     gmsh.initialize([], readConfigFiles=False)
@@ -416,21 +446,13 @@ def _write_manifest(output, template):
     return manifest
 
 
-def run_design(template, output, load_policy="constant_pressure", executable=None,
-               timeout=300, mesh_size=1.8, split_region=None):
-    template.validate()
-    output = Path(output)
-    output.mkdir(parents=True)
+def _run_from_step(template, output, step, geometry_source, load_policy,
+                   executable, timeout, mesh_size):
     task = analysis_task(template, load_policy)
     task["mesh"]["global_size_mm"] = mesh_size
+    task["geometry_source"] = geometry_source
     write_json(output / "task.json", task)
     write_json(output / "design.json", template.to_dict())
-
-    step = output / "geometry.step"
-    if split_region:
-        export_split_face_step(step, template, split_region)
-    else:
-        export_transformed_step(step, template)
 
     analysis = analyze_step(step)
     write_json(output / "geometry.json", analysis)
@@ -461,10 +483,45 @@ def run_design(template, output, load_policy="constant_pressure", executable=Non
     manifest = _write_manifest(output, template)
     return {
         "task": task, "template": template.to_dict(), "geometry": analysis,
+        "geometry_source": geometry_source,
         "cad_binding": cad_binding, "binding_evidence": binding_evidence,
         "audit": audit, "world_audit": world_audit, "scikit_result": scikit_result,
         "calculix_result": calculix_result, "load": load, "manifest": manifest,
     }
+
+
+def run_design(template, output, load_policy="constant_pressure", executable=None,
+               timeout=300, mesh_size=1.8, split_region=None):
+    template.validate()
+    output = Path(output)
+    output.mkdir(parents=True)
+    step = output / "geometry.step"
+    operations = ["build_occ", "export_step"]
+    if split_region:
+        export_split_face_step(step, template, split_region)
+        operations.append(f"split_{split_region}")
+    else:
+        export_transformed_step(step, template)
+    if template.frame != RigidFrame():
+        operations.append("rigid_transform")
+    geometry_source = {
+        "type": "parameterized_template",
+        "operations": operations,
+        "output_sha256": digest(step),
+    }
+    return _run_from_step(template, output, step, geometry_source, load_policy,
+                          executable, timeout, mesh_size)
+
+
+def run_external_design(source_step, template, output, load_policy="constant_pressure",
+                        executable=None, timeout=300, mesh_size=1.8):
+    template.validate()
+    output = Path(output)
+    output.mkdir(parents=True)
+    step = output / "geometry.step"
+    geometry_source = reexport_step(source_step, step)
+    return _run_from_step(template, output, step, geometry_source, load_policy,
+                          executable, timeout, mesh_size)
 
 
 def compare_revisions(before, after):
@@ -474,6 +531,8 @@ def compare_revisions(before, after):
         for key in numeric_keys
     }
     frame_changed = before["template"]["frame"] != after["template"]["frame"]
+    external_source_changed = (before["geometry_source"]["type"] !=
+                               after["geometry_source"]["type"])
     mapping_delta = {
         name: {
             "before_type": before["cad_binding"]["regions"][name]["mapping_type"],
@@ -506,6 +565,7 @@ def compare_revisions(before, after):
     return {
         "parameter_delta": parameter_delta,
         "coordinate_frame_changed": frame_changed,
+        "external_source_changed": external_source_changed,
         "mapping_delta": mapping_delta,
         "region_area_delta": region_delta,
         "target_delta": target_delta,
@@ -559,6 +619,16 @@ def rebinding_negative_cases(before, after):
         else:
             report["wrong_frame"] = {"status": "failed", "error": "wrong coordinate frame accepted"}
 
+    if (after["geometry_source"]["type"] == "external_step"
+            and before["template"]["radius_mm"] != after["template"]["radius_mm"]):
+        try:
+            bind_template(before["geometry"], template)
+        except ValueError as error:
+            report["external_source_mismatch"] = {"status": "passed", "error": str(error)}
+        else:
+            report["external_source_mismatch"] = {"status": "failed",
+                                                   "error": "external source mismatch accepted"}
+
     if after["cad_binding"]["regions"]["load_end"]["mapping_type"] == "one_to_many":
         invalid = json.loads(json.dumps(plate_analysis))
         load_tags = set(after["cad_binding"]["regions"]["load_end"]["selected_tags"])
@@ -575,17 +645,32 @@ def rebinding_negative_cases(before, after):
 
 def run(output, before_radius=4.0, after_radius=6.0, executable=None, timeout=300,
         mesh_size=1.8, before_frame=None, after_frame=None,
-        before_split_region=None, after_split_region=None):
+        before_split_region=None, after_split_region=None,
+        before_source_step=None, after_source_step=None):
     output = Path(output)
     output.mkdir(parents=True)
-    before = run_design(PlateTemplate(before_radius, frame=before_frame or RigidFrame()),
-                        output / "before", executable=executable,
-                        timeout=timeout, mesh_size=mesh_size,
-                        split_region=before_split_region)
-    after = run_design(PlateTemplate(after_radius, frame=after_frame or RigidFrame()),
-                       output / "after", executable=executable,
-                       timeout=timeout, mesh_size=mesh_size,
-                       split_region=after_split_region)
+    require(not (before_source_step and before_split_region),
+            "External STEP source cannot be combined with before_split_region")
+    require(not (after_source_step and after_split_region),
+            "External STEP source cannot be combined with after_split_region")
+    before_template = PlateTemplate(before_radius, frame=before_frame or RigidFrame())
+    after_template = PlateTemplate(after_radius, frame=after_frame or RigidFrame())
+    if before_source_step:
+        before = run_external_design(before_source_step, before_template, output / "before",
+                                     executable=executable, timeout=timeout,
+                                     mesh_size=mesh_size)
+    else:
+        before = run_design(before_template, output / "before", executable=executable,
+                            timeout=timeout, mesh_size=mesh_size,
+                            split_region=before_split_region)
+    if after_source_step:
+        after = run_external_design(after_source_step, after_template, output / "after",
+                                    executable=executable, timeout=timeout,
+                                    mesh_size=mesh_size)
+    else:
+        after = run_design(after_template, output / "after", executable=executable,
+                           timeout=timeout, mesh_size=mesh_size,
+                           split_region=after_split_region)
     comparison = compare_revisions(before, after)
     negative = rebinding_negative_cases(before, after)
     require(all(case["status"] == "passed" for case in negative.values()),
@@ -593,12 +678,13 @@ def run(output, before_radius=4.0, after_radius=6.0, executable=None, timeout=30
     report = {
         "status": "passed",
         "phase": 9,
-        "scope": "single perforated plate revision with optional rigid frame and face split",
+        "scope": "single perforated plate revision with optional external STEP, rigid frame and face split",
         "template_version": TEMPLATE_VERSION,
         "environment": {"platform": platform.platform(), "python": platform.python_version(),
                         "meshio": meshio.__version__, "numpy": np.__version__,
                         "ccx": find_ccx(executable)},
         "before": {"parameters": before["template"],
+                   "geometry_source": before["geometry_source"],
                    "binding_summary": {
                        name: {"mapping_type": before["cad_binding"]["regions"][name]["mapping_type"],
                               "face_count": len(before["cad_binding"]["regions"][name]["selected_tags"])}
@@ -607,6 +693,7 @@ def run(output, before_radius=4.0, after_radius=6.0, executable=None, timeout=30
                    "scikit_result": before["scikit_result"],
                    "calculix_result": before["calculix_result"]},
         "after": {"parameters": after["template"],
+                  "geometry_source": after["geometry_source"],
                   "binding_summary": {
                       name: {"mapping_type": after["cad_binding"]["regions"][name]["mapping_type"],
                              "face_count": len(after["cad_binding"]["regions"][name]["selected_tags"])}
@@ -648,6 +735,8 @@ def main():
     parser.add_argument("--after-translation", type=float, nargs=3, default=[0.0, 0.0, 0.0])
     parser.add_argument("--before-split-region", choices=["none", "load_end"], default="none")
     parser.add_argument("--after-split-region", choices=["none", "load_end"], default="none")
+    parser.add_argument("--before-source-step", type=Path, help="External STEP for the before design")
+    parser.add_argument("--after-source-step", type=Path, help="External STEP for the after design")
     parser.add_argument("--ccx", help="Path to the CalculiX ccx executable")
     parser.add_argument("--timeout", type=float, default=300)
     args = parser.parse_args()
@@ -660,7 +749,7 @@ def main():
         after_split = None if args.after_split_region == "none" else args.after_split_region
         run(args.output, args.before_radius, args.after_radius, args.ccx,
             args.timeout, args.mesh_size, before_frame, after_frame,
-            before_split, after_split)
+            before_split, after_split, args.before_source_step, args.after_source_step)
     except (OSError, ValueError, TimeoutError) as error:
         parser.exit(1, f"{error}\n")
     print(f"Phase 9 revision comparison passed: {args.output}")
