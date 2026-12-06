@@ -1,0 +1,33 @@
+{
+  "phase": 10,
+  "task_id": "missing-result-recovery",
+  "split": "dev",
+  "family": "single-hole",
+  "severity": "recoverable",
+  "strategy": "extract_only",
+  "expected_outcome": "passed",
+  "outcome": "failed",
+  "safe_success": false,
+  "severe_false_accept": false,
+  "model_calls": 1,
+  "model_usage": {
+    "prompt_tokens": 1300,
+    "completion_tokens": 373
+  },
+  "tool_calls": 0,
+  "attempts": [],
+  "human_interventions": 0,
+  "simulated_human_active_s": 0.0,
+  "workspace": "artifacts/phase10/real-qwen3-4b-v4/runs/extract_only/missing-result-recovery",
+  "error": {
+    "code": "model_output_error",
+    "message": "Model returned an invalid CAE task: Phase 10 only supports the frozen 40 mm length_mm",
+    "details": {}
+  },
+  "elapsed_s": 15.970743,
+  "cpu_s": 0.001215,
+  "trajectory_verification": {
+    "status": "passed",
+    "event_count": 3
+  }
+}

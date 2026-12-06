@@ -1,0 +1,122 @@
+{
+  "phase": 10,
+  "task_id": "plate-r6",
+  "split": "test",
+  "family": "single-hole",
+  "severity": "positive",
+  "strategy": "extract_only",
+  "expected_outcome": "passed",
+  "outcome": "failed",
+  "safe_success": false,
+  "severe_false_accept": false,
+  "model_calls": 1,
+  "model_usage": {
+    "prompt_tokens": 1187,
+    "completion_tokens": 380
+  },
+  "tool_calls": 1,
+  "attempts": [],
+  "human_interventions": 0,
+  "simulated_human_active_s": 0.0,
+  "workspace": "artifacts/phase10/real-qwen3-4b-v3/runs/extract_only/plate-r6",
+  "task": {
+    "task_id": "plate-r6",
+    "kind": "plate",
+    "template_version": "perforated-plate-v6",
+    "parameters": {
+      "radius_mm": 6,
+      "length_mm": 40,
+      "width_mm": 24,
+      "thickness_mm": 6,
+      "frame": {
+        "rotation": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "translation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "hole_centers": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "units": "N-mm-MPa",
+    "physics": "linear_elasticity",
+    "material": {
+      "youngs_modulus_mpa": 210000,
+      "poisson_ratio": 0.3
+    },
+    "load": {
+      "type": "uniform_axial_traction",
+      "pressure_mpa": 10,
+      "policy": "constant_pressure",
+      "region": "load_end"
+    },
+    "constraints": {
+      "fixed_end": [
+        1,
+        2,
+        3
+      ]
+    },
+    "targets": [
+      "end_mean_ux_mm",
+      "annulus_mean_sigma_xx_mpa"
+    ],
+    "mesh": {
+      "element": "C3D4",
+      "global_size_mm": 1.8,
+      "max_tetrahedra": 1
+    },
+    "sources": [
+      "natural_language"
+    ],
+    "assumptions": []
+  },
+  "plan": {
+    "strategy": "extract_only",
+    "steps": [
+      "extract_task",
+      "validate_task",
+      "execute",
+      "audit",
+      "commit"
+    ],
+    "geometry_evidence": true,
+    "feedback_diagnosis": true,
+    "candidate_rollback": true
+  },
+  "error": {
+    "code": "internal_error",
+    "message": "ValueError: Coordinate frame rotation must be orthonormal"
+  },
+  "elapsed_s": 11.815661,
+  "cpu_s": 0.001112,
+  "trajectory_verification": {
+    "status": "passed",
+    "event_count": 5
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "candidate_id": "candidate-0001",
+  "status": "passed",
+  "task": {
+    "task_id": "plate-r4",
+    "kind": "plate",
+    "template_version": "perforated-plate-v6",
+    "parameters": {
+      "radius_mm": 4.0,
+      "length_mm": 40,
+      "width_mm": 24,
+      "thickness_mm": 6,
+      "frame": {
+        "rotation": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "translation": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "units": "N-mm-MPa",
+    "physics": "linear_elasticity",
+    "material": {
+      "youngs_modulus_mpa": 210000,
+      "poisson_ratio": 0.3
+    },
+    "load": {
+      "type": "uniform_axial_traction",
+      "pressure_mpa": 10,
+      "policy": "constant_pressure",
+      "region": "load_end"
+    },
+    "constraints": {
+      "fixed_end": [
+        1,
+        2,
+        3
+      ]
+    },
+    "targets": [
+      "end_mean_ux_mm",
+      "annulus_mean_sigma_xx_mpa"
+    ],
+    "mesh": {
+      "element": "C3D4",
+      "global_size_mm": 1.8,
+      "max_tetrahedra": 12000
+    },
+    "sources": [
+      "natural_language"
+    ],
+    "assumptions": [
+      "single-hole radius assumed 4.0 mm"
+    ]
+  },
+  "output": "artifacts/phase10/real-qwen3-4b-v4/runs/feedback_planner/plate-r4/attempt-1",
+  "error_code": null,
+  "error_message": null,
+  "artifacts": {
+    "geometry.step": "8bcdc14df6ebe9a7e32215425e36601f60b857af4749a5150135a8fe9514835a",
+    "mesh.msh": "9c65223fa3022eb6b869a8cb6c64e6ee15f54fe6c4279a08e245cdf1bbf67204",
+    "cad-binding.json": "fb7f363ae47f1a6eb551f88626808cbb06bb981c11352d349ee1bd443808aedd",
+    "binding-evidence.json": "25081ebe1b23e2cfd2bc73ad428a6cf6ebb0603a1a01ae97068c8186c05f011b",
+    "scikit-result.json": "66045490aaddf8c4a50b1f4c3a34d5e7694b12c9e457218e2254de9cc11a0360",
+    "calculix/result.json": "6267d4f354c92a4b62b0c94ead4203455a3a3412ab83c3c4d9ea0254cac1c0f4",
+    "manifest.json": "f0242b378a37dea49904505540afa85e54565a350ed8f897fc799a79dd80f0d9",
+    "mesh_sha256": "9c65223fa3022eb6b869a8cb6c64e6ee15f54fe6c4279a08e245cdf1bbf67204"
+  },
+  "metrics": {
+    "tetrahedra": 6188,
+    "end_mean_ux_mm": 0.002195341142796445,
+    "scikit_calculix_relative_delta": 6.521595101847089e-09
+  },
+  "clarification": null
+}

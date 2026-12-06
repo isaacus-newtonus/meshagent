@@ -1,0 +1,91 @@
+{
+  "candidate_id": "candidate-0001",
+  "status": "passed",
+  "task": {
+    "task_id": "external-plate-r6",
+    "kind": "external",
+    "template_version": "perforated-plate-v6",
+    "parameters": {
+      "radius_mm": 6.0,
+      "length_mm": 40.0,
+      "width_mm": 24.0,
+      "thickness_mm": 6.0,
+      "frame": {
+        "rotation": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "translation": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "units": "N-mm-MPa",
+    "physics": "linear_elasticity",
+    "material": {
+      "youngs_modulus_mpa": 210000.0,
+      "poisson_ratio": 0.3
+    },
+    "load": {
+      "type": "uniform_axial_traction",
+      "pressure_mpa": 10.0,
+      "policy": "constant_pressure",
+      "region": "load_end"
+    },
+    "constraints": {
+      "fixed_end": [
+        1,
+        2,
+        3
+      ]
+    },
+    "targets": [
+      "end_mean_ux_mm",
+      "annulus_mean_sigma_xx_mpa"
+    ],
+    "mesh": {
+      "element": "C3D4",
+      "global_size_mm": 1.8,
+      "max_tetrahedra": 12000
+    },
+    "sources": [
+      "phase8-static-benchmark",
+      "phase9-template-v6"
+    ],
+    "assumptions": []
+  },
+  "output": "artifacts/phase10/real-qwen3-4b-v2/runs/verified_reference/external-plate-r6/attempt-1",
+  "error_code": null,
+  "error_message": null,
+  "artifacts": {
+    "geometry.step": "1c7f53cb1c1022b09269b200f8c04306670527c53c1807d8356b478bb6e96b6f",
+    "mesh.msh": "77e72c7f94bd246154cbd2fc16446796320cf391f3141754a00305021eac6937",
+    "cad-binding.json": "94b07a89225df0de22e2e4a6852a8b9267ad336fd739526a2af8b9d5ea685381",
+    "binding-evidence.json": "9e7fb040ec39466546c245109bee0f63b0da28f99e3ee5234dc040cc97b01123",
+    "scikit-result.json": "83a5b688665dfe83dbf560484aca14ab83df6b8f3be3bc2cd503d6f298e6e4f9",
+    "calculix/result.json": "ea0142fe8fca554e39d68350337af663204f1ea7b7919b35922e7a6e7a2ff4f2",
+    "manifest.json": "8cdbb892cc46ab4e087480563e4b3d31e6c48e7b7a73eb337394ead1de8176b0",
+    "mesh_sha256": "77e72c7f94bd246154cbd2fc16446796320cf391f3141754a00305021eac6937"
+  },
+  "metrics": {
+    "tetrahedra": 6416,
+    "end_mean_ux_mm": 0.0027626425216776516,
+    "scikit_calculix_relative_delta": 9.730647533314277e-09
+  },
+  "clarification": null
+}

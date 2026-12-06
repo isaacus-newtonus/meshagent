@@ -4,7 +4,7 @@
 
 Phase 10 v2 已建立 CAE 自然语言任务契约、澄清、受约束规划、诊断、重试、候选提交与回退，并在冻结任务集上完成脚本化模型基准和正式 Gate。
 
-**结论：基础设施与脚本化基准通过；反馈规划未优于强表单/规则基线；真实 LLM 为 `NOT RUN`。** 因此 Phase 10 整体仍为 `PARTIAL`，不能宣称真实模型已产生可重复增益。
+**结论：基础设施与脚本化基准通过；真实 Qwen3 4B 复测已完成但未通过模型准入 Gate；反馈规划未优于强表单/规则基线。** Phase 10 研究基准工作完成，但默认流程仍保留强规则/已核验结构化输入，不能宣称当前小模型已产生可重复增益。
 
 协议见 [PHASE10_PROTOCOL.md](PHASE10_PROTOCOL.md)，目录配置 SHA-256 为 `57095767e8fb5b93d5a42cf975a3bebd2ec9e369e9a1116e147b341cf7ee1c3c`。v1 为开发运行，暴露规则解析与目录字段不一致后归档保留；v2 为正式冻结运行。
 
@@ -16,6 +16,7 @@ Phase 10 v2 已建立 CAE 自然语言任务契约、澄清、受约束规划、
 - [phase10_catalog.py](../mesh_agent/benchmarks/phase10_catalog.py)：11 个冻结任务、4 个策略、3 个消融和统一预算。
 - [phase10_runner.py](../mesh_agent/benchmarks/phase10_runner.py)：基准运行、Wilson 区间、配对 bootstrap、失败分布、消融和归档。
 - [phase10_gate.py](../mesh_agent/benchmarks/phase10_gate.py)：正式 Gate。
+- [models.py](../mesh_agent/agent/models.py)：新增 Ollama 原生客户端，支持 JSON Schema 约束、关闭思考、16K 上下文、有限重试和 token 用量记录。
 
 ## 冻结任务
 
@@ -59,9 +60,24 @@ Phase 10 v2 已建立 CAE 自然语言任务契约、澄清、受约束规划、
 
 消融表明几何证据、诊断反馈和候选回退各自对当前任务链有明确贡献。
 
+## 真实 Ollama 模型复测
+
+本机 Ollama 0.32.4 提供 `qwen3:4b`。真实复测使用原生 `/api/chat`、JSON Schema 约束、`think: false` 和 16K 上下文。v1–v3 为开发运行，先后暴露 OpenAI-compatible 路由 502、4K 上下文超时和嵌套字段提取不稳定；v4 为正式真实模型运行。
+
+| 策略 | 安全任务成功率 | 严重误接受 | 平均墙钟时间 |
+|---|---:|---:|---:|
+| form_rule | 11/11，100% | 0/4 | 0.589 s |
+| extract_only | 3/11，27.27% | 0/4 | 12.632 s |
+| feedback_planner | 3/11，27.27% | 0/4 | 12.211 s |
+| verified_reference | 11/11，100% | 0/4 | 0.608 s |
+
+Qwen3 4B 的两种模型策略均仅稳定完成 `plate-r4` 和 `plate-r6`，并有 7 个 `model_output_error`。相对规则基线均差 -72.73%，bootstrap 95% 区间为 `[-100%, -45.45%]`。每个模型策略记录 13,220 prompt tokens 和 3,813 completion tokens。
+
+真实模型 Gate 失败，主要原因是严重负例未全部正确阻断、澄清未完成、回退未保留，以及消融参考本身已为 0 导致无法观察预期退化。这是有效的模型负结果，不代表基础设施失败。
+
 ## Gate 与证据
 
-正式 Gate 已通过，检查包括：44 条策略运行、严重负例全部阻断、澄清完成、回退保留旧候选、消融按预期退化、轨迹哈希和 SHA-256 清单一致。
+脚本化基准 Gate 已通过，检查包括：44 条策略运行、严重负例全部阻断、澄清完成、回退保留旧候选、消融按预期退化、轨迹哈希和 SHA-256 清单一致。真实 Qwen3 4B Gate 明确失败，未达到默认流程准入门槛。
 
 - [正式基准摘要](../artifacts/phase10/v2/summary.json)
 - [指标](../artifacts/phase10/v2/metrics.json)
@@ -69,12 +85,14 @@ Phase 10 v2 已建立 CAE 自然语言任务契约、澄清、受约束规划、
 - [消融](../artifacts/phase10/v2/ablations.json)
 - [Gate 报告](../artifacts/phase10/gate-v1/report.json)
 - [v2 SHA256SUMS](../artifacts/phase10/v2/SHA256SUMS)
+- [Qwen3 4B 真实模型摘要](../artifacts/phase10/real-qwen3-4b-v4/summary.json)
+- [Qwen3 4B Gate 失败报告](../artifacts/phase10/real-qwen3-4b-gate-v1/report.json)
 
 ## 尚未覆盖
 
-- 真实 LLM 的需求提取、反馈规划和重复运行波动；
+- 更大模型、多次重复运行和跨模型稳定性；
 - 真实工程师澄清计时与主动用时测量；
 - 更大规模、更多几何族和外部真实案例；
 - 多材料、接触、非线性和其他物理场。
 
-真实模型配置在当前环境不存在，`MESHAGENT_LLM_BASE_URL`、`MESHAGENT_LLM_MODEL` 和 `MESHAGENT_LLM_API_KEY` 均未配置。后续配置真实模型后，应使用同一 v2 目录和独立终审复跑，不得用脚本化结果替代。
+当前真实模型证据仅覆盖本机 `qwen3:4b` 的一次冻结运行。不得将其外推为所有 LLM 的结论，也不得用脚本化结果替代真实模型结果。

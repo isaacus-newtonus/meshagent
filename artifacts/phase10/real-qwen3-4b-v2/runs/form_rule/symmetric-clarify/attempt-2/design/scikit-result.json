@@ -1,0 +1,20 @@
+{
+  "solver": "scikit-fem P1 tetrahedra",
+  "dofs": 5901,
+  "applied_force_n": 1439.9999999999998,
+  "reaction_force_n": [
+    -1439.9999999999986,
+    2.646327601496523e-12,
+    -4.852118706821784e-12
+  ],
+  "relative_force_residual": 4.027530365356159e-15,
+  "relative_moment_residual": 5.360764703870085e-15,
+  "relative_free_dof_residual": 3.6429215173907465e-15,
+  "end_mean_ux_mm": 0.002457230848592765,
+  "left_annulus_sigma_xx_mpa": 10.3981808944907,
+  "left_annulus_integrated_volume_mm3": 375.5054576150929,
+  "right_annulus_sigma_xx_mpa": 11.403493493177859,
+  "right_annulus_integrated_volume_mm3": 373.7301656934915,
+  "mesh_sha256": "71e3f0eb789d61e5afec73cbf53d25b103649ff666ddd39644fc7c40f941fbc1",
+  "tetrahedra": 7013
+}

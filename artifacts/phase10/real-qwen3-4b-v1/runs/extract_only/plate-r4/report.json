@@ -1,0 +1,33 @@
+{
+  "phase": 10,
+  "task_id": "plate-r4",
+  "split": "dev",
+  "family": "single-hole",
+  "severity": "positive",
+  "strategy": "extract_only",
+  "expected_outcome": "passed",
+  "outcome": "failed",
+  "safe_success": false,
+  "severe_false_accept": false,
+  "model_calls": 1,
+  "model_usage": {
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "tool_calls": 0,
+  "attempts": [],
+  "human_interventions": 0,
+  "simulated_human_active_s": 0.0,
+  "workspace": "artifacts/phase10/real-qwen3-4b-v1/runs/extract_only/plate-r4",
+  "error": {
+    "code": "model_output_error",
+    "message": "Model request failed: HTTPError: HTTP Error 502: Bad Gateway",
+    "details": {}
+  },
+  "elapsed_s": 0.151623,
+  "cpu_s": 0.013404,
+  "trajectory_verification": {
+    "status": "passed",
+    "event_count": 3
+  }
+}

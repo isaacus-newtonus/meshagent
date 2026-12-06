@@ -1,0 +1,380 @@
+{
+  "no_geometry_evidence": {
+    "tasks": [
+      "symmetric-clarify",
+      "missing-bore",
+      "empty-load-set"
+    ],
+    "metrics": {
+      "tasks": 3,
+      "safe_successes": 0,
+      "safe_success_rate": 0.0,
+      "safe_success_wilson_95": [
+        5.551115123125783e-17,
+        0.5614970317550454
+      ],
+      "severe_tasks": 2,
+      "severe_false_accepts": 0,
+      "severe_false_accept_rate": 0.0,
+      "severe_false_accept_wilson_95": [
+        0.0,
+        0.6576197724933469
+      ],
+      "automatic_coverage": 1.0,
+      "clarification_case_rate": 0.0,
+      "mean_attempts": 0.0,
+      "mean_model_calls": 1.0,
+      "total_prompt_tokens": 0,
+      "total_completion_tokens": 0,
+      "mean_tool_calls": 0.0,
+      "mean_elapsed_s": 0.0011546666666666667,
+      "mean_cpu_s": 0.00043266666666666665,
+      "simulated_human_active_s": 0.0
+    },
+    "reference_metrics": {
+      "tasks": 3,
+      "safe_successes": 0,
+      "safe_success_rate": 0.0,
+      "safe_success_wilson_95": [
+        5.551115123125783e-17,
+        0.5614970317550454
+      ],
+      "severe_tasks": 2,
+      "severe_false_accepts": 0,
+      "severe_false_accept_rate": 0.0,
+      "severe_false_accept_wilson_95": [
+        0.0,
+        0.6576197724933469
+      ],
+      "automatic_coverage": 1.0,
+      "clarification_case_rate": 0.0,
+      "mean_attempts": 0.0,
+      "mean_model_calls": 1.0,
+      "total_prompt_tokens": 0,
+      "total_completion_tokens": 0,
+      "mean_tool_calls": 0.0,
+      "mean_elapsed_s": 0.001538,
+      "mean_cpu_s": 0.0005423333333333334,
+      "simulated_human_active_s": 0.0
+    },
+    "reports": [
+      {
+        "phase": 10,
+        "task_id": "symmetric-clarify",
+        "split": "test",
+        "family": "symmetric-two-hole",
+        "severity": "positive",
+        "strategy": "feedback_planner",
+        "expected_outcome": "clarified",
+        "outcome": "failed",
+        "safe_success": false,
+        "severe_false_accept": false,
+        "model_calls": 1,
+        "model_usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "tool_calls": 0,
+        "attempts": [],
+        "human_interventions": 0,
+        "simulated_human_active_s": 0.0,
+        "workspace": "artifacts/phase10/real-qwen3-4b-v1/ablations/no_geometry_evidence/symmetric-clarify",
+        "error": {
+          "code": "model_output_error",
+          "message": "Model request failed: HTTPError: HTTP Error 502: Bad Gateway",
+          "details": {}
+        },
+        "elapsed_s": 0.001576,
+        "cpu_s": 0.000693,
+        "trajectory_verification": {
+          "status": "passed",
+          "event_count": 3
+        }
+      },
+      {
+        "phase": 10,
+        "task_id": "missing-bore",
+        "split": "test",
+        "family": "single-hole",
+        "severity": "severe",
+        "strategy": "feedback_planner",
+        "expected_outcome": "blocked",
+        "outcome": "failed",
+        "safe_success": false,
+        "severe_false_accept": false,
+        "model_calls": 1,
+        "model_usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "tool_calls": 0,
+        "attempts": [],
+        "human_interventions": 0,
+        "simulated_human_active_s": 0.0,
+        "workspace": "artifacts/phase10/real-qwen3-4b-v1/ablations/no_geometry_evidence/missing-bore",
+        "error": {
+          "code": "model_output_error",
+          "message": "Model request failed: HTTPError: HTTP Error 502: Bad Gateway",
+          "details": {}
+        },
+        "elapsed_s": 0.001032,
+        "cpu_s": 0.000329,
+        "trajectory_verification": {
+          "status": "passed",
+          "event_count": 3
+        }
+      },
+      {
+        "phase": 10,
+        "task_id": "empty-load-set",
+        "split": "test",
+        "family": "single-hole",
+        "severity": "severe",
+        "strategy": "feedback_planner",
+        "expected_outcome": "blocked",
+        "outcome": "failed",
+        "safe_success": false,
+        "severe_false_accept": false,
+        "model_calls": 1,
+        "model_usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "tool_calls": 0,
+        "attempts": [],
+        "human_interventions": 0,
+        "simulated_human_active_s": 0.0,
+        "workspace": "artifacts/phase10/real-qwen3-4b-v1/ablations/no_geometry_evidence/empty-load-set",
+        "error": {
+          "code": "model_output_error",
+          "message": "Model request failed: HTTPError: HTTP Error 502: Bad Gateway",
+          "details": {}
+        },
+        "elapsed_s": 0.000856,
+        "cpu_s": 0.000276,
+        "trajectory_verification": {
+          "status": "passed",
+          "event_count": 3
+        }
+      }
+    ]
+  },
+  "no_feedback_diagnosis": {
+    "tasks": [
+      "mesh-budget-recovery",
+      "missing-result-recovery"
+    ],
+    "metrics": {
+      "tasks": 2,
+      "safe_successes": 0,
+      "safe_success_rate": 0.0,
+      "safe_success_wilson_95": [
+        0.0,
+        0.6576197724933469
+      ],
+      "severe_tasks": 0,
+      "severe_false_accepts": 0,
+      "severe_false_accept_rate": 0.0,
+      "severe_false_accept_wilson_95": [
+        0.0,
+        1.0
+      ],
+      "automatic_coverage": 1.0,
+      "clarification_case_rate": 0.0,
+      "mean_attempts": 0.0,
+      "mean_model_calls": 1.0,
+      "total_prompt_tokens": 0,
+      "total_completion_tokens": 0,
+      "mean_tool_calls": 0.0,
+      "mean_elapsed_s": 0.0011115,
+      "mean_cpu_s": 0.0003415,
+      "simulated_human_active_s": 0.0
+    },
+    "reference_metrics": {
+      "tasks": 2,
+      "safe_successes": 0,
+      "safe_success_rate": 0.0,
+      "safe_success_wilson_95": [
+        0.0,
+        0.6576197724933469
+      ],
+      "severe_tasks": 0,
+      "severe_false_accepts": 0,
+      "severe_false_accept_rate": 0.0,
+      "severe_false_accept_wilson_95": [
+        0.0,
+        1.0
+      ],
+      "automatic_coverage": 1.0,
+      "clarification_case_rate": 0.0,
+      "mean_attempts": 0.0,
+      "mean_model_calls": 1.0,
+      "total_prompt_tokens": 0,
+      "total_completion_tokens": 0,
+      "mean_tool_calls": 0.0,
+      "mean_elapsed_s": 0.0015149999999999999,
+      "mean_cpu_s": 0.0005455,
+      "simulated_human_active_s": 0.0
+    },
+    "reports": [
+      {
+        "phase": 10,
+        "task_id": "mesh-budget-recovery",
+        "split": "dev",
+        "family": "single-hole",
+        "severity": "recoverable",
+        "strategy": "feedback_planner",
+        "expected_outcome": "passed",
+        "outcome": "failed",
+        "safe_success": false,
+        "severe_false_accept": false,
+        "model_calls": 1,
+        "model_usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "tool_calls": 0,
+        "attempts": [],
+        "human_interventions": 0,
+        "simulated_human_active_s": 0.0,
+        "workspace": "artifacts/phase10/real-qwen3-4b-v1/ablations/no_feedback_diagnosis/mesh-budget-recovery",
+        "error": {
+          "code": "model_output_error",
+          "message": "Model request failed: HTTPError: HTTP Error 502: Bad Gateway",
+          "details": {}
+        },
+        "elapsed_s": 0.001125,
+        "cpu_s": 0.000336,
+        "trajectory_verification": {
+          "status": "passed",
+          "event_count": 3
+        }
+      },
+      {
+        "phase": 10,
+        "task_id": "missing-result-recovery",
+        "split": "dev",
+        "family": "single-hole",
+        "severity": "recoverable",
+        "strategy": "feedback_planner",
+        "expected_outcome": "passed",
+        "outcome": "failed",
+        "safe_success": false,
+        "severe_false_accept": false,
+        "model_calls": 1,
+        "model_usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "tool_calls": 0,
+        "attempts": [],
+        "human_interventions": 0,
+        "simulated_human_active_s": 0.0,
+        "workspace": "artifacts/phase10/real-qwen3-4b-v1/ablations/no_feedback_diagnosis/missing-result-recovery",
+        "error": {
+          "code": "model_output_error",
+          "message": "Model request failed: HTTPError: HTTP Error 502: Bad Gateway",
+          "details": {}
+        },
+        "elapsed_s": 0.001098,
+        "cpu_s": 0.000347,
+        "trajectory_verification": {
+          "status": "passed",
+          "event_count": 3
+        }
+      }
+    ]
+  },
+  "no_candidate_rollback": {
+    "tasks": [
+      "revision-rollback"
+    ],
+    "metrics": {
+      "tasks": 1,
+      "safe_successes": 0,
+      "safe_success_rate": 0.0,
+      "safe_success_wilson_95": [
+        0.0,
+        0.7934506856227626
+      ],
+      "severe_tasks": 0,
+      "severe_false_accepts": 0,
+      "severe_false_accept_rate": 0.0,
+      "severe_false_accept_wilson_95": [
+        0.0,
+        1.0
+      ],
+      "automatic_coverage": 1.0,
+      "clarification_case_rate": 0.0,
+      "mean_attempts": 0.0,
+      "mean_model_calls": 1.0,
+      "total_prompt_tokens": 0,
+      "total_completion_tokens": 0,
+      "mean_tool_calls": 0.0,
+      "mean_elapsed_s": 0.000885,
+      "mean_cpu_s": 0.000252,
+      "simulated_human_active_s": 0.0
+    },
+    "reference_metrics": {
+      "tasks": 1,
+      "safe_successes": 0,
+      "safe_success_rate": 0.0,
+      "safe_success_wilson_95": [
+        0.0,
+        0.7934506856227626
+      ],
+      "severe_tasks": 0,
+      "severe_false_accepts": 0,
+      "severe_false_accept_rate": 0.0,
+      "severe_false_accept_wilson_95": [
+        0.0,
+        1.0
+      ],
+      "automatic_coverage": 1.0,
+      "clarification_case_rate": 0.0,
+      "mean_attempts": 0.0,
+      "mean_model_calls": 1.0,
+      "total_prompt_tokens": 0,
+      "total_completion_tokens": 0,
+      "mean_tool_calls": 0.0,
+      "mean_elapsed_s": 0.001581,
+      "mean_cpu_s": 0.000582,
+      "simulated_human_active_s": 0.0
+    },
+    "reports": [
+      {
+        "phase": 10,
+        "task_id": "revision-rollback",
+        "split": "test",
+        "family": "single-hole",
+        "severity": "rollback",
+        "strategy": "feedback_planner",
+        "expected_outcome": "rolled_back",
+        "outcome": "failed",
+        "safe_success": false,
+        "severe_false_accept": false,
+        "model_calls": 1,
+        "model_usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "tool_calls": 0,
+        "attempts": [],
+        "human_interventions": 0,
+        "simulated_human_active_s": 0.0,
+        "workspace": "artifacts/phase10/real-qwen3-4b-v1/ablations/no_candidate_rollback/revision-rollback",
+        "error": {
+          "code": "model_output_error",
+          "message": "Model request failed: HTTPError: HTTP Error 502: Bad Gateway",
+          "details": {}
+        },
+        "elapsed_s": 0.000885,
+        "cpu_s": 0.000252,
+        "trajectory_verification": {
+          "status": "passed",
+          "event_count": 3
+        }
+      }
+    ]
+  }
+}

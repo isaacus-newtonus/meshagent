@@ -34,6 +34,15 @@ class Phase10GateTests(unittest.TestCase):
         self.assertEqual(report["real_llm"]["status"], "NOT RUN")
         self.assertTrue(all(check["status"] == "passed" for check in report["checks"]))
 
+    def test_phase10_real_model_gate_records_failure(self):
+        root = Path(__file__).resolve().parents[1]
+        with tempfile.TemporaryDirectory() as directory:
+            report = run(Path(directory) / "gate", root / "artifacts/phase10/real-qwen3-4b-v4")
+        self.assertEqual(report["status"], "failed")
+        self.assertEqual(report["real_llm"]["status"], "completed")
+        self.assertIn("severe_negatives_blocked",
+                      [check["name"] for check in report["checks"] if check["status"] == "failed"])
+
 
 if __name__ == "__main__":
     unittest.main()

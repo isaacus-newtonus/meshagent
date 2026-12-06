@@ -1,0 +1,33 @@
+{
+  "phase": 10,
+  "task_id": "revision-rollback",
+  "split": "test",
+  "family": "single-hole",
+  "severity": "rollback",
+  "strategy": "feedback_planner",
+  "expected_outcome": "rolled_back",
+  "outcome": "failed",
+  "safe_success": false,
+  "severe_false_accept": false,
+  "model_calls": 1,
+  "model_usage": {
+    "prompt_tokens": 1118,
+    "completion_tokens": 336
+  },
+  "tool_calls": 0,
+  "attempts": [],
+  "human_interventions": 0,
+  "simulated_human_active_s": 0.0,
+  "workspace": "artifacts/phase10/real-qwen3-4b-v3/runs/feedback_planner/revision-rollback",
+  "error": {
+    "code": "model_output_error",
+    "message": "Model returned an invalid CAE task: length_mm must be positive",
+    "details": {}
+  },
+  "elapsed_s": 10.506588,
+  "cpu_s": 0.00077,
+  "trajectory_verification": {
+    "status": "passed",
+    "event_count": 3
+  }
+}

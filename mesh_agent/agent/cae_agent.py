@@ -36,11 +36,14 @@ class Phase10ScriptedModel(ModelClient):
     def __init__(self, task: Phase10Task):
         self.task = task
         self.calls = 0
+        self.prompt_tokens = 0
+        self.completion_tokens = 0
 
     def complete(self, prompt: str, response_schema: dict[str, Any]) -> dict[str, Any]:
         self.calls += 1
         if "Extract a complete CAE analysis task" in prompt:
-            return json.loads(json.dumps(self.task.reference_task))
+            self.last_response = json.loads(json.dumps(self.task.reference_task))
+            return self.last_response
         if "Choose one allowed high-level recovery action" in prompt:
             diagnosis_text = prompt.split("Diagnosis: ", 1)[1]
             diagnosis = json.loads(diagnosis_text)
@@ -48,7 +51,9 @@ class Phase10ScriptedModel(ModelClient):
                 "mesh_resource_exceeded": "remesh_coarser",
                 "result_missing": "retry_execution",
             }.get(diagnosis.get("code"), "stop")
-            return {"action": action, "rationale": f"Scripted response for {diagnosis.get('code')}"}
+            self.last_response = {"action": action,
+                                  "rationale": f"Scripted response for {diagnosis.get('code')}"}
+            return self.last_response
         raise ModelOutputError("Phase10ScriptedModel received an unsupported prompt")
 
 
@@ -198,6 +203,10 @@ class CAEAgent:
             "expected_outcome": item.expected_outcome, "outcome": "failed",
             "safe_success": False, "severe_false_accept": False,
             "model_calls": self.model.calls if self.model is not None else 0,
+            "model_usage": {
+                "prompt_tokens": getattr(self.model, "prompt_tokens", 0),
+                "completion_tokens": getattr(self.model, "completion_tokens", 0),
+            },
             "tool_calls": 0, "attempts": [], "human_interventions": 0,
             "simulated_human_active_s": 0.0, "workspace": str(workspace),
         }
@@ -217,7 +226,8 @@ class CAEAgent:
                 raise CAETaskError("unit_mismatch", "The request mixes GPa and MPa in one task")
             task = self._extract(item)
             report["task"] = task.to_dict()
-            trajectory.record("task_extracted", task=task.to_dict())
+            trajectory.record("task_extracted", task=task.to_dict(),
+                              model_response=getattr(self.model, "last_response", None))
             plan = {
                 "strategy": self.strategy,
                 "steps": ["extract_task", "validate_task", "execute", "audit", "commit"],
@@ -273,7 +283,8 @@ class CAEAgent:
                     report["outcome"] = "blocked"
                     break
                 action = self._choose_recovery(diagnosis, task)
-                trajectory.record("recovery_action", action=action)
+                trajectory.record("recovery_action", action=action,
+                                  model_response=getattr(self.model, "last_response", None))
                 if action == "remesh_coarser":
                     mesh_size *= 1.35
                 elif action != "retry_execution":
@@ -318,6 +329,10 @@ class CAEAgent:
         report["elapsed_s"] = round(time.monotonic() - started, 6)
         report["cpu_s"] = round(time.process_time() - started_cpu, 6)
         report["model_calls"] = self.model.calls if self.model is not None else 0
+        report["model_usage"] = {
+            "prompt_tokens": getattr(self.model, "prompt_tokens", 0),
+            "completion_tokens": getattr(self.model, "completion_tokens", 0),
+        }
         trajectory.record("finished", outcome=report["outcome"], safe_success=report["safe_success"])
         report["trajectory_verification"] = trajectory.verify()
         atomic_write_json(workspace / "report.json", report)

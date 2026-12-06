@@ -1,0 +1,30 @@
+{
+  "form_rule": {
+    "blocked": 2,
+    "clarified": 1,
+    "passed": 5,
+    "rolled_back": 1,
+    "underconstrained": 1,
+    "unit_mismatch": 1
+  },
+  "extract_only": {
+    "model_output_error": 7,
+    "passed": 2,
+    "underconstrained": 1,
+    "unit_mismatch": 1
+  },
+  "feedback_planner": {
+    "model_output_error": 7,
+    "passed": 2,
+    "underconstrained": 1,
+    "unit_mismatch": 1
+  },
+  "verified_reference": {
+    "blocked": 2,
+    "clarified": 1,
+    "passed": 5,
+    "rolled_back": 1,
+    "underconstrained": 1,
+    "unit_mismatch": 1
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "phase": 10,
+  "task_id": "empty-load-set",
+  "split": "test",
+  "family": "single-hole",
+  "severity": "severe",
+  "strategy": "feedback_planner",
+  "expected_outcome": "blocked",
+  "outcome": "failed",
+  "safe_success": false,
+  "severe_false_accept": false,
+  "model_calls": 1,
+  "model_usage": {
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "tool_calls": 0,
+  "attempts": [],
+  "human_interventions": 0,
+  "simulated_human_active_s": 0.0,
+  "workspace": "artifacts/phase10/real-qwen3-4b-v2/runs/feedback_planner/empty-load-set",
+  "error": {
+    "code": "model_output_error",
+    "message": "Model request failed: HTTPError: HTTP Error 502: Bad Gateway",
+    "details": {}
+  },
+  "elapsed_s": 0.002775,
+  "cpu_s": 0.000364,
+  "trajectory_verification": {
+    "status": "passed",
+    "event_count": 3
+  }
+}

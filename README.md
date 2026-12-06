@@ -327,7 +327,7 @@ Phase 10 已实现带单位和来源的 CAE 任务抽取、对称候选澄清、
 
 反馈规划相对强规则基线为 0 胜、0 负、11 平，**没有表现出增益**。三个消融分别移除几何证据、诊断反馈和候选回退，成功率均由 100% 降至 66.67%、0% 和 0%。
 
-正式 Gate 已通过，但当前模型策略使用脚本化模型；真实 LLM 配置不存在，真实模型盲测为 `NOT RUN`。详见 [Phase 10 报告](docs/PHASE10_REPORT.md)、[评价协议](docs/PHASE10_PROTOCOL.md)、[基准摘要](artifacts/phase10/v2/summary.json) 与 [Gate 报告](artifacts/phase10/gate-v1/report.json)。
+脚本化基准 Gate 已通过。本机 Ollama `qwen3:4b` 的真实复测也已完成：两种模型策略均仅达到 **3/11（27.27%）**，严重负例、澄清和回退未通过准入 Gate，显著弱于规则基线。真实模型结果见 [Qwen3 4B 摘要](artifacts/phase10/real-qwen3-4b-v4/summary.json) 与 [Gate 失败报告](artifacts/phase10/real-qwen3-4b-gate-v1/report.json)。详见 [Phase 10 报告](docs/PHASE10_REPORT.md) 与 [评价协议](docs/PHASE10_PROTOCOL.md)。
 
 ## 运行带孔板示例
 

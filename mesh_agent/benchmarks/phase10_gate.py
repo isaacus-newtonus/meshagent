@@ -113,24 +113,37 @@ def run(output: Path, benchmark: Path = ROOT / "artifacts/phase10/v2") -> dict[s
           ablation_checks)
 
     real_llm = summary.get("real_llm", {})
-    check("real_llm_status_explicit", real_llm.get("status") in {"NOT RUN", "passed"},
+    check("real_llm_status_explicit", real_llm.get("status") in {"NOT RUN", "completed", "passed"},
           real_llm)
     checksum = _verify_sums(benchmark)
     check("sha256_manifest", checksum["status"] == "passed", checksum)
 
+    status = "passed" if all(item["status"] == "passed" for item in checks) else "failed"
+    real_run = real_llm.get("status") in {"completed", "passed"}
+    failed_checks = [item["name"] for item in checks if item["status"] != "passed"]
+    if status == "passed":
+        conclusion = (
+            "Phase 10 real-model benchmark Gate passed."
+            if real_run else
+            "Phase 10 v2 infrastructure Gate passed. Scripted feedback planning did not improve "
+            "over the strong form/rule baseline."
+        )
+    else:
+        conclusion = (
+            "Phase 10 real-model benchmark Gate failed: " + ", ".join(failed_checks)
+            if real_run else
+            "Phase 10 infrastructure Gate failed: " + ", ".join(failed_checks)
+        )
     report = {
         "phase": 10,
-        "scope": "frozen scripted-model benchmark infrastructure",
-        "status": "passed" if all(item["status"] == "passed" for item in checks) else "failed",
+        "scope": "frozen real-model benchmark" if real_run else "frozen scripted-model benchmark infrastructure",
+        "status": status,
         "benchmark": str(benchmark),
         "summary_sha256": _digest(benchmark / "summary.json"),
         "catalog_sha256": catalog["config_sha256"],
         "checks": checks,
         "real_llm": real_llm,
-        "conclusion": (
-            "Phase 10 v2 infrastructure Gate passed. Scripted feedback planning did not improve "
-            "over the strong form/rule baseline; real-model evaluation remains NOT RUN."
-        ),
+        "conclusion": conclusion,
     }
     atomic_write_json(output / "report.json", report)
     sums = [f"{_digest(output / 'report.json')}  report.json"]

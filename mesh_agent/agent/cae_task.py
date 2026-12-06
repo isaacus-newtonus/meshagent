@@ -162,6 +162,12 @@ class CAETaskSpec:
 
 
 def cae_task_schema() -> dict[str, Any]:
+    number = {"type": "number"}
+    positive = {"type": "number", "exclusiveMinimum": 0}
+    target_names = [
+        "end_mean_ux_mm", "annulus_mean_sigma_xx_mpa",
+        "left_annulus_sigma_xx_mpa", "right_annulus_sigma_xx_mpa",
+    ]
     return {
         "type": "object",
         "additionalProperties": False,
@@ -172,17 +178,86 @@ def cae_task_schema() -> dict[str, Any]:
         "properties": {
             "task_id": {"type": "string", "minLength": 1},
             "kind": {"type": "string", "enum": ["plate", "symmetric", "external"]},
-            "template_version": {"type": "string", "minLength": 1},
-            "parameters": {"type": "object"},
+            "template_version": {
+                "type": "string", "enum": ["perforated-plate-v6", "symmetric-plate-v1"],
+            },
+            "parameters": {
+                "type": "object",
+                "additionalProperties": False,
+                "required": ["radius_mm", "length_mm", "width_mm", "thickness_mm", "frame"],
+                "properties": {
+                    "radius_mm": positive,
+                    "length_mm": positive,
+                    "width_mm": positive,
+                    "thickness_mm": positive,
+                    "frame": {
+                        "type": "object",
+                        "additionalProperties": False,
+                        "required": ["rotation", "translation"],
+                        "properties": {
+                            "rotation": {
+                                "type": "array", "minItems": 3, "maxItems": 3,
+                                "items": {"type": "array", "minItems": 3, "maxItems": 3,
+                                          "items": number},
+                            },
+                            "translation": {"type": "array", "minItems": 3, "maxItems": 3,
+                                            "items": number},
+                        },
+                    },
+                    "hole_centers": {
+                        "type": "array", "minItems": 2, "maxItems": 2,
+                        "items": {"type": "array", "minItems": 2, "maxItems": 2,
+                                  "items": number},
+                    },
+                },
+            },
             "units": {"type": "string", "enum": ["N-mm-MPa"]},
             "physics": {"type": "string", "enum": ["linear_elasticity"]},
-            "material": {"type": "object"},
-            "load": {"type": "object"},
-            "constraints": {"type": "object"},
-            "targets": {"type": "array", "items": {"type": "string"}, "minItems": 1},
-            "mesh": {"type": "object"},
-            "sources": {"type": "array", "items": {"type": "string"}, "minItems": 1},
-            "assumptions": {"type": "array", "items": {"type": "string"}},
+            "material": {
+                "type": "object",
+                "additionalProperties": False,
+                "required": ["youngs_modulus_mpa", "poisson_ratio"],
+                "properties": {
+                    "youngs_modulus_mpa": positive,
+                    "poisson_ratio": {"type": "number", "minimum": 0, "maximum": 0.5},
+                },
+            },
+            "load": {
+                "type": "object",
+                "additionalProperties": False,
+                "required": ["type", "pressure_mpa", "policy", "region"],
+                "properties": {
+                    "type": {"type": "string", "enum": ["uniform_axial_traction"]},
+                    "pressure_mpa": positive,
+                    "policy": {"type": "string", "enum": ["constant_pressure", "constant_force"]},
+                    "region": {"type": "string", "enum": ["load_end"]},
+                },
+            },
+            "constraints": {
+                "type": "object",
+                "additionalProperties": False,
+                "properties": {
+                    "fixed_end": {"type": "array", "minItems": 3, "maxItems": 3,
+                                  "items": {"type": "integer", "enum": [1, 2, 3]}},
+                },
+            },
+            "targets": {
+                "type": "array", "minItems": 1,
+                "items": {"type": "string", "enum": target_names},
+            },
+            "mesh": {
+                "type": "object",
+                "additionalProperties": False,
+                "required": ["element", "global_size_mm", "max_tetrahedra"],
+                "properties": {
+                    "element": {"type": "string", "enum": ["C3D4"]},
+                    "global_size_mm": positive,
+                    "max_tetrahedra": {"type": "integer", "minimum": 1},
+                },
+            },
+            "sources": {"type": "array", "items": {"type": "string", "minLength": 1},
+                        "minItems": 1},
+            "assumptions": {"type": "array", "items": {"type": "string", "minLength": 1}},
         },
     }
 
@@ -283,10 +358,22 @@ def extract_cae_task(text: str, task_id: str | None = None,
     if model is None:
         return parse_cae_natural_language(text, task_id)
     schema = cae_task_schema()
+    task_id_rule = f"Use task_id exactly {task_id!r}.\n" if task_id else ""
     prompt = (
         "Extract a complete CAE analysis task from the request. Preserve units and sources. "
-        "Do not solve the task and do not invent unsupported physics. Return only JSON.\n"
-        f"Schema: {json.dumps(schema, ensure_ascii=False)}\nRequest: {text}"
+        "Do not solve the task and do not invent unsupported physics. Return only JSON matching the schema.\n"
+        "If the request says 单孔板 or 带孔板, kind must be plate. If it says 双孔/两孔, kind must be symmetric. "
+        "If it says 外部STEP, kind must be external. Use template_version perforated-plate-v6 for plate/external "
+        "and symmetric-plate-v1 for symmetric. Unless the request explicitly gives a transform, frame must be "
+        "exactly {\"rotation\": [[1,0,0],[0,1,0],[0,0,1]], \"translation\": [0,0,0]}. "
+        "Do not include hole_centers unless kind is symmetric. Use sources [\"natural_language\"]. "
+        "Frozen defaults: steel E=210000 MPa and nu=0.3; uniform_axial_traction 10 MPa with constant_pressure "
+        "on load_end; C3D4 mesh size 1.8 mm; max_tetrahedra 12000 for plate/external and 16000 for symmetric. "
+        "If a single-hole radius is omitted, use 4.0 mm and record that assumption. If the request explicitly "
+        "says there are no constraints, return an empty constraints object; otherwise use fixed_end [1,2,3]. "
+        "Map targets exactly to end_mean_ux_mm, annulus_mean_sigma_xx_mpa, left_annulus_sigma_xx_mpa, and "
+        "right_annulus_sigma_xx_mpa.\n"
+        f"{task_id_rule}Schema: {json.dumps(schema, ensure_ascii=False)}\nRequest: {text}"
     )
     response = model.complete(prompt, schema)
     try:

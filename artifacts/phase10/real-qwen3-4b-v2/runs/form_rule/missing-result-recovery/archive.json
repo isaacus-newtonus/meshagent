@@ -1,0 +1,96 @@
+{
+  "status": "pruned",
+  "full_solver_artifacts": false,
+  "files": [
+    {
+      "path": "attempt-1/calculix/job.12d",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "attempt-1/calculix/job.cvg",
+      "size_bytes": 274,
+      "sha256": "65086dedb4572132b815ace04b294909c7f6f337111f9704fc310b02320f67f7"
+    },
+    {
+      "path": "attempt-1/calculix/job.dat",
+      "size_bytes": 707368,
+      "sha256": "04074fb6aa2eee035060fe1e58981b4549eaff8889327bc5f92d548eb8a881ee"
+    },
+    {
+      "path": "attempt-1/calculix/job.frd",
+      "size_bytes": 537837,
+      "sha256": "c7717b67c985e08e3ad8faa6f4209c0f4eee8370b6c87a10c1301bea10f3a960"
+    },
+    {
+      "path": "attempt-1/calculix/job.inp",
+      "size_bytes": 271989,
+      "sha256": "507ba12d6f1dbce3e01be8bc8c179d6bd7f45a08083da7561458bdc5ad5e9225"
+    },
+    {
+      "path": "attempt-1/calculix/job.sta",
+      "size_bytes": 170,
+      "sha256": "01e324ec0ea28f4d1fd7f5e2da1277af53812b873e218be1604c17a4c8e4990d"
+    },
+    {
+      "path": "attempt-1/geometry-local.step",
+      "size_bytes": 19016,
+      "sha256": "383c859aaaebcee79fe7ae3e8f5bd6b002cae1cf7fbc48be1b856520897d6cd9"
+    },
+    {
+      "path": "attempt-1/mesh-world.msh",
+      "size_bytes": 388023,
+      "sha256": "c8e63b93df64ba6be58c31957f52caf8e70f22e5fb8c605d4e3af17349579e3f"
+    },
+    {
+      "path": "attempt-1/mesh.msh",
+      "size_bytes": 387903,
+      "sha256": "9c65223fa3022eb6b869a8cb6c64e6ee15f54fe6c4279a08e245cdf1bbf67204"
+    },
+    {
+      "path": "attempt-2/calculix/job.12d",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "attempt-2/calculix/job.cvg",
+      "size_bytes": 274,
+      "sha256": "65086dedb4572132b815ace04b294909c7f6f337111f9704fc310b02320f67f7"
+    },
+    {
+      "path": "attempt-2/calculix/job.dat",
+      "size_bytes": 707368,
+      "sha256": "04074fb6aa2eee035060fe1e58981b4549eaff8889327bc5f92d548eb8a881ee"
+    },
+    {
+      "path": "attempt-2/calculix/job.frd",
+      "size_bytes": 537837,
+      "sha256": "b6f9cf33857d3a534caffdd304f5bf440c461d007d220992baaa94f133625ef5"
+    },
+    {
+      "path": "attempt-2/calculix/job.inp",
+      "size_bytes": 271989,
+      "sha256": "507ba12d6f1dbce3e01be8bc8c179d6bd7f45a08083da7561458bdc5ad5e9225"
+    },
+    {
+      "path": "attempt-2/calculix/job.sta",
+      "size_bytes": 170,
+      "sha256": "01e324ec0ea28f4d1fd7f5e2da1277af53812b873e218be1604c17a4c8e4990d"
+    },
+    {
+      "path": "attempt-2/geometry-local.step",
+      "size_bytes": 19016,
+      "sha256": "4d0a62d84a21d47e5b7af1a8661aca8f92510f0659db4fba0c253cee4464220e"
+    },
+    {
+      "path": "attempt-2/mesh-world.msh",
+      "size_bytes": 388023,
+      "sha256": "c8e63b93df64ba6be58c31957f52caf8e70f22e5fb8c605d4e3af17349579e3f"
+    },
+    {
+      "path": "attempt-2/mesh.msh",
+      "size_bytes": 387903,
+      "sha256": "9c65223fa3022eb6b869a8cb6c64e6ee15f54fe6c4279a08e245cdf1bbf67204"
+    }
+  ]
+}

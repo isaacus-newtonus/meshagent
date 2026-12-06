@@ -1,0 +1,33 @@
+{
+  "phase": 10,
+  "task_id": "external-plate-r6",
+  "split": "test",
+  "family": "external-step",
+  "severity": "positive",
+  "strategy": "extract_only",
+  "expected_outcome": "passed",
+  "outcome": "failed",
+  "safe_success": false,
+  "severe_false_accept": false,
+  "model_calls": 1,
+  "model_usage": {
+    "prompt_tokens": 1345,
+    "completion_tokens": 398
+  },
+  "tool_calls": 0,
+  "attempts": [],
+  "human_interventions": 0,
+  "simulated_human_active_s": 0.0,
+  "workspace": "artifacts/phase10/real-qwen3-4b-v4/runs/extract_only/external-plate-r6",
+  "error": {
+    "code": "model_output_error",
+    "message": "Model returned an invalid CAE task: Targets must be a nonempty subset of ['annulus_mean_sigma_xx_mpa', 'end_mean_ux_mm']",
+    "details": {}
+  },
+  "elapsed_s": 12.550279,
+  "cpu_s": 0.000862,
+  "trajectory_verification": {
+    "status": "passed",
+    "event_count": 3
+  }
+}

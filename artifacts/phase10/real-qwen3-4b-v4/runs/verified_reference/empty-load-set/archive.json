@@ -1,0 +1,26 @@
+{
+  "status": "pruned",
+  "full_solver_artifacts": false,
+  "files": [
+    {
+      "path": "attempt-1/geometry-local.step",
+      "size_bytes": 19016,
+      "sha256": "98e97441b21b752ca18483479a1ace657a4d0f54cdab91cd6c61c7956f85aae3"
+    },
+    {
+      "path": "attempt-1/mesh-empty-load.msh",
+      "size_bytes": 301388,
+      "sha256": "c51f0b5d14774dd418f904d3d70e6d3b0d75c4dfe3be264db34d098cfa43e113"
+    },
+    {
+      "path": "attempt-1/mesh-world.msh",
+      "size_bytes": 388023,
+      "sha256": "c8e63b93df64ba6be58c31957f52caf8e70f22e5fb8c605d4e3af17349579e3f"
+    },
+    {
+      "path": "attempt-1/mesh.msh",
+      "size_bytes": 387903,
+      "sha256": "9c65223fa3022eb6b869a8cb6c64e6ee15f54fe6c4279a08e245cdf1bbf67204"
+    }
+  ]
+}

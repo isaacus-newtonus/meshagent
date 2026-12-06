@@ -5,12 +5,14 @@ from collections import Counter
 from hashlib import sha256
 import json
 import math
+import os
 from pathlib import Path
 from typing import Any
 
 import numpy as np
 
 from ..agent.cae_agent import CAEAgent, Phase10ScriptedModel
+from ..agent.models import OllamaClient, OpenAICompatibleClient
 from ..benchmarks.phase10_catalog import ABLATIONS, STRATEGIES, TASKS, catalog_dict
 from ..runtime.files import atomic_write_json
 
@@ -82,6 +84,8 @@ def _summary(reports: list[dict[str, Any]]) -> dict[str, Any]:
         "clarification_case_rate": clarified / total if total else 0.0,
         "mean_attempts": float(np.mean([len(report["attempts"]) for report in reports])) if reports else 0.0,
         "mean_model_calls": float(np.mean([report["model_calls"] for report in reports])) if reports else 0.0,
+        "total_prompt_tokens": sum(report.get("model_usage", {}).get("prompt_tokens", 0) for report in reports),
+        "total_completion_tokens": sum(report.get("model_usage", {}).get("completion_tokens", 0) for report in reports),
         "mean_tool_calls": float(np.mean([report["tool_calls"] for report in reports])) if reports else 0.0,
         "mean_elapsed_s": float(np.mean([report["elapsed_s"] for report in reports])) if reports else 0.0,
         "mean_cpu_s": float(np.mean([report["cpu_s"] for report in reports])) if reports else 0.0,
@@ -127,14 +131,37 @@ def _failure_distribution(reports: list[dict[str, Any]]) -> dict[str, int]:
     return dict(sorted(counts.items()))
 
 
-def run(output: Path, *, strategies=STRATEGIES, include_ablations: bool = True) -> dict[str, Any]:
+def run(output: Path, *, strategies=STRATEGIES, include_ablations: bool = True,
+        model_kind: str = "scripted", model_name: str | None = None,
+        base_url: str | None = None) -> dict[str, Any]:
+    if model_kind not in {"scripted", "openai", "ollama"}:
+        raise ValueError("model_kind must be scripted, openai, or ollama")
     output = Path(output)
     output.mkdir(parents=True, exist_ok=False)
     catalog = catalog_dict()
     atomic_write_json(output / "catalog.json", catalog)
+    if model_kind in {"openai", "ollama"}:
+        default_url = ("http://localhost:11434" if model_kind == "ollama"
+                       else "http://localhost:11434/v1")
+        base_url = base_url or os.environ.get("MESHAGENT_LLM_BASE_URL", default_url)
+        model_name = model_name or os.environ.get("MESHAGENT_LLM_MODEL")
+        if not model_name:
+            raise ValueError(f"--model-name or MESHAGENT_LLM_MODEL is required for {model_kind} models")
+    else:
+        base_url = None
+        model_name = None
+
+    def build_model(item):
+        if model_kind == "scripted":
+            return Phase10ScriptedModel(item)
+        if model_kind == "ollama":
+            return OllamaClient(base_url=base_url, model=model_name)
+        return OpenAICompatibleClient(base_url=base_url, model=model_name)
+
     run_config = {
         "strategies": list(strategies), "include_ablations": include_ablations,
-        "model": "phase10-scripted", "real_llm": "NOT RUN",
+        "model": model_kind, "model_name": model_name, "base_url": base_url,
+        "real_llm": "RUNNING" if model_kind in {"openai", "ollama"} else "NOT RUN",
         "bootstrap_samples": 2000, "bootstrap_seed": 1,
     }
     atomic_write_json(output / "run_config.json", run_config)
@@ -143,7 +170,7 @@ def run(output: Path, *, strategies=STRATEGIES, include_ablations: bool = True) 
     for strategy in strategies:
         for item in TASKS:
             workspace = output / "runs" / strategy / item.task_id
-            model = Phase10ScriptedModel(item) if strategy in {"extract_only", "feedback_planner"} else None
+            model = build_model(item) if strategy in {"extract_only", "feedback_planner"} else None
             report = CAEAgent(strategy, model=model).run(item, workspace)
             _prune_workspace(workspace, full=(strategy, item.task_id) in FULL_ARCHIVE)
             reports.append(report)
@@ -172,7 +199,7 @@ def run(output: Path, *, strategies=STRATEGIES, include_ablations: bool = True) 
             for task_id in ABLATION_TASKS[ablation]:
                 item = next(task for task in TASKS if task.task_id == task_id)
                 workspace = output / "ablations" / ablation / task_id
-                report = CAEAgent("feedback_planner", model=Phase10ScriptedModel(item), **flags).run(
+                report = CAEAgent("feedback_planner", model=build_model(item), **flags).run(
                     item, workspace,
                 )
                 _prune_workspace(workspace, full=False)
@@ -194,7 +221,9 @@ def run(output: Path, *, strategies=STRATEGIES, include_ablations: bool = True) 
     })
     summary = {
         "phase": 10,
-        "scope": f"frozen scripted-model CAE agent benchmark {catalog['version']}",
+        "scope": (f"frozen real-model CAE agent benchmark {catalog['version']}"
+                  if model_kind in {"openai", "ollama"} else
+                  f"frozen scripted-model CAE agent benchmark {catalog['version']}"),
         "status": "passed",
         "catalog_sha256": catalog["config_sha256"],
         "run_config": run_config,
@@ -206,10 +235,16 @@ def run(output: Path, *, strategies=STRATEGIES, include_ablations: bool = True) 
         "ablations": {name: {"tasks": value["tasks"], "metrics": value["metrics"],
                              "reference_metrics": value["reference_metrics"]}
                       for name, value in ablations.items()},
-        "real_llm": {
+        "real_llm": ({
+            "status": "completed",
+            "provider": "ollama" if model_kind == "ollama" else "openai-compatible",
+            "model": model_name,
+            "base_url": base_url,
+            "note": "Real model responses and token usage are archived per run.",
+        } if model_kind in {"openai", "ollama"} else {
             "status": "NOT RUN",
-            "reason": "MESHAGENT_LLM_BASE_URL, MESHAGENT_LLM_MODEL, and MESHAGENT_LLM_API_KEY are not configured",
-        },
+            "reason": "Scripted model selected for this run.",
+        }),
         "run_count": len(reports),
         "trajectories_verified": all(report["trajectory_verification"]["status"] == "passed"
                                      for report in reports),
@@ -227,8 +262,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--skip-ablations", action="store_true")
+    parser.add_argument("--model", choices=("scripted", "openai", "ollama"), default="scripted")
+    parser.add_argument("--model-name")
+    parser.add_argument("--base-url")
     args = parser.parse_args()
-    summary = run(args.output, include_ablations=not args.skip_ablations)
+    summary = run(args.output, include_ablations=not args.skip_ablations,
+                  model_kind=args.model, model_name=args.model_name, base_url=args.base_url)
     print(f"Phase 10 benchmark written to {args.output}")
     print(json.dumps({"status": summary["status"], "runs": summary["run_count"],
                       "trajectories_verified": summary["trajectories_verified"]}, indent=2))

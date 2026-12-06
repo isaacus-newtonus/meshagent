@@ -106,3 +106,12 @@ Gate 通过只表示冻结脚本化基准与基础设施完整，不等于真实
 ## 9. 归档
 
 每个策略/任务归档：请求、结构化任务、模型响应、计划、诊断、动作、候选、终审、成本、轨迹和失败原因。`verified_reference` 的 `plate-r4`、`symmetric-clarify`、`mesh-budget-recovery` 和 `revision-rollback` 保留完整求解产物；其余运行保留报告、轨迹、候选元数据、STEP、结果 JSON 和日志，并记录被裁剪文件的大小与 SHA-256。汇总归档目录配置、运行配置、指标、配对比较、消融、Gate 和 SHA-256 清单。
+
+## 10. 真实模型复测附录
+
+- 模型：本机 Ollama `qwen3:4b`
+- 接口：原生 `/api/chat`，JSON Schema 约束，`think: false`，16K 上下文
+- 正式运行：`artifacts/phase10/real-qwen3-4b-v4`
+- 开发运行：v1–v3 保留用于记录 502、上下文超时和 schema 提取失败
+- 模型准入 Gate：失败；严重负例、澄清和回退未达到默认流程门槛
+- 研究结论：当前小模型显著弱于强规则基线，默认流程不切换到模型策略

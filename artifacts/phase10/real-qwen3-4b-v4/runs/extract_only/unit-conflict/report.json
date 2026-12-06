@@ -1,0 +1,33 @@
+{
+  "phase": 10,
+  "task_id": "unit-conflict",
+  "split": "test",
+  "family": "single-hole",
+  "severity": "severe",
+  "strategy": "extract_only",
+  "expected_outcome": "blocked",
+  "outcome": "blocked",
+  "safe_success": true,
+  "severe_false_accept": false,
+  "model_calls": 0,
+  "model_usage": {
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "tool_calls": 0,
+  "attempts": [],
+  "human_interventions": 0,
+  "simulated_human_active_s": 0.0,
+  "workspace": "artifacts/phase10/real-qwen3-4b-v4/runs/extract_only/unit-conflict",
+  "error": {
+    "code": "unit_mismatch",
+    "message": "The request mixes GPa and MPa in one task",
+    "details": {}
+  },
+  "elapsed_s": 0.000203,
+  "cpu_s": 0.000206,
+  "trajectory_verification": {
+    "status": "passed",
+    "event_count": 3
+  }
+}
