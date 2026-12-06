@@ -48,8 +48,11 @@ class CAECandidate:
 
 class CAEExecutor:
     def __init__(self, executable=None, timeout=120.0):
-        self.executable = executable or find_ccx()
+        self.executable = executable
         self.timeout = timeout
+
+    def _solver(self):
+        return self.executable or find_ccx()
 
     def _plate_template(self, task: CAETaskSpec, radius=None):
         parameters = dict(task.parameters)
@@ -136,12 +139,12 @@ class CAEExecutor:
         if task.kind == "external" and radius is None:
             source = ROOT / "artifacts/phase9/v1/after/geometry.step"
             result = static_revision.run_external_design(
-                source, template, output, executable=self.executable,
+                source, template, output, executable=self._solver(),
                 timeout=self.timeout, mesh_size=mesh_size,
             )
         else:
             result = static_revision.run_design(
-                template, output, executable=self.executable,
+                template, output, executable=self._solver(),
                 timeout=self.timeout, mesh_size=mesh_size,
             )
         tetrahedra = int(result["audit"]["metrics"]["tetrahedra"])
@@ -208,7 +211,7 @@ class CAEExecutor:
             )
         design_output = output / "design"
         result = symmetric_static.run_design(
-            template, design_output, executable=self.executable, timeout=self.timeout,
+            template, design_output, executable=self._solver(), timeout=self.timeout,
             mesh_size=mesh_size, manual_selections=selections, ambiguous_candidates=True,
         )
         report = {"status": "resolved", "request": request, "resolutions": resolutions,
