@@ -11,9 +11,11 @@ from mesh_agent.geometry3d import analyze_step
 from mesh_agent.physics.calculix import find_ccx
 from mesh_agent.physics.static_milestone import digest
 from mesh_agent.physics.static_revision import (
-    PlateTemplate, REGIONS, RigidFrame, analysis_task, bind_template,
+    AmbiguousRegionError, PlateTemplate, REGIONS, RigidFrame, analysis_task,
+    bind_template, clarification_request,
     _merge_split_local_step, downstream_artifacts, export_merged_face_step,
-    export_split_face_step, export_transformed_step, reexport_step, resolve_load, run,
+    export_split_face_step, export_transformed_step, reexport_step,
+    resolve_clarification, resolve_load, run, run_symmetric_probe,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -76,6 +78,31 @@ class Phase9UnitTests(unittest.TestCase):
         invalid["surfaces"].append({**duplicate, "tag": 999})
         with self.assertRaisesRegex(ValueError, "Ambiguous semantic region load_end"):
             bind_template(invalid, template)
+
+    def test_ambiguous_region_requires_structured_clarification(self):
+        ambiguous = copy.deepcopy(self.analysis)
+        cylinder = next(s for s in ambiguous["surfaces"] if s["type"] == "Cylinder")
+        ambiguous["surfaces"].append({**cylinder, "tag": 999})
+        with self.assertRaises(AmbiguousRegionError) as caught:
+            bind_template(ambiguous, PlateTemplate(4.0))
+        request = clarification_request(caught.exception)
+        self.assertEqual(request["status"], "requires_human")
+        self.assertEqual(len(request["candidate_tags"]), 2)
+        resolved = resolve_clarification(request, request["candidate_tags"][0], "human choice")
+        self.assertEqual(resolved["status"], "resolved")
+        with self.assertRaisesRegex(ValueError, "not a valid candidate"):
+            resolve_clarification(request, 12345, "human choice")
+        with self.assertRaisesRegex(ValueError, "reason is required"):
+            resolve_clarification(request, request["candidate_tags"][0], "")
+
+    def test_symmetric_probe_detects_and_resolves_candidates(self):
+        with TemporaryDirectory() as directory:
+            report = run_symmetric_probe(Path(directory) / "probe")
+        self.assertEqual(report["status"], "passed")
+        self.assertEqual(report["request"]["status"], "requires_human")
+        self.assertEqual(len(report["request"]["candidate_tags"]), 2)
+        self.assertEqual(report["resolution"]["status"], "resolved")
+        self.assertIn(report["resolution"]["selected_tag"], report["request"]["candidate_tags"])
 
     def test_merge_load_end_restores_single_face(self):
         frame = RigidFrame.from_axis_angle([1.0, 2.0, 3.0], 35.0, [80.0, -40.0, 25.0])
@@ -173,6 +200,8 @@ class Phase9IntegrationTests(unittest.TestCase):
         self.assertEqual(report["status"], "passed")
         self.assertEqual(report["summary"]["design_versions"], 2)
         self.assertTrue(report["summary"]["all_expected_failures_observed"])
+        self.assertEqual(report["summary"]["clarification_cases"], 1)
+        self.assertEqual(report["clarification"]["resolution"]["status"], "resolved")
         self.assertTrue(report["comparison"]["coordinate_frame_changed"])
         self.assertEqual(report["negative"]["wrong_frame"]["status"], "passed")
         self.assertEqual(report["negative"]["invalid_split"]["status"], "passed")

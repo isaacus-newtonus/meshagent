@@ -285,7 +285,9 @@ Phase 9 已实现单孔板孔径改版的最小闭环：参数重建、语义区
   --after-translation 80 -40 25 --after-merge-region load_end
 ```
 
-缺面、歧义候选、模板/几何不匹配、坐标帧不匹配、无效分裂面积、外部来源错配和无效合并会被明确拒绝。当前尚未覆盖对称多候选。详见 [Phase 9 报告](docs/PHASE9_REPORT.md)、[v1 证据包](artifacts/phase9/v1/report.json)、[v2 刚体变换证据包](artifacts/phase9/v2/report.json)、[v3 面分裂证据包](artifacts/phase9/v3/report.json)、[v4 外部重导出证据包](artifacts/phase9/v4/report.json) 与 [v5 面合并证据包](artifacts/phase9/v5/report.json)。
+每次改版对比还会生成对称双孔探针：检测两个同半径孔壁候选，停止自动绑定并生成 `requires_human` 澄清请求。人工选择必须给出有效候选标签和理由，非法标签或空理由会被拒绝。
+
+缺面、歧义候选、模板/几何不匹配、坐标帧不匹配、无效分裂面积、外部来源错配、无效合并和非法澄清选择都会被明确拒绝。当前尚未覆盖对称多孔板完整工况求解与基准统计。详见 [Phase 9 报告](docs/PHASE9_REPORT.md)、[v1 证据包](artifacts/phase9/v1/report.json)、[v2 刚体变换证据包](artifacts/phase9/v2/report.json)、[v3 面分裂证据包](artifacts/phase9/v3/report.json)、[v4 外部重导出证据包](artifacts/phase9/v4/report.json)、[v5 面合并证据包](artifacts/phase9/v5/report.json) 与 [v6 对称澄清证据包](artifacts/phase9/v6/report.json)。
 
 ## 运行带孔板示例
 

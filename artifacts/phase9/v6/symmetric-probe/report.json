@@ -1,0 +1,88 @@
+{
+  "status": "passed",
+  "geometry_sha256": "673aecc73528a9a75c8aa133d8db6f62af323bb38f88d594e7a50e061743dd9a",
+  "request": {
+    "status": "requires_human",
+    "region": "bore",
+    "candidate_tags": [
+      7,
+      8
+    ],
+    "candidates": [
+      {
+        "tag": 7,
+        "center_mm": [
+          12.000000000000265,
+          12.0,
+          3.0
+        ],
+        "area_mm2": 150.79644737232002,
+        "axis": [
+          -0.0,
+          0.0,
+          -1.0
+        ]
+      },
+      {
+        "tag": 8,
+        "center_mm": [
+          28.000000000000266,
+          12.0,
+          3.0
+        ],
+        "area_mm2": 150.79644737232002,
+        "axis": [
+          -0.0,
+          0.0,
+          -1.0
+        ]
+      }
+    ],
+    "candidate_total_area_mm2": 301.59289474464003,
+    "expected_area_mm2": 150.79644737231007,
+    "automatic": false
+  },
+  "resolution": {
+    "status": "resolved",
+    "region": "bore",
+    "candidate_tags": [
+      7,
+      8
+    ],
+    "candidates": [
+      {
+        "tag": 7,
+        "center_mm": [
+          12.000000000000265,
+          12.0,
+          3.0
+        ],
+        "area_mm2": 150.79644737232002,
+        "axis": [
+          -0.0,
+          0.0,
+          -1.0
+        ]
+      },
+      {
+        "tag": 8,
+        "center_mm": [
+          28.000000000000266,
+          12.0,
+          3.0
+        ],
+        "area_mm2": 150.79644737232002,
+        "axis": [
+          -0.0,
+          0.0,
+          -1.0
+        ]
+      }
+    ],
+    "candidate_total_area_mm2": 301.59289474464003,
+    "expected_area_mm2": 150.79644737231007,
+    "automatic": false,
+    "selected_tag": 7,
+    "reason": "human selected the left bore for the clarification probe"
+  }
+}

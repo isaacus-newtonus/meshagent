@@ -24,10 +24,45 @@ from .static_milestone import (
     require, verified_mesh, write_json,
 )
 
-TEMPLATE_VERSION = "perforated-plate-v5"
+TEMPLATE_VERSION = "perforated-plate-v6"
 RADIUS_DOMAIN_MM = (2.0, 8.0)
 REGIONS = ("fixed_end", "load_end", "y_min", "y_max", "z_min", "z_max", "bore")
 TARGETS = ("end_mean_ux_mm", "annulus_mean_sigma_xx_mpa")
+
+
+class AmbiguousRegionError(ValueError):
+    def __init__(self, region, candidates, total_area, expected_area):
+        self.region = region
+        self.candidates = candidates
+        self.total_area = total_area
+        self.expected_area = expected_area
+        super().__init__(
+            f"Ambiguous semantic region {region}: candidate area {total_area} != {expected_area}"
+        )
+
+
+def clarification_request(error):
+    return {
+        "status": "requires_human",
+        "region": error.region,
+        "candidate_tags": [candidate["tag"] for candidate in error.candidates],
+        "candidates": [
+            {"tag": candidate["tag"], "center_mm": candidate["center_mm"],
+             "area_mm2": candidate["area_mm2"], "axis": candidate.get("axis")}
+            for candidate in error.candidates
+        ],
+        "candidate_total_area_mm2": error.total_area,
+        "expected_area_mm2": error.expected_area,
+        "automatic": False,
+    }
+
+
+def resolve_clarification(request, selected_tag, reason):
+    require(request["status"] == "requires_human", "Clarification is not pending")
+    require(selected_tag in request["candidate_tags"], "Selected tag is not a valid candidate")
+    require(str(reason).strip(), "A human selection reason is required")
+    return {**request, "status": "resolved", "selected_tag": selected_tag,
+            "reason": str(reason).strip()}
 
 
 @dataclass(frozen=True)
@@ -171,6 +206,26 @@ def _bore_candidates(analysis, template):
     return candidates, world_axis, expected_area
 
 
+def detect_symmetric_ambiguities(analysis, template):
+    """Return a clarification request for multiple same-radius bore candidates."""
+    template.validate()
+    world_axis = template.frame.matrix() @ np.array([0.0, 0.0, 1.0])
+    expected_area = 2 * math.pi * template.radius_mm * template.thickness_mm
+    candidates = [
+        surface for surface in analysis["surfaces"]
+        if surface["type"] == "Cylinder"
+        and _parallel(surface.get("axis"), world_axis)
+        and math.isclose(surface["area_mm2"], expected_area, rel_tol=1e-6)
+    ]
+    candidates.sort(key=lambda surface: surface["center_mm"][0])
+    if len(candidates) < 2:
+        return None
+    error = AmbiguousRegionError(
+        "bore", candidates, sum(surface["area_mm2"] for surface in candidates), expected_area,
+    )
+    return clarification_request(error)
+
+
 def bind_template(analysis, template):
     """Bind semantic regions using geometry evidence and explicit ambiguity rules."""
     template.validate()
@@ -192,8 +247,8 @@ def bind_template(analysis, template):
             cylinder_axis = None
         require(candidates, f"Missing semantic region: {name}")
         total_area = sum(candidate["area_mm2"] for candidate in candidates)
-        require(math.isclose(total_area, expected_area, rel_tol=1e-6),
-                f"Ambiguous semantic region {name}: candidate area {total_area} != {expected_area}")
+        if not math.isclose(total_area, expected_area, rel_tol=1e-6):
+            raise AmbiguousRegionError(name, candidates, total_area, expected_area)
         selected_tags = [candidate["tag"] for candidate in candidates]
         center = np.average([candidate["center_mm"] for candidate in candidates], axis=0,
                             weights=[candidate["area_mm2"] for candidate in candidates])
@@ -265,6 +320,56 @@ def export_transformed_step(path, template):
     finally:
         gmsh.finalize()
     return _transform_step_file(local_path, path, template.frame)
+
+
+def create_symmetric_plate_step(path, template):
+    """Create a two-hole plate with symmetric bore candidates for clarification."""
+    template.validate()
+    path = Path(path)
+    local_path = path.with_name("symmetric-local.step")
+    gmsh.initialize([], readConfigFiles=False)
+    try:
+        gmsh.option.setNumber("General.Terminal", 0)
+        gmsh.model.add("symmetric_plate")
+        plate = gmsh.model.occ.addBox(
+            0.0, 0.0, 0.0, template.length_mm, template.width_mm, template.thickness_mm,
+        )
+        centers = (template.length_mm * 0.3, template.length_mm * 0.7)
+        holes = [
+            gmsh.model.occ.addCylinder(
+                x, template.width_mm / 2, -1.0, 0.0, 0.0,
+                template.thickness_mm + 2.0, template.radius_mm,
+            )
+            for x in centers
+        ]
+        gmsh.model.occ.cut([(3, plate)], [(3, hole) for hole in holes])
+        gmsh.model.occ.synchronize()
+        gmsh.write(str(local_path))
+    finally:
+        gmsh.finalize()
+    return _transform_step_file(local_path, path, template.frame)
+
+
+def run_symmetric_probe(output):
+    output = Path(output)
+    output.mkdir(parents=True)
+    template = PlateTemplate(4.0)
+    step = create_symmetric_plate_step(output / "symmetric-plate.step", template)
+    analysis = analyze_step(step)
+    request = detect_symmetric_ambiguities(analysis, template)
+    require(request is not None, "Symmetric probe did not produce multiple bore candidates")
+    resolution = resolve_clarification(
+        request, request["candidate_tags"][0],
+        "human selected the left bore for the clarification probe",
+    )
+    report = {
+        "status": "passed",
+        "geometry_sha256": analysis["sha256"],
+        "request": request,
+        "resolution": resolution,
+    }
+    write_json(output / "report.json", report)
+    return report
 
 
 def export_split_face_step(path, template, region="load_end"):
@@ -684,6 +789,11 @@ def rebinding_negative_cases(before, after):
     ambiguous["surfaces"].append({**cylinder, "tag": max(s["tag"] for s in ambiguous["surfaces"]) + 1})
     try:
         bind_template(ambiguous, template)
+    except AmbiguousRegionError as error:
+        report["ambiguous_region"] = {
+            "status": "passed", "error": str(error),
+            "clarification": clarification_request(error),
+        }
     except ValueError as error:
         report["ambiguous_region"] = {"status": "passed", "error": str(error)}
     else:
@@ -764,6 +874,7 @@ def run(output, before_radius=4.0, after_radius=6.0, executable=None, timeout=30
     negative = rebinding_negative_cases(before, after)
     require(all(case["status"] == "passed" for case in negative.values()),
             f"Rebinding negative cases failed: {negative}")
+    clarification = run_symmetric_probe(output / "symmetric-probe")
     report = {
         "status": "passed",
         "phase": 9,
@@ -792,8 +903,10 @@ def run(output, before_radius=4.0, after_radius=6.0, executable=None, timeout=30
                   "calculix_result": after["calculix_result"]},
         "comparison": comparison,
         "negative": negative,
+        "clarification": clarification,
         "summary": {"design_versions": 2, "semantic_regions": len(REGIONS),
-                    "negative_cases": len(negative), "all_expected_failures_observed": True},
+                    "negative_cases": len(negative), "clarification_cases": 1,
+                    "all_expected_failures_observed": True},
     }
     write_json(output / "report.json", report)
     sums = []
