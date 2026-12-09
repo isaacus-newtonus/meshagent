@@ -104,7 +104,15 @@ def parse_natural_language(text: str, task_id: str | None = None) -> MeshTaskSpe
         global_size = 3.5
         assumptions.append("global_size_mm uses the default 3.5 mm")
     if local_size is None:
-        local_size = {"l-shape": 0.55, "narrow-gap": 0.20}.get(case, 0.75)
+        local_size = {
+            "l-shape": 0.55,
+            "narrow-gap": 0.20,
+            "narrow-gap-training": 0.24,
+            "narrow-gap-validation": 0.20,
+            "narrow-gap-unseen": 0.20,
+            "narrow-gap-unseen-v2": 0.20,
+            "narrow-gap-unseen-v3": 0.20,
+        }.get(case, 0.75)
         assumptions.append(f"local_size_mm uses the default {local_size:g} mm")
     if transition is None:
         transition = 5.0

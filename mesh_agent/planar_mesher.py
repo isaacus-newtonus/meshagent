@@ -18,7 +18,15 @@ HOLE_SIZE_MM = 0.75
 TRANSITION_MM = 5.0
 RANDOM_SEED = 1
 DEFAULT_GENERATION_TIMEOUT_S = 30.0
-LOCAL_SIZING = {"l-shape": (0.55, 5.0), "narrow-gap": (0.20, 2.5)}
+LOCAL_SIZING = {
+    "l-shape": (0.55, 5.0),
+    "narrow-gap": (0.20, 2.5),
+    "narrow-gap-training": (0.24, 3.0),
+    "narrow-gap-validation": (0.20, 2.5),
+    "narrow-gap-unseen": (0.20, 2.5),
+    "narrow-gap-unseen-v2": (0.20, 2.5),
+    "narrow-gap-unseen-v3": (0.20, 2.5),
+}
 
 
 def make_geometry(plate):

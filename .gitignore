@@ -9,3 +9,31 @@ dist/
 htmlcov/
 demo-output/
 .DS_Store
+# Phase 12 external / Phase 13 evidence: only report.json and SHA256SUMS are
+# committed (small-files policy); meshes and solver outputs stay local.
+artifacts/phase12/external-nist-ftc11-v1/**/*.json
+!artifacts/phase12/external-nist-ftc11-v1/**/report.json
+artifacts/phase12/external-nist-ftc11-v1/**/*.msh
+artifacts/phase12/external-nist-ftc11-v1/**/*.step
+artifacts/phase12/external-nist-ftc11-v1/**/*.dat
+artifacts/phase12/external-nist-ftc11-v1/**/*.frd
+artifacts/phase12/external-nist-ftc11-v1/**/*.inp
+artifacts/phase12/external-nist-ftc11-v1/**/*.npy
+artifacts/phase12/external-nist-ftc11-v1/**/*.sta
+artifacts/phase12/external-nist-ftc11-v1/**/*.cvg
+artifacts/phase12/external-nist-ftc11-v1/**/*.12d
+artifacts/phase12/external-nist-ftc11-v1/**/*.out
+artifacts/phase12/external-nist-ftc11-v1/**/*.log
+artifacts/phase13/**/*.json
+!artifacts/phase13/**/report.json
+artifacts/phase13/**/*.msh
+artifacts/phase13/**/*.step
+artifacts/phase13/**/*.dat
+artifacts/phase13/**/*.frd
+artifacts/phase13/**/*.inp
+artifacts/phase13/**/*.npy
+artifacts/phase13/**/*.sta
+artifacts/phase13/**/*.cvg
+artifacts/phase13/**/*.12d
+artifacts/phase13/**/*.out
+artifacts/phase13/**/*.log

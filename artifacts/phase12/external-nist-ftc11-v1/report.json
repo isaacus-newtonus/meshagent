@@ -1,0 +1,340 @@
+{
+  "status": "passed",
+  "phase": 12,
+  "work_package": "external CAD NIST FTC-11 linear elasticity smoke test",
+  "protocol_version": "1.1",
+  "protocol_sha256": "134b22faf7b4f408b752785d892d791ffd49b0c5bcf84874851f25eaa1a29006",
+  "provenance_sha256": "fe174fd3ec48bc14b696657866706a37706dfcd8d61a8a7030dbf656fafa579a",
+  "case_id": "nist-ftc-11-ap203-geometry-only",
+  "environment": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "python": "3.13.13",
+    "gmsh": "4.15.2",
+    "scikit_fem": "12.0.2",
+    "meshio": "5.3.5",
+    "numpy": "2.4.4",
+    "ccx": "/Users/isac/.micromamba/envs/calculix/bin/ccx"
+  },
+  "spec": {
+    "units": "N-mm-MPa",
+    "youngs_modulus_mpa": 210000.0,
+    "poisson_ratio": 0.3,
+    "pressure_mpa": 1.0,
+    "load_direction": "+z",
+    "support": "support all translational DOFs",
+    "mesh_size_mm": 1.2,
+    "local_size_mm": 0.6,
+    "max_tetrahedra": 120000,
+    "cross_solver_tolerance": 1e-05
+  },
+  "step_sha256": "a5abfea460499dc31bc812aca68917948a117565fea4f5a080e36eb32f39650d",
+  "cad_binding": {
+    "case_id": "nist-ftc-11-ap203-geometry-only",
+    "geometry_sha256": "a5abfea460499dc31bc812aca68917948a117565fea4f5a080e36eb32f39650d",
+    "cad_volume_mm3": 5129.38613642268,
+    "cad_surface_area_mm2": 5474.478682976481,
+    "bounding_box_mm": [
+      -34.095354409210415,
+      -34.095354409210415,
+      -1.5000001000000012,
+      34.095354409210415,
+      34.095354409210415,
+      1.5000001
+    ],
+    "regions": {
+      "support": {
+        "status": "bound",
+        "mapping_type": "one_to_one",
+        "selected_tags": [
+          2
+        ],
+        "cad_area_mm2": 2312.997591205485,
+        "center_mm": [
+          -2.7022338337905337e-15,
+          3.552713678800501e-15,
+          -1.5
+        ],
+        "bounding_box_mm": [
+          -31.5000001,
+          -31.5000001,
+          -1.5000001000000012,
+          31.5000001,
+          31.5000001,
+          -1.4999998999999988
+        ],
+        "geometry_kind": "plane_z",
+        "rule": "frozen_area_center_bbox_signature"
+      },
+      "load": {
+        "status": "bound",
+        "mapping_type": "one_to_one",
+        "selected_tags": [
+          4
+        ],
+        "cad_area_mm2": 1435.988818513567,
+        "center_mm": [
+          3.552713678800501e-15,
+          7.105427357601002e-15,
+          0.425
+        ],
+        "bounding_box_mm": [
+          -28.56146786191842,
+          -28.56146786191842,
+          0.4249999,
+          28.56146786191842,
+          28.56146786191842,
+          0.4250001
+        ],
+        "geometry_kind": "plane_z",
+        "rule": "frozen_area_center_bbox_signature"
+      },
+      "inner_cylinder": {
+        "status": "bound",
+        "mapping_type": "one_to_one",
+        "selected_tags": [
+          1
+        ],
+        "cad_area_mm2": 150.79644737230996,
+        "center_mm": [
+          -3.686287386450715e-16,
+          3.552713678800501e-15,
+          -0.7499999999999994
+        ],
+        "bounding_box_mm": [
+          -16.0000001,
+          -16.0000001,
+          -1.500000099999999,
+          16.0000001,
+          16.0000001,
+          1e-07
+        ],
+        "geometry_kind": "cylinder",
+        "rule": "frozen_area_center_bbox_signature"
+      },
+      "outer_cylinder": {
+        "status": "bound",
+        "mapping_type": "one_to_one",
+        "selected_tags": [
+          3
+        ],
+        "cad_area_mm2": 296.8805057642357,
+        "center_mm": [
+          3.1015754338734525e-16,
+          -3.552713678800501e-15,
+          -0.7500000000000007
+        ],
+        "bounding_box_mm": [
+          -31.5000001,
+          -31.5000001,
+          -1.5000001000000012,
+          31.5000001,
+          31.5000001,
+          1e-07
+        ],
+        "geometry_kind": "cylinder",
+        "rule": "frozen_area_center_bbox_signature"
+      },
+      "outer_torus": {
+        "status": "bound",
+        "mapping_type": "one_to_one",
+        "selected_tags": [
+          5
+        ],
+        "cad_area_mm2": 811.0467854465164,
+        "center_mm": [
+          8.881784197001252e-16,
+          0.0,
+          1.0254668490377434
+        ],
+        "bounding_box_mm": [
+          -34.095354409210415,
+          -34.095354409210415,
+          -1e-07,
+          34.095354409210415,
+          34.095354409210415,
+          1.5000001
+        ],
+        "geometry_kind": "torus",
+        "rule": "frozen_area_center_bbox_signature"
+      },
+      "inner_torus": {
+        "status": "bound",
+        "mapping_type": "one_to_one",
+        "selected_tags": [
+          6
+        ],
+        "cad_area_mm2": 466.7685346743667,
+        "center_mm": [
+          -2.6645352591003757e-15,
+          -5.329070518200751e-15,
+          1.0365128143896185
+        ],
+        "bounding_box_mm": [
+          -20.565451905555488,
+          -20.565451905555488,
+          -1.0650001,
+          20.565451905555488,
+          20.565451905555488,
+          1.5000001
+        ],
+        "geometry_kind": "torus",
+        "rule": "frozen_area_center_bbox_signature"
+      }
+    },
+    "coverage": {
+      "surface_count": 6,
+      "bound_count": 6,
+      "complete": true
+    }
+  },
+  "mesh": {
+    "generation": {
+      "tetrahedra": 33032,
+      "min_det_jac": 0.10688363837529202,
+      "min_sicn": 0.10614106990001024,
+      "global_size_mm": 1.2,
+      "local_size_mm": 0.6,
+      "refined_surfaces": [
+        5,
+        6
+      ]
+    },
+    "metrics": {
+      "mesh_volume_mm3": 5106.178803163361,
+      "volume_relative_error": 0.004524388034374681,
+      "regions": {
+        "support": {
+          "mesh_area_mm2": 2313.024073722927,
+          "area_relative_error": 1.1449435806788562e-05,
+          "max_vertex_offset_mm": 1.1102230246251565e-15,
+          "triangles": 3940
+        },
+        "load": {
+          "mesh_area_mm2": 1435.980312304423,
+          "area_relative_error": 5.923590096400315e-06,
+          "max_vertex_offset_mm": 4.996003610813204e-16,
+          "triangles": 3610
+        },
+        "inner_cylinder": {
+          "mesh_area_mm2": 150.78291342471482,
+          "area_relative_error": 8.974977747135349e-05,
+          "max_vertex_offset_mm": 1.7763568394002505e-15,
+          "triangles": 538
+        },
+        "outer_cylinder": {
+          "mesh_area_mm2": 296.8737333033735,
+          "area_relative_error": 2.281207667962702e-05,
+          "max_vertex_offset_mm": 3.552713678800501e-15,
+          "triangles": 1074
+        },
+        "outer_torus": {
+          "mesh_area_mm2": 805.9713334849089,
+          "area_relative_error": 0.006257902814833654,
+          "max_vertex_offset_mm": 4.401343385307399e-07,
+          "triangles": 4282
+        },
+        "inner_torus": {
+          "mesh_area_mm2": 464.17984526894884,
+          "area_relative_error": 0.005545980958686166,
+          "max_vertex_offset_mm": 3.5317204583051875e-07,
+          "triangles": 2644
+        }
+      }
+    },
+    "audit_status": "passed"
+  },
+  "scikit_result": {
+    "solver": "scikit-fem P1 tetrahedra",
+    "dofs": 29013,
+    "applied_force_n": [
+      0.0,
+      0.0,
+      1435.9803123044235
+    ],
+    "reaction_force_n": [
+      1.2823075934420558e-14,
+      -2.7582103268031233e-15,
+      -1435.9803123044244
+    ],
+    "reaction_force_z_n": -1435.9803123044244,
+    "relative_force_residual": 1.5876444227714077e-15,
+    "relative_moment_residual": 2.727022432098713e-17,
+    "relative_free_dof_residual": 8.195351955864285e-18,
+    "load_mean_uz_mm": 6.393742799310713e-06,
+    "max_displacement_mm": 7.036322019083119e-06,
+    "load_area_mm2": 1435.980312304423,
+    "mesh_sha256": "ff553e9bacb70d65db64736091d8295f6fb47b720a8198c3fafb86f7e05b9b2e",
+    "tetrahedra": 33032
+  },
+  "calculix_result": {
+    "solver": "CalculiX C3D4",
+    "dofs": 29013,
+    "applied_force_n": [
+      0.0,
+      0.0,
+      1435.9803123044235
+    ],
+    "reaction_force_n": [
+      5.738579956782175e-07,
+      -2.2539299609353192e-07,
+      -1435.9803274994001
+    ],
+    "reaction_force_z_n": -1435.9803274994001,
+    "relative_force_residual": 1.0590312643714763e-08,
+    "relative_moment_residual": 5.109220269686704e-10,
+    "load_mean_uz_mm": 6.393742801221639e-06,
+    "max_displacement_mm": 7.0363217564407625e-06,
+    "load_area_mm2": 1435.980312304423,
+    "mesh_sha256": "ff553e9bacb70d65db64736091d8295f6fb47b720a8198c3fafb86f7e05b9b2e",
+    "tetrahedra": 33032
+  },
+  "cross_solver": {
+    "relative_differences": {
+      "load_mean_uz_mm": 2.988743636934377e-10,
+      "max_displacement_mm": 3.732665382691404e-08,
+      "reaction_force_z_n": 1.0581604497493178e-08
+    },
+    "tolerance": 1e-05,
+    "status": "passed"
+  },
+  "negative": {
+    "wrong_sha256": {
+      "status": "passed",
+      "error": "FTC-11 STEP hash does not match frozen input"
+    },
+    "missing_load_surface": {
+      "status": "passed",
+      "error": "FTC-11 CAD surface area does not match frozen reference"
+    },
+    "ambiguous_load_surface": {
+      "status": "passed",
+      "error": "FTC-11 CAD surface area does not match frozen reference"
+    },
+    "zero_pressure": {
+      "status": "passed",
+      "error": "Pressure must be a finite positive number"
+    },
+    "negative_pressure": {
+      "status": "passed",
+      "error": "Pressure must be a finite positive number"
+    },
+    "equal_mesh_sizes": {
+      "status": "passed",
+      "error": "Local mesh size must be smaller than global size"
+    },
+    "invalid_mesh_size": {
+      "status": "passed",
+      "error": "Global mesh size must be a finite positive number"
+    },
+    "underconstrained_input": {
+      "status": "passed",
+      "error": "FTC-11 underconstraint or invalid boundary mapping: []"
+    }
+  },
+  "summary": {
+    "semantic_regions": 6,
+    "tetrahedra": 33032,
+    "negative_cases": 8,
+    "all_expected_failures_observed": true
+  }
+}

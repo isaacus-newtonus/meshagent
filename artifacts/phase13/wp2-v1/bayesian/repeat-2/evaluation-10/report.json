@@ -1,0 +1,120 @@
+{
+  "status": "passed",
+  "design": {
+    "radius_mm": 6.0,
+    "thickness_mm": 6.133,
+    "volume_mm3": 5194.054041199217,
+    "mass_g": 40.77332422341385
+  },
+  "step_sha256": "f5fb031d755c97e318038fc3cc929ea65169cc02b926a881570c19afa01f1db6",
+  "level": {
+    "level": "screening",
+    "global_size_mm": 1.8,
+    "mesh_sha256": "83c83394371da6f32e345a87442b61c515902a76333bdc3bb0f4ae002cae4255",
+    "tetrahedra": 6343,
+    "dofs": 5307,
+    "targets": {
+      "end_mean_ux_mm": 0.0027595300807745637,
+      "annulus_mean_sigma_xx_mpa": 12.905188585059053
+    },
+    "integration": {
+      "radius_mm": 6.0,
+      "band_mm": 2.0,
+      "thickness_mm": 6.133,
+      "center_mm": [
+        20.0,
+        12.0
+      ],
+      "exact_volume_mm3": 539.4868568450536,
+      "volume_n8_mm3": 540.6964012029338,
+      "volume_n12_mm3": 540.5478042523055,
+      "stress_n8_mpa": 12.908793000002195,
+      "stress_n12_mpa": 12.905188585059053,
+      "volume_relative_error": 0.0019665861990713954,
+      "volume_refinement_delta": 0.00027482511497710414,
+      "stress_refinement_delta": 0.0002792216858029731,
+      "gates": {
+        "volume_relative_error": true,
+        "volume_refinement_delta": true,
+        "stress_refinement_delta": true
+      }
+    },
+    "mesh_metrics": {
+      "mesh_volume_mm3": 5196.242877174114,
+      "volume_relative_error": 0.00042141186009250954,
+      "regions": {
+        "fixed_end": {
+          "mesh_area_mm2": 147.192,
+          "area_relative_error": 0.0,
+          "max_vertex_offset_mm": 0.0,
+          "triangles": 120
+        },
+        "load_end": {
+          "mesh_area_mm2": 147.192,
+          "area_relative_error": 0.0,
+          "max_vertex_offset_mm": 0.0,
+          "triangles": 120
+        },
+        "y_min": {
+          "mesh_area_mm2": 245.32,
+          "area_relative_error": 0.0,
+          "max_vertex_offset_mm": 0.0,
+          "triangles": 192
+        },
+        "y_max": {
+          "mesh_area_mm2": 245.32,
+          "area_relative_error": 0.0,
+          "max_vertex_offset_mm": 0.0,
+          "triangles": 192
+        },
+        "z_min": {
+          "mesh_area_mm2": 847.4173002479782,
+          "area_relative_error": 0.0006076681521982693,
+          "max_vertex_offset_mm": 0.0,
+          "triangles": 748
+        },
+        "z_max": {
+          "mesh_area_mm2": 847.3448282481288,
+          "area_relative_error": 0.0005220951543913554,
+          "max_vertex_offset_mm": 0.0,
+          "triangles": 747
+        },
+        "bore": {
+          "mesh_area_mm2": 231.0262457307665,
+          "area_relative_error": 0.0007889289631400285,
+          "max_vertex_offset_mm": 2.6645352591003757e-15,
+          "triangles": 601
+        }
+      }
+    },
+    "generation": {
+      "tetrahedra": 6343,
+      "min_det_jac": 0.3515288057504951,
+      "min_sicn": 0.2972571462979018,
+      "global_size_mm": 1.8,
+      "local_size_mm": 0.936
+    },
+    "cost": {
+      "mesh_wall_time_s": 0.17060245900211157,
+      "solve_wall_time_s": 0.09399745800328674,
+      "total_wall_time_s": 0.4035635830005049,
+      "cpu_time_s": 0.3138970000000043,
+      "process_peak_rss_mb": 764.6875
+    }
+  },
+  "raw_constraints": {
+    "end_mean_ux_mm": {
+      "value": 0.0027595300807745637,
+      "limit": 0.0025,
+      "met": false
+    },
+    "annulus_mean_sigma_xx_mpa": {
+      "value": 12.905188585059053,
+      "limit": 12.0,
+      "met": false
+    }
+  },
+  "raw_constraints_met": false,
+  "integration_gates_pass": true,
+  "mass_reduction_fraction": 0.04843044114493447
+}

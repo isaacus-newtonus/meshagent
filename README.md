@@ -15,7 +15,7 @@ python -m pip install --upgrade pip
 python -m pip install -e ".[dev]"
 ```
 
-安装后会提供 `meshagent`、`mesh2d`、`mesh2d-evaluate`、`mesh-view`、`mesh-skill`、`mesh-agent-run`、`mesh-benchmark`、`mesh-train-rl`、`mesh-physics`、`mesh-industrial`、`mesh-phase8-calculix`、`mesh-phase8-gate`、`mesh-phase9-revision`、`mesh-phase11-reference`、`mesh-phase11-baseline`、`mesh-phase11-adaptive`、`mesh-phase11-wp4`、`mesh-phase12-conduction`、`mesh-phase12-wp2`、`mesh-phase12-wp3`、`mesh-phase12-wp4` 等 console scripts。开发与质量检查命令见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+安装后会提供 `meshagent`、`mesh2d`、`mesh2d-evaluate`、`mesh-view`、`mesh-skill`、`mesh-agent-run`、`mesh-benchmark`、`mesh-train-rl`、`mesh-toy-rl`、`mesh-real-rl`、`mesh-physics`、`mesh-industrial`、`mesh-phase8-calculix`、`mesh-phase8-gate`、`mesh-phase9-revision`、`mesh-phase11-reference`、`mesh-phase11-baseline`、`mesh-phase11-adaptive`、`mesh-phase11-wp4`、`mesh-phase12-conduction`、`mesh-phase12-wp2`、`mesh-phase12-wp3`、`mesh-phase12-wp4`、`mesh-phase12-external`、`mesh-phase13-wp1`、`mesh-phase13-wp2` 等 console scripts。开发与质量检查命令见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 ## 代码结构
 
@@ -200,6 +200,97 @@ Phase 5 实现 Gymnasium 兼容的网格决策环境和轻量 NumPy DQN：
 ```
 
 实验包含 3 种子训练、验证/测试评估、消融和 Phase 4 强基线比较。当前结论为 RL 测试成功率 100%，但平均最小质量 0.698，低于随机搜索 0.838 和贝叶斯 0.767，未优于强基线。协议见 [RL_PROTOCOL.md](docs/RL_PROTOCOL.md)，结果见 [Phase 5 验收报告](docs/PHASE5_REPORT.md)。
+
+### 从简化环境开始
+
+如果先要验证强化学习闭环，可以运行不调用 Gmsh 的确定性玩具环境：
+
+```sh
+.venv/bin/python -m mesh_agent.cli.train_toy_rl \
+  --output demo-output/rl/toy --seed 1 --episodes 200 --eval-episodes 20
+```
+
+它复用现有 `MeshMeshEnv` 和 DQN，只把评价器替换为 `ToyMeshEvaluator`，用于快速调试状态、动作、奖励、终止和缓存。玩具指标是合成数据，不能作为真实网格质量结论。
+
+熟悉玩具环境后，可运行真实 Gmsh smoke 实验：
+
+```sh
+.venv/bin/python -m mesh_agent.cli.train_real_rl \
+  --output demo-output/rl/real-smoke --seed 1 --episodes 20 --eval-episodes 2
+```
+
+该入口使用 `CachedSkillEvaluator` 生成真实候选，并对提交的 `mesh.msh` 按原任务约束再次独立验收，结果保存在 `independent_acceptance.json`。DQN 会按状态屏蔽越界动作，并在首个候选生成前屏蔽“停止”动作；同时以相同任务、重复次数和 3 次生成上限比较 `fixed/expert/random/bayesian`，结果保存在 `comparison.json`。
+
+固定预算 best-candidate 多种子实验：
+
+```sh
+.venv/bin/python -m mesh_agent.cli.train_real_rl \
+  --output demo-output/rl/best-candidate --best-candidate \
+  --seeds 1 7 42 --episodes 300 --eval-episodes 10
+```
+
+该模式允许 RL 在通过后继续生成，最终从 3 次候选中选择最佳合法结果。实验结果见 [best-candidate 实验报告](docs/RL_BEST_CANDIDATE_REPORT.md)。
+
+奖励 × 状态 2×2 消融实验：
+
+```sh
+.venv/bin/python -m mesh_agent.cli.train_real_rl \
+  --output demo-output/rl/reward-state-ablation --reward-state-ablation \
+  --seeds 1 7 42 --episodes 300 --eval-episodes 30
+```
+
+该实验比较增量/终端奖励与原始/best-so-far 状态的四种组合。实验结果见 [奖励 × 状态消融报告](docs/RL_REWARD_STATE_ABLATION_REPORT.md)。
+
+C 组训练稳定性实验：
+
+```sh
+.venv/bin/python -m mesh_agent.cli.train_real_rl \
+  --output demo-output/rl/training-stability --stability \
+  --seeds 1 7 42 123 2024 --episodes 1000 --eval-episodes 30
+```
+
+该实验比较标准 DQN、Double DQN、慢目标网络和学习率衰减，重点观察种子间方差与最后 100 回合稳定性。实验结果见 [训练稳定性报告](docs/RL_TRAINING_STABILITY_REPORT.md)。
+
+严格约束任务集：
+
+```sh
+.venv/bin/python -m mesh_agent.cli.train_real_rl \
+  --output demo-output/rl/constrained-experiment --stability --constrained \
+  --seeds 1 7 42 123 2024 --episodes 1000 --eval-episodes 30
+```
+
+该任务集收紧双孔板和窄间隙的质量/单元数约束，避免所有策略轻易满分。任务定义与 pilot 结果见 [严格约束任务报告](docs/RL_CONSTRAINED_TASK_REPORT.md)。
+
+课程学习与未见窄间隙实验：
+
+```sh
+.venv/bin/python -m mesh_agent.cli.train_real_rl \
+  --output demo-output/rl/curriculum-formal --stability --curriculum \
+  --variants slow_target --seeds 1 7 42 123 2024 --episodes 1000 --eval-episodes 30
+```
+
+该实验使用训练/验证/未见三种窄间隙几何，并在运行前冻结测试阈值。结果见 [课程学习实验报告](docs/RL_CURRICULUM_EXPERIMENT_REPORT.md)。
+
+窄间隙局部尺寸策略消融：
+
+```sh
+.venv/bin/python -m mesh_agent.cli.train_real_rl \
+  --output demo-output/rl/local-size-formal --local-size-ablation \
+  --seeds 1 7 42 123 2024 --episodes 1000 --eval-episodes 30
+```
+
+该实验比较质量加权、首步局部尺寸限制及其组合，并输出动作计数。结果见 [局部尺寸策略实验报告](docs/RL_LOCAL_SIZE_EXPERIMENT_REPORT.md)。
+
+扩展动作网格实验：
+
+```sh
+.venv/bin/python -m mesh_agent.cli.train_real_rl \
+  --output demo-output/rl/extended-grid-formal --local-size-ablation \
+  --extended-grid --curriculum-v3 --local-variants control quality_reward \
+  --seeds 1 7 42 123 2024 --episodes 1000 --eval-episodes 30
+```
+
+该实验验证扩展尺寸网格的可行性，并在未见 v3 上比较 control 与质量加权策略。结果见 [扩展动作网格报告](docs/RL_EXTENDED_GRID_EXPERIMENT_REPORT.md)，完整步骤见 [RL 入门](docs/RL_GETTING_STARTED.md)。
 
 ## Phase 6 物理感知网格
 
@@ -457,13 +548,42 @@ WP4 实现非线性表面辐射，并与 CalculiX `*RADIATE` 交叉求解：
 
 解析冷端表面温度为 `372.6986 K`，总热流 `0.0731248 W`；两档网格温度 L2 误差低于 `4.2×10⁻¹⁰ K`，两求解器温度最大差约 `7.6×10⁻⁵ K`。
 
-本版还确认：当前 `netgen` 包不是 Netgen FEM 绑定，snappyHexMesh 未安装，Gmsh 继续作为主后端；NIST FTC-11 AP203 geometry-only 文件已选定并冻结，正式外部复跑尚未运行。详见 [WP4 协议](docs/PHASE12_WP4_PROTOCOL.md)、[WP4 报告](docs/PHASE12_WP4_REPORT.md)、[扩展评估](docs/PHASE12_EXTENSION_ASSESSMENT.md) 与 [外部 CAD 准入记录](docs/PHASE12_EXTERNAL_CAD_CASE.md)。
+本版还确认：当前 `netgen` 包不是 Netgen FEM 绑定，snappyHexMesh 未安装，Gmsh 继续作为主后端；NIST FTC-11 AP203 geometry-only 文件已选定并完成首个外部 CAD 线弹性 smoke test。详见 [WP4 协议](docs/PHASE12_WP4_PROTOCOL.md)、[WP4 报告](docs/PHASE12_WP4_REPORT.md)、[扩展评估](docs/PHASE12_EXTENSION_ASSESSMENT.md) 与 [外部 CAD 准入记录](docs/PHASE12_EXTERNAL_CAD_CASE.md)。
 
-## Phase 12 收口与 Phase 13 协议
+## Phase 12 NIST FTC-11 外部 CAD smoke test
 
-Phase 12 WP1–WP4 已冻结结论：静力交叉求解、稳态导热、带孔迁移、体源制造解、对流和辐射在声明范围内通过；完整 Phase 12 仍为 PARTIAL，外部 CAD 正式复跑和第二后端尚未运行。见 [Phase 12 收口](docs/PHASE12_CLOSEOUT.md)。
+首个非参数化外部 CAD 算例使用 NIST FTC-11 AP203 geometry-only STEP，完成 6 个语义区域绑定、Gmsh 四面体网格和 scikit-fem/CalculiX 线弹性交叉求解：
 
-Phase 13 已冻结首个设计问题：中心通孔板以孔半径 `r∈[3,6] mm` 和板厚 `t∈[4,8] mm` 为变量，最小化质量，并约束端面位移 ≤ `0.0025 mm`、孔边环带应力 ≤ `12 MPa`。高精度复算采用 `1.25/0.85/0.75 mm` 三档网格、Duffy `N=12` 环带积分、参考不确定性和 CalculiX/scikit-fem 交叉核验。当前仅完成协议与配置，尚未运行 Phase 13 求解。见 [Phase 13 协议](docs/PHASE13_PROTOCOL.md) 与 [机器可读设计问题](configs/phase13_design_problem.json)。
+```sh
+.venv/bin/python -m mesh_agent.physics.phase12_external \
+  --output demo-output/phase12/external-nist-ftc11
+```
+
+正式结果使用 33,032 个四面体，网格体积相对差 `0.4524%`；两求解器载荷面平均位移、最大位移和支撑反力最大相对差为 `3.73×10⁻⁸`，8 个异常路径全部正确拒绝。详见 [协议](docs/PHASE12_EXTERNAL_CAD_PROTOCOL.md)、[报告](docs/PHASE12_EXTERNAL_CAD_REPORT.md) 与 [证据包](artifacts/phase12/external-nist-ftc11-v1/report.json)。
+
+## Phase 12 收口与 Phase 13 WP1
+
+Phase 12 WP1–WP4 已冻结结论：静力交叉求解、稳态导热、带孔迁移、体源制造解、对流和辐射在声明范围内通过；NIST FTC-11 外部 CAD 线弹性 smoke test 也已通过。完整 Phase 12 仍保留第二后端和更广泛外部几何族范围。见 [Phase 12 收口](docs/PHASE12_CLOSEOUT.md)。
+
+Phase 13 WP1 已实现可变厚度中心通孔板：孔半径 `r∈[3,6] mm`、板厚 `t∈[4,8] mm`，最小化质量，并约束端面位移 ≤ `0.0025 mm`、孔边环带应力 ≤ `12 MPa`。候选高精度复算采用 `1.25/0.85/0.75 mm` 三档网格、Duffy `N=12` 环带积分、参考不确定性和 CalculiX/scikit-fem 交叉核验：
+
+```sh
+.venv/bin/python -m mesh_agent.physics.phase13_design \
+  --output demo-output/phase13/wp1
+```
+
+24 个筛选设计完成后，对基准和 3 个候选进行三档高精度复算。推荐 `r=4.5 mm,t=4.5 mm`，质量 `31.6647 g`，较基准减重 `26.10%`；位移和应力保守上界均满足冻结限制。详见 [Phase 13 协议](docs/PHASE13_PROTOCOL.md)、[WP1 报告](docs/PHASE13_WP1_REPORT.md) 与 [证据包](artifacts/phase13/wp1-v1/report.json)。
+
+## Phase 13 WP2 同预算搜索策略比较
+
+WP2 在相同 12 次筛选评估、3 次重复下比较 `grid_lhs`、`bayesian` 和 `scripted_constrained_agent`，并对每策略每重复的终审候选执行 WP1 高精度复算：
+
+```sh
+.venv/bin/python -m mesh_agent.physics.phase13_search \
+  --output demo-output/phase13/wp2
+```
+
+正式结果完成 108 次筛选求解和 8 个唯一高精度设计。贝叶斯与脚本化受约束策略的终审平均减重分别为 `34.46%` 和 `34.31%`，高于 LHS 的 `29.04%`；但约束余量更小。首次实现缺陷目录 `wp2-v1` 已保留，正式结论使用修复后的 `wp2-v2`。详见 [WP2 协议](docs/PHASE13_WP2_PROTOCOL.md)、[WP2 报告](docs/PHASE13_WP2_REPORT.md) 与 [证据包](artifacts/phase13/wp2-v2/report.json)。
 
 ## 运行带孔板示例
 

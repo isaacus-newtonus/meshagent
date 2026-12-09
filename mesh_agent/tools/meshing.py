@@ -57,7 +57,12 @@ class GenerateMeshTool(Tool):
         if candidate.exists():
             raise GenerationError(f"Candidate already exists: {candidate}")
         sizing = None
-        if task.case in {"single-hole", "double-hole", "l-shape", "narrow-gap"}:
+        if task.case in {
+            "single-hole", "double-hole", "l-shape", "narrow-gap",
+            "narrow-gap-training", "narrow-gap-validation", "narrow-gap-unseen",
+            "narrow-gap-unseen-v2",
+            "narrow-gap-unseen-v3",
+        }:
             sizing = (constraints.local_size_mm, constraints.transition_distance_mm)
         job = {"case": task.case, "refine": task.refine, "sizing": sizing,
                "global_size_mm": constraints.global_size_mm,

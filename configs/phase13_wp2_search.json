@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "phase": 13,
+  "work_package": "WP2",
+  "status": "protocol_frozen_not_run",
+  "problem_id": "perforated-plate-mass-minimization-v1",
+  "strategies": [
+    "grid_lhs",
+    "bayesian",
+    "scripted_constrained_agent"
+  ],
+  "repeats": 3,
+  "seeds": [1, 7, 42],
+  "screening_evaluations_per_repeat": 12,
+  "screening_mesh_size_mm": 1.8,
+  "high_precision_finalists_per_repeat": 1,
+  "shared_baseline_high_precision": true,
+  "duplicate_policy": "counts_as_nominal_evaluation_without_new_solve",
+  "cache_policy": "no_cross_strategy_screening_cache; high_precision_cache_by_design",
+  "finalist_selection": "prefer raw feasible with at least 2 percent mass reduction, then lowest mass; otherwise lowest-mass successful screening result",
+  "metrics": [
+    "nominal_screening_evaluations",
+    "actual_screening_solves",
+    "screening_failures",
+    "raw_feasible_count",
+    "best_screening_mass_g",
+    "screening_wall_time_s",
+    "finalist_design",
+    "finalist_high_precision_status",
+    "finalist_feasible",
+    "finalist_mass_reduction_fraction",
+    "finalist_minimum_normalized_margin"
+  ],
+  "statistics": {
+    "per_repeat": true,
+    "aggregate": ["mean", "std", "min", "max"],
+    "paired_reference": "grid_lhs",
+    "paired_ci": "student_t_95"
+  },
+  "gate": [
+    "all strategies and repeats complete the frozen nominal screening budget",
+    "no strategy exceeds the screening budget",
+    "shared baseline high-precision rerun passes",
+    "finalist failures and numerical failures are retained and reported",
+    "evidence SHA256SUMS verifies"
+  ]
+}

@@ -11,4 +11,4 @@
 
 NIST 信息除明确标注为 copyrighted 的材料外属于公开信息，可以分发或复制；本文件未发现相反版权声明。使用 NIST 数据不代表 NIST 认可或推荐 MeshAgent。
 
-该 STEP 是单实体、6 个曲面、mm 单位的精确 B-rep，文件本身不是无错误参考 STEP。当前只选择并冻结案例，尚未运行正式复跑，不得标记为 PASS。详细准入条件和计划见 [PHASE12_EXTERNAL_CAD_CASE.md](../../../docs/PHASE12_EXTERNAL_CAD_CASE.md)。
+该 STEP 是单实体、6 个曲面、mm 单位的精确 B-rep，文件本身不是无错误参考 STEP。外部 CAD 线弹性 smoke test 已通过，详细结果见 [PHASE12_EXTERNAL_CAD_REPORT.md](../../../docs/PHASE12_EXTERNAL_CAD_REPORT.md)；当前只验证适配器，不表示真实物理验证或通用 CAD 能力。

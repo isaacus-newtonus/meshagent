@@ -180,7 +180,15 @@ class MeshTaskSpec:
             raise ValidationError("constraints must be an object")
         defaults = {}
         if "local_size_mm" not in constraints:
-            defaults["local_size_mm"] = {"l-shape": 0.55, "narrow-gap": 0.20}.get(data["case"], 0.75)
+            defaults["local_size_mm"] = {
+                "l-shape": 0.55,
+                "narrow-gap": 0.20,
+                "narrow-gap-training": 0.24,
+                "narrow-gap-validation": 0.20,
+                "narrow-gap-unseen": 0.20,
+                "narrow-gap-unseen-v2": 0.20,
+                "narrow-gap-unseen-v3": 0.20,
+            }.get(data["case"], 0.75)
         values = {name: tuple(data.get(name, ())) for name in
                   ("hard_constraints", "soft_goals", "missing_info", "assumptions")}
         return cls(

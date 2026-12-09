@@ -1,0 +1,182 @@
+{
+  "version": "v3",
+  "frozen_date": "2026-12-09",
+  "scope": "extended action grid with unseen narrow-gap v3",
+  "seeds": [
+    1,
+    7,
+    42,
+    123,
+    2024
+  ],
+  "episodes_per_seed": 1000,
+  "eval_episodes_per_task": 30,
+  "generation_budget": 3,
+  "base_config": {
+    "reward_mode": "incremental",
+    "include_best_state": true,
+    "terminate_on_pass": false
+  },
+  "dqn_variant": {
+    "name": "slow_target",
+    "target_update": 200,
+    "double_dqn": false,
+    "learning_rate_end": null
+  },
+  "extended_action_grid": {
+    "global": [
+      2.5,
+      3.0,
+      3.5,
+      4.0,
+      4.5
+    ],
+    "narrow_gap_local": [
+      0.16,
+      0.2,
+      0.24,
+      0.28,
+      0.4,
+      0.55,
+      0.75
+    ]
+  },
+  "variants": {
+    "control": {
+      "reward_profile": "balanced",
+      "local_first": false
+    },
+    "quality_reward": {
+      "reward_profile": "quality",
+      "local_first": false
+    }
+  },
+  "curriculum_stages": [
+    {
+      "fraction": 0.4,
+      "tasks": [
+        "rectangle-tight",
+        "single-hole-constrained"
+      ]
+    },
+    {
+      "fraction": 0.7,
+      "tasks": [
+        "rectangle-tight",
+        "single-hole-constrained",
+        "narrow-gap-training-task"
+      ]
+    },
+    {
+      "fraction": 1.0,
+      "tasks": [
+        "rectangle-tight",
+        "single-hole-constrained",
+        "narrow-gap-training-task",
+        "narrow-gap-hard-training"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "rectangle-tight",
+      "case": "rectangle",
+      "refine": null,
+      "split": "train",
+      "difficulty": "tight",
+      "max_triangles": 150,
+      "min_shape_quality": 0.12
+    },
+    {
+      "task_id": "single-hole-constrained",
+      "case": "single-hole",
+      "refine": null,
+      "split": "train",
+      "difficulty": "tight",
+      "max_triangles": 320,
+      "min_shape_quality": 0.2
+    },
+    {
+      "task_id": "narrow-gap-training-task",
+      "case": "narrow-gap-training",
+      "refine": null,
+      "split": "train",
+      "difficulty": "medium",
+      "max_triangles": 450,
+      "min_shape_quality": 0.65
+    },
+    {
+      "task_id": "narrow-gap-hard-training",
+      "case": "narrow-gap",
+      "refine": null,
+      "split": "train",
+      "difficulty": "hard",
+      "max_triangles": 500,
+      "min_shape_quality": 0.75
+    },
+    {
+      "task_id": "double-hole-strict",
+      "case": "double-hole",
+      "refine": "left",
+      "split": "validation",
+      "difficulty": "hard",
+      "max_triangles": 450,
+      "min_shape_quality": 0.7
+    },
+    {
+      "task_id": "narrow-gap-validation-task",
+      "case": "narrow-gap-validation",
+      "refine": null,
+      "split": "validation",
+      "difficulty": "hard",
+      "max_triangles": 500,
+      "min_shape_quality": 0.75
+    },
+    {
+      "task_id": "narrow-gap-unseen-validation",
+      "case": "narrow-gap-unseen",
+      "refine": null,
+      "split": "validation",
+      "difficulty": "hard",
+      "max_triangles": 500,
+      "min_shape_quality": 0.75
+    },
+    {
+      "task_id": "narrow-gap-unseen-v2-validation",
+      "case": "narrow-gap-unseen-v2",
+      "refine": null,
+      "split": "validation",
+      "difficulty": "hard",
+      "max_triangles": 500,
+      "min_shape_quality": 0.75
+    },
+    {
+      "task_id": "narrow-gap-unseen-v3-task",
+      "case": "narrow-gap-unseen-v3",
+      "refine": null,
+      "split": "test",
+      "difficulty": "hard",
+      "max_triangles": 500,
+      "min_shape_quality": 0.75
+    }
+  ],
+  "unseen_test_task": {
+    "task_id": "narrow-gap-unseen-v3-task",
+    "case": "narrow-gap-unseen-v3",
+    "refine": null,
+    "split": "test",
+    "difficulty": "hard",
+    "max_triangles": 500,
+    "min_shape_quality": 0.75
+  },
+  "feasibility_check": {
+    "valid_three_step_sequences": 64,
+    "passing_three_step_sequences": 37,
+    "note": "Checked before RL training; the unseen-v3 threshold was not changed."
+  },
+  "notes": [
+    "The unseen-v3 test uses a new 1.0 mm gap with shifted, taller obstacles.",
+    "The unseen-v3 threshold is frozen at 500 triangles and minimum quality 0.75.",
+    "The extended grid includes 2.5 mm global and 0.75/0.55 mm local sizes inferred from the expert baseline."
+  ]
+}

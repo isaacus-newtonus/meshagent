@@ -1,8 +1,10 @@
 # Phase 12 公开外部 CAD 算例准入记录
 
 - 日期：2026-12-06
-- 状态：**CASE FROZEN / NOT RUN**
+- 状态：**CASE FROZEN / SMOKE TEST PASSED**
 - 算例：NIST FTC-11，AP203 geometry-only
+- 协议：[PHASE12_EXTERNAL_CAD_PROTOCOL.md](PHASE12_EXTERNAL_CAD_PROTOCOL.md) v1.1
+- 报告：[PHASE12_EXTERNAL_CAD_REPORT.md](PHASE12_EXTERNAL_CAD_REPORT.md)
 - 本地文件：[nist_ftc_11_asme1_rb.stp](../examples/external/nist/nist_ftc_11_asme1_rb.stp)
 - 机器可读来源记录：[provenance.json](../examples/external/nist/provenance.json)
 
@@ -40,21 +42,21 @@ NIST 页面声明，除明确标注为 copyrighted 的材料外，网站信息�
 
 这些量由 Open CASCADE/Gmsh 4.15.2 从冻结 STEP 独立提取，作为几何导入和网格体积/面积核对参考，不作为实验物理真值。
 
-## 4. 计划验证范围
+## 4. 已执行验证范围
 
 1. **导入与实体检查：** 单实体、非零体积、单位和包围盒与冻结值一致。
-2. **语义登记：** 记录全部 6 个 CAD 曲面的类型、面积、中心、法向/轴向和候选语义；不强行复用带孔板模板。
-3. **网格验收：** Gmsh 四面体网格独立重读，检查 Jacobian、边界覆盖、物理组、体积/面积偏差和单元质量。
-4. **求解器适配：** 先完成一个明确的小变形线弹性工况，再比较 scikit-fem 与 CalculiX 的位移、反力和能量/力平衡；该工况只验证适配器，不验证真实物理。
-5. **异常路径：** 多实体、缺面、空物理组、错误单位、欠约束和结果缺失必须明确拒绝或转人工。
+2. **语义登记：** 全部 6 个 CAD 曲面按面积、中心、包围盒和几何签名绑定，不依赖面编号。
+3. **网格验收：** 33,032 个四面体，独立重读、Jacobian、边界覆盖、物理组和体积/面积检查通过。
+4. **求解器适配：** 完成 `support` 固定、`load` 面 `+z` 1 MPa 压力的小变形线弹性工况；scikit-fem 与 CalculiX 的位移、反力和平衡通过交叉核验。
+5. **异常路径：** SHA-256 错配、缺面、重复候选、非法压力、非法网格尺寸和欠约束输入均明确拒绝。
 
 ## 5. Gate 与归档
 
-- 文件 SHA-256 必须与第 2 节一致；
-- 实体数、曲面数、单位、包围盒、体积和表面积必须通过冻结几何 Gate；
-- 网格重读、Jacobian、边界覆盖和物理组检查必须通过；
-- 求解器输入/输出、警告、目标量和差异归因必须完整归档；
-- 证据目录使用新目录，生成 `SHA256SUMS`；
-- 未运行或失败的适配器检查不得标记 PASS。
+- 文件 SHA-256 与第 2 节一致；
+- 实体数、曲面数、单位、包围盒、体积和表面积通过冻结几何 Gate；
+- 网格重读、Jacobian、边界覆盖和物理组检查通过；
+- 求解器输入/输出、警告、目标量和差异归因完整归档；
+- 8 个异常路径全部正确拒绝；
+- 证据包 `artifacts/phase12/external-nist-ftc11-v1/` 已生成，21 个文件 SHA-256 校验一致。
 
-预期证据目录为 `artifacts/phase12/external-nist-ftc11-v1/`。在当前记录中该目录尚未生成，状态保持 **NOT RUN**。
+该结果只表示外部 CAD 适配器 smoke test 通过，不表示真实物理验证或通用 CAD 能力。

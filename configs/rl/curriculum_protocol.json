@@ -1,0 +1,131 @@
+{
+  "version": "v1",
+  "frozen_date": "2026-12-09",
+  "scope": "group C slow_target curriculum with unseen narrow-gap test",
+  "seeds": [
+    1,
+    7,
+    42,
+    123,
+    2024
+  ],
+  "episodes_per_seed": 1000,
+  "eval_episodes_per_task": 30,
+  "generation_budget": 3,
+  "base_config": {
+    "reward_mode": "incremental",
+    "include_best_state": true,
+    "terminate_on_pass": false
+  },
+  "dqn_variant": {
+    "name": "slow_target",
+    "target_update": 200,
+    "double_dqn": false,
+    "learning_rate_end": null
+  },
+  "curriculum_stages": [
+    {
+      "fraction": 0.4,
+      "tasks": [
+        "rectangle-tight",
+        "single-hole-constrained"
+      ]
+    },
+    {
+      "fraction": 0.7,
+      "tasks": [
+        "rectangle-tight",
+        "single-hole-constrained",
+        "narrow-gap-training-task"
+      ]
+    },
+    {
+      "fraction": 1.0,
+      "tasks": [
+        "rectangle-tight",
+        "single-hole-constrained",
+        "narrow-gap-training-task",
+        "narrow-gap-hard-training"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "rectangle-tight",
+      "case": "rectangle",
+      "refine": null,
+      "split": "train",
+      "difficulty": "tight",
+      "max_triangles": 150,
+      "min_shape_quality": 0.12
+    },
+    {
+      "task_id": "single-hole-constrained",
+      "case": "single-hole",
+      "refine": null,
+      "split": "train",
+      "difficulty": "tight",
+      "max_triangles": 320,
+      "min_shape_quality": 0.2
+    },
+    {
+      "task_id": "narrow-gap-training-task",
+      "case": "narrow-gap-training",
+      "refine": null,
+      "split": "train",
+      "difficulty": "medium",
+      "max_triangles": 450,
+      "min_shape_quality": 0.65
+    },
+    {
+      "task_id": "narrow-gap-hard-training",
+      "case": "narrow-gap",
+      "refine": null,
+      "split": "train",
+      "difficulty": "hard",
+      "max_triangles": 500,
+      "min_shape_quality": 0.75
+    },
+    {
+      "task_id": "double-hole-strict",
+      "case": "double-hole",
+      "refine": "left",
+      "split": "validation",
+      "difficulty": "hard",
+      "max_triangles": 450,
+      "min_shape_quality": 0.7
+    },
+    {
+      "task_id": "narrow-gap-validation-task",
+      "case": "narrow-gap-validation",
+      "refine": null,
+      "split": "validation",
+      "difficulty": "hard",
+      "max_triangles": 500,
+      "min_shape_quality": 0.75
+    },
+    {
+      "task_id": "narrow-gap-unseen-task",
+      "case": "narrow-gap-unseen",
+      "refine": null,
+      "split": "test",
+      "difficulty": "hard",
+      "max_triangles": 500,
+      "min_shape_quality": 0.75
+    }
+  ],
+  "unseen_test_task": {
+    "task_id": "narrow-gap-unseen-task",
+    "case": "narrow-gap-unseen",
+    "refine": null,
+    "split": "test",
+    "difficulty": "hard",
+    "max_triangles": 500,
+    "min_shape_quality": 0.75
+  },
+  "notes": [
+    "The unseen test task uses a new 0.9 mm gap with shifted, taller obstacles.",
+    "The unseen test threshold is frozen at 500 triangles and minimum quality 0.75 before any result is read.",
+    "Do not retune the unseen test threshold after viewing results; create a new version instead."
+  ]
+}

@@ -1,7 +1,7 @@
 # Phase 12 第二后端与外部算例评估
 
 - 日期：2026-12-06
-- 状态：可行性评估；第二后端未运行；外部 CAD 已选定 NIST FTC-11，但正式复跑未运行
+- 状态：第二后端未运行；NIST FTC-11 外部 CAD smoke test 已通过
 
 ## 1. 第二网格后端
 
@@ -14,13 +14,13 @@
 
 Netgen FEM 本身采用 GPL 许可。若后续引入，需要先确认与项目分发方式的兼容性，并在隔离环境中验证真正的 Python 绑定、STEP 导入、物理组、局部尺寸场、MSH 导出和质量指标。
 
-建议顺序：先按已冻结的 NIST FTC-11 完成外部 CAD smoke test，再在明确能力缺口下评估真正的 Netgen 绑定；snappyHexMesh 仅在需要六面体主导流程时投入。FTC-11 的准入记录见 [PHASE12_EXTERNAL_CAD_CASE.md](PHASE12_EXTERNAL_CAD_CASE.md)。
+建议顺序：NIST FTC-11 已完成首个外部 CAD smoke test；下一步增加更复杂几何族，再在明确能力缺口下评估真正的 Netgen 绑定；snappyHexMesh 仅在需要六面体主导流程时投入。结果见 [PHASE12_EXTERNAL_CAD_REPORT.md](PHASE12_EXTERNAL_CAD_REPORT.md)。
 
 ## 2. 公开外部 CAD 算例候选
 
 | 候选 | 优势 | 当前阻塞 |
 |---|---|---|
-| NIST STEP 测试资源 | 几何拓扑多样、公开资源 | **已选定 FTC-11 AP203 geometry-only**；文件和来源已冻结，正式复跑未运行 |
+| NIST STEP 测试资源 | 几何拓扑多样、公开资源 | **FTC-11 smoke test PASS**；33,032 四面体，双求解器目标量相对差 ≤ 3.73×10⁻⁸ |
 | NAFEMS 弹性基准 | 有公开结构参考数据 | 需确认再分发条款、匹配几何/单位/边界条件；暂不选 |
 | CalculiX 示例问题 | 求解器原生输入输出 | 需审查示例许可，并避免形成循环验证；暂不选 |
 

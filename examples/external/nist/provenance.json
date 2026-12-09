@@ -37,5 +37,6 @@
     "surface_area_mm2": 5474.478682976481
   },
   "usage": "External CAD import, semantic registration, mesh audit and solver-adapter smoke test only; not a physical validation reference.",
-  "status": "selected_not_run"
+  "status": "smoke_test_passed",
+  "smoke_test_report": "artifacts/phase12/external-nist-ftc11-v1/report.json"
 }

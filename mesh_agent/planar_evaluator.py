@@ -82,6 +82,26 @@ CASES = {
         Rectangle("left_obstacle", 8.0, 5.0, 19.6, 19.0),
         Rectangle("right_obstacle", 20.4, 5.0, 32.0, 19.0),
     )),
+    "narrow-gap-training": Plate(obstacles=(
+        Rectangle("left_obstacle", 8.0, 5.0, 19.4, 19.0),
+        Rectangle("right_obstacle", 20.6, 5.0, 32.0, 19.0),
+    )),
+    "narrow-gap-validation": Plate(obstacles=(
+        Rectangle("left_obstacle", 8.0, 5.0, 19.5, 19.0),
+        Rectangle("right_obstacle", 20.5, 5.0, 32.0, 19.0),
+    )),
+    "narrow-gap-unseen": Plate(obstacles=(
+        Rectangle("left_obstacle", 7.0, 4.0, 19.1, 20.0),
+        Rectangle("right_obstacle", 20.0, 4.0, 33.0, 20.0),
+    )),
+    "narrow-gap-unseen-v2": Plate(obstacles=(
+        Rectangle("left_obstacle", 6.5, 3.5, 18.6, 20.5),
+        Rectangle("right_obstacle", 19.7, 3.5, 33.5, 20.5),
+    )),
+    "narrow-gap-unseen-v3": Plate(obstacles=(
+        Rectangle("left_obstacle", 5.8, 3.2, 18.8, 20.8),
+        Rectangle("right_obstacle", 19.8, 3.2, 34.2, 20.8),
+    )),
 }
 COORDINATE_TOLERANCE_MM = 1e-7
 POLYGON_AREA_TOLERANCE_MM2 = 1e-8
@@ -404,7 +424,10 @@ def evaluate(path, case, *, refine=None):
         report["tolerances"].update(corner_near_radius_mm=CORNER_NEAR_DISTANCE_MM,
                                     corner_far_distance_mm=CORNER_FAR_DISTANCE_MM,
                                     max_corner_near_to_far_edge_ratio=MAX_REFINED_EDGE_RATIO)
-    elif case == "narrow-gap":
+    elif case in {
+        "narrow-gap", "narrow-gap-training", "narrow-gap-validation",
+        "narrow-gap-unseen", "narrow-gap-unseen-v2", "narrow-gap-unseen-v3",
+    }:
         report["tolerances"]["min_gap_triangle_spans"] = MIN_GAP_CELLS
     try:
         with path.open("rb") as source:

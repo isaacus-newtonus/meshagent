@@ -19,7 +19,7 @@ def test_nist_ftc11_file_is_frozen():
     assert path.is_file()
     assert path.stat().st_size == provenance["file_bytes"]
     assert hashlib.sha256(path.read_bytes()).hexdigest() == provenance["file_sha256"]
-    assert provenance["status"] == "selected_not_run"
+    assert provenance["status"] == "smoke_test_passed"
 
 
 def test_nist_ftc11_geometry_reference_is_reproducible():

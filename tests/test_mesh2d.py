@@ -67,6 +67,24 @@ class PlanarMeshTests(unittest.TestCase):
             self.assertGreaterEqual(section["triangle_spans"], 4)
             self.assertAlmostEqual(section["covered_width_mm"], good["width_mm"])
 
+    def test_narrow_gap_variants_have_expected_geometry(self):
+        expected_widths = {
+            "narrow-gap-training": 1.2,
+            "narrow-gap-validation": 1.0,
+            "narrow-gap-unseen": 0.9,
+            "narrow-gap-unseen-v2": 1.1,
+            "narrow-gap-unseen-v3": 1.0,
+        }
+        for case, width in expected_widths.items():
+            with self.subTest(case=case):
+                report = self.reports[case]
+                self.assertEqual(report["status"], "passed", report["failures"])
+                self.assertAlmostEqual(report["metrics"]["gap"]["width_mm"], width)
+                self.assertGreaterEqual(report["metrics"]["triangles"], 4)
+        self.assertNotEqual(CASES["narrow-gap-unseen"].obstacles, CASES["narrow-gap"].obstacles)
+        self.assertEqual(CASES["narrow-gap-unseen"].obstacles[0].y_min, 4.0)
+        self.assertEqual(CASES["narrow-gap-unseen"].obstacles[0].y_max, 20.0)
+
     def test_generation_timeout_cleans_partial_export(self):
         output = self.root / "timed-out"
 

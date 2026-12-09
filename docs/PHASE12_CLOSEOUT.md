@@ -1,7 +1,7 @@
 # Phase 12 收口结论
 
 - 日期：2026-12-06
-- 状态：**WP1–WP4 PASS；完整 Phase 12 为 PARTIAL**
+- 状态：**WP1–WP4 与 NIST FTC-11 外部 CAD smoke test PASS；完整 Phase 12 为 PARTIAL**
 - 上游报告：[PHASE12_REPORT.md](PHASE12_REPORT.md)、[PHASE12_WP2_REPORT.md](PHASE12_WP2_REPORT.md)、[PHASE12_WP3_REPORT.md](PHASE12_WP3_REPORT.md)、[PHASE12_WP4_REPORT.md](PHASE12_WP4_REPORT.md)
 - 外部 CAD 准入记录：[PHASE12_EXTERNAL_CAD_CASE.md](PHASE12_EXTERNAL_CAD_CASE.md)
 
@@ -16,6 +16,7 @@
 | 体源制造解 | 非零体源的温度 L2/H1 误差和能量平衡通过 Gate | 冻结多项式制造解和校准后的体源强度 |
 | Robin 对流 | 对流弱形式、面映射和跨求解器热流一致 | 单个冷端面、恒定对流系数、线性稳态 |
 | 非线性辐射 | 辐射弱形式、Newton 求解和 CalculiX `*RADIATE` 交叉核验通过 | 单个热端面、恒定发射率、环境温度固定；不做接触/耦合 |
+| 外部 CAD 适配器 | NIST FTC-11 完成几何绑定、网格和双求解器线弹性 smoke test | 单个公开精确 B-rep；不是真实物理验证或通用 CAD 能力 |
 
 ## 2. 关键数值结论
 
@@ -33,17 +34,18 @@
 2. 环境中的 `netgen` 0.3.0 是 network generator，不是 Netgen FEM 绑定；不能作为第二网格后端。
 3. snappyHexMesh 未安装；当前第二后端仍是内置结构化盒子，能力受限。
 4. 非均匀材料、热-结构耦合、接触、非线性和复杂装配未实现。
-5. NIST 外部 CAD 已选定并冻结文件，但尚未运行正式复跑；不得标记为 PASS。
+5. NIST FTC-11 外部 CAD 已完成适配器 smoke test，33,032 个四面体，跨求解器目标量相对差 ≤ `3.73×10⁻⁸`；该结果不是物理验证。
 6. NIST STEP 文件自身不是无错误参考文件；外部算例只用于迁移与几何/网格核验，不作为物理真值。
 
 ## 4. 收口后的状态口径
 
 - Phase 12 WP1–WP4：**PASS**。
-- 完整 Phase 12：**PARTIAL**，剩余外部 CAD 正式复跑和按真实能力缺口引入第二后端。
+- NIST FTC-11 外部 CAD smoke test：**PASS**。
+- 完整 Phase 12：**PARTIAL**，剩余第二后端评估和更广泛外部几何族；当前没有为引入第二后端而引入第二后端。
 - Phase 13：**协议已准备，尚未运行**；设计变量、约束和高精度复算 Gate 见 [PHASE13_PROTOCOL.md](PHASE13_PROTOCOL.md)。
 
 ## 5. 下一阶段准入
 
-1. 按 [PHASE12_EXTERNAL_CAD_CASE.md](PHASE12_EXTERNAL_CAD_CASE.md) 完成 NIST FTC-11 的几何导入、语义区域登记和网格验收。
+1. 将 NIST FTC-11 的适配器经验整理为可复用外部 CAD 导入契约，并增加一个更复杂几何族。
 2. 在 Phase 13 正式搜索前，先实现可变厚度模板和候选高精度复算器，并通过正负向测试。
 3. 只有真实 Netgen FEM 绑定或复杂几何需求明确后，才启动第二后端评估。
