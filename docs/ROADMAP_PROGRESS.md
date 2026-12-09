@@ -1,12 +1,12 @@
 # MeshAgent 研究路线图进展对照
 
 - 对照基线：[原 MeshAgent 路线图](../MeshAgent_Roadmap.md) v1.1 与 [CAD 到 CAE 长期研究路线图](CAD_CAE_RESEARCH_ROADMAP.md) v1.0（2026-12-05）
-- 整理日期：2026-12-09（本次复核同步 Phase 11 WP1–WP4、Phase 12 WP1–WP4 与外部 CAD、Phase 13 WP1–WP2、Phase 5 RL 扩展实验；Phase 13 WP3 pilot 与后续协议评估另行同步）
+- 整理日期：2026-12-09（本次复核同步 Phase 11 WP1–WP4、Phase 12 WP1–WP4 与外部 CAD、Phase 13 WP1–WP2 与 WP3 pilot、Phase 5 RL 扩展实验及后续协议评估）
 - 状态口径：`PASS` 表示有代码、测试和可复核证据；`PARTIAL` 表示仅覆盖部分工作包；`NOT STARTED` 表示尚未形成阶段交付物。
 
 ## 1. 结论摘要
 
-当前项目已完成 **Phase 1 首批二维参数化工况验收**、**Phase 2 本地工具/Skill/运行时验收**、**Phase 3 自然语言 Agent MVP 验收**、**Phase 4 冻结研究基准验收**、**Phase 5 强化学习实验**、**Phase 6 Poisson 物理基准验收**、**Phase 7 工业与双后端契约验收**、**Phase 8 冻结静力基准验收** 和 **Phase 9 冻结改版重绑基准验收**。Phase 10 已完成脚本化基准、Qwen3 4B 真实复测和 Phase 10B 协议归因/泛化盲测；扁平草稿协议与确定性归一化是主要提升来源，反馈规划在泛化集达到 12/12，但相对规则基线的区间仍包含 0。Phase 11 已完成 WP1 目标量精度协议、三档参考收敛和环带积分诊断，完成 WP2 均匀/几何基线 pilot 与三维应力恢复指示量诊断，完成 WP3 指示量到尺寸场、自适应重划和语义重绑闭环，并完成 WP4 应力/残差组合指示量、对称双孔板迁移和 3 次重复成本实验；组合自适应在两个单孔算例均 3/3 达到精度，但累计成本高于几何基线，因此尚不能宣称自适应成本收益。Phase 12 已完成 WP1 静力跨求解器证据整理和三维稳态导热解析闭环，完成 WP2 CalculiX 导热交叉求解与孔径 4/6 mm 带孔改版迁移，完成 WP3 非零体源制造解与 Robin 对流边界，并完成 WP4 非线性辐射边界及第二后端/外部算例评估；辐射算例总热流 `0.0731248 W`，两求解器温度最大差约 `7.6×10⁻⁵ K`。Phase 12 结论已冻结，NIST FTC-11 已完成首个外部 CAD 线弹性 smoke test，33,032 个四面体，跨求解器目标量最大相对差 `3.73×10⁻⁸`；第二网格后端仍待能力缺口驱动。Phase 13 已完成 WP1 可变厚度模板和候选高精度复算，并完成 WP2 同预算搜索策略比较：3 策略 × 3 重复 × 12 次筛选，共 108 次实际求解；贝叶斯与脚本化受约束策略终审平均减重分别为 `34.46%` 和 `34.31%`，高于 LHS 的 `29.04%`，但约束余量更小。Phase 5 后续实验进一步表明：best-so-far 状态与慢目标网络更新可改善训练稳定性，课程学习与简单局部尺寸强制策略未能解决窄间隙任务，而扩展离散动作网格使 RL 在验证与未见 v3 窄间隙上达到 100% 成功、质量达到或略超强搜索基线，但生成次数尚无优势。
+当前项目已完成 **Phase 1 首批二维参数化工况验收**、**Phase 2 本地工具/Skill/运行时验收**、**Phase 3 自然语言 Agent MVP 验收**、**Phase 4 冻结研究基准验收**、**Phase 5 强化学习实验**、**Phase 6 Poisson 物理基准验收**、**Phase 7 工业与双后端契约验收**、**Phase 8 冻结静力基准验收** 和 **Phase 9 冻结改版重绑基准验收**。Phase 10 已完成脚本化基准、Qwen3 4B 真实复测和 Phase 10B 协议归因/泛化盲测；扁平草稿协议与确定性归一化是主要提升来源，反馈规划在泛化集达到 12/12，但相对规则基线的区间仍包含 0。Phase 11 已完成 WP1 目标量精度协议、三档参考收敛和环带积分诊断，完成 WP2 均匀/几何基线 pilot 与三维应力恢复指示量诊断，完成 WP3 指示量到尺寸场、自适应重划和语义重绑闭环，并完成 WP4 应力/残差组合指示量、对称双孔板迁移和 3 次重复成本实验；组合自适应在两个单孔算例均 3/3 达到精度，但累计成本高于几何基线，因此尚不能宣称自适应成本收益。Phase 12 已完成 WP1 静力跨求解器证据整理和三维稳态导热解析闭环，完成 WP2 CalculiX 导热交叉求解与孔径 4/6 mm 带孔改版迁移，完成 WP3 非零体源制造解与 Robin 对流边界，并完成 WP4 非线性辐射边界及第二后端/外部算例评估；辐射算例总热流 `0.0731248 W`，两求解器温度最大差约 `7.6×10⁻⁵ K`。Phase 12 结论已冻结，NIST FTC-11 已完成首个外部 CAD 线弹性 smoke test，33,032 个四面体，跨求解器目标量最大相对差 `3.73×10⁻⁸`；第二网格后端仍待能力缺口驱动。Phase 13 已完成 WP1 可变厚度模板和候选高精度复算，并完成 WP2 同预算搜索策略比较：3 策略 × 3 重复 × 12 次筛选，共 108 次实际求解；贝叶斯与脚本化受约束策略终审平均减重分别为 `34.46%` 和 `34.31%`，高于 LHS 的 `29.04%`，但约束余量更小。Phase 5 后续实验进一步表明：best-so-far 状态与慢目标网络更新可改善训练稳定性，课程学习与简单局部尺寸强制策略未能解决窄间隙任务，而扩展离散动作网格使 RL 在验证与未见 v3 窄间隙上达到 100% 成功、质量达到或略超强搜索基线，但生成次数尚无优势。Phase 13 WP3 pilot 已完成 24 次材料/牵引力扰动筛选求解，缩放最大误差 `4.51×10⁻⁸`，但 4 个候选在 `E×0.9` 与牵引力 `×1.1` 组合最坏情形下均不稳健，完整 Phase 13 仍为 PARTIAL。
 
 - **M1 可信网格环境：在首批参数化二维工况范围内达成。** 六个工况的 G1–G7 全部 PASS，具备独立重读、异常拒绝、重复生成和 SHA-256 归档证据。
 - **Phase 1 仍有范围偏差：** 测试采用 `unittest` 风格，但已由 `pytest` 运行；没有通用二维 CAD 导入；没有独立的通用几何特征提取模块。
@@ -33,6 +33,7 @@
 - **Phase 12 收口：WP1–WP4 与外部 CAD smoke test PASS，完整 Phase 12 为 PARTIAL。** 已冻结静力交叉求解、稳态导热、带孔迁移、体源制造解、对流、辐射和首个外部 CAD 适配器的适用范围；第二后端与更广泛外部几何族仍未覆盖。
 - **Phase 13 WP1 可变厚度模板与候选复算：PASS。** 已完成 24 个筛选设计和 4 个高精度候选；推荐 `r=4.5,t=4.5`，质量 `31.6647 g`，减重 `26.10%`，位移/应力保守上界均满足限制。
 - **Phase 13 WP2 同预算搜索策略比较：PASS。** 3 策略 × 3 重复 × 12 次筛选，共 108 次实际求解；贝叶斯与脚本化受约束策略终审平均减重 `34.46%/34.31%`，高于 LHS 的 `29.04%`，但约束余量更小。首次实现缺陷目录 `wp2-v1` 保留，正式结论使用修复后的 `wp2-v2`。
+- **Phase 13 WP3 敏感性 pilot：数值 PASS，稳健性负结果。** 4 个候选 × 6 种 E/牵引力扰动共 24 次筛选求解全部通过，缩放最大误差 `4.51×10⁻⁸`；但组合最坏情形下 4 个候选的位移与应力保守上界均越限，无稳健可行候选。几何公差、泊松比、实验确认与更广泛几何族仍未运行，完整 Phase 13 仍 PARTIAL。
 - **研究问题：部分回答。** RL 相对强基线的价值已得到负结果；二维 Poisson 与首条三维线弹性已有初步证据；真实 LLM-only、目标量驱动三维自适应、跨后端策略迁移和设计优化仍未回答。
 
 ## 2. Phase 状态矩阵
@@ -51,7 +52,7 @@
 | 10 Agent & Blind Benchmark | **PASS（研究基准完成，模型准入通过）** | 11 任务、4 策略、44 运行、3 消融完成；脚本化与 Qwen3 4B 真实 Gate 通过；Phase 10B 归因/泛化 150 运行完成，默认保留规则基线 |
 | 11 Goal-Oriented Adaptivity | **PARTIAL（WP1–WP4 PASS）** | WP1–WP3 参考、基线、指示量和重划闭环已完成；WP4 组合指示量 3/3 达到精度并迁移双孔板，但成本高于几何基线；对偶加权残差与更广泛几何族尚未开展 |
 | 12 Cross-Backend & Second Physics | **PARTIAL（WP1–WP4 与外部 CAD smoke test PASS）** | 静力跨求解器、导热解析/交叉求解、带孔迁移、体源制造解、对流、辐射和 NIST FTC-11 外部 CAD 已完成；第二后端与更广泛外部几何族仍未覆盖 |
-| 13 Simulation-Driven Design | **PARTIAL（WP1–WP2 PASS）** | 可变厚度模板、候选高精度复算和 3 策略同预算比较已完成；贝叶斯/脚本化策略减重高于 LHS 但余量更小；WP3 敏感性与独立确认尚未开始 |
+| 13 Simulation-Driven Design | **PARTIAL（WP1–WP2 PASS；WP3 pilot 数值 PASS、稳健性负结果）** | 可变厚度模板、候选高精度复算、3 策略同预算比较和 E/牵引力敏感性 pilot 已完成；4 个候选在组合最坏扰动下均不稳健；完整 WP3 的几何公差、泊松比、实验确认和更广泛几何族未运行 |
 
 ## 3. Phase 1 详细对照
 
@@ -361,9 +362,9 @@
 
 证据入口：[PHASE12_PROTOCOL.md](PHASE12_PROTOCOL.md)、[PHASE12_REPORT.md](PHASE12_REPORT.md)、[WP1 证据包](../artifacts/phase12/v1/report.json)、[WP2 协议](PHASE12_WP2_PROTOCOL.md)、[WP2 报告](PHASE12_WP2_REPORT.md)、[WP2 证据包](../artifacts/phase12/wp2-v1/report.json)、[WP3 协议](PHASE12_WP3_PROTOCOL.md)、[WP3 报告](PHASE12_WP3_REPORT.md)、[WP3 证据包](../artifacts/phase12/wp3-v1/report.json)、[WP4 协议](PHASE12_WP4_PROTOCOL.md)、[WP4 报告](PHASE12_WP4_REPORT.md)、[WP4 证据包](../artifacts/phase12/wp4-v1/report.json)、[扩展评估](PHASE12_EXTENSION_ASSESSMENT.md)、[Phase 12 收口](PHASE12_CLOSEOUT.md)、[外部 CAD 准入记录](PHASE12_EXTERNAL_CAD_CASE.md)、[外部 CAD 协议](PHASE12_EXTERNAL_CAD_PROTOCOL.md)、[外部 CAD 报告](PHASE12_EXTERNAL_CAD_REPORT.md)、[外部 CAD 证据包](../artifacts/phase12/external-nist-ftc11-v1/report.json)、[WP4 SHA-256 清单](../artifacts/phase12/wp4-v1/SHA256SUMS)。
 
-## 15. Phase 13 — 仿真驱动设计迭代（WP1–WP2）
+## 15. Phase 13 — 仿真驱动设计迭代（WP1–WP2 与 WP3 pilot）
 
-**结论：WP1 候选高精度复算与 WP2 同预算搜索策略比较均已通过；贝叶斯和脚本化受约束策略在本次 pilot 中减重高于 LHS，但约束余量更小。**
+**结论：WP1 候选高精度复算与 WP2 同预算搜索策略比较均已通过；WP3 pilot 的材料/牵引力扰动求解与缩放核验通过，但 4 个候选在组合最坏情形下均不稳健。完整 Phase 13 仍为 PARTIAL。**
 
 | 项目 | 当前状态 | 冻结内容 |
 |---|---|---|
@@ -374,13 +375,14 @@
 | 候选筛选 | **PASS（pilot）** | 24 个筛选设计；基准 + 3 个候选完成高精度复算 |
 | 推荐方案 | **PASS** | `r=4.5,t=4.5`，质量 `31.6647 g`，减重 `26.10%`，保守约束满足 |
 | WP2 搜索策略比较 | **PASS** | 3 策略 × 3 重复 × 12 次筛选；贝叶斯/脚本化终审平均减重 `34.46%/34.31%`，LHS 为 `29.04%` |
-| WP3 敏感性与独立确认 | **NOT STARTED** | 材料/载荷波动、更广泛几何族和独立物理确认尚未开展 |
+| WP3 pilot 敏感性 | **PASS（数值；稳健性负结果）** | 4 候选 × 6 扰动共 24 次筛选求解全部通过，缩放最大误差 `4.51×10⁻⁸`；组合最坏情形下无候选稳健可行 |
+| WP3 完整项 | **NOT STARTED** | 几何制造公差、泊松比扰动、更广泛几何族和实验/独立物理确认尚未开展 |
 
-证据入口：[PHASE13_PROTOCOL.md](PHASE13_PROTOCOL.md)、[phase13_design_problem.json](../configs/phase13_design_problem.json)、[WP1 报告](PHASE13_WP1_REPORT.md)、[WP1 证据包](../artifacts/phase13/wp1-v1/report.json)、[WP2 协议](PHASE13_WP2_PROTOCOL.md)、[WP2 配置](../configs/phase13_wp2_search.json)、[WP2 报告](PHASE13_WP2_REPORT.md)、[WP2 正式证据包](../artifacts/phase13/wp2-v2/report.json)、[WP2 首次实现记录](../artifacts/phase13/wp2-v1/report.json)、[协议测试](../tests/test_phase13_protocol.py)、[WP1 测试](../tests/test_phase13_design.py)、[WP2 测试](../tests/test_phase13_search.py)。
+证据入口：[PHASE13_PROTOCOL.md](PHASE13_PROTOCOL.md)、[phase13_design_problem.json](../configs/phase13_design_problem.json)、[WP1 报告](PHASE13_WP1_REPORT.md)、[WP1 证据包](../artifacts/phase13/wp1-v1/report.json)、[WP2 协议](PHASE13_WP2_PROTOCOL.md)、[WP2 配置](../configs/phase13_wp2_search.json)、[WP2 报告](PHASE13_WP2_REPORT.md)、[WP2 正式证据包](../artifacts/phase13/wp2-v2/report.json)、[WP2 首次实现记录](../artifacts/phase13/wp2-v1/report.json)、[协议测试](../tests/test_phase13_protocol.py)、[WP1 测试](../tests/test_phase13_design.py)、[WP2 测试](../tests/test_phase13_search.py)、[WP3 pilot 协议](PHASE13_WP3_PROTOCOL.md)、[WP3 配置](../configs/phase13_wp3_sensitivity.json)、[WP3 pilot 报告](PHASE13_WP3_REPORT.md)、[WP3 pilot 证据包](../artifacts/phase13/wp3-pilot-v1/report.json)、[WP3 测试](../tests/test_phase13_sensitivity.py)。
 
 ## 16. 与路线图的整体偏差
 
-1. **进展文档已同步至长期路线：** 原 Phase 1–7 在各自声明范围内 PASS；Phase 8–9 冻结基准通过；Phase 10 研究基准和 Phase 10B 协议归因/泛化盲测完成，脚本化与真实模型 Gate 均通过；Phase 11 WP1–WP4 通过，完整 Phase 11 仍为 PARTIAL；Phase 12 WP1–WP4 与 NIST FTC-11 外部 CAD smoke test 通过，完整 Phase 12 仍为 PARTIAL；Phase 13 WP1–WP2 通过，WP3 尚未开始。
+1. **进展文档已同步至长期路线：** 原 Phase 1–7 在各自声明范围内 PASS；Phase 8–9 冻结基准通过；Phase 10 研究基准和 Phase 10B 协议归因/泛化盲测完成，脚本化与真实模型 Gate 均通过；Phase 11 WP1–WP4 通过，完整 Phase 11 仍为 PARTIAL；Phase 12 WP1–WP4 与 NIST FTC-11 外部 CAD smoke test 通过，完整 Phase 12 仍为 PARTIAL；Phase 13 WP1–WP2 通过，WP3 pilot 数值通过但稳健性为负结果，完整 WP3 尚未完成。
 2. **入口命名容易误解：** `scripts.meshagent` 是确定性 STEP CLI；自然语言 Agent 入口是 `scripts.mesh_agent_run`。安装后对应 `meshagent` 与 `mesh-agent-run` console scripts。
 3. **工程化基础已补齐：** 已有 [pyproject.toml](../pyproject.toml)、pytest 配置、开发依赖、console scripts、[Makefile](../Makefile) 和 [GitHub Actions CI](../.github/workflows/ci.yml)；测试主体仍使用 `unittest` 风格，但已由 pytest 运行。本次 `make check` 通过；远端 CI 的 Ubuntu/macOS × Python 3.12/3.13 四个任务全部成功。
 4. **二维能力范围较窄：** 仅支持代码内声明的参数化参考几何，不支持外部二维 CAD 导入。
@@ -618,18 +620,33 @@
 - 穷举确认旧动作网格无合法 3 步通过序列；扩展网格并修复合法性检查后，RL 在验证与未见 v3 窄间隙均达到 100% 成功，质量达到或略超强搜索基线，但生成次数没有优势；
 - 生成 8 份 RL 后续报告和 3 份冻结实验配置，原始输出位于被忽略的 `demo-output/rl/`。
 
-### 下一步建议：Phase 13 WP3 敏感性与独立确认
+### P26：Phase 13 WP3 敏感性 pilot — 已完成（稳健性负结果）
 
-1. **冻结 WP3 协议：** 明确材料、载荷和几何参数扰动范围、重复次数和稳健性指标。
-2. **比较推荐方案区间：** 对 LHS、贝叶斯和脚本化候选进行参数敏感性分析。
-3. **增加独立确认：** 选择公开实验或更严格参考，区分数值核验与物理确认。
-4. **评估几何族泛化：** 在孔位、双孔或圆角几何上检查搜索策略是否仍有效。
+- 冻结 WP3 pilot 协议与机器可读配置，候选按“每策略最轻可行终审 + WP1 推荐”规则自动选取并去重；
+- 4 个候选 × 6 种扰动（E 与牵引力各 `0.9/1.0/1.1` 及组合最坏情形）共 24 次筛选求解全部通过，墙钟 `7.84 s`，本地证据包 385 条 SHA-256 校验一致；
+- 实测缩放最大相对误差 `4.51×10⁻⁸`（Gate 1%），所有扰动网格与 nominal 网格 SHA 一致，名义材料/载荷常量在正常与异常路径均恢复；
+- 按名义高精度保守上界计算组合最坏上界（位移 `×1.2222`、应力 `×1.1`）后，4 个候选均同时超过位移与应力限制，无稳健可行候选；LHS 候选余量最大（应力牵引力余量约 `7.42%`），贝叶斯候选最轻但余量最小（约 `1.23%`）；
+- 生成 [WP3 pilot 报告](PHASE13_WP3_REPORT.md)；几何公差、泊松比、实验确认和更广泛几何族仍为 NOT RUN，完整 Phase 13 保持 PARTIAL。
+
+### P27：后续研究协议与阻塞评估 — 已完成文档同步
+
+- 新增 [FOLLOWUP_PROTOCOLS.md](FOLLOWUP_PROTOCOLS.md)，依次冻结 Phase 11 对偶加权残差 bar 原型 pilot、Phase 12 真正 Netgen FEM 后端能力探针与外部 CAD 入口条件、RL 提前停止/行为克隆映射/两阶段动作 pilot 的 Gate 与阻塞；
+- 本地核实：CalculiX 2.24 可用，`snappyHexMesh` 缺失，现有 Python `netgen` 包不是 FEM 绑定且 `ngsolve` 不可导入，因此 Phase 12 第二后端继续 NOT RUN；
+- 三项均只是协议与评估状态，未启动正式实验，不标记 PASS。
+
+### 下一步建议：补全 Phase 13 WP3 并推进后续 pilot
+
+1. **完整 WP3：** 冻结几何制造公差与泊松比扰动范围，补做更广泛几何族搜索，并选择公开实验或独立物理数据完成确认，区分数值核验与物理确认。
+2. **稳健性再设计：** 若保留 `E×0.9`、牵引力 `×1.1` 的组合扰动量级，搜索时应直接要求名义位移余量至少约 `22.22%`、应力余量至少 `10%`，并报告质量代价；也可先用工程依据收窄扰动范围，但不得事后改 Gate。
+3. **Phase 11 对偶 pilot：** 先在 bar 解析算例上建立独立伴随求解与目标量误差对比，通过后再扩展到板件端面位移。
+4. **Phase 12 后端探针：** 在隔离环境安装真正的 Netgen/NGSolve FEM 绑定并通过能力契约后，再评估跨后端迁移；新外部 CAD 必须先冻结来源与协议版本。
+5. **RL 样本效率：** 在扩展网格上先验证提前停止策略，再依次评估 expert 连续到离散动作的 BC 映射可行性和两阶段动作结构；未见阈值保持冻结。
 
 ## 18. 当前可宣称的成果
 
 可以准确宣称：
 
-> 项目已完成首批二维参数化几何的确定性网格生成、独立评价、异常测试、重复生成和审计归档，Phase 1 的 G1–G7 在声明范围内全部通过；已实现 Schema 驱动的原子工具、组合 Skill、状态机、候选事务、回退和轨迹重放，Phase 2 本地切片 G1–G5 全部通过；已实现自然语言任务解析、模型无关 Agent 闭环、预算停止、恢复重试和 CLI，Phase 3 MVP G1–G5 在离线规则与脚本化模型范围内全部通过；已冻结 8 任务、5 基线、2 轮重复和 148 条轨迹的研究基准，Phase 4 G1–G5 全部通过；已实现 Gymnasium 环境、NumPy DQN、3 种子训练、消融和强基线比较，Phase 5 G1–G5 全部通过，并获得 RL 未优于强基线的负结果；已实现 scikit-fem Poisson 制造解、L2/H1 误差、残差估计、自适应细化和均匀基线，Phase 6 G1–G5 在 Poisson 范围内全部通过；已实现三维 STEP 特征分析、保守修复、Gmsh/结构化盒子双后端、能力契约和 5 个工业案例，Phase 7 G1–G5 在限定范围内全部通过；Phase 8 冻结静力基准和 Phase 9 冻结改版重绑基准均已通过正式 Gate；Phase 10 脚本化 CAE 智能体基准已通过正式 Gate；扁平草稿协议下 Qwen3 4B 真实模型反馈规划 11/11、仅提取 9/11，真实 Gate 通过；Phase 10B 协议归因与泛化盲测确认扁平化与确定性归一化贡献最大，泛化反馈规划 12/12，但未证明稳定优于规则基线；Phase 11 WP1 已冻结目标量精度协议并建立三档参考，环带积分误差和参考不确定性满足当前 Gate；WP2 已完成均匀/几何基线 pilot 和三维应力恢复指示量诊断；WP3 已实现指示量到尺寸场、自适应重划和语义重绑闭环；WP4 已完成组合指示量、对称双孔板迁移和 3 次重复成本实验，组合自适应达到精度但成本高于几何基线，尚未证明自适应成本收益；Phase 12 WP1 已完成三维稳态导热解析闭环，温度、热流和能量平衡通过 Gate；WP2 已完成 CalculiX 公共网格交叉求解和带孔改版迁移，温度/热流一致性与重绑证据通过；WP3 已完成体源制造解和 Robin 对流边界，解析误差、能量平衡和跨求解器一致性通过；WP4 已完成非线性辐射边界和跨求解器核验，并完成第二后端与外部算例评估；Phase 12 结论已冻结，NIST FTC-11 外部 CAD 线弹性 smoke test 已通过，33,032 个四面体，跨求解器目标量最大相对差 3.73×10⁻⁸；Phase 13 WP1 已完成可变厚度模板、24 点筛选和 4 个高精度候选复算，推荐 `r=4.5,t=4.5` 减重 26.10% 且满足保守约束；WP2 已完成 3 策略同预算比较，贝叶斯与脚本化受约束策略终审平均减重高于 LHS，但约束余量更小；Phase 5 后续实验已确认旧离散动作网格在窄间隙任务上不可行，扩展动作网格使 RL 在验证与未见 v3 上达到 100% 成功且质量达到或略超强搜索基线，但尚未证明生成次数或总体效率优势。
+> 项目已完成首批二维参数化几何的确定性网格生成、独立评价、异常测试、重复生成和审计归档，Phase 1 的 G1–G7 在声明范围内全部通过；已实现 Schema 驱动的原子工具、组合 Skill、状态机、候选事务、回退和轨迹重放，Phase 2 本地切片 G1–G5 全部通过；已实现自然语言任务解析、模型无关 Agent 闭环、预算停止、恢复重试和 CLI，Phase 3 MVP G1–G5 在离线规则与脚本化模型范围内全部通过；已冻结 8 任务、5 基线、2 轮重复和 148 条轨迹的研究基准，Phase 4 G1–G5 全部通过；已实现 Gymnasium 环境、NumPy DQN、3 种子训练、消融和强基线比较，Phase 5 G1–G5 全部通过，并获得 RL 未优于强基线的负结果；已实现 scikit-fem Poisson 制造解、L2/H1 误差、残差估计、自适应细化和均匀基线，Phase 6 G1–G5 在 Poisson 范围内全部通过；已实现三维 STEP 特征分析、保守修复、Gmsh/结构化盒子双后端、能力契约和 5 个工业案例，Phase 7 G1–G5 在限定范围内全部通过；Phase 8 冻结静力基准和 Phase 9 冻结改版重绑基准均已通过正式 Gate；Phase 10 脚本化 CAE 智能体基准已通过正式 Gate；扁平草稿协议下 Qwen3 4B 真实模型反馈规划 11/11、仅提取 9/11，真实 Gate 通过；Phase 10B 协议归因与泛化盲测确认扁平化与确定性归一化贡献最大，泛化反馈规划 12/12，但未证明稳定优于规则基线；Phase 11 WP1 已冻结目标量精度协议并建立三档参考，环带积分误差和参考不确定性满足当前 Gate；WP2 已完成均匀/几何基线 pilot 和三维应力恢复指示量诊断；WP3 已实现指示量到尺寸场、自适应重划和语义重绑闭环；WP4 已完成组合指示量、对称双孔板迁移和 3 次重复成本实验，组合自适应达到精度但成本高于几何基线，尚未证明自适应成本收益；Phase 12 WP1 已完成三维稳态导热解析闭环，温度、热流和能量平衡通过 Gate；WP2 已完成 CalculiX 公共网格交叉求解和带孔改版迁移，温度/热流一致性与重绑证据通过；WP3 已完成体源制造解和 Robin 对流边界，解析误差、能量平衡和跨求解器一致性通过；WP4 已完成非线性辐射边界和跨求解器核验，并完成第二后端与外部算例评估；Phase 12 结论已冻结，NIST FTC-11 外部 CAD 线弹性 smoke test 已通过，33,032 个四面体，跨求解器目标量最大相对差 3.73×10⁻⁸；Phase 13 WP1 已完成可变厚度模板、24 点筛选和 4 个高精度候选复算，推荐 `r=4.5,t=4.5` 减重 26.10% 且满足保守约束；WP2 已完成 3 策略同预算比较，贝叶斯与脚本化受约束策略终审平均减重高于 LHS，但约束余量更小；Phase 5 后续实验已确认旧离散动作网格在窄间隙任务上不可行，扩展动作网格使 RL 在验证与未见 v3 上达到 100% 成功且质量达到或略超强搜索基线，但尚未证明生成次数或总体效率优势；Phase 13 WP3 pilot 已完成 E/牵引力扰动实测（24 次筛选求解、缩放最大误差 `4.51×10⁻⁸`），但全部候选在组合最坏扰动下不稳健，完整 Phase 13 仍未完成。
 
 目前不能宣称：
 
@@ -637,9 +654,9 @@
 
 ## 19. 本次复核记录
 
-- `make check PYTHON=.venv/bin/python`（P0 基线，Phase 13 WP3 pilot 新增测试之前）：编译检查通过，**276 tests passed，61 subtests passed**，`pip check` 无冲突。WP3 pilot 完成后的全量复跑记录见其报告与本次复核更新。
-- `.venv/bin/python -m build`：成功生成 sdist 与 wheel；`mesh-phase11-reference`、`mesh-phase11-baseline`、`mesh-phase11-adaptive`、`mesh-phase11-wp4`、`mesh-phase12-conduction`、`mesh-phase12-wp2`、`mesh-phase12-wp3`、`mesh-phase12-wp4`、`mesh-phase12-external`、`mesh-phase13-wp1` 和 `mesh-phase13-wp2` entry point 已写入 wheel。
-- 既有 SHA-256 清单继续校验一致；Phase 10 脚本化开发包 **724 个文件**、正式 v2 包 **818 个文件**、脚本化 Gate **1 个文件**、Qwen3 4B v1–v3 各 **501 个文件**、v4 **561 个文件**、v5 **795 个文件**、v6 **818 个文件**、真实模型 Gate v1/v2 各 **1 个文件**、Phase 10B v1 **2,257 个文件**、Phase 10B Gate **1 个文件**、Phase 11 WP1 **85 个文件**、Phase 11 WP2 **286 个文件**、Phase 11 WP3 **96 个文件**、Phase 11 WP4 **550 个文件**、Phase 12 WP1 **7 个文件**、Phase 12 WP2 **64 个文件**、Phase 12 WP3 **50 个文件**、Phase 12 WP4 **26 个文件**、Phase 12 外部 CAD **21 个文件**、Phase 13 WP1 **545 个文件**、Phase 13 WP2 首次实现 **1,797 个文件**、Phase 13 WP2 正式 **2,157 个文件**校验一致。
+- `make check PYTHON=.venv/bin/python`（P0 基线，Phase 13 WP3 pilot 新增测试之前）：编译检查通过，**276 tests passed，61 subtests passed**，`pip check` 无冲突。WP3 pilot 完成后的全量复跑为 **286 tests passed，61 subtests passed**，且 `.venv/bin/python -m build` 成功生成 sdist 与 wheel，`mesh-phase13-wp3` 已写入 entry points。
+- `.venv/bin/python -m build`：成功生成 sdist 与 wheel；`mesh-phase11-reference`、`mesh-phase11-baseline`、`mesh-phase11-adaptive`、`mesh-phase11-wp4`、`mesh-phase12-conduction`、`mesh-phase12-wp2`、`mesh-phase12-wp3`、`mesh-phase12-wp4`、`mesh-phase12-external`、`mesh-phase13-wp1`、`mesh-phase13-wp2` 和 `mesh-phase13-wp3` entry point 已写入 wheel。
+- 既有 SHA-256 清单继续校验一致；Phase 10 脚本化开发包 **724 个文件**、正式 v2 包 **818 个文件**、脚本化 Gate **1 个文件**、Qwen3 4B v1–v3 各 **501 个文件**、v4 **561 个文件**、v5 **795 个文件**、v6 **818 个文件**、真实模型 Gate v1/v2 各 **1 个文件**、Phase 10B v1 **2,257 个文件**、Phase 10B Gate **1 个文件**、Phase 11 WP1 **85 个文件**、Phase 11 WP2 **286 个文件**、Phase 11 WP3 **96 个文件**、Phase 11 WP4 **550 个文件**、Phase 12 WP1 **7 个文件**、Phase 12 WP2 **64 个文件**、Phase 12 WP3 **50 个文件**、Phase 12 WP4 **26 个文件**、Phase 12 外部 CAD **21 个文件**、Phase 13 WP1 **545 个文件**、Phase 13 WP2 首次实现 **1,797 个文件**、Phase 13 WP2 正式 **2,157 个文件**、Phase 13 WP3 pilot **385 个文件条目**校验一致。
 - CalculiX 七档网格与 scikit-fem 的最大相对差为 **5.0×10⁻⁸**，力/力矩平衡残差低于 **3×10⁻⁸**。
 - Phase 8 Gate 的 2 个正例和 7 个负例全部通过；超时与求解告警分别触发 `TimeoutError` 和 `ValueError`。
 - Phase 9 正式 Gate 通过：8 案例、15 设计版本、108 区域绑定，自动覆盖率 98.15%，故障拒绝率 100%，错误绑定率 0%。
@@ -657,6 +674,7 @@
 - Phase 12 外部 CAD smoke test 完成：NIST FTC-11 使用 33,032 个四面体，网格体积相对差 0.4524%，跨求解器目标量最大相对差 3.73×10⁻⁸，8 个异常路径全部拒绝；协议 SHA-256 为 `134b22faf7b4f408b752785d892d791ffd49b0c5bcf84874851f25eaa1a29006`。
 - Phase 13 WP1 完成：24 个筛选设计、4 个高精度候选；推荐 `r=4.5,t=4.5`，质量 `31.6647 g`，减重 `26.10%`，位移保守上界 `0.0023477 mm`、应力保守上界 `11.6342 MPa`；协议 SHA-256 为 `a1f64dc4cf94a4b71fd895c49963164a001470e401652cb1729ac76b4c85ff45`，配置 SHA-256 为 `d84f6c5803682c46dd592ac8bfba441417ea575a631378b28ae2a77f34952265`。
 - Phase 13 WP2 完成：3 策略 × 3 重复 × 12 次筛选，共 108 次实际求解；贝叶斯与脚本化策略终审平均减重 `34.46%/34.31%`，高于 LHS 的 `29.04%`；协议 SHA-256 为 `d371feab4d42dcfab9ec45bc22df8915856e59e0fb9f06f90e3650dbb221ccb6`，配置 SHA-256 为 `d7865495a46d794235c106780d616b7e7313db9a2d1a0e0be92604a743492161`。
+- Phase 13 WP3 pilot 完成：4 候选 × 6 扰动共 24 次筛选求解全部通过，墙钟 `7.84 s`，缩放最大相对误差 `4.51×10⁻⁸`（Gate 1%）；名义高精度保守上界在组合最坏情形（位移 `×1.2222`、应力 `×1.1`）下 4 个候选均越限，无稳健可行候选。协议 SHA-256 为 `5b49afff256e7e091be85abc249bfa22e61d303209e59a9dab1e93bfaa2adc49`，配置 SHA-256 为 `1ae4345a006a60082358b556aeeaca76d5709f58fa85c45e58677e4596dcb556`。
 - Phase 12 收口与 Phase 13 协议准备完成：NIST FTC-11 文件 SHA-256 为 `a5abfea460499dc31bc812aca68917948a117565fea4f5a080e36eb32f39650d`，外部 CAD smoke test 状态为 `smoke_test_passed`；Phase 13 协议 SHA-256 为 `a1f64dc4cf94a4b71fd895c49963164a001470e401652cb1729ac76b4c85ff45`，配置 SHA-256 为 `d84f6c5803682c46dd592ac8bfba441417ea575a631378b28ae2a77f34952265`；配置保留协议冻结状态，WP1 执行结果见 `PHASE13_WP1_REPORT.md`。
 - GitHub Actions run `47624714669` 的 Ubuntu/macOS × Python 3.12/3.13 四个任务全部成功。
 - Phase 5 RL 扩展实验完成：best-candidate 未超 random/bayesian；C 组（增量奖励 + best-so-far 状态）与 `slow_target` 为当前候选默认配置；课程学习和局部尺寸强制策略为负结果；旧动作网格经穷举确认不可行，扩展网格使 RL 在验证与未见 v3 窄间隙达 100% 成功（质量 0.6822 量级、268 个三角形示例经独立重读），但生成次数无优势。

@@ -15,7 +15,7 @@ python -m pip install --upgrade pip
 python -m pip install -e ".[dev]"
 ```
 
-安装后会提供 `meshagent`、`mesh2d`、`mesh2d-evaluate`、`mesh-view`、`mesh-skill`、`mesh-agent-run`、`mesh-benchmark`、`mesh-train-rl`、`mesh-toy-rl`、`mesh-real-rl`、`mesh-physics`、`mesh-industrial`、`mesh-phase8-calculix`、`mesh-phase8-gate`、`mesh-phase9-revision`、`mesh-phase11-reference`、`mesh-phase11-baseline`、`mesh-phase11-adaptive`、`mesh-phase11-wp4`、`mesh-phase12-conduction`、`mesh-phase12-wp2`、`mesh-phase12-wp3`、`mesh-phase12-wp4`、`mesh-phase12-external`、`mesh-phase13-wp1`、`mesh-phase13-wp2` 等 console scripts。开发与质量检查命令见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+安装后会提供 `meshagent`、`mesh2d`、`mesh2d-evaluate`、`mesh-view`、`mesh-skill`、`mesh-agent-run`、`mesh-benchmark`、`mesh-train-rl`、`mesh-toy-rl`、`mesh-real-rl`、`mesh-physics`、`mesh-industrial`、`mesh-phase8-calculix`、`mesh-phase8-gate`、`mesh-phase9-revision`、`mesh-phase11-reference`、`mesh-phase11-baseline`、`mesh-phase11-adaptive`、`mesh-phase11-wp4`、`mesh-phase12-conduction`、`mesh-phase12-wp2`、`mesh-phase12-wp3`、`mesh-phase12-wp4`、`mesh-phase12-external`、`mesh-phase13-wp1`、`mesh-phase13-wp2`、`mesh-phase13-wp3` 等 console scripts。开发与质量检查命令见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 ## 代码结构
 
@@ -584,6 +584,17 @@ WP2 在相同 12 次筛选评估、3 次重复下比较 `grid_lhs`、`bayesian` 
 ```
 
 正式结果完成 108 次筛选求解和 8 个唯一高精度设计。贝叶斯与脚本化受约束策略的终审平均减重分别为 `34.46%` 和 `34.31%`，高于 LHS 的 `29.04%`；但约束余量更小。首次实现缺陷目录 `wp2-v1` 已保留，正式结论使用修复后的 `wp2-v2`。详见 [WP2 协议](docs/PHASE13_WP2_PROTOCOL.md)、[WP2 报告](docs/PHASE13_WP2_REPORT.md) 与 [证据包](artifacts/phase13/wp2-v2/report.json)。
+
+## Phase 13 WP3 敏感性 pilot
+
+WP3 pilot 对 WP2 每种策略的最轻可行终审候选和 WP1 推荐方案，在 1.8 mm 筛选网格上实测杨氏模量 `×0.9/×1.1` 与牵引力 `×0.9/×1.1` 扰动，共 24 次求解：
+
+```sh
+.venv/bin/python -m mesh_agent.physics.phase13_sensitivity \
+  --output artifacts/phase13/wp3-pilot-v1
+```
+
+缩放模型最大相对误差为 `4.51×10⁻⁸`（Gate 为 1%）；但将 WP1/WP2 高精度保守上界置于组合最坏情形（位移 `×1.2222`、应力 `×1.1`）下，4 个候选均超过冻结限制，结论为稳健性负结果。完整 WP3 的几何公差、泊松比、实验确认和更广泛几何族仍未运行。详见 [WP3 协议](docs/PHASE13_WP3_PROTOCOL.md) 与 [WP3 pilot 报告](docs/PHASE13_WP3_REPORT.md)。
 
 ## 运行带孔板示例
 

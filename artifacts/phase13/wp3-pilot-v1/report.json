@@ -1,0 +1,1148 @@
+{
+  "status": "passed",
+  "phase": 13,
+  "work_package": "WP3-pilot",
+  "protocol_sha256": "5b49afff256e7e091be85abc249bfa22e61d303209e59a9dab1e93bfaa2adc49",
+  "config_sha256": "1ae4345a006a60082358b556aeeaca76d5709f58fa85c45e58677e4596dcb556",
+  "wp1_report_sha256": "c2348a294c35838d90290e4cf4677ec976fd2bccc42522698087887fb15085b3",
+  "wp2_report_sha256": "e5f2839fe2831eb1848e1f2710d0f8793e38a363bf6b75f9e8548ebd84992b9e",
+  "environment": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "python": "3.13.13",
+    "gmsh": "4.15.2",
+    "scikit_fem": "12.0.2",
+    "numpy": "2.4.4",
+    "ccx": "/Users/isac/.micromamba/envs/calculix/bin/ccx"
+  },
+  "spec": {
+    "schema_version": "1.0",
+    "phase": 13,
+    "work_package": "WP3",
+    "scope": "pilot",
+    "status": "frozen_before_pilot_run",
+    "problem_id": "perforated-plate-mass-minimization-v1",
+    "units": "N-mm-MPa",
+    "upstream": {
+      "wp1_report": "artifacts/phase13/wp1-v1/report.json",
+      "wp2_report": "artifacts/phase13/wp2-v2/report.json",
+      "wp1_protocol": "docs/PHASE13_PROTOCOL.md",
+      "wp2_protocol": "docs/PHASE13_WP2_PROTOCOL.md",
+      "design_problem_config": "configs/phase13_design_problem.json",
+      "wp2_search_config": "configs/phase13_wp2_search.json"
+    },
+    "candidate_selection": {
+      "rule": "lightest feasible high-precision finalist per WP2 strategy, plus the WP1 recommendation; deduplicate by (radius_mm, thickness_mm)",
+      "sources": [
+        "grid_lhs",
+        "bayesian",
+        "scripted_constrained_agent",
+        "wp1_recommendation"
+      ]
+    },
+    "screening": {
+      "solver": "CalculiX C3D4 via Phase 13 screening chain",
+      "mesh_size_mm": 1.8,
+      "note": "Screening solves measure perturbation ratios on a fixed mesh; nominal feasibility uses WP1/WP2 high-precision conservative upper bounds, not screening values."
+    },
+    "perturbations": [
+      {
+        "name": "nominal",
+        "youngs_modulus_factor": 1.0,
+        "traction_factor": 1.0
+      },
+      {
+        "name": "low_modulus",
+        "youngs_modulus_factor": 0.9,
+        "traction_factor": 1.0
+      },
+      {
+        "name": "high_modulus",
+        "youngs_modulus_factor": 1.1,
+        "traction_factor": 1.0
+      },
+      {
+        "name": "low_traction",
+        "youngs_modulus_factor": 1.0,
+        "traction_factor": 0.9
+      },
+      {
+        "name": "high_traction",
+        "youngs_modulus_factor": 1.0,
+        "traction_factor": 1.1
+      },
+      {
+        "name": "worst_displacement",
+        "youngs_modulus_factor": 0.9,
+        "traction_factor": 1.1
+      }
+    ],
+    "scaling_model": {
+      "end_mean_ux_mm_factor": "traction_factor / youngs_modulus_factor",
+      "annulus_mean_sigma_xx_mpa_factor": "traction_factor",
+      "basis": "linear elasticity with traction boundary conditions on unchanged geometry and mesh",
+      "relative_tolerance": 0.01
+    },
+    "robustness_rule": {
+      "worst_case": "displacement uses youngs_modulus_factor=0.9 and traction_factor=1.1; stress uses traction_factor=1.1 and is independent of modulus",
+      "displacement_multiplier": 1.2222222222222223,
+      "stress_multiplier": 1.1,
+      "feasible_rule": "nominal high-precision conservative upper bound multiplied by the worst-case factor must be <= the frozen limit for both targets"
+    },
+    "gates": {
+      "all_screening_solves_pass": true,
+      "scaling_relative_tolerance": 0.01,
+      "material_globals_restored": true,
+      "robustness_is_result_not_pilot_gate": true
+    },
+    "exclusions": [
+      "geometry_manufacturing_tolerance",
+      "poisson_ratio_perturbation",
+      "experimental_physical_confirmation",
+      "broader_geometry_family"
+    ]
+  },
+  "nominal_material": {
+    "youngs_modulus_mpa": 210000.0,
+    "traction_mpa": 10.0
+  },
+  "perturbations": [
+    {
+      "name": "nominal",
+      "youngs_modulus_factor": 1.0,
+      "traction_factor": 1.0,
+      "theoretical_displacement_factor": 1.0,
+      "theoretical_stress_factor": 1.0
+    },
+    {
+      "name": "low_modulus",
+      "youngs_modulus_factor": 0.9,
+      "traction_factor": 1.0,
+      "theoretical_displacement_factor": 1.1111111111111112,
+      "theoretical_stress_factor": 1.0
+    },
+    {
+      "name": "high_modulus",
+      "youngs_modulus_factor": 1.1,
+      "traction_factor": 1.0,
+      "theoretical_displacement_factor": 0.9090909090909091,
+      "theoretical_stress_factor": 1.0
+    },
+    {
+      "name": "low_traction",
+      "youngs_modulus_factor": 1.0,
+      "traction_factor": 0.9,
+      "theoretical_displacement_factor": 0.9,
+      "theoretical_stress_factor": 0.9
+    },
+    {
+      "name": "high_traction",
+      "youngs_modulus_factor": 1.0,
+      "traction_factor": 1.1,
+      "theoretical_displacement_factor": 1.1,
+      "theoretical_stress_factor": 1.1
+    },
+    {
+      "name": "worst_displacement",
+      "youngs_modulus_factor": 0.9,
+      "traction_factor": 1.1,
+      "theoretical_displacement_factor": 1.2222222222222223,
+      "theoretical_stress_factor": 1.1
+    }
+  ],
+  "candidates": [
+    {
+      "label": "grid_lhs",
+      "design": {
+        "radius_mm": 3.584,
+        "thickness_mm": 4.11,
+        "volume_mm3": 3779.745333049702,
+        "mass_g": 29.671000864440163
+      },
+      "nominal_constraints": {
+        "end_mean_ux_mm": {
+          "limit": 0.0025,
+          "reference_value": 0.0021511551755573777,
+          "reference_uncertainty": 0.004249969968623637,
+          "integration_uncertainty": 0.0,
+          "conservative_upper_bound": 0.002160297520451346,
+          "margin": 0.00033970247954865414,
+          "normalized_margin": 0.13588099181946164,
+          "feasible": true
+        },
+        "annulus_mean_sigma_xx_mpa": {
+          "limit": 12.0,
+          "reference_value": 11.055408625625043,
+          "reference_uncertainty": 0.010416134600012934,
+          "integration_uncertainty": 8.109713028990897e-05,
+          "conservative_upper_bound": 11.171459811841416,
+          "margin": 0.8285401881585841,
+          "normalized_margin": 0.06904501567988201,
+          "feasible": true
+        }
+      },
+      "robustness": {
+        "targets": {
+          "end_mean_ux_mm": {
+            "limit": 0.0025,
+            "nominal_conservative_upper_bound": 0.002160297520451346,
+            "worst_case_multiplier": 1.2222222222222223,
+            "robust_upper_bound": 0.002640363636107201,
+            "margin": -0.0001403636361072009,
+            "normalized_margin": -0.056145454442880355,
+            "feasible": false
+          },
+          "annulus_mean_sigma_xx_mpa": {
+            "limit": 12.0,
+            "nominal_conservative_upper_bound": 11.171459811841416,
+            "worst_case_multiplier": 1.1,
+            "robust_upper_bound": 12.288605793025559,
+            "margin": -0.28860579302555855,
+            "normalized_margin": -0.02405048275212988,
+            "feasible": false
+          }
+        },
+        "feasible": false
+      },
+      "cases": {
+        "nominal": {
+          "perturbation": {
+            "name": "nominal",
+            "youngs_modulus_factor": 1.0,
+            "traction_factor": 1.0,
+            "theoretical_displacement_factor": 1.0,
+            "theoretical_stress_factor": 1.0
+          },
+          "status": "passed",
+          "targets": {
+            "end_mean_ux_mm": 0.002127361050123505,
+            "annulus_mean_sigma_xx_mpa": 11.361000870535985
+          },
+          "mesh_sha256": "4774e50f6240a21604f2361506ece897f13f88aa1237d4eec62e70dd05cf5055",
+          "tetrahedra": 4364,
+          "integration_gates_pass": true,
+          "globals_restored": true
+        },
+        "low_modulus": {
+          "perturbation": {
+            "name": "low_modulus",
+            "youngs_modulus_factor": 0.9,
+            "traction_factor": 1.0,
+            "theoretical_displacement_factor": 1.1111111111111112,
+            "theoretical_stress_factor": 1.0
+          },
+          "status": "passed",
+          "targets": {
+            "end_mean_ux_mm": 0.0023637345603166114,
+            "annulus_mean_sigma_xx_mpa": 11.361000870535985
+          },
+          "mesh_sha256": "4774e50f6240a21604f2361506ece897f13f88aa1237d4eec62e70dd05cf5055",
+          "tetrahedra": 4364,
+          "integration_gates_pass": true,
+          "globals_restored": true,
+          "scaling": {
+            "measured_factors": {
+              "end_mean_ux_mm": 1.1111111393993904,
+              "annulus_mean_sigma_xx_mpa": 1.0
+            },
+            "expected_factors": {
+              "end_mean_ux_mm": 1.1111111111111112,
+              "annulus_mean_sigma_xx_mpa": 1.0
+            },
+            "relative_errors": {
+              "end_mean_ux_mm": 2.5459451347131788e-08,
+              "annulus_mean_sigma_xx_mpa": 0.0
+            },
+            "same_mesh_as_nominal": true,
+            "passed": true
+          }
+        },
+        "high_modulus": {
+          "perturbation": {
+            "name": "high_modulus",
+            "youngs_modulus_factor": 1.1,
+            "traction_factor": 1.0,
+            "theoretical_displacement_factor": 0.9090909090909091,
+            "theoretical_stress_factor": 1.0
+          },
+          "status": "passed",
+          "targets": {
+            "end_mean_ux_mm": 0.0019339646530797845,
+            "annulus_mean_sigma_xx_mpa": 11.361000870535985
+          },
+          "mesh_sha256": "4774e50f6240a21604f2361506ece897f13f88aa1237d4eec62e70dd05cf5055",
+          "tetrahedra": 4364,
+          "integration_gates_pass": true,
+          "globals_restored": true,
+          "scaling": {
+            "measured_factors": {
+              "end_mean_ux_mm": 0.9090909382624577,
+              "annulus_mean_sigma_xx_mpa": 1.0
+            },
+            "expected_factors": {
+              "end_mean_ux_mm": 0.9090909090909091,
+              "annulus_mean_sigma_xx_mpa": 1.0
+            },
+            "relative_errors": {
+              "end_mean_ux_mm": 3.208870348325732e-08,
+              "annulus_mean_sigma_xx_mpa": 0.0
+            },
+            "same_mesh_as_nominal": true,
+            "passed": true
+          }
+        },
+        "low_traction": {
+          "perturbation": {
+            "name": "low_traction",
+            "youngs_modulus_factor": 1.0,
+            "traction_factor": 0.9,
+            "theoretical_displacement_factor": 0.9,
+            "theoretical_stress_factor": 0.9
+          },
+          "status": "passed",
+          "targets": {
+            "end_mean_ux_mm": 0.001914624938932577,
+            "annulus_mean_sigma_xx_mpa": 10.224901086378742
+          },
+          "mesh_sha256": "4774e50f6240a21604f2361506ece897f13f88aa1237d4eec62e70dd05cf5055",
+          "tetrahedra": 4364,
+          "integration_gates_pass": true,
+          "globals_restored": true,
+          "scaling": {
+            "measured_factors": {
+              "end_mean_ux_mm": 0.899999997095661,
+              "annulus_mean_sigma_xx_mpa": 0.9000000266610625
+            },
+            "expected_factors": {
+              "end_mean_ux_mm": 0.9,
+              "annulus_mean_sigma_xx_mpa": 0.9
+            },
+            "relative_errors": {
+              "end_mean_ux_mm": 3.2270433239192342e-09,
+              "annulus_mean_sigma_xx_mpa": 2.962340274316312e-08
+            },
+            "same_mesh_as_nominal": true,
+            "passed": true
+          }
+        },
+        "high_traction": {
+          "perturbation": {
+            "name": "high_traction",
+            "youngs_modulus_factor": 1.0,
+            "traction_factor": 1.1,
+            "theoretical_displacement_factor": 1.1,
+            "theoretical_stress_factor": 1.1
+          },
+          "status": "passed",
+          "targets": {
+            "end_mean_ux_mm": 0.0023400972036686785,
+            "annulus_mean_sigma_xx_mpa": 12.49710109961855
+          },
+          "mesh_sha256": "4774e50f6240a21604f2361506ece897f13f88aa1237d4eec62e70dd05cf5055",
+          "tetrahedra": 4364,
+          "integration_gates_pass": true,
+          "globals_restored": true,
+          "scaling": {
+            "measured_factors": {
+              "end_mean_ux_mm": 1.1000000228136277,
+              "annulus_mean_sigma_xx_mpa": 1.1000000125014484
+            },
+            "expected_factors": {
+              "end_mean_ux_mm": 1.1,
+              "annulus_mean_sigma_xx_mpa": 1.1
+            },
+            "relative_errors": {
+              "end_mean_ux_mm": 2.0739661503328802e-08,
+              "annulus_mean_sigma_xx_mpa": 1.1364953019081398e-08
+            },
+            "same_mesh_as_nominal": true,
+            "passed": true
+          }
+        },
+        "worst_displacement": {
+          "perturbation": {
+            "name": "worst_displacement",
+            "youngs_modulus_factor": 0.9,
+            "traction_factor": 1.1,
+            "theoretical_displacement_factor": 1.2222222222222223,
+            "theoretical_stress_factor": 1.1
+          },
+          "status": "passed",
+          "targets": {
+            "end_mean_ux_mm": 0.002600107999987197,
+            "annulus_mean_sigma_xx_mpa": 12.49710109961855
+          },
+          "mesh_sha256": "4774e50f6240a21604f2361506ece897f13f88aa1237d4eec62e70dd05cf5055",
+          "tetrahedra": 4364,
+          "integration_gates_pass": true,
+          "globals_restored": true,
+          "scaling": {
+            "measured_factors": {
+              "end_mean_ux_mm": 1.222222245648545,
+              "annulus_mean_sigma_xx_mpa": 1.1000000125014484
+            },
+            "expected_factors": {
+              "end_mean_ux_mm": 1.2222222222222223,
+              "annulus_mean_sigma_xx_mpa": 1.1
+            },
+            "relative_errors": {
+              "end_mean_ux_mm": 1.9166991266866322e-08,
+              "annulus_mean_sigma_xx_mpa": 1.1364953019081398e-08
+            },
+            "same_mesh_as_nominal": true,
+            "passed": true
+          }
+        }
+      }
+    },
+    {
+      "label": "bayesian",
+      "design": {
+        "radius_mm": 4.8,
+        "thickness_mm": 4.0,
+        "volume_mm3": 3550.4708210451645,
+        "mass_g": 27.871195945204544
+      },
+      "nominal_constraints": {
+        "end_mean_ux_mm": {
+          "limit": 0.0025,
+          "reference_value": 0.002413046960460544,
+          "reference_uncertainty": 0.005283495135192105,
+          "integration_uncertainty": 0.0,
+          "conservative_upper_bound": 0.0024257962823371272,
+          "margin": 7.420371766287282e-05,
+          "normalized_margin": 0.02968148706514913,
+          "feasible": true
+        },
+        "annulus_mean_sigma_xx_mpa": {
+          "limit": 12.0,
+          "reference_value": 11.728839105206848,
+          "reference_uncertainty": 0.010683356816134082,
+          "integration_uncertainty": 1.4079352096573804e-05,
+          "conservative_upper_bound": 11.854307612862248,
+          "margin": 0.14569238713775157,
+          "normalized_margin": 0.012141032261479298,
+          "feasible": true
+        }
+      },
+      "robustness": {
+        "targets": {
+          "end_mean_ux_mm": {
+            "limit": 0.0025,
+            "nominal_conservative_upper_bound": 0.0024257962823371272,
+            "worst_case_multiplier": 1.2222222222222223,
+            "robust_upper_bound": 0.0029648621228564893,
+            "margin": -0.0004648621228564892,
+            "normalized_margin": -0.18594484914259568,
+            "feasible": false
+          },
+          "annulus_mean_sigma_xx_mpa": {
+            "limit": 12.0,
+            "nominal_conservative_upper_bound": 11.854307612862248,
+            "worst_case_multiplier": 1.1,
+            "robust_upper_bound": 13.039738374148474,
+            "margin": -1.0397383741484738,
+            "normalized_margin": -0.08664486451237281,
+            "feasible": false
+          }
+        },
+        "feasible": false
+      },
+      "cases": {
+        "nominal": {
+          "perturbation": {
+            "name": "nominal",
+            "youngs_modulus_factor": 1.0,
+            "traction_factor": 1.0,
+            "theoretical_displacement_factor": 1.0,
+            "theoretical_stress_factor": 1.0
+          },
+          "status": "passed",
+          "targets": {
+            "end_mean_ux_mm": 0.002380600678652611,
+            "annulus_mean_sigma_xx_mpa": 11.984972481114136
+          },
+          "mesh_sha256": "3b7b27762563af1cbd0b7744727d541ac86086efc3f6a3ce4edabbfcda3dccb4",
+          "tetrahedra": 4465,
+          "integration_gates_pass": true,
+          "globals_restored": true
+        },
+        "low_modulus": {
+          "perturbation": {
+            "name": "low_modulus",
+            "youngs_modulus_factor": 0.9,
+            "traction_factor": 1.0,
+            "theoretical_displacement_factor": 1.1111111111111112,
+            "theoretical_stress_factor": 1.0
+          },
+          "status": "passed",
+          "targets": {
+            "end_mean_ux_mm": 0.002645111875130821,
+            "annulus_mean_sigma_xx_mpa": 11.984972481114136
+          },
+          "mesh_sha256": "3b7b27762563af1cbd0b7744727d541ac86086efc3f6a3ce4edabbfcda3dccb4",
+          "tetrahedra": 4465,
+          "integration_gates_pass": true,
+          "globals_restored": true,
+          "scaling": {
+            "measured_factors": {
+              "end_mean_ux_mm": 1.1111111152954554,
+              "annulus_mean_sigma_xx_mpa": 1.0
+            },
+            "expected_factors": {
+              "end_mean_ux_mm": 1.1111111111111112,
+              "annulus_mean_sigma_xx_mpa": 1.0
+            },
+            "relative_errors": {
+              "end_mean_ux_mm": 3.765909784014809e-09,
+              "annulus_mean_sigma_xx_mpa": 0.0
+            },
+            "same_mesh_as_nominal": true,
+            "passed": true
+          }
+        },
+        "high_modulus": {
+          "perturbation": {
+            "name": "high_modulus",
+            "youngs_modulus_factor": 1.1,
+            "traction_factor": 1.0,
+            "theoretical_displacement_factor": 0.9090909090909091,
+            "theoretical_stress_factor": 1.0
+          },
+          "status": "passed",
+          "targets": {
+            "end_mean_ux_mm": 0.0021641824682994883,
+            "annulus_mean_sigma_xx_mpa": 11.984972481114136
+          },
+          "mesh_sha256": "3b7b27762563af1cbd0b7744727d541ac86086efc3f6a3ce4edabbfcda3dccb4",
+          "tetrahedra": 4465,
+          "integration_gates_pass": true,
+          "globals_restored": true,
+          "scaling": {
+            "measured_factors": {
+              "end_mean_ux_mm": 0.9090909230204821,
+              "annulus_mean_sigma_xx_mpa": 1.0
+            },
+            "expected_factors": {
+              "end_mean_ux_mm": 0.9090909090909091,
+              "annulus_mean_sigma_xx_mpa": 1.0
+            },
+            "relative_errors": {
+              "end_mean_ux_mm": 1.532253035563258e-08,
+              "annulus_mean_sigma_xx_mpa": 0.0
+            },
+            "same_mesh_as_nominal": true,
+            "passed": true
+          }
+        },
+        "low_traction": {
+          "perturbation": {
+            "name": "low_traction",
+            "youngs_modulus_factor": 1.0,
+            "traction_factor": 0.9,
+            "theoretical_displacement_factor": 0.9,
+            "theoretical_stress_factor": 0.9
+          },
+          "status": "passed",
+          "targets": {
+            "end_mean_ux_mm": 0.002142540707453859,
+            "annulus_mean_sigma_xx_mpa": 10.78647503103703
+          },
+          "mesh_sha256": "3b7b27762563af1cbd0b7744727d541ac86086efc3f6a3ce4edabbfcda3dccb4",
+          "tetrahedra": 4465,
+          "integration_gates_pass": true,
+          "globals_restored": true,
+          "scaling": {
+            "measured_factors": {
+              "end_mean_ux_mm": 0.9000000406059319,
+              "annulus_mean_sigma_xx_mpa": 0.8999999831484226
+            },
+            "expected_factors": {
+              "end_mean_ux_mm": 0.9,
+              "annulus_mean_sigma_xx_mpa": 0.9
+            },
+            "relative_errors": {
+              "end_mean_ux_mm": 4.511770204354251e-08,
+              "annulus_mean_sigma_xx_mpa": 1.872397496309001e-08
+            },
+            "same_mesh_as_nominal": true,
+            "passed": true
+          }
+        },
+        "high_traction": {
+          "perturbation": {
+            "name": "high_traction",
+            "youngs_modulus_factor": 1.0,
+            "traction_factor": 1.1,
+            "theoretical_displacement_factor": 1.1,
+            "theoretical_stress_factor": 1.1
+          },
+          "status": "passed",
+          "targets": {
+            "end_mean_ux_mm": 0.0026186608309938775,
+            "annulus_mean_sigma_xx_mpa": 13.183469623601958
+          },
+          "mesh_sha256": "3b7b27762563af1cbd0b7744727d541ac86086efc3f6a3ce4edabbfcda3dccb4",
+          "tetrahedra": 4465,
+          "integration_gates_pass": true,
+          "globals_restored": true,
+          "scaling": {
+            "measured_factors": {
+              "end_mean_ux_mm": 1.1000000354851638,
+              "annulus_mean_sigma_xx_mpa": 1.0999999911869975
+            },
+            "expected_factors": {
+              "end_mean_ux_mm": 1.1,
+              "annulus_mean_sigma_xx_mpa": 1.1
+            },
+            "relative_errors": {
+              "end_mean_ux_mm": 3.2259239723941846e-08,
+              "annulus_mean_sigma_xx_mpa": 8.01182049996059e-09
+            },
+            "same_mesh_as_nominal": true,
+            "passed": true
+          }
+        },
+        "worst_displacement": {
+          "perturbation": {
+            "name": "worst_displacement",
+            "youngs_modulus_factor": 0.9,
+            "traction_factor": 1.1,
+            "theoretical_displacement_factor": 1.2222222222222223,
+            "theoretical_stress_factor": 1.1
+          },
+          "status": "passed",
+          "targets": {
+            "end_mean_ux_mm": 0.0029096230906741575,
+            "annulus_mean_sigma_xx_mpa": 13.183469623601958
+          },
+          "mesh_sha256": "3b7b27762563af1cbd0b7744727d541ac86086efc3f6a3ce4edabbfcda3dccb4",
+          "tetrahedra": 4465,
+          "integration_gates_pass": true,
+          "globals_restored": true,
+          "scaling": {
+            "measured_factors": {
+              "end_mean_ux_mm": 1.2222222385994472,
+              "annulus_mean_sigma_xx_mpa": 1.0999999911869975
+            },
+            "expected_factors": {
+              "end_mean_ux_mm": 1.2222222222222223,
+              "annulus_mean_sigma_xx_mpa": 1.1
+            },
+            "relative_errors": {
+              "end_mean_ux_mm": 1.3399547653265967e-08,
+              "annulus_mean_sigma_xx_mpa": 8.01182049996059e-09
+            },
+            "same_mesh_as_nominal": true,
+            "passed": true
+          }
+        }
+      }
+    },
+    {
+      "label": "scripted_constrained_agent",
+      "design": {
+        "radius_mm": 4.5,
+        "thickness_mm": 4.0,
+        "volume_mm3": 3585.530995059227,
+        "mass_g": 28.146418311214934
+      },
+      "nominal_constraints": {
+        "end_mean_ux_mm": {
+          "limit": 0.0025,
+          "reference_value": 0.002336964567280336,
+          "reference_uncertainty": 0.004837607182497297,
+          "integration_uncertainty": 0.0,
+          "conservative_upper_bound": 0.002348269883856253,
+          "margin": 0.00015173011614374706,
+          "normalized_margin": 0.06069204645749882,
+          "feasible": true
+        },
+        "annulus_mean_sigma_xx_mpa": {
+          "limit": 12.0,
+          "reference_value": 11.54879334884586,
+          "reference_uncertainty": 0.011189274355291818,
+          "integration_uncertainty": 2.4780048244546806e-05,
+          "conservative_upper_bound": 11.678302145755016,
+          "margin": 0.3216978542449844,
+          "normalized_margin": 0.026808154520415368,
+          "feasible": true
+        }
+      },
+      "robustness": {
+        "targets": {
+          "end_mean_ux_mm": {
+            "limit": 0.0025,
+            "nominal_conservative_upper_bound": 0.002348269883856253,
+            "worst_case_multiplier": 1.2222222222222223,
+            "robust_upper_bound": 0.0028701076358243096,
+            "margin": -0.0003701076358243096,
+            "normalized_margin": -0.14804305432972384,
+            "feasible": false
+          },
+          "annulus_mean_sigma_xx_mpa": {
+            "limit": 12.0,
+            "nominal_conservative_upper_bound": 11.678302145755016,
+            "worst_case_multiplier": 1.1,
+            "robust_upper_bound": 12.846132360330518,
+            "margin": -0.8461323603305182,
+            "normalized_margin": -0.07051103002754318,
+            "feasible": false
+          }
+        },
+        "feasible": false
+      },
+      "cases": {
+        "nominal": {
+          "perturbation": {
+            "name": "nominal",
+            "youngs_modulus_factor": 1.0,
+            "traction_factor": 1.0,
+            "theoretical_displacement_factor": 1.0,
+            "theoretical_stress_factor": 1.0
+          },
+          "status": "passed",
+          "targets": {
+            "end_mean_ux_mm": 0.0023083220724314977,
+            "annulus_mean_sigma_xx_mpa": 11.770521409151522
+          },
+          "mesh_sha256": "8e3669365bf0d94a3d263cafffc21be98d168077d4e61b5e134044ceff02398b",
+          "tetrahedra": 4403,
+          "integration_gates_pass": true,
+          "globals_restored": true
+        },
+        "low_modulus": {
+          "perturbation": {
+            "name": "low_modulus",
+            "youngs_modulus_factor": 0.9,
+            "traction_factor": 1.0,
+            "theoretical_displacement_factor": 1.1111111111111112,
+            "theoretical_stress_factor": 1.0
+          },
+          "status": "passed",
+          "targets": {
+            "end_mean_ux_mm": 0.002564802311578709,
+            "annulus_mean_sigma_xx_mpa": 11.770521409151522
+          },
+          "mesh_sha256": "8e3669365bf0d94a3d263cafffc21be98d168077d4e61b5e134044ceff02398b",
+          "tetrahedra": 4403,
+          "integration_gates_pass": true,
+          "globals_restored": true,
+          "scaling": {
+            "measured_factors": {
+              "end_mean_ux_mm": 1.1111111149567812,
+              "annulus_mean_sigma_xx_mpa": 1.0
+            },
+            "expected_factors": {
+              "end_mean_ux_mm": 1.1111111111111112,
+              "annulus_mean_sigma_xx_mpa": 1.0
+            },
+            "relative_errors": {
+              "end_mean_ux_mm": 3.461103004198662e-09,
+              "annulus_mean_sigma_xx_mpa": 0.0
+            },
+            "same_mesh_as_nominal": true,
+            "passed": true
+          }
+        },
+        "high_modulus": {
+          "perturbation": {
+            "name": "high_modulus",
+            "youngs_modulus_factor": 1.1,
+            "traction_factor": 1.0,
+            "theoretical_displacement_factor": 0.9090909090909091,
+            "theoretical_stress_factor": 1.0
+          },
+          "status": "passed",
+          "targets": {
+            "end_mean_ux_mm": 0.0020984745723628307,
+            "annulus_mean_sigma_xx_mpa": 11.770521409151522
+          },
+          "mesh_sha256": "8e3669365bf0d94a3d263cafffc21be98d168077d4e61b5e134044ceff02398b",
+          "tetrahedra": 4403,
+          "integration_gates_pass": true,
+          "globals_restored": true,
+          "scaling": {
+            "measured_factors": {
+              "end_mean_ux_mm": 0.9090908922221491,
+              "annulus_mean_sigma_xx_mpa": 1.0
+            },
+            "expected_factors": {
+              "end_mean_ux_mm": 0.9090909090909091,
+              "annulus_mean_sigma_xx_mpa": 1.0
+            },
+            "relative_errors": {
+              "end_mean_ux_mm": 1.8555635938888317e-08,
+              "annulus_mean_sigma_xx_mpa": 0.0
+            },
+            "same_mesh_as_nominal": true,
+            "passed": true
+          }
+        },
+        "low_traction": {
+          "perturbation": {
+            "name": "low_traction",
+            "youngs_modulus_factor": 1.0,
+            "traction_factor": 0.9,
+            "theoretical_displacement_factor": 0.9,
+            "theoretical_stress_factor": 0.9
+          },
+          "status": "passed",
+          "targets": {
+            "end_mean_ux_mm": 0.0020774898616002227,
+            "annulus_mean_sigma_xx_mpa": 10.593469223471375
+          },
+          "mesh_sha256": "8e3669365bf0d94a3d263cafffc21be98d168077d4e61b5e134044ceff02398b",
+          "tetrahedra": 4403,
+          "integration_gates_pass": true,
+          "globals_restored": true,
+          "scaling": {
+            "measured_factors": {
+              "end_mean_ux_mm": 0.8999999984455699,
+              "annulus_mean_sigma_xx_mpa": 0.8999999961968554
+            },
+            "expected_factors": {
+              "end_mean_ux_mm": 0.9,
+              "annulus_mean_sigma_xx_mpa": 0.9
+            },
+            "relative_errors": {
+              "end_mean_ux_mm": 1.7271446001782604e-09,
+              "annulus_mean_sigma_xx_mpa": 4.225716196712723e-09
+            },
+            "same_mesh_as_nominal": true,
+            "passed": true
+          }
+        },
+        "high_traction": {
+          "perturbation": {
+            "name": "high_traction",
+            "youngs_modulus_factor": 1.0,
+            "traction_factor": 1.1,
+            "theoretical_displacement_factor": 1.1,
+            "theoretical_stress_factor": 1.1
+          },
+          "status": "passed",
+          "targets": {
+            "end_mean_ux_mm": 0.002539154315014359,
+            "annulus_mean_sigma_xx_mpa": 12.947573653288087
+          },
+          "mesh_sha256": "8e3669365bf0d94a3d263cafffc21be98d168077d4e61b5e134044ceff02398b",
+          "tetrahedra": 4403,
+          "integration_gates_pass": true,
+          "globals_restored": true,
+          "scaling": {
+            "measured_factors": {
+              "end_mean_ux_mm": 1.100000015309697,
+              "annulus_mean_sigma_xx_mpa": 1.1000000087694852
+            },
+            "expected_factors": {
+              "end_mean_ux_mm": 1.1,
+              "annulus_mean_sigma_xx_mpa": 1.1
+            },
+            "relative_errors": {
+              "end_mean_ux_mm": 1.3917906221456115e-08,
+              "annulus_mean_sigma_xx_mpa": 7.972259216418561e-09
+            },
+            "same_mesh_as_nominal": true,
+            "passed": true
+          }
+        },
+        "worst_displacement": {
+          "perturbation": {
+            "name": "worst_displacement",
+            "youngs_modulus_factor": 0.9,
+            "traction_factor": 1.1,
+            "theoretical_displacement_factor": 1.2222222222222223,
+            "theoretical_stress_factor": 1.1
+          },
+          "status": "passed",
+          "targets": {
+            "end_mean_ux_mm": 0.002821282549202667,
+            "annulus_mean_sigma_xx_mpa": 12.947573653288087
+          },
+          "mesh_sha256": "8e3669365bf0d94a3d263cafffc21be98d168077d4e61b5e134044ceff02398b",
+          "tetrahedra": 4403,
+          "integration_gates_pass": true,
+          "globals_restored": true,
+          "scaling": {
+            "measured_factors": {
+              "end_mean_ux_mm": 1.2222222292536657,
+              "annulus_mean_sigma_xx_mpa": 1.1000000087694852
+            },
+            "expected_factors": {
+              "end_mean_ux_mm": 1.2222222222222223,
+              "annulus_mean_sigma_xx_mpa": 1.1
+            },
+            "relative_errors": {
+              "end_mean_ux_mm": 5.752999167960772e-09,
+              "annulus_mean_sigma_xx_mpa": 7.972259216418561e-09
+            },
+            "same_mesh_as_nominal": true,
+            "passed": true
+          }
+        }
+      }
+    },
+    {
+      "label": "wp1_recommendation",
+      "design": {
+        "radius_mm": 4.5,
+        "thickness_mm": 4.5,
+        "volume_mm3": 4033.7223694416302,
+        "mass_g": 31.6647206001168
+      },
+      "nominal_constraints": {
+        "end_mean_ux_mm": {
+          "limit": 0.0025,
+          "reference_value": 0.0023362089310505732,
+          "reference_uncertainty": 0.0049108547967303415,
+          "integration_uncertainty": 0.0,
+          "conservative_upper_bound": 0.002347681713885787,
+          "margin": 0.00015231828611421286,
+          "normalized_margin": 0.060927314445685145,
+          "feasible": true
+        },
+        "annulus_mean_sigma_xx_mpa": {
+          "limit": 12.0,
+          "reference_value": 11.557917261688042,
+          "reference_uncertainty": 0.006543258051099576,
+          "integration_uncertainty": 5.718330686452641e-05,
+          "conservative_upper_bound": 11.634204616794015,
+          "margin": 0.3657953832059846,
+          "normalized_margin": 0.030482948600498716,
+          "feasible": true
+        }
+      },
+      "robustness": {
+        "targets": {
+          "end_mean_ux_mm": {
+            "limit": 0.0025,
+            "nominal_conservative_upper_bound": 0.002347681713885787,
+            "worst_case_multiplier": 1.2222222222222223,
+            "robust_upper_bound": 0.0028693887614159625,
+            "margin": -0.0003693887614159624,
+            "normalized_margin": -0.14775550456638495,
+            "feasible": false
+          },
+          "annulus_mean_sigma_xx_mpa": {
+            "limit": 12.0,
+            "nominal_conservative_upper_bound": 11.634204616794015,
+            "worst_case_multiplier": 1.1,
+            "robust_upper_bound": 12.797625078473418,
+            "margin": -0.797625078473418,
+            "normalized_margin": -0.0664687565394515,
+            "feasible": false
+          }
+        },
+        "feasible": false
+      },
+      "cases": {
+        "nominal": {
+          "perturbation": {
+            "name": "nominal",
+            "youngs_modulus_factor": 1.0,
+            "traction_factor": 1.0,
+            "theoretical_displacement_factor": 1.0,
+            "theoretical_stress_factor": 1.0
+          },
+          "status": "passed",
+          "targets": {
+            "end_mean_ux_mm": 0.0023070013623561,
+            "annulus_mean_sigma_xx_mpa": 11.834619114431726
+          },
+          "mesh_sha256": "80ce4bc58b0849c9cb2902e0877e1eab477e057a85478099896ec4c5241708da",
+          "tetrahedra": 4701,
+          "integration_gates_pass": true,
+          "globals_restored": true
+        },
+        "low_modulus": {
+          "perturbation": {
+            "name": "low_modulus",
+            "youngs_modulus_factor": 0.9,
+            "traction_factor": 1.0,
+            "theoretical_displacement_factor": 1.1111111111111112,
+            "theoretical_stress_factor": 1.0
+          },
+          "status": "passed",
+          "targets": {
+            "end_mean_ux_mm": 0.0025633348242549967,
+            "annulus_mean_sigma_xx_mpa": 11.834619114431726
+          },
+          "mesh_sha256": "80ce4bc58b0849c9cb2902e0877e1eab477e057a85478099896ec4c5241708da",
+          "tetrahedra": 4701,
+          "integration_gates_pass": true,
+          "globals_restored": true,
+          "scaling": {
+            "measured_factors": {
+              "end_mean_ux_mm": 1.111111101224972,
+              "annulus_mean_sigma_xx_mpa": 1.0
+            },
+            "expected_factors": {
+              "end_mean_ux_mm": 1.1111111111111112,
+              "annulus_mean_sigma_xx_mpa": 1.0
+            },
+            "relative_errors": {
+              "end_mean_ux_mm": 8.897525316520215e-09,
+              "annulus_mean_sigma_xx_mpa": 0.0
+            },
+            "same_mesh_as_nominal": true,
+            "passed": true
+          }
+        },
+        "high_modulus": {
+          "perturbation": {
+            "name": "high_modulus",
+            "youngs_modulus_factor": 1.1,
+            "traction_factor": 1.0,
+            "theoretical_displacement_factor": 0.9090909090909091,
+            "theoretical_stress_factor": 1.0
+          },
+          "status": "passed",
+          "targets": {
+            "end_mean_ux_mm": 0.002097273974409483,
+            "annulus_mean_sigma_xx_mpa": 11.834619114431726
+          },
+          "mesh_sha256": "80ce4bc58b0849c9cb2902e0877e1eab477e057a85478099896ec4c5241708da",
+          "tetrahedra": 4701,
+          "integration_gates_pass": true,
+          "globals_restored": true,
+          "scaling": {
+            "measured_factors": {
+              "end_mean_ux_mm": 0.9090909128322204,
+              "annulus_mean_sigma_xx_mpa": 1.0
+            },
+            "expected_factors": {
+              "end_mean_ux_mm": 0.9090909090909091,
+              "annulus_mean_sigma_xx_mpa": 1.0
+            },
+            "relative_errors": {
+              "end_mean_ux_mm": 4.1154425090006445e-09,
+              "annulus_mean_sigma_xx_mpa": 0.0
+            },
+            "same_mesh_as_nominal": true,
+            "passed": true
+          }
+        },
+        "low_traction": {
+          "perturbation": {
+            "name": "low_traction",
+            "youngs_modulus_factor": 1.0,
+            "traction_factor": 0.9,
+            "theoretical_displacement_factor": 0.9,
+            "theoretical_stress_factor": 0.9
+          },
+          "status": "passed",
+          "targets": {
+            "end_mean_ux_mm": 0.0020763012838156893,
+            "annulus_mean_sigma_xx_mpa": 10.651157332633932
+          },
+          "mesh_sha256": "80ce4bc58b0849c9cb2902e0877e1eab477e057a85478099896ec4c5241708da",
+          "tetrahedra": 4701,
+          "integration_gates_pass": true,
+          "globals_restored": true,
+          "scaling": {
+            "measured_factors": {
+              "end_mean_ux_mm": 0.9000000250087409,
+              "annulus_mean_sigma_xx_mpa": 0.9000000109547571
+            },
+            "expected_factors": {
+              "end_mean_ux_mm": 0.9,
+              "annulus_mean_sigma_xx_mpa": 0.9
+            },
+            "relative_errors": {
+              "end_mean_ux_mm": 2.778748983997856e-08,
+              "annulus_mean_sigma_xx_mpa": 1.2171952334938396e-08
+            },
+            "same_mesh_as_nominal": true,
+            "passed": true
+          }
+        },
+        "high_traction": {
+          "perturbation": {
+            "name": "high_traction",
+            "youngs_modulus_factor": 1.0,
+            "traction_factor": 1.1,
+            "theoretical_displacement_factor": 1.1,
+            "theoretical_stress_factor": 1.1
+          },
+          "status": "passed",
+          "targets": {
+            "end_mean_ux_mm": 0.0025377015571619605,
+            "annulus_mean_sigma_xx_mpa": 13.018081163833914
+          },
+          "mesh_sha256": "80ce4bc58b0849c9cb2902e0877e1eab477e057a85478099896ec4c5241708da",
+          "tetrahedra": 4701,
+          "integration_gates_pass": true,
+          "globals_restored": true,
+          "scaling": {
+            "measured_factors": {
+              "end_mean_ux_mm": 1.1000000253880433,
+              "annulus_mean_sigma_xx_mpa": 1.1000000116572417
+            },
+            "expected_factors": {
+              "end_mean_ux_mm": 1.1,
+              "annulus_mean_sigma_xx_mpa": 1.1
+            },
+            "relative_errors": {
+              "end_mean_ux_mm": 2.3080039293884882e-08,
+              "annulus_mean_sigma_xx_mpa": 1.0597492378588475e-08
+            },
+            "same_mesh_as_nominal": true,
+            "passed": true
+          }
+        },
+        "worst_displacement": {
+          "perturbation": {
+            "name": "worst_displacement",
+            "youngs_modulus_factor": 0.9,
+            "traction_factor": 1.1,
+            "theoretical_displacement_factor": 1.2222222222222223,
+            "theoretical_stress_factor": 1.1
+          },
+          "status": "passed",
+          "targets": {
+            "end_mean_ux_mm": 0.0028196684012728366,
+            "annulus_mean_sigma_xx_mpa": 13.018081163833914
+          },
+          "mesh_sha256": "80ce4bc58b0849c9cb2902e0877e1eab477e057a85478099896ec4c5241708da",
+          "tetrahedra": 4701,
+          "integration_gates_pass": true,
+          "globals_restored": true,
+          "scaling": {
+            "measured_factors": {
+              "end_mean_ux_mm": 1.2222222523497597,
+              "annulus_mean_sigma_xx_mpa": 1.1000000116572417
+            },
+            "expected_factors": {
+              "end_mean_ux_mm": 1.2222222222222223,
+              "annulus_mean_sigma_xx_mpa": 1.1
+            },
+            "relative_errors": {
+              "end_mean_ux_mm": 2.4649803289442863e-08,
+              "annulus_mean_sigma_xx_mpa": 1.0597492378588475e-08
+            },
+            "same_mesh_as_nominal": true,
+            "passed": true
+          }
+        }
+      }
+    }
+  ],
+  "summary": {
+    "candidates": 4,
+    "candidate_labels": [
+      "grid_lhs",
+      "bayesian",
+      "scripted_constrained_agent",
+      "wp1_recommendation"
+    ],
+    "planned_screening_cases": 24,
+    "passed_screening_cases": 24,
+    "failures": [],
+    "max_scaling_relative_error": 4.511770204354251e-08,
+    "scaling_tolerance": 0.01,
+    "scaling_passed": true,
+    "robust_feasible_candidates": [],
+    "any_robust_feasible_candidate": false,
+    "wall_time_s": 7.841316541000197
+  }
+}

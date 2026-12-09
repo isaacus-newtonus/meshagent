@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "phase": 13,
+  "work_package": "WP3",
+  "scope": "pilot",
+  "status": "frozen_before_pilot_run",
+  "problem_id": "perforated-plate-mass-minimization-v1",
+  "units": "N-mm-MPa",
+  "upstream": {
+    "wp1_report": "artifacts/phase13/wp1-v1/report.json",
+    "wp2_report": "artifacts/phase13/wp2-v2/report.json",
+    "wp1_protocol": "docs/PHASE13_PROTOCOL.md",
+    "wp2_protocol": "docs/PHASE13_WP2_PROTOCOL.md",
+    "design_problem_config": "configs/phase13_design_problem.json",
+    "wp2_search_config": "configs/phase13_wp2_search.json"
+  },
+  "candidate_selection": {
+    "rule": "lightest feasible high-precision finalist per WP2 strategy, plus the WP1 recommendation; deduplicate by (radius_mm, thickness_mm)",
+    "sources": ["grid_lhs", "bayesian", "scripted_constrained_agent", "wp1_recommendation"]
+  },
+  "screening": {
+    "solver": "CalculiX C3D4 via Phase 13 screening chain",
+    "mesh_size_mm": 1.8,
+    "note": "Screening solves measure perturbation ratios on a fixed mesh; nominal feasibility uses WP1/WP2 high-precision conservative upper bounds, not screening values."
+  },
+  "perturbations": [
+    {"name": "nominal", "youngs_modulus_factor": 1.0, "traction_factor": 1.0},
+    {"name": "low_modulus", "youngs_modulus_factor": 0.9, "traction_factor": 1.0},
+    {"name": "high_modulus", "youngs_modulus_factor": 1.1, "traction_factor": 1.0},
+    {"name": "low_traction", "youngs_modulus_factor": 1.0, "traction_factor": 0.9},
+    {"name": "high_traction", "youngs_modulus_factor": 1.0, "traction_factor": 1.1},
+    {"name": "worst_displacement", "youngs_modulus_factor": 0.9, "traction_factor": 1.1}
+  ],
+  "scaling_model": {
+    "end_mean_ux_mm_factor": "traction_factor / youngs_modulus_factor",
+    "annulus_mean_sigma_xx_mpa_factor": "traction_factor",
+    "basis": "linear elasticity with traction boundary conditions on unchanged geometry and mesh",
+    "relative_tolerance": 0.01
+  },
+  "robustness_rule": {
+    "worst_case": "displacement uses youngs_modulus_factor=0.9 and traction_factor=1.1; stress uses traction_factor=1.1 and is independent of modulus",
+    "displacement_multiplier": 1.2222222222222223,
+    "stress_multiplier": 1.1,
+    "feasible_rule": "nominal high-precision conservative upper bound multiplied by the worst-case factor must be <= the frozen limit for both targets"
+  },
+  "gates": {
+    "all_screening_solves_pass": true,
+    "scaling_relative_tolerance": 0.01,
+    "material_globals_restored": true,
+    "robustness_is_result_not_pilot_gate": true
+  },
+  "exclusions": [
+    "geometry_manufacturing_tolerance",
+    "poisson_ratio_perturbation",
+    "experimental_physical_confirmation",
+    "broader_geometry_family"
+  ]
+}
