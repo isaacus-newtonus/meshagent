@@ -42,7 +42,21 @@ SINGLE_CASES = ("plate-r4", "plate-r6")
 SYMMETRIC_CASE = "symmetric-r4"
 REPEATS = 3
 BASELINE_SIZES_MM = (1.8, 1.25, 0.85, 0.75)
-WP4_H_MAX_MM = float(os.environ.get("PHASE11_WP4_H_MAX_MM", "1.0"))
+WP4_H_MAX_MM = float(os.environ["PHASE11_WP4_H_MAX_MM"]) if "PHASE11_WP4_H_MAX_MM" in os.environ else None
+
+
+def effective_h_max(case):
+    """Size-field cap: env override, else adopted rule clip(5/r, 1.0, 1.25).
+
+    Adopted for single-hole plates by the pre-registered cap validation v2
+    (PHASE11_CAP_V2_REPORT); symmetric topology keeps the WP4 cap of 1.0
+    (its adaptive cost verdict was negative at both tested caps).
+    """
+    if WP4_H_MAX_MM is not None:
+        return WP4_H_MAX_MM
+    if is_symmetric(case):
+        return 1.0
+    return min(1.25, max(1.0, 5.0 / case_radius(case)))
 SYMMETRIC_TOLERANCES = {
     "end_mean_ux_mm": 0.01,
     "left_annulus_sigma_xx_mpa": 0.02,
@@ -285,7 +299,7 @@ def run_worker(args):
             data.points, tetrahedra, determinant, stress,
         )
         centers, sizes, field_summary = size_field_from_indicator(
-            data.points, tetrahedra, indicator, h_max=WP4_H_MAX_MM,
+            data.points, tetrahedra, indicator, h_max=effective_h_max(args.case),
         )
         field_path = workdir.parent / "next-size-field.json"
         write_size_field(field_path, centers, sizes)
@@ -300,6 +314,7 @@ def run_worker(args):
     record = {
         "case": args.case, "strategy": args.strategy, "level": args.level,
         "repeat": int(args.repeat), "used_size_field": bool(args.size_field),
+        "effective_h_max_mm": effective_h_max(args.case),
         "mesh_sha256": digest(mesh_path), "tetrahedra": tetrahedra_count,
         "dofs": int(solver_result["dofs"]), "targets": targets,
         "integration": diagnostics, "indicator": indicator_summary,
@@ -648,6 +663,7 @@ def run(output, reference_path, ccx=None, timeout=SOLVER_TIMEOUT_S):
             "max_tetrahedra": MAX_TETRAHEDRA, "wall_budget_s": WALL_BUDGET_S,
             "solver_timeout_s": timeout, "h_min_mm": H_MIN_MM, "h_max_mm": H_MAX_MM,
             "size_field_h_max_mm": WP4_H_MAX_MM,
+            "size_field_h_max_rule": "env PHASE11_WP4_H_MAX_MM if set else clip(5/radius,1.0,1.25) single-hole, 1.0 symmetric",
             "single_target_tolerances": TARGET_TOLERANCES,
             "symmetric_target_tolerances": SYMMETRIC_TOLERANCES,
             "indicator": "normalized stress recovery plus interior traction-jump residual",

@@ -128,3 +128,8 @@ artifacts/phase13/wp3-robust-v2/**/*.cvg
 artifacts/phase13/wp3-robust-v2/**/*.12d
 artifacts/phase13/wp3-robust-v2/**/*.out
 artifacts/phase13/wp3-robust-v2/**/*.log
+artifacts/phase4/llm-only-v1/**/*.msh
+artifacts/phase4/llm-only-v1/**/*.dat
+artifacts/phase4/llm-only-v1/**/*.frd
+artifacts/phase4/llm-only-v1/**/*.inp
+artifacts/phase12/graded-profile-v1/**/*.msh

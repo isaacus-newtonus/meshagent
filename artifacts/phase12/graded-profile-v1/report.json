@@ -1,0 +1,236 @@
+{
+  "status": "passed",
+  "size_mm": 1.8,
+  "local_mm": 0.936,
+  "gmsh": {
+    "tetrahedra": 6188,
+    "generation_wall_time_s": 0.20929037499990955,
+    "profile": [
+      {
+        "radial_range_mm": [
+          4.0,
+          5.0
+        ],
+        "count": 923,
+        "median_edge_mm": 1.3094004375545352
+      },
+      {
+        "radial_range_mm": [
+          5.0,
+          6.0
+        ],
+        "count": 387,
+        "median_edge_mm": 1.7212259287317915
+      },
+      {
+        "radial_range_mm": [
+          6.0,
+          7.0
+        ],
+        "count": 331,
+        "median_edge_mm": 2.1107480278457955
+      },
+      {
+        "radial_range_mm": [
+          7.0,
+          8.0
+        ],
+        "count": 265,
+        "median_edge_mm": 2.2178176371100733
+      },
+      {
+        "radial_range_mm": [
+          8.0,
+          10.0
+        ],
+        "count": 612,
+        "median_edge_mm": 2.291737616739433
+      },
+      {
+        "radial_range_mm": [
+          10.0,
+          13.0
+        ],
+        "count": 1100,
+        "median_edge_mm": 2.2772911517216268
+      },
+      {
+        "radial_range_mm": [
+          13.0,
+          17.0
+        ],
+        "count": 1215,
+        "median_edge_mm": 2.264368167946861
+      },
+      {
+        "radial_range_mm": [
+          17.0,
+          24.0
+        ],
+        "count": 1355,
+        "median_edge_mm": 2.1531919085895965
+      },
+      {
+        "radial_range_mm": [
+          24.0,
+          null
+        ],
+        "count": 0,
+        "median_edge_mm": null
+      }
+    ]
+  },
+  "netgen": {
+    "tetrahedra": 5435,
+    "generation_wall_time_s": 0.13888033399962296,
+    "profile": [
+      {
+        "radial_range_mm": [
+          4.0,
+          5.0
+        ],
+        "count": 646,
+        "median_edge_mm": 1.4245258482554908
+      },
+      {
+        "radial_range_mm": [
+          5.0,
+          6.0
+        ],
+        "count": 407,
+        "median_edge_mm": 1.6626664592099454
+      },
+      {
+        "radial_range_mm": [
+          6.0,
+          7.0
+        ],
+        "count": 393,
+        "median_edge_mm": 1.8287595907403584
+      },
+      {
+        "radial_range_mm": [
+          7.0,
+          8.0
+        ],
+        "count": 343,
+        "median_edge_mm": 2.0295439138540283
+      },
+      {
+        "radial_range_mm": [
+          8.0,
+          10.0
+        ],
+        "count": 567,
+        "median_edge_mm": 2.266870460015017
+      },
+      {
+        "radial_range_mm": [
+          10.0,
+          13.0
+        ],
+        "count": 921,
+        "median_edge_mm": 2.3429212405447255
+      },
+      {
+        "radial_range_mm": [
+          13.0,
+          17.0
+        ],
+        "count": 1073,
+        "median_edge_mm": 2.299732551114095
+      },
+      {
+        "radial_range_mm": [
+          17.0,
+          24.0
+        ],
+        "count": 1085,
+        "median_edge_mm": 2.279179160455185
+      },
+      {
+        "radial_range_mm": [
+          24.0,
+          null
+        ],
+        "count": 0,
+        "median_edge_mm": null
+      }
+    ]
+  },
+  "bin_deviations": [
+    {
+      "radial_range_mm": [
+        4.0,
+        5.0
+      ],
+      "gmsh_median_edge_mm": 1.3094004375545352,
+      "netgen_median_edge_mm": 1.4245258482554908,
+      "relative_diff": 0.08792223325964847
+    },
+    {
+      "radial_range_mm": [
+        5.0,
+        6.0
+      ],
+      "gmsh_median_edge_mm": 1.7212259287317915,
+      "netgen_median_edge_mm": 1.6626664592099454,
+      "relative_diff": 0.03402195408768507
+    },
+    {
+      "radial_range_mm": [
+        6.0,
+        7.0
+      ],
+      "gmsh_median_edge_mm": 2.1107480278457955,
+      "netgen_median_edge_mm": 1.8287595907403584,
+      "relative_diff": 0.13359644703457624
+    },
+    {
+      "radial_range_mm": [
+        7.0,
+        8.0
+      ],
+      "gmsh_median_edge_mm": 2.2178176371100733,
+      "netgen_median_edge_mm": 2.0295439138540283,
+      "relative_diff": 0.08489143566437454
+    },
+    {
+      "radial_range_mm": [
+        8.0,
+        10.0
+      ],
+      "gmsh_median_edge_mm": 2.291737616739433,
+      "netgen_median_edge_mm": 2.266870460015017,
+      "relative_diff": 0.010850786993580792
+    },
+    {
+      "radial_range_mm": [
+        10.0,
+        13.0
+      ],
+      "gmsh_median_edge_mm": 2.2772911517216268,
+      "netgen_median_edge_mm": 2.3429212405447255,
+      "relative_diff": 0.028819366717111484
+    },
+    {
+      "radial_range_mm": [
+        13.0,
+        17.0
+      ],
+      "gmsh_median_edge_mm": 2.264368167946861,
+      "netgen_median_edge_mm": 2.299732551114095,
+      "relative_diff": 0.015617770850090754
+    },
+    {
+      "radial_range_mm": [
+        17.0,
+        24.0
+      ],
+      "gmsh_median_edge_mm": 2.1531919085895965,
+      "netgen_median_edge_mm": 2.279179160455185,
+      "relative_diff": 0.05851185459270744
+    }
+  ],
+  "max_bin_relative_deviation": 0.13359644703457624
+}

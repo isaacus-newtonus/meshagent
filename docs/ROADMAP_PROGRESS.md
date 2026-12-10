@@ -46,13 +46,13 @@
 | 4 Benchmark & Trajectory Collection | **PASS** | 8 任务、5 基线、2 轮重复、148 条轨迹、参数可辨识性和抽样重放通过 G1–G5；真实 LLM-only 为 NOT RUN |
 | 5 Reinforcement Learning | **PASS（负结果；扩展实验定位动作网格瓶颈）** | Gymnasium 环境、DQN、3 种子、消融和 test 比较完成；后续 best-candidate、状态/奖励与稳定性消融、严格任务、课程/局部尺寸负结果和扩展网格实验已完成，扩展网格下未见 v3 成功率 100% 但生成次数无优势 |
 | 6 Physics-Aware Meshing | **PASS（Poisson 范围）** | scikit-fem 制造解、L2/H1 误差、残差估计、自适应与均匀基线通过 G1–G5；Phase 6 范围内的 CFD 为 NOT RUN，线弹性进展见 Phase 8 |
-| 7 Industrial Geometry & Multi-Backend | **PASS（限定范围）** | STEP 特征分析、保守修复、Gmsh/结构化盒子双后端、能力契约和 5 个工业案例通过 G1–G5；Netgen/snappyHexMesh 为 NOT RUN |
+| 7 Industrial Geometry & Multi-Backend | **PASS（限定范围）** | STEP 特征分析、保守修复、Gmsh/结构化盒子双后端、能力契约和 5 个工业案例通过 G1–G5；Netgen 能力已在 Phase 12 验证（探针/迁移/剩余评估）、snappyHexMesh 为 NOT RUN |
 | 8 Deterministic Static Simulation | **PASS（冻结基准范围）** | 三维线弹性解析核验、独立装配、单位换算、细化参考、复跑、CalculiX 七档交叉验证和七类故障注入 Gate 全部通过 |
 | 9 CAD Revision & Rebinding | **PASS（冻结基准范围）** | 单孔板/对称双孔板改版、刚体变换、面分裂/合并、外部重导出、澄清、特征消失负例、双求解器对比和基准统计通过正式 Gate |
 | 10 Agent & Blind Benchmark | **PASS（研究基准完成，模型准入通过）** | 11 任务、4 策略、44 运行、3 消融完成；脚本化与 Qwen3 4B 真实 Gate 通过；Phase 10B 归因/泛化 150 运行完成，默认保留规则基线 |
 | 11 Goal-Oriented Adaptivity | **PARTIAL（WP1–WP4 PASS）** | WP1–WP3 参考、基线、指示量和重划闭环已完成；WP4 组合指示量 3/3 达到精度并迁移双孔板，但成本高于几何基线；对偶加权残差 pilot 已完成且未通过冻结 Gate（bar 算例退化、plate 判别负结果），更广泛几何族尚未开展 |
-| 12 Cross-Backend & Second Physics | **PARTIAL（WP1–WP4 与外部 CAD smoke test PASS）** | 静力跨求解器、导热解析/交叉求解、带孔迁移、体源制造解、对流、辐射和 NIST FTC-11 外部 CAD 已完成；第二后端（Netgen）能力探针、三层迁移评估与剩余评估（FTC-11 双后端/分级尺寸场/筛选等价）已通过、更广泛外部几何族仍未覆盖 |
-| 13 Simulation-Driven Design | **PARTIAL（WP1–WP2 PASS；WP3 数值完成、稳健性负结果）** | 可变厚度模板、候选高精度复算、3 策略同预算比较、E/牵引/泊松/几何公差扰动与全域稳健搜索已完成；冻结域内无稳健可行候选；仅物理实验验证 NOT RUN |
+| 12 Cross-Backend & Second Physics | **PARTIAL（WP1–WP4 与外部 CAD smoke test PASS）** | 静力跨求解器、导热解析/交叉求解、带孔迁移、体源制造解、对流、辐射和 NIST FTC-11 外部 CAD 已完成；第二后端（Netgen）能力探针、三层迁移评估、剩余评估与 FTC-06 第二案例准入已通过、更广泛外部几何族池仍未覆盖 |
+| 13 Simulation-Driven Design | **PARTIAL（WP1–WP2 PASS；WP3 数值完成、稳健性负结果）** | 可变厚度模板、候选高精度复算、3 策略同预算比较、E/牵引/泊松/几何公差扰动与全域稳健搜索已完成；±10% 规格无解（保留）、±5% 新规格已有可行候选（29.256 g）；仅物理实验验证 NOT RUN |
 
 ## 3. Phase 1 详细对照
 
@@ -385,7 +385,7 @@
 
 ## 16. 与路线图的整体偏差
 
-1. **进展文档已同步至长期路线：** 原 Phase 1–7 在各自声明范围内 PASS；Phase 8–9 冻结基准通过；Phase 10 研究基准和 Phase 10B 协议归因/泛化盲测完成，脚本化与真实模型 Gate 均通过；Phase 11 WP1–WP4 通过，完整 Phase 11 仍为 PARTIAL；Phase 12 WP1–WP4 与 NIST FTC-11 外部 CAD smoke test 通过，完整 Phase 12 仍为 PARTIAL；Phase 13 WP1–WP2 通过，WP3 pilot 数值通过但稳健性为负结果，完整 WP3 尚未完成。
+1. **进展文档已同步至长期路线：** 原 Phase 1–7 在各自声明范围内 PASS；Phase 8–9 冻结基准通过；Phase 10 研究基准和 Phase 10B 协议归因/泛化盲测完成，脚本化与真实模型 Gate 均通过；Phase 11 WP1–WP4 通过，完整 Phase 11 仍为 PARTIAL；Phase 12 WP1–WP4 与 NIST FTC-11 外部 CAD smoke test 通过，完整 Phase 12 仍为 PARTIAL；Phase 13 WP1–WP2 通过，WP3 数值完成（±10% 规格负结果保留、±5% 规格稳健可行），仅物理验证 NOT RUN。
 2. **入口命名容易误解：** `scripts.meshagent` 是确定性 STEP CLI；自然语言 Agent 入口是 `scripts.mesh_agent_run`。安装后对应 `meshagent` 与 `mesh-agent-run` console scripts。
 3. **工程化基础已补齐：** 已有 [pyproject.toml](../pyproject.toml)、pytest 配置、开发依赖、console scripts、[Makefile](../Makefile) 和 [GitHub Actions CI](../.github/workflows/ci.yml)；测试主体仍使用 `unittest` 风格，但已由 pytest 运行。本次 `make check` 通过；远端 CI 的 Ubuntu/macOS × Python 3.12/3.13 四个任务全部成功。
 4. **二维能力范围较窄：** 仅支持代码内声明的参数化参考几何，不支持外部二维 CAD 导入。
@@ -467,7 +467,7 @@
 - 实现 Gmsh 与内置结构化盒子双后端；
 - 完成 5 个工业案例、资源记录和预期拒绝测试；
 - 生成 `PHASE7_REPORT.md` 和 `artifacts/phase7/v1/`；
-- Netgen、snappyHexMesh、复杂生产 CAD 和跨后端迁移仍为 NOT RUN。
+- snappyHexMesh 与复杂生产 CAD 仍为 NOT RUN（Netgen 探针/迁移/剩余评估已通过）。
 
 ### P9：Phase 8 确定性静力仿真 — 已完成
 
@@ -735,13 +735,13 @@
 - ±10% 规格负结果保持不变（域内无解）；物理实验验证仍 NOT RUN，Phase 13 仅因此保持 PARTIAL；
 - 生成 [v2 报告](PHASE13_WP3_ROBUST_V2_REPORT.md)、冻结协议与证据包 `artifacts/phase13/wp3-robust-v2/`。
 
-### 下一步建议：补全 Phase 13 WP3 并推进后续 pilot
+### 下一步建议：收尾状态与未来触发项（见项目收尾报告）
 
-1. **完整 WP3 已完成（数值范围，见 P31）：** 几何公差（±0.10 mm）与泊松比（±0.03）扰动、全域稳健搜索与独立确认分层均已执行；物理实验验证 NOT RUN（无仓库内实验数据），需要真实实验/公开数据支持时另行立项，不得以数值核验替代。
-2. **稳健性规格决策已执行（见 P41）：** 负责人决策收窄至 E/牵引各 ±5% 并预登记重搜，最轻稳健候选 r3/t4（29.256 g）已验证；±10% 规格负结果保留。物理实验验证仍 NOT RUN（无实验数据），为 Phase 13 唯一剩余缺口。
-3. **Phase 11 对偶 pilot 已完成且 Gate FAIL（见 P30）：** bar 算例被证伪退化、plate-r4 上 DWR 未胜 WP4；下一步不再推进 DWR 自适应循环，如重启须先解决高阶 dual 权重分辨率并以新协议预登记。WP4 组合指示量仍为现行选择；其累计成本问题经 P35 拆解：约 2.9 s 为实现开销（已向量化消除），剩余为尺寸上限的病例依赖权衡（r4 需 cap≥1.25、r6 需 cap≤1.0），病例化 cap 验证 v1 已执行（见 P37）：单孔全过但 symmetric 成本失败未采纳；v2 修正规则已在留出半径 3.5/5.5 上验证通过并采纳为单孔候选默认（见 P38），symmetric 维持几何默认。
-4. **Phase 12 剩余未覆盖项已收尾（见 P34/P39/P40）：** 双后端生成、迁移、分级尺寸场、筛选等价、FTC 求解链、WP2 完整搜索运行与 FTC-06 新案例准入均完成；仅新外部 CAD 逐例准入与真实六面体刚需（snappyHexMesh）为未来触发项。
-5. **RL 线已关闭（见 P29）：** 提前停止 pilot 与三孔族迁移决定性测试均未通过冻结 Gate，按预登记后果不再推进行为克隆/两阶段动作；如需重启 RL，须先举证 expert 规则在某类几何上可证明失效，并以新协议、新未见族预登记。triple-hole 冻结测试族转作默认策略（expert/贝叶斯）泛化验证资产。
+1. **可离线执行的冻结范围工作已全部完成：** Phase 11/12/13 的 pilot 与决定性实验均已执行并归档（见 P28–P41）；剩余均为外部条件项，不预设排期。
+2. **Phase 13 物理验证（NOT RUN）：** 需要真实实验/公开数据支持时另行立项，不得以数值核验替代；±5% 规格稳健候选（29.256 g）为可交付的实验对照母本。
+3. **Phase 11 symmetric 拓扑：** 维持几何默认；如推进，须先解决层级开销（L1 不达标→L2 成本）或新几何族泛化证据，另立协议。
+4. **Phase 12 扩例：** NIST 包内 FTC-07～10、CTC/STC 系列可按 FTC-06 已验证流程逐例准入（每例先冻 provenance/签名）；snappyHexMesh 仅真实六面体刚需触发。
+5. **环境类项：** CFD（需 Linux/OpenFOAM）、云端大模型验证（需 API 密钥）就绪后另行预登记；已关闭的 RL/DWR 线重启条件见各专题报告。
 
 ## 18. 当前可宣称的成果
 
