@@ -228,6 +228,21 @@ DQN 使用状态相关动作屏蔽：尺寸参数到达边界后，对应增减�
 
 协议见 `configs/rl/early_stopping_protocol.json`，四种规则（`fixed_3`/`first_pass`/`marginal`/`value_marginal`）定义、冻结 Gate 与结果见 [提前停止实验报告](RL_EARLY_STOPPING_REPORT.md)。本轮三种提前停止变体均未通过冻结 Gate（负结果保留）。
 
+### 新几何族迁移决定性测试
+
+在从未训练过的三孔族（`triple-hole-*`）上零样本评估同一策略与 expert 的双优门槛：
+
+```sh
+.venv/bin/python -m mesh_agent.cli.train_real_rl \
+  --output demo-output/rl/transfer-formal \
+  --transfer-test --extended-grid \
+  --seeds 1 7 42 123 2024 \
+  --episodes 1000 \
+  --eval-episodes 30
+```
+
+协议见 `configs/rl/transfer_protocol.json`，结果见 [RL 迁移测试报告](RL_TRANSFER_REPORT.md)：三项 Gate 检查全败（负结果保留），RL 主线按预登记后果关闭；triple-hole 任务定义在 `mesh_agent/rl/task_sets.py` 的 `TRIPLE_HOLE_TRANSFER_TASKS`。
+
 完整真实实验继续使用现有命令：
 
 ```sh

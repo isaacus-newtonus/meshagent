@@ -47,6 +47,15 @@ CURRICULUM_V2_RL_TASKS = CURRICULUM_TRAIN_TASKS + (
     BenchmarkTask("narrow-gap-unseen-v2-task", "narrow-gap-unseen-v2", None, "test", "hard", 500, 0.75),
 )
 
+# Decisive transfer family (configs/rl/transfer_protocol.json): three-hole
+# topology never used in RL training. Thresholds frozen from the feasibility
+# pilot (expert + grid enumeration only, before any RL evaluation).
+TRIPLE_HOLE_TRANSFER_TASKS = (
+    BenchmarkTask("triple-hole-aligned-transfer", "triple-hole-aligned", None, "test", "hard", 700, 0.65),
+    BenchmarkTask("triple-hole-staggered-transfer", "triple-hole-staggered", None, "test", "hard", 700, 0.65),
+    BenchmarkTask("triple-hole-mixed-transfer", "triple-hole-mixed", None, "test", "hard", 700, 0.65),
+)
+
 CURRICULUM_V3_RL_TASKS = CURRICULUM_TRAIN_TASKS + (
     next(task for task in CONSTRAINED_RL_TASKS if task.task_id == "double-hole-strict"),
     BenchmarkTask("narrow-gap-validation-task", "narrow-gap-validation", None, "validation", "hard", 500, 0.75),

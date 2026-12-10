@@ -1,0 +1,57 @@
+{
+  "version": "v1",
+  "frozen_date": "2026-12-10",
+  "scope": "decisive new-geometry-family transfer test for the extended-grid RL policy",
+  "question": "Does the RL policy trained only on rectangle / single-hole / double-hole / narrow-gap families transfer to a never-trained geometry family well enough to beat the expert baseline on BOTH quality and generation count under a matched 3-generation budget?",
+  "transfer_family": {
+    "name": "triple-hole",
+    "topology": "60x26 plate with three circular holes (Euler characteristic -2); hole_count feature = 3, outside the training range [0, 2]",
+    "cases": {
+      "triple-hole-aligned": "r=4.0 holes at (12,13), (30,13), (48,13)",
+      "triple-hole-staggered": "r=3.5 at (13,8), r=4.5 at (31,15), r=4.0 at (48,9)",
+      "triple-hole-mixed": "r=5.0 at (15,13), r=3.0 at (34,8), r=4.0 at (50,16)"
+    },
+    "training_exposure": "None. RL training uses only the curriculum-v3 train tasks (rectangle-tight, single-hole-constrained, narrow-gap-training-task, narrow-gap-hard-training). The triple-hole cases were created for this test and appear in no training, validation or hyperparameter-selection task.",
+    "local_size_grid": "Same hole-local grid as single/double-hole (0.60, 0.75, 0.90, 1.05); extended global grid (2.5, 3.0, 3.5, 4.0, 4.5). Grids were fixed by hole-radius class before any transfer evaluation."
+  },
+  "task_thresholds": {
+    "uniform_for_all_three_tasks": {"max_triangles": 700, "min_shape_quality": 0.65},
+    "basis": "Feasibility pilot run BEFORE any RL evaluation on this family (grid enumeration over all 40 extended-grid combinations per geometry plus ExpertBaseline at candidate thresholds; no RL policy involved). Selection criteria fixed in advance: (a) expert passes within 3 generations on every geometry, (b) at least 20% of the 40 grid combinations pass, (c) at least one passing combination is reachable from the env reset state within 3 parameter actions, (d) the fixed default candidate fails. Among the round candidates tested {(0.65,700), (0.70,600), (0.70,700), (0.75,600), (0.70,500), (0.65,500)}, only (0.65,700) satisfies all criteria: grid passing 12-13/40 per geometry, reachable passing endpoints 8/9/10, expert passes at generation 2 on all three (qualities 0.6571/0.6785/0.7366), fixed default fails on triangle count (785-807 > 700). The stricter (0.70,700) was rejected because the expert fails 2 of 3 geometries under it.",
+    "pilot_numbers": {
+      "triple-hole-aligned": {"grid_passing_at_frozen_thresholds": "12/40", "reachable_passing_endpoints": 8, "fixed_default": {"min_shape_quality": 0.6947, "triangles": 807}, "expert_at_thresholds": {"generations": 2, "min_shape_quality": 0.6571, "triangles": 545}},
+      "triple-hole-staggered": {"grid_passing_at_frozen_thresholds": "13/40", "reachable_passing_endpoints": 9, "fixed_default": {"min_shape_quality": 0.7066, "triangles": 791}, "expert_at_thresholds": {"generations": 2, "min_shape_quality": 0.6785, "triangles": 514}},
+      "triple-hole-mixed": {"grid_passing_at_frozen_thresholds": "13/40", "reachable_passing_endpoints": 10, "fixed_default": {"min_shape_quality": 0.6776, "triangles": 785}, "expert_at_thresholds": {"generations": 2, "min_shape_quality": 0.7366, "triangles": 526}}
+    }
+  },
+  "training": {
+    "policy": "quality_reward variant of the extended-grid formal configuration: Group C (incremental reward, best-so-far state, terminate_on_pass=false), reward_profile=quality, slow_target (target_update=200), curriculum stages from configs/rl/extended_grid_protocol.json, extended_action_grid=true",
+    "seeds": [1, 7, 42, 123, 2024],
+    "episodes_per_seed": 1000
+  },
+  "evaluation": {
+    "rl_variants": ["fixed_3", "first_pass"],
+    "rl_note": "Same trained policy per seed evaluated under fixed_3 and under the first_pass early-stopping wrapper (stop action masked in env; wrapper stops at first passed candidate).",
+    "baselines": ["fixed", "expert", "random", "bayesian"],
+    "baseline_note": "run_baseline_suite with repeats=eval_episodes, seed=1. Expert/fixed are deterministic (repeats identical); random/bayesian vary per repeat seed.",
+    "repeats_per_task": 30,
+    "generation_budget": 3
+  },
+  "acceptance_gate": {
+    "description": "Decisive criterion frozen before the formal run, from the pre-agreed transfer-test definition: RL (first_pass) must beat the expert baseline on the pooled transfer tasks on BOTH mean quality and mean generations, without losing success rate. Anything less closes the RL line.",
+    "checks": {
+      "success_rate_not_below_expert": true,
+      "mean_min_shape_quality_strictly_above_expert": true,
+      "mean_generations_strictly_below_expert": true
+    },
+    "consequences": {
+      "pass": "Transfer demonstrated on a never-trained family; RL line may continue to structural experiments (behavior cloning / two-stage actions) under new protocols.",
+      "fail": "RL line is closed as a mainline investment; the extended-grid quality_reward policy and first_pass wrapper remain documented as a known-tradeoff candidate mode only."
+    },
+    "secondary_reporting": "Per-task results, RL fixed_3, and comparisons against fixed/random/bayesian are reported regardless of gate outcome. Thresholds and gate must not be revised after seeing transfer results; any follow-up needs a new protocol version and a new unseen family."
+  },
+  "notes": [
+    "Deterministic greedy RL evaluation makes repeats within (seed, task) identical; distinct RL trajectories number seeds x tasks = 15. Expert/fixed baseline repeats are likewise identical. Pooled means are reported with this caveat.",
+    "Wall-clock cost is secondary and order-dependent under the shared cache; generations are the primary budget metric, matching the gate definition.",
+    "The transfer cases are permanent CASES entries (mesher/evaluator support: local sizing targets all hole boundaries); adding them does not alter training tasks, grids for existing cases, or any frozen threshold of earlier protocols."
+  ]
+}

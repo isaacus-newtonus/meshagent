@@ -26,6 +26,9 @@ LOCAL_SIZING = {
     "narrow-gap-unseen": (0.20, 2.5),
     "narrow-gap-unseen-v2": (0.20, 2.5),
     "narrow-gap-unseen-v3": (0.20, 2.5),
+    "triple-hole-aligned": (0.75, 5.0),
+    "triple-hole-staggered": (0.75, 5.0),
+    "triple-hole-mixed": (0.75, 5.0),
 }
 
 
@@ -77,6 +80,8 @@ def configure_size_field(case, boundaries, refined, local_size, transition, glob
         if dimension != 0:
             raise ValueError("The notch edges must meet at a point")
         targets, target_type = [corner], "PointsList"
+    elif case.startswith("triple-hole"):
+        targets = [tag for name, tag in boundaries.items() if name.startswith("hole")]
     else:
         targets = [boundaries["left_obstacle_east"], boundaries["right_obstacle_west"]]
 

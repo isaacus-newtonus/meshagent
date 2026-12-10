@@ -7,6 +7,7 @@ import sys
 
 from mesh_agent.rl.ablation import run_reward_state_ablation
 from mesh_agent.rl.early_stopping import EARLY_STOPPING_VARIANTS, run_early_stopping_experiment
+from mesh_agent.rl.transfer_experiment import run_transfer_experiment
 from mesh_agent.rl.local_size_experiment import LOCAL_SIZE_VARIANTS, run_local_size_experiment
 from mesh_agent.rl.real_smoke import run_best_candidate_experiment, run_real_smoke_experiment
 from mesh_agent.rl.stability import STABILITY_VARIANTS, run_training_stability_experiment
@@ -44,6 +45,8 @@ def main():
                         help="compare fixed 3 generations against candidate-value/marginal-improvement early stopping on the extended grid")
     parser.add_argument("--stopping-variants", nargs="+", choices=sorted(EARLY_STOPPING_VARIANTS),
                         default=list(EARLY_STOPPING_VARIANTS), help="early-stopping variants to run")
+    parser.add_argument("--transfer-test", action="store_true",
+                        help="decisive new-geometry-family (triple-hole) transfer test on the extended grid")
     parser.add_argument("--seeds", nargs="+", type=int, default=[1, 7, 42],
                         help="seeds used by multi-seed experiments")
     parser.add_argument("--variants", nargs="+", choices=sorted(STABILITY_VARIANTS),
@@ -67,6 +70,41 @@ def main():
             raise ValueError("--early-stopping requires --extended-grid")
         if args.early_stopping and args.curriculum and not args.curriculum_v3:
             raise ValueError("--early-stopping uses the curriculum-v3 task set; pass --curriculum-v3")
+        if args.transfer_test and not args.extended_grid:
+            raise ValueError("--transfer-test requires --extended-grid")
+        if args.transfer_test:
+            summary = run_transfer_experiment(
+                args.output,
+                seeds=tuple(args.seeds),
+                episodes=args.episodes,
+                eval_episodes=args.eval_episodes,
+                extended_action_grid=args.extended_grid,
+            )
+            metric_keys = (
+                "runs",
+                "success_rate",
+                "mean_min_shape_quality",
+                "mean_triangles",
+                "mean_generations",
+                "mean_invalid_actions",
+            )
+            print(f"Summary: {args.output / 'summary.json'}")
+            print(json.dumps({
+                "scope": summary["scope"],
+                "config": summary["config"],
+                "strategies": {
+                    name: {key: data[key] for key in metric_keys if key in data}
+                    for name, data in summary["comparison"]["strategies"].items()
+                },
+                "paired_rl_vs_fixed_3": summary["comparison"]["paired_rl_vs_fixed_3"],
+                "gate": summary["comparison"]["gate"],
+                "cache": summary["cache"],
+                "independent_acceptance": {
+                    key: value for key, value in summary["independent_acceptance"].items()
+                    if key != "records"
+                },
+            }, indent=2, ensure_ascii=False))
+            return 0
         if args.early_stopping:
             summary = run_early_stopping_experiment(
                 args.output,

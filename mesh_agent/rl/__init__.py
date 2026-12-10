@@ -26,7 +26,9 @@ from .task_sets import (
     CURRICULUM_V2_RL_TASKS,
     CURRICULUM_V3_RL_TASKS,
     LEGACY_REAL_SMOKE_TASKS,
+    TRIPLE_HOLE_TRANSFER_TASKS,
 )
+from .transfer_experiment import run_transfer_experiment, transfer_gate
 from .toy import TOY_TASKS, ToyMeshEvaluator
 from .toy_experiment import run_toy_experiment
 
@@ -50,6 +52,7 @@ __all__ = [
     "ReplayBuffer",
     "STABILITY_VARIANTS",
     "TOY_TASKS",
+    "TRIPLE_HOLE_TRANSFER_TASKS",
     "ToyMeshEvaluator",
     "evaluate_policy",
     "evaluate_policy_with_stopping",
@@ -61,7 +64,9 @@ __all__ = [
     "run_reward_state_ablation",
     "run_toy_experiment",
     "run_training_stability_experiment",
+    "run_transfer_experiment",
     "should_stop",
+    "transfer_gate",
     "train_dqn",
     "verify_committed_meshes",
 ]

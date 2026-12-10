@@ -303,6 +303,17 @@ C 组训练稳定性实验：
 
 结果见 [提前停止实验报告](docs/RL_EARLY_STOPPING_REPORT.md)：`first_pass` 把平均生成次数降至 1.12 且保持 100% 成功，但未见 v3 质量下降超过冻结容忍，三种提前停止变体均未通过冻结 Gate（负结果保留）。
 
+新几何族迁移决定性测试：
+
+```sh
+.venv/bin/python -m mesh_agent.cli.train_real_rl \
+  --output demo-output/rl/transfer-formal \
+  --transfer-test --extended-grid \
+  --seeds 1 7 42 123 2024 --episodes 1000 --eval-episodes 30
+```
+
+在从未训练过的三孔族上，RL `first_pass` 成功率 73.3%、质量 0.6903、平均生成 2.00，均未胜 expert（100%、0.6907、2.00），冻结 Gate 三项全败；RL 主线按预登记规则关闭。结果见 [RL 迁移测试报告](docs/RL_TRANSFER_REPORT.md)。
+
 ## Phase 6 物理感知网格
 
 Phase 6 接入 scikit-fem，实现二维 Poisson 制造解、L2/H1 误差、残差估计和自适应细化：

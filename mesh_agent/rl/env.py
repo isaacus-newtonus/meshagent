@@ -27,6 +27,10 @@ LOCAL_GRIDS = {
     "narrow-gap-unseen": (0.16, 0.20, 0.24, 0.28),
     "narrow-gap-unseen-v2": (0.16, 0.20, 0.24, 0.28),
     "narrow-gap-unseen-v3": (0.16, 0.20, 0.24, 0.28),
+    # Transfer family (never trained): same hole-local grid as single/double-hole.
+    "triple-hole-aligned": (0.60, 0.75, 0.90, 1.05),
+    "triple-hole-staggered": (0.60, 0.75, 0.90, 1.05),
+    "triple-hole-mixed": (0.60, 0.75, 0.90, 1.05),
 }
 EXTENDED_GLOBAL_GRID = (2.5, 3.0, 3.5, 4.0, 4.5)
 EXTENDED_LOCAL_GRIDS = {

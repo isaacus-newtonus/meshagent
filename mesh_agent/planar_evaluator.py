@@ -102,6 +102,17 @@ CASES = {
         Rectangle("left_obstacle", 5.8, 3.2, 18.8, 20.8),
         Rectangle("right_obstacle", 19.8, 3.2, 34.2, 20.8),
     )),
+    # Transfer family for the RL new-geometry pilot: three-hole topology,
+    # never used in RL training (single/double-hole only).
+    "triple-hole-aligned": Plate(60.0, 26.0, (
+        Hole("hole_1", (12.0, 13.0)), Hole("hole_2", (30.0, 13.0)), Hole("hole_3", (48.0, 13.0)),
+    )),
+    "triple-hole-staggered": Plate(60.0, 26.0, (
+        Hole("hole_1", (13.0, 8.0), 3.5), Hole("hole_2", (31.0, 15.0), 4.5), Hole("hole_3", (48.0, 9.0), 4.0),
+    )),
+    "triple-hole-mixed": Plate(60.0, 26.0, (
+        Hole("hole_1", (15.0, 13.0), 5.0), Hole("hole_2", (34.0, 8.0), 3.0), Hole("hole_3", (50.0, 16.0), 4.0),
+    )),
 }
 COORDINATE_TOLERANCE_MM = 1e-7
 POLYGON_AREA_TOLERANCE_MM2 = 1e-8

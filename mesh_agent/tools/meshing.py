@@ -62,6 +62,7 @@ class GenerateMeshTool(Tool):
             "narrow-gap-training", "narrow-gap-validation", "narrow-gap-unseen",
             "narrow-gap-unseen-v2",
             "narrow-gap-unseen-v3",
+            "triple-hole-aligned", "triple-hole-staggered", "triple-hole-mixed",
         }:
             sizing = (constraints.local_size_mm, constraints.transition_distance_mm)
         job = {"case": task.case, "refine": task.refine, "sizing": sizing,
