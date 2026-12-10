@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "phase": 13,
+  "work_package": "WP3-full",
+  "status": "frozen_before_formal_run",
+  "problem_id": "perforated-plate-mass-minimization-v1",
+  "units": "N-mm-MPa",
+  "supersedes_scope": "Extends the WP3 pilot (configs/phase13_wp3_sensitivity.json) with Poisson-ratio and geometry-tolerance perturbations, a full-domain robust redesign search, an independent analytic (Kirsch) sanity check, and an explicitly scoped physical-validation status. Pilot protocol, config and evidence are unchanged.",
+  "upstream": {
+    "wp1_report": "artifacts/phase13/wp1-v1/report.json",
+    "wp2_report": "artifacts/phase13/wp2-v2/report.json",
+    "wp3_pilot_report": "artifacts/phase13/wp3-pilot-v1/report.json",
+    "design_problem_config": "configs/phase13_design_problem.json"
+  },
+  "perturbation_study": {
+    "candidates": "Same frozen selection rule as the pilot (build_candidates in phase13_sensitivity.py): lightest feasible high-precision finalist per WP2 strategy plus WP1 recommendation, deduplicated by (radius, thickness).",
+    "screening_mesh_size_mm": 1.8,
+    "material_load_cases": [
+      {"name": "nominal", "youngs_modulus_factor": 1.0, "traction_factor": 1.0, "poisson_ratio": 0.3},
+      {"name": "low_modulus", "youngs_modulus_factor": 0.9, "traction_factor": 1.0, "poisson_ratio": 0.3},
+      {"name": "high_modulus", "youngs_modulus_factor": 1.1, "traction_factor": 1.0, "poisson_ratio": 0.3},
+      {"name": "low_traction", "youngs_modulus_factor": 1.0, "traction_factor": 0.9, "poisson_ratio": 0.3},
+      {"name": "high_traction", "youngs_modulus_factor": 1.0, "traction_factor": 1.1, "poisson_ratio": 0.3},
+      {"name": "worst_ET", "youngs_modulus_factor": 0.9, "traction_factor": 1.1, "poisson_ratio": 0.3},
+      {"name": "nu_low", "youngs_modulus_factor": 1.0, "traction_factor": 1.0, "poisson_ratio": 0.27},
+      {"name": "nu_high", "youngs_modulus_factor": 1.0, "traction_factor": 1.0, "poisson_ratio": 0.33},
+      {"name": "worst_ET_nu_low", "youngs_modulus_factor": 0.9, "traction_factor": 1.1, "poisson_ratio": 0.27},
+      {"name": "worst_ET_nu_high", "youngs_modulus_factor": 0.9, "traction_factor": 1.1, "poisson_ratio": 0.33}
+    ],
+    "geometry_tolerance_mm": {"radius": 0.1, "thickness": 0.1},
+    "geometry_cases": [
+      {"name": "radius_plus", "delta_radius_mm": 0.1, "delta_thickness_mm": 0.0},
+      {"name": "radius_minus", "delta_radius_mm": -0.1, "delta_thickness_mm": 0.0},
+      {"name": "thickness_plus", "delta_radius_mm": 0.0, "delta_thickness_mm": 0.1},
+      {"name": "thickness_minus", "delta_radius_mm": 0.0, "delta_thickness_mm": -0.1},
+      {"name": "corner_rplus_tminus", "delta_radius_mm": 0.1, "delta_thickness_mm": -0.1},
+      {"name": "corner_rminus_tplus", "delta_radius_mm": -0.1, "delta_thickness_mm": 0.1}
+    ],
+    "geometry_exclusion": "A geometry case whose perturbed design leaves the frozen WP1 domain (r in [3,6], t in [4,8]) is recorded as excluded_domain with the reason, never clamped. This affects thickness_minus/corner cases for t=4.0 candidates.",
+    "scaling_gate": "E/traction cases keep the pilot analytic scaling check at 1% relative tolerance. Poisson and geometry cases have no analytic factor; their measured ratios define the empirical worst-case factors.",
+    "globals_restored": "E, TRACTION and NU module constants must be restored after every case, including failures."
+  },
+  "robust_factors": {
+    "definition": "For each target, F = maximum over all non-nominal perturbation cases of measured screening ratio (case target / nominal screening target), pooled over the four study candidates (worst candidate wins).",
+    "application": "robust_upper(target) = nominal high-precision conservative_upper_bound(target) * F(target). Feasible iff both robust uppers <= frozen limits (0.0025 mm, 12 MPa)."
+  },
+  "robust_search": {
+    "domain": "Full frozen WP1 domain on a 0.5 mm grid: radius {3.0,3.5,4.0,4.5,5.0,5.5,6.0} x thickness {4.0,4.5,5.0,5.5,6.0,6.5,7.0,7.5,8.0} (63 designs), superseding the WP1 screening subset (thickness 4.5-6.0).",
+    "screening_filter": "Screening (1.8 mm) targets multiplied by F must meet both limits. Selection: lightest screening-robust-feasible designs first; if none, the three designs with smallest maximal robust utilization. At most 3 designs go to high precision.",
+    "high_precision": "evaluate_candidate (three mesh levels, CalculiX primary + scikit-fem cross-check) per selected design plus the frozen WP1 baseline bounds reused from wp1-v1 for comparison. Report mass and mass reduction vs baseline (42.848 g) and vs the lightest WP2 finalist (27.871 g).",
+    "template_limitation": "The centered-through-hole template (r, t) is unchanged; 'broader family' here means full-domain coverage of the frozen design space, not a new topology. A second template is out of scope for WP3 completion and would need its own protocol."
+  },
+  "independent_confirmation": {
+    "numerical_verification": "CalculiX/scikit-fem cross-solver agreement (WP1 chain, tolerance 1e-6) plus three-level convergence uncertainty inside conservative bounds. This verifies the numerics; it is not physical validation.",
+    "analytic_sanity": "Kirsch infinite-plate annulus-mean sigma_xx for the robust candidate radius (numeric polar integration of the Kirsch field over the same 2 mm bore band), compared with the FEM annulus value as an order-of-magnitude independent check. Finite-width (W=24) and finite-length effects make exact agreement unexpected; no gate is placed on this ratio.",
+    "physical_validation": "NOT RUN. No experimental dataset for this perforated-plate configuration exists in the repository and none is fabricated. Phase 13 therefore remains PARTIAL on physical validation specifically, even if all numerical gates pass."
+  },
+  "gates": {
+    "all_screening_solves_pass": true,
+    "scaling_relative_tolerance": 0.01,
+    "material_globals_restored": true,
+    "reference_crosscheck_inherited": "High-precision candidates must pass the existing WP1 chain gates (integration, cross-solver 1e-6, balance).",
+    "robust_feasibility_is_result_not_runner_gate": true
+  }
+}
