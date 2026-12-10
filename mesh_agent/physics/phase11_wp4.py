@@ -55,7 +55,10 @@ def is_symmetric(case):
 
 
 def case_radius(case):
-    return 4.0 if case in ("plate-r4", SYMMETRIC_CASE) else 6.0
+    if is_symmetric(case):
+        return 4.0
+    require(case.startswith("plate-r"), f"Unknown single-hole case: {case}")
+    return float(case[len("plate-r"):] )
 
 
 def case_tolerances(case):
