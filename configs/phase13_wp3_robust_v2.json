@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "phase": 13,
+  "work_package": "WP3-full",
+  "version": "v2",
+  "frozen_date": "2026-12-10",
+  "status": "PRE-REGISTERED (frozen before v2 runs)",
+  "spec_decision": "Project owner decision recorded 2026-12-10: perturbance magnitudes narrowed to E +/-5% and traction +/-5% for the robustness specification. Supporting material/load data (mill certificates, load spectra) are owned by the project owner and are NOT in this repository; this protocol records the decision and its numerical consequences, and does not fabricate supporting data. The previous +/-10% specification and its negative result (configs/phase13_wp3_full.json, wp3-full-v1) remain unchanged and on record.",
+  "perturbations": {
+    "material_load_cases": [
+      {"name": "nominal", "youngs_modulus_factor": 1.0, "traction_factor": 1.0, "poisson_ratio": 0.3},
+      {"name": "low_modulus_5", "youngs_modulus_factor": 0.95, "traction_factor": 1.0, "poisson_ratio": 0.3},
+      {"name": "high_modulus_5", "youngs_modulus_factor": 1.05, "traction_factor": 1.0, "poisson_ratio": 0.3},
+      {"name": "low_traction_5", "youngs_modulus_factor": 1.0, "traction_factor": 0.95, "poisson_ratio": 0.3},
+      {"name": "high_traction_5", "youngs_modulus_factor": 1.0, "traction_factor": 1.05, "poisson_ratio": 0.3},
+      {"name": "worst_ET5", "youngs_modulus_factor": 0.95, "traction_factor": 1.05, "poisson_ratio": 0.3},
+      {"name": "worst_ET5_nu_low", "youngs_modulus_factor": 0.95, "traction_factor": 1.05, "poisson_ratio": 0.27},
+      {"name": "worst_ET5_nu_high", "youngs_modulus_factor": 0.95, "traction_factor": 1.05, "poisson_ratio": 0.33}
+    ],
+    "geometry_cases_reused_from_full_study": "Geometry tolerance ratios (radius/thickness +/-0.10mm and corners) are reused from the WP3-full study (same candidates, same screening chain; geometry effects are load-magnitude independent in linear elasticity). Source: artifacts/phase13/wp3-full-v1/report.json robust_factors.by_group_max_ratio.geometry."
+  },
+  "robust_factors": {
+    "definition": "F(target) = F_ETnu(target) * F_geo(target), where F_ETnu is the max measured screening ratio over the new +/-5% material/load cases pooled over the four pilot candidates, and F_geo is the reused WP3-full geometry group maximum. Multiplicative composition assumes load/geometry perturbation independence (exact for load factors in linear elasticity; geometry interaction is second-order and recorded as a modelling assumption).",
+    "feasibility": "robust_upper = nominal high-precision conservative_upper_bound * F <= frozen limits (0.0025 mm, 12 MPa) for both targets."
+  },
+  "search": {
+    "screening_targets_source": "Reused nominal screening targets for the 63-design full-domain grid from wp3-full-v1 (same screening chain/mesh; nominal targets are spec-independent).",
+    "selection": "Lightest screening-robust-feasible designs under new F (utilization <= 1), at most 3, to high-precision evaluate_candidate; if none feasible, the 3 closest by utilization. Robust feasibility is then re-evaluated on high-precision conservative bounds.",
+    "reporting": "Robust-feasible high-precision designs sorted by mass; mass cost vs baseline (42.848g) and vs WP2 lightest nominal finalist. Pilot candidates and WP1 baseline also re-evaluated under new F from their recorded bounds (no rerun)."
+  },
+  "gates": {
+    "all_study_screening_pass": true,
+    "scaling_relative_tolerance": 0.01,
+    "material_globals_restored": true,
+    "robust_feasibility_is_result_not_runner_gate": true
+  },
+  "physical_validation": "NOT RUN (unchanged): no experimental dataset in repository."
+}

@@ -119,3 +119,12 @@ artifacts/phase12/ftc06-v2/**/*.out
 artifacts/phase12/ftc06-v2/**/*.log
 artifacts/phase12/ftc06-v1/**/job.dat
 artifacts/phase12/ftc06-v2/**/job.dat
+artifacts/phase13/wp3-robust-v2/**/*.msh
+artifacts/phase13/wp3-robust-v2/**/*.step
+artifacts/phase13/wp3-robust-v2/**/*.dat
+artifacts/phase13/wp3-robust-v2/**/*.frd
+artifacts/phase13/wp3-robust-v2/**/*.sta
+artifacts/phase13/wp3-robust-v2/**/*.cvg
+artifacts/phase13/wp3-robust-v2/**/*.12d
+artifacts/phase13/wp3-robust-v2/**/*.out
+artifacts/phase13/wp3-robust-v2/**/*.log
