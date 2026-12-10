@@ -110,3 +110,12 @@ artifacts/phase12/ftc06-v1/**/*.12d
 artifacts/phase12/ftc06-v1/**/*.frd
 artifacts/phase12/ftc06-v1/**/*.out
 artifacts/phase12/ftc06-v1/**/*.log
+artifacts/phase12/ftc06-v2/**/*.msh
+artifacts/phase12/ftc06-v2/**/*.sta
+artifacts/phase12/ftc06-v2/**/*.cvg
+artifacts/phase12/ftc06-v2/**/*.12d
+artifacts/phase12/ftc06-v2/**/*.frd
+artifacts/phase12/ftc06-v2/**/*.out
+artifacts/phase12/ftc06-v2/**/*.log
+artifacts/phase12/ftc06-v1/**/job.dat
+artifacts/phase12/ftc06-v2/**/job.dat

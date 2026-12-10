@@ -72,6 +72,10 @@ bar 原型与 plate-r4 判别已按冻结协议 `configs/phase11_dual_pilot.json
 
 FTC-11 Netgen 求解链已按冻结协议 `configs/phase12_ftc_solve.json` 完成，见 [Phase 12 FTC 求解链报告](PHASE12_FTC_SOLVE_REPORT.md)：S1 两次生成计数/体积全等；S2 scikit 目标对 Gmsh 差 0.11%/1.16%（Gate 5%）；S3 CalculiX 链同网格双求解器差 ≤5.2e-8 且对 Gmsh ccx 同量级一致。外部算例双后端闭环（生成→绑定→双求解器）成立。迁移适配知识已记录（坐标视图须拷贝防悬空、ccx 朝向翻转、BC 组 facets 重建）。
 
+### P3 剩余未覆盖项收尾更新（2026-12-10 已完成）
+
+三项剩余工作已按冻结协议 `configs/phase12_remaining2.json` 及 FTC-06 v2 修正协议完成，见 [Phase 12 剩余未覆盖项收尾报告](PHASE12_REMAINING2_REPORT.md)：Tier A WP2 顺序搜索在 Netgen 上完整运行 PASS（108 筛选全过、9/9 槽位终审可行性一致、7/9 设计完全相同）；Tier B 新外部案例 FTC-06 准入并双后端闭环（v1 名义尺寸对照因 maxh 语义密度差 7 倍而失败，诊断为离散化尺度，v2 匹配分辨率对照差 0.59%/1.35% PASS）；Tier C snappyHexMesh 评估完成（本机无二进制/容器/包管理器且无六面体刚需，维持 NOT RUN）。Phase 12 剩余项就此收尾，仅新外部 CAD 逐例准入与真实六面体需求为未来触发项。
+
 ### 更广泛外部 CAD
 
 - 在新增任何外部文件前，先冻结来源、许可、SHA-256、单位、实体数量和几何参考量；

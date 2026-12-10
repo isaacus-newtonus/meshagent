@@ -1,0 +1,55 @@
+{
+  "version": "v1",
+  "frozen_date": "2026-12-10",
+  "status": "PRE-REGISTERED (frozen before Tier A/B runs)",
+  "scope": "Phase 12 remaining uncovered items: (A) WP2 sequential search strategies executed end-to-end on the Netgen backend; (B) one new external CAD case (NIST FTC-06) admitted and run dual-backend; (C) snappyHexMesh feasibility assessment record.",
+  "tierA_wp2_netgen": {
+    "strategies": "WP2 frozen config (configs/phase13_wp2_search.json): grid_lhs, bayesian, scripted_constrained_agent; seeds and 12-evaluation budget per repeat identical to the Gmsh WP2 run (artifacts/phase13/wp2-v2).",
+    "screening_backend": "Netgen graded mesh (global maxh 1.8, bore face maxh 0.936 via SetFaceMeshsize) + scikit-fem solve_scikit targets. Record shape mirrors phase13 screen_candidate records consumed by WP2 strategy/history logic.",
+    "high_precision_backend": "Netgen graded meshes at WP1 sizes (1.25/0.85/0.75, bore maxh 0.52x size) + scikit targets per level; conservative bounds from level-spread uncertainty (WP1 rule) with integration uncertainty 0 (scikit quadrature path); CalculiX cross-check on the finest Netgen mesh via in-memory meshio data (tolerance 1e-6).",
+    "gates": {
+      "all_screening_solves_pass": "108/108 planned evaluations (duplicates handled by WP2 logic as in Gmsh run)",
+      "finalist_feasibility_agreement_at_least": "8/9 slots (strategy x repeat) agree with Gmsh WP2 finalist feasibility verdicts",
+      "median_finalist_mass_relative_diff_at_most": 0.10
+    },
+    "note": "Bayesian/scripted paths may legitimately diverge from Gmsh paths where screening targets differ near thresholds; agreement gates are evaluated per slot as frozen."
+  },
+  "tierB_ftc06_admission": {
+    "case": {
+      "case_id": "nist-ftc-06-ap203-geometry-only",
+      "file": "nist_ftc_06_asme1_rd.stp",
+      "file_sha256": "5e30f0903f9470c14a98e70395ca005fe90bcd3fb704c381a80a69958838f169",
+      "file_bytes": 222799,
+      "archive": "NIST-PMI-STEP-Files.zip from https://www.nist.gov/document/nist-pmi-step-files",
+      "archive_sha256": "8fa78429e6d8d9b0d7681d223b6aa9ec98c3772185c55b1a0e3679b21c181911",
+      "archive_member": "NIST-PMI-STEP-Files/AP203 geometry only/nist_ftc_06_asme1_rd.stp",
+      "license": "Same NIST public-information terms as the FTC-11 provenance (examples/external/nist/provenance.json); no contrary copyright notice on the download page.",
+      "retrieved_utc_date": "2026-12-10",
+      "geometry_reference": {
+        "solid_count": 1, "surface_count": 144,
+        "volume_mm3": 3323546.070780539,
+        "total_surface_area_mm2": 283415.42287144676,
+        "bounding_box_mm": [-152.4, 0.0, -247.65, 152.4, 97.79, 0.0]
+      }
+    },
+    "semantics_frozen": {
+      "support": {"signature": "largest plane face at y=0 (Gmsh tag 11)", "area_mm2": 71263.68921764972, "center_mm": [0.0, 0.0, -117.45944790402896], "bounding_box_mm": [-152.4, 0.0, -234.95, 152.4, 0.0, 0.0], "condition": "fix all translational DOFs"},
+      "load": {"signature": "top plane face at z=0 (Gmsh tag 15)", "area_mm2": 27315.092385634605, "center_mm": [0.0, 46.00244099463708, 0.0], "bounding_box_mm": [-152.4, 0.0, 0.0, 152.4, 97.79, 0.0], "condition": "uniform +z pressure 1.0 MPa (same frozen convention as FTC-11 smoke)"},
+      "note": "Support/load semantics are a frozen numerical-smoke definition for this geometry (as with FTC-11), not a claim about the part's intended service loads."
+    },
+    "mesh_intent": "Uniform nominal size 10 mm on both backends (no local refinement), chosen for ~10^4-10^5 tets at this part scale (bbox ~305x98x248 mm, volume 3.32e6 mm3).",
+    "gates": {
+      "import": "1 solid, 144 faces on both backends",
+      "binding": "support/load signatures uniquely matched on both backends (area rel 1e-6, centre abs 1e-6, bbox abs 1e-4 for Gmsh analyze records; Netgen centre/area/normal determinants)",
+      "volume_relative_error_at_most": 0.01,
+      "total_surface_area_relative_error_at_most": 0.025,
+      "support_load_region_area_relative_error_at_most": 0.01,
+      "determinants_one_sign": true,
+      "scikit_target_diff_vs_gmsh_at_most": 0.05,
+      "cross_solver_tolerance": 1e-5
+    }
+  },
+  "tierC_snappyhexmesh": {
+    "assessment": "Record host availability (which snappyHexMesh/blockMesh, docker, brew) and installability on this macOS arm64 host without container tooling. Expected outcome NOT RUN with evidence, per FOLLOWUP P3 precondition (no hex-dominant need established); a successful install is not forced."
+  }
+}

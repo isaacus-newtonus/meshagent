@@ -1,0 +1,22 @@
+{
+  "version": "v2",
+  "frozen_date": "2026-12-10",
+  "status": "PRE-REGISTERED (frozen before v2 run; amend v1 after diagnostic evidence)",
+  "supersedes": "configs/phase12_remaining2.json Tier B mesh-size intent (nominal 10mm both backends)",
+  "diagnostic_basis": "v1 run at nominal 10mm both backends: valid meshes and per-backend cross-solver agreement ~1e-8, but cross-backend target diffs 10.0%/11.0% (gate 5% FAIL). Tet counts Gmsh 22,386 vs Netgen 156,980 at the same nominal 10mm (7x density ratio from maxh semantics on complex geometry). Gmsh convergence diagnostic at 6.25mm (71,930 tets) moved targets +8.9%/+12.3% toward the Netgen h10 values (remaining diffs ~1.0%/1.2%), proving the v1 diff is discretization scale, not chain error.",
+  "matched_resolution": {
+    "gmsh_size_mm": 6.25,
+    "netgen_maxh_mm": 13.0,
+    "expected_tetrahedra": "~72k both (Netgen by cube-law scaling from v1: 156980*(10/13)^3 ~= 71.4k)",
+    "rationale": "Cross-backend target agreement must be assessed at matched resolution (tet count), since nominal size labels are not comparable across mesher semantics on complex geometry. On simple plate geometry the labels happened to match densities within 20% (migration T2, diffs ~1%)."
+  },
+  "gates": {
+    "volume_relative_error_at_most": 0.01,
+    "total_surface_area_relative_error_at_most": 0.025,
+    "determinants_one_sign": true,
+    "scikit_target_diff_vs_gmsh_at_most": 0.05,
+    "calculix_crosscheck_tolerance": 1e-5,
+    "calculix_target_diff_vs_gmsh_at_most": 0.05
+  },
+  "case": "NIST FTC-06 (configs/phase12_remaining2.json tierB_ftc06_admission unchanged: provenance, signatures, semantics)"
+}

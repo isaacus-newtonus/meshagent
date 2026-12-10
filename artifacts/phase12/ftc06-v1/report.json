@@ -1,0 +1,204 @@
+{
+  "status": "failed",
+  "phase": 12,
+  "work_package": "FTC-06 admission + dual-backend smoke",
+  "protocol_sha256": "f7f24995851a8c45d29ef8cc3ccbf7114640b0507042074038960e896044e77d",
+  "provenance": {
+    "case_id": "nist-ftc-06-ap203-geometry-only",
+    "file": "nist_ftc_06_asme1_rd.stp",
+    "file_sha256": "5e30f0903f9470c14a98e70395ca005fe90bcd3fb704c381a80a69958838f169",
+    "file_bytes": 222799,
+    "source_page": "https://www.nist.gov/ctl/smart-connected-systems-division/smart-connected-manufacturing-systems-group/mbe-pmi-0",
+    "download_url": "https://www.nist.gov/document/nist-pmi-step-files",
+    "archive_sha256": "8fa78429e6d8d9b0d7681d223b6aa9ec98c3772185c55b1a0e3679b21c181911",
+    "archive_member": "NIST-PMI-STEP-Files/AP203 geometry only/nist_ftc_06_asme1_rd.stp",
+    "retrieved_utc_date": "2026-12-10",
+    "license": {
+      "statement": "NIST information is public information and may be distributed or copied except for material marked as copyrighted; this download page and file carry no contrary copyright notice.",
+      "reference": "https://www.nist.gov/copyrights-disclaimers",
+      "attribution": "National Institute of Standards and Technology (NIST), MBE PMI Validation and Conformance Testing Project.",
+      "endorsement": "Use of NIST data does not imply NIST endorsement."
+    },
+    "format": {
+      "schema": "AP203 / CONFIG_CONTROL_DESIGN",
+      "content": "geometry only; no graphical or semantic PMI",
+      "length_unit": "mm",
+      "uncertainty_mm": 1e-06
+    },
+    "geometry_reference": {
+      "solid_count": 1,
+      "surface_count": 144,
+      "curve_count": 381,
+      "point_count": 250,
+      "bounding_box_mm": [
+        -152.40000009999997,
+        -1.0000000043885728e-07,
+        -247.65000009999997,
+        152.40000009999997,
+        97.7900035235318,
+        1.000000007506015e-07
+      ],
+      "volume_mm3": 3323546.070780539,
+      "surface_area_mm2": 283415.42287144676
+    },
+    "usage": "External CAD import, semantic registration, mesh audit and solver-adapter smoke test only; not a physical validation reference.",
+    "status": "admitted_for_phase12_remaining2_tierB"
+  },
+  "environment": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "python": "3.13.13",
+    "gmsh": "4.15.2",
+    "calculix": "/Users/isac/.micromamba/envs/calculix/bin/ccx"
+  },
+  "signatures": {
+    "support": {
+      "cad_area_mm2": 71263.68921764972,
+      "center_mm": [
+        0.0,
+        0.0,
+        -117.45944790402896
+      ],
+      "bounding_box_mm": [
+        -152.4,
+        0.0,
+        -234.95,
+        152.4,
+        0.0,
+        0.0
+      ],
+      "geometry_kind": "plane_z"
+    },
+    "load": {
+      "cad_area_mm2": 27315.092385634605,
+      "center_mm": [
+        0.0,
+        46.00244099463708,
+        0.0
+      ],
+      "bounding_box_mm": [
+        -152.4,
+        0.0,
+        0.0,
+        152.4,
+        97.79,
+        0.0
+      ],
+      "geometry_kind": "plane_z"
+    }
+  },
+  "gmsh": {
+    "backend": "gmsh",
+    "tetrahedra": 22386,
+    "points": 6076,
+    "volume_mm3": 3321122.5899763308,
+    "determinants_one_sign": true,
+    "generation_wall_time_s": 0.3445553749997998,
+    "mesh_sha256": "a7d8813d0de0c55edf4d9477a678c70260c62fd4b36f056940044c044b59b7b8",
+    "scikit_targets": {
+      "load_mean_uz_mm": 0.0017344633998166326,
+      "max_displacement_mm": 0.0068624622787089255
+    },
+    "calculix_targets": {
+      "load_mean_uz_mm": 0.0017344634067806223,
+      "max_displacement_mm": 0.006862462550131115
+    },
+    "signatures": {
+      "support": {
+        "cad_area_mm2": 71263.68921764972,
+        "center_mm": [
+          0.0,
+          0.0,
+          -117.45944790402896
+        ],
+        "bounding_box_mm": [
+          -152.4,
+          0.0,
+          -234.95,
+          152.4,
+          0.0,
+          0.0
+        ],
+        "geometry_kind": "plane_z"
+      },
+      "load": {
+        "cad_area_mm2": 27315.092385634605,
+        "center_mm": [
+          0.0,
+          46.00244099463708,
+          0.0
+        ],
+        "bounding_box_mm": [
+          -152.4,
+          0.0,
+          0.0,
+          152.4,
+          97.79,
+          0.0
+        ],
+        "geometry_kind": "plane_z"
+      }
+    },
+    "tags": {
+      "support": 11,
+      "load": 15
+    },
+    "ccx_metadata": {
+      "applied_force_n": 26088.098796805854,
+      "load_area_mm2": 27331.882700412956,
+      "support_nodes": 937,
+      "input_validation": {
+        "applied_force_n": 26088.098796807197
+      }
+    }
+  },
+  "netgen": {
+    "backend": "netgen",
+    "tetrahedra": 156980,
+    "points": 34027,
+    "volume_mm3": 3320184.3052657233,
+    "determinants_one_sign": true,
+    "tetrahedra_orientation_flipped_for_ccx": true,
+    "generation_wall_time_s": 4.48373279200041,
+    "scikit_targets": {
+      "load_mean_uz_mm": 0.0019079352857921314,
+      "max_displacement_mm": 0.007615191200081348
+    },
+    "calculix_targets": {
+      "load_mean_uz_mm": 0.0019079353020686287,
+      "max_displacement_mm": 0.0076151914350931224
+    },
+    "mapping": {
+      "support": 10,
+      "load": 14
+    },
+    "ccx_metadata": {
+      "applied_force_n": 25959.421601837486,
+      "load_area_mm2": 27319.517683663053,
+      "support_nodes": 1096,
+      "input_validation": {
+        "applied_force_n": 25959.42160183667
+      }
+    }
+  },
+  "comparison": {
+    "target_diffs_vs_gmsh": {
+      "scikit_targets": {
+        "load_mean_uz_mm": 0.10001472847097163,
+        "max_displacement_mm": 0.10968787744127861
+      },
+      "calculix_targets": {
+        "load_mean_uz_mm": 0.10001473343850568,
+        "max_displacement_mm": 0.10968786779719852
+      }
+    },
+    "volume_relative_errors": {
+      "gmsh": 0.0007291852595378776,
+      "netgen": 0.0010114995980862625
+    }
+  },
+  "gates": {
+    "both_backends_valid_meshes": true,
+    "scikit_targets_within_5pct": false,
+    "calculix_targets_within_5pct": false
+  }
+}

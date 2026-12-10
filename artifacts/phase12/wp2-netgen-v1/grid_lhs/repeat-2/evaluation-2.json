@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "design": {
+    "radius_mm": 5.83,
+    "thickness_mm": 6.583,
+    "volume_mm3": 5616.752009347493,
+    "mass_g": 44.09150327337783
+  },
+  "evaluated": true,
+  "targets": {
+    "end_mean_ux_mm": 0.0026959902336197482,
+    "annulus_mean_sigma_xx_mpa": 12.767824784213365
+  },
+  "raw_constraints_met": false,
+  "mass_reduction_fraction": -0.029009361346400808,
+  "integration_gates_pass": true,
+  "screening_wall_time_s": 0.3167964589993062
+}
