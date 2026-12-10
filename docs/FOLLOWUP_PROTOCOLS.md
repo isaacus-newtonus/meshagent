@@ -60,6 +60,10 @@ bar 原型与 plate-r4 判别已按冻结协议 `configs/phase11_dual_pilot.json
 
 真 Netgen/NGSolve 已在隔离 venv 安装（ngsolve/netgen-mesher 6.2.2608，LGPL-2.1-only，netgen-occt 7.8.1）并按冻结协议 `configs/phase12_backend_probe.json` 通过全部六步探针，见 [Phase 12 后端能力探针报告](PHASE12_BACKEND_PROBE_REPORT.md)：STEP 导入（plate-r4，7 面面积对账）、语义物理组（7 个 BC 名经 Sew 重组生效、区域面积误差 ≤0.99%）、四面体生成（2,258 个，体积误差 0.21%，全行列式同号）、非法输入拒绝（NgException）、确定性重复生成（坐标字节哈希全等）、与同用例 Gmsh 均匀网格并列对照。主 venv 的同名 `netgen 0.3.0` 包仍非 FEM 后端，探针可用性检查已显式区分。按入口条件第 4 项，跨后端迁移评估至此解锁、须另立协议；`snappyHexMesh` 继续 NOT RUN。
 
+### P3 迁移评估更新（2026-12-10 已完成，PASS）
+
+跨后端迁移评估已按冻结协议 `configs/phase12_migration.json` 在 plate-r4 冻结用例、名义尺寸 2.6 mm 下完成三层评估，见 [Phase 12 迁移评估报告](PHASE12_MIGRATION_REPORT.md)：T1 绑定迁移 PASS（Netgen 侧决定量唯一恢复 7 语义区；Gmsh2 导出不带物理组名，迁移在内存层完成）；T2 目标量迁移 PASS（同尺寸差位移 1.04%、应力 1.50%，门槛 3%）；T3 CalculiX 链迁移 PASS（同网格双求解器差 ≤4e-8）。结论限于冻结用例与均匀尺寸意图；分级尺寸场对应、WP2 策略后端运行与 FTC-11 双后端对照未覆盖，须另行协议。`snappyHexMesh` 继续 NOT RUN。
+
 ### 更广泛外部 CAD
 
 - 在新增任何外部文件前，先冻结来源、许可、SHA-256、单位、实体数量和几何参考量；

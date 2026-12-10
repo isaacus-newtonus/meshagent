@@ -1,0 +1,41 @@
+{
+  "version": "v1",
+  "frozen_date": "2026-12-10",
+  "scope": "Phase 12 cross-backend migration assessment: can the Phase 11 semantic binding and target-evaluation chain (elastic_solve targets + CalculiX crosscheck) transfer from Gmsh to Netgen on the same frozen case? Unlocked by the backend capability probe (docs/PHASE12_BACKEND_PROBE_REPORT.md).",
+  "frozen_case": {
+    "step_path": "artifacts/phase11/v1/plate-r4/geometry.step",
+    "radius_mm": 4.0,
+    "thickness_mm": 6.0,
+    "nominal_size_mm": 2.6,
+    "wp1_reference": {"end_mean_ux_mm": 0.0022245786372793275, "annulus_mean_sigma_xx_mpa": 11.284637954864273},
+    "note": "Same STEP and nominal size for both backends (uniform). Gmsh uniform reference mesh/targets are generated in the main venv (generate_uniform_mesh + elastic_solve) and recorded as gmsh-reference-targets.json before the Netgen run."
+  },
+  "tier1_binding": {
+    "question": "Can the seven semantic regions be recovered uniquely and completely from Netgen-side OCC face determinants alone (centre, area, normal constancy), mirroring bind_cad's one-to-one coverage requirement?",
+    "rule": "Planar faces: dominant normal axis + centre coordinate on the named plane + area match to expected_areas(4.0) within 1e-6 relative. Bore: non-constant normal (variation > 0.1 over sampled parameters) + centre at hole axis + area match. Exactly one candidate per region and full coverage required; ambiguity is a failure, not a silent choice.",
+    "export_limitation": "Netgen's Gmsh2 exporter does not carry physical-group names (field_data empty on re-read), so file-level group transfer is NOT supported; migration is assessed at the in-memory level (BC groups before export)."
+  },
+  "tier2_targets": {
+    "question": "Do WP1 target quantities computed on the Netgen mesh (scikit-fem elastic_solve with facets reconstructed from BC groups) agree with the same-size Gmsh chain?",
+    "gates": {
+      "relative_diff_vs_gmsh_uniform_at_most": 0.03,
+      "relative_diff_vs_wp1_reference_at_most": 0.10,
+      "targets": ["end_mean_ux_mm", "annulus_mean_sigma_ux_mpa"]
+    },
+    "gate_rationale": "Primary migration gate is the same-size cross-backend difference (3%). The vs-reference bound is a sanity bound only: the Gmsh uniform 2.6 mm reference itself sits +6.3% from the WP1 finest annulus reference and -3.8% on end displacement (coarse uniform discretization), so a 5% vs-reference gate would fail both backends for discretization reasons unrelated to migration. The 10% bound only excludes gross (>10%) transfer errors."}
+  },
+  "tier3_calculix_chain": {
+    "question": "Does the Phase 13 CalculiX input/extract chain run on Netgen-mesh data (meshio object assembled in memory with BC physical groups) and cross-check against scikit-fem on the same mesh?",
+    "gates": {"cross_solver_relative_tolerance": 1e-6},
+    "note": "Same tolerance as the WP1 chain (same mesh, two solvers). Force balance <1e-6 inside extract as in WP1."
+  },
+  "consequences": {
+    "pass_all_tiers": "Migration of binding + evaluation chain demonstrated on the frozen case at capability level; a production second-backend adapter (mesh-size fields, graded sizing, curved-surface fidelity at finer sizes) remains separate work.",
+    "partial": "Record per-tier outcome; a failed tier blocks only the claims that depend on it.",
+    "fail": "No migration claim; Gmsh remains sole production backend."
+  },
+  "notes": [
+    "Sizing intent differs (Netgen uniform maxh vs Gmsh uniform at same nominal size in this assessment by construction; the production Gmsh chain uses graded fields). Agreement gates are therefore set at discretization-difference scale (3%), not solver-agreement scale (1e-6, reserved for same-mesh cross-solver tier).",
+    "Wall times are recorded but are not gates (different algorithms/session overheads)."
+  ]
+}

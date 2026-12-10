@@ -1,0 +1,30 @@
+{
+  "backend": "Gmsh uniform h=2.6",
+  "wall_time_s": 0.08193492889404297,
+  "tetrahedra": 1881,
+  "targets": {
+    "end_mean_ux_mm": 0.002140901947352467,
+    "annulus_mean_sigma_xx_mpa": 11.991653482948944
+  },
+  "mesh_sha256": "2c8b5b43cc9a3549dabeb1a743f31d31a56b88d990a4f9bc304d732dff03dae8",
+  "step_sha256": "853e5b03b91a260b7eafaab672b33e9f75f94487e8cf43bbfa98d7d71a68fce4",
+  "elastic_solve": {
+    "dofs": 1872,
+    "applied_force_n": [
+      1439.9999999999998,
+      0.0,
+      0.0
+    ],
+    "reaction_force_n": [
+      -1439.999999999992,
+      2.3447910280083306e-13,
+      7.354117315117037e-13
+    ],
+    "relative_force_residual": 5.552378714655195e-15,
+    "relative_moment_residual": 2.755017161759896e-15,
+    "relative_free_dof_residual": 2.464974619158676e-15,
+    "end_mean_ux_mm": 0.002140901947352467,
+    "annulus_mean_sigma_xx_mpa": 11.991653482948944,
+    "annulus_integrated_volume_mm3": 387.0888344853473
+  }
+}
