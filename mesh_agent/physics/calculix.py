@@ -208,8 +208,30 @@ def validate_solver_log(stdout, stderr=""):
         raise ValueError(f"CalculiX solver warning/error: {match.group(0).strip()}")
 
 
+_PARSE_DAT_CACHE = {}
+
+
 def parse_dat(path):
-    """Parse the displacement, reaction-force and stress tables from ccx output."""
+    """Parse the displacement, reaction-force and stress tables from ccx output.
+
+    Results are memoized by (resolved path, size, mtime_ns): adaptive-loop
+    workers parse the same .dat twice (solver extraction + indicator/target
+    extraction), and the returned tables are treated as read-only by all
+    callers. A rewritten file invalidates the entry via its stat key.
+    """
+    resolved = Path(path).resolve()
+    stat = resolved.stat()
+    key = (str(resolved), stat.st_size, stat.st_mtime_ns)
+    if key in _PARSE_DAT_CACHE:
+        return _PARSE_DAT_CACHE[key]
+    sections = _parse_dat_uncached(resolved)
+    if len(_PARSE_DAT_CACHE) >= 8:
+        _PARSE_DAT_CACHE.pop(next(iter(_PARSE_DAT_CACHE)))
+    _PARSE_DAT_CACHE[key] = sections
+    return sections
+
+
+def _parse_dat_uncached(path):
     sections = {"displacements": {}, "forces": {}, "stresses": {}}
     current = None
     for raw in Path(path).read_text(encoding="utf-8", errors="replace").splitlines():
