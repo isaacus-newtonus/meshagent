@@ -1,0 +1,55 @@
+{
+  "case": "nist_ftc_07_asme1_rd.stp",
+  "note": "Convergence diagnostic executed 2026-12-10 (ad-hoc scripts via phase12_ftc06 chains; meshes in /tmp, targets scikit only). Gmsh uniform sizes descending; Netgen maxh descending (density saturates).",
+  "gmsh_sequence": [
+    {
+      "size_mm": 6.0,
+      "tetrahedra": 56075,
+      "load_mean_uz_mm": 0.04795343799831818,
+      "max_displacement_mm": 0.19454557171084932,
+      "source": "pool-v1 report (ccx-scikit agree 1e-8)"
+    },
+    {
+      "size_mm": 4.0,
+      "tetrahedra": 151110,
+      "load_mean_uz_mm": 0.0744752,
+      "max_displacement_mm": 0.314717,
+      "source": "diagnostic run main venv solve_scikit"
+    },
+    {
+      "size_mm": 3.0,
+      "tetrahedra": 343620,
+      "load_mean_uz_mm": 0.0873189,
+      "max_displacement_mm": 0.373982,
+      "source": "diagnostic run main venv solve_scikit"
+    },
+    {
+      "size_mm": 2.25,
+      "tetrahedra": 743696,
+      "load_mean_uz_mm": 0.0948911,
+      "max_displacement_mm": 0.408827,
+      "source": "diagnostic run main venv solve_scikit"
+    }
+  ],
+  "netgen_sequence": [
+    {
+      "maxh_mm": 16.8,
+      "tetrahedra": 1224137,
+      "load_mean_uz_mm": 0.07054542352261546,
+      "max_displacement_mm": 0.2818296814584142,
+      "source": "pool-v1 report"
+    },
+    {
+      "maxh_mm": 8.0,
+      "tetrahedra": 1229820,
+      "load_mean_uz_mm": 0.0728193,
+      "max_displacement_mm": 0.297354,
+      "source": "diagnostic run ngsolve venv solve_scikit"
+    }
+  ],
+  "richardson_estimate_gmsh": {
+    "observed_order_p": 1.15,
+    "load_mean_limit_estimate": 0.113,
+    "note": "successive ratios (0.0745-0.0480)/(0.0873-0.0745)=2.07 and (0.0873-0.0745)/(0.0949-0.0873)=1.71 imply p~1.1-1.2; limit from last pair ~0.11. Netgen successive change (16.8->8) is +3.2% load_mean at essentially constant tet count (curvature-driven density), so its attainable limit on this geometry is ~0.073-0.078, i.e. 25-35% below the Gmsh continuum estimate."
+  }
+}

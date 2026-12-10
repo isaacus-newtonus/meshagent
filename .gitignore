@@ -151,3 +151,13 @@ artifacts/phase12/ftc10-v1/**/*.frd
 artifacts/phase12/ftc10-v1/**/*.out
 artifacts/phase12/ftc10-v1/**/*.log
 artifacts/phase4/llm-only-v1/**/current.json
+artifacts/phase12/pool-v1/**/*.msh
+artifacts/phase12/pool-v1/**/*.inp
+artifacts/phase12/pool-v1/**/*.dat
+artifacts/phase12/pool-v1/**/*.frd
+artifacts/phase12/pool-v1/**/*.sta
+artifacts/phase12/pool-v1/**/*.cvg
+artifacts/phase12/pool-v1/**/*.12d
+artifacts/phase12/pool-v1/**/*.out
+artifacts/phase12/pool-v1/**/*.log
+artifacts/phase12/pool-v1/**/*.step

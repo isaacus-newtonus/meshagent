@@ -1,0 +1,205 @@
+{
+  "status": "failed",
+  "phase": 12,
+  "work_package": "External CAD pool admission batch",
+  "protocol_sha256": "979f293dbee6b4e5c2170c7961e2021f295bab870e1790f66bc44a57a3a5038e",
+  "environment": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "python": "3.13.13",
+    "calculix": "/Users/isac/.micromamba/envs/calculix/bin/ccx"
+  },
+  "cases": {
+    "ftc07": {
+      "passed": false,
+      "gmsh_size_attempts": [
+        {
+          "size_mm": 6.0,
+          "status": "passed"
+        }
+      ],
+      "gmsh_size_mm": 6.0,
+      "gmsh_tetrahedra": 56075,
+      "netgen_pilot_tetrahedra": 1241688,
+      "netgen_final_maxh_mm": 16.8,
+      "netgen_tetrahedra": 1224137,
+      "mapping": {
+        "support": 86,
+        "load": 87
+      },
+      "face_count": 269,
+      "volume_relative_errors": {
+        "gmsh": 0.0003938596886493287,
+        "netgen": 0.0004115500030003611
+      },
+      "target_diffs_vs_gmsh": {
+        "scikit_targets": {
+          "load_mean_uz_mm": 0.47112337440935154,
+          "max_displacement_mm": 0.44865636868514364
+        },
+        "calculix_targets": {
+          "load_mean_uz_mm": 0.47112337039465785,
+          "max_displacement_mm": 0.4486561284462549
+        }
+      },
+      "gmsh_targets": {
+        "load_mean_uz_mm": 0.04795343799831818,
+        "max_displacement_mm": 0.19454557171084932
+      },
+      "netgen_targets": {
+        "load_mean_uz_mm": 0.07054542352261546,
+        "max_displacement_mm": 0.2818296814584142
+      },
+      "generation_wall_time_s": {
+        "gmsh": 0.861445583999739,
+        "netgen": 74.37486937499853
+      }
+    },
+    "ftc08": {
+      "passed": false,
+      "gmsh_size_attempts": [
+        {
+          "size_mm": 4.0,
+          "status": "passed"
+        }
+      ],
+      "gmsh_size_mm": 4.0,
+      "gmsh_tetrahedra": 57058,
+      "netgen_pilot_tetrahedra": 326311,
+      "netgen_final_maxh_mm": 7.2,
+      "netgen_tetrahedra": 309303,
+      "mapping": {
+        "support": 1,
+        "load": 97
+      },
+      "face_count": 270,
+      "volume_relative_errors": {
+        "gmsh": 0.00018220669713956406,
+        "netgen": 0.00010266859453718656
+      },
+      "target_diffs_vs_gmsh": {
+        "scikit_targets": {
+          "load_mean_uz_mm": 0.2916942439078021,
+          "max_displacement_mm": 0.41191861511715716
+        },
+        "calculix_targets": {
+          "load_mean_uz_mm": 0.2916942433478588,
+          "max_displacement_mm": 0.4119185300439255
+        }
+      },
+      "gmsh_targets": {
+        "load_mean_uz_mm": 0.0015522223009249922,
+        "max_displacement_mm": 0.0070783171020742846
+      },
+      "netgen_targets": {
+        "load_mean_uz_mm": 0.0020049966113701366,
+        "max_displacement_mm": 0.009994007680120813
+      },
+      "generation_wall_time_s": {
+        "gmsh": 0.9773894580011984,
+        "netgen": 14.956284334000884
+      }
+    },
+    "ftc09": {
+      "passed": true,
+      "gmsh_size_attempts": [
+        {
+          "size_mm": 2.5,
+          "status": "passed"
+        }
+      ],
+      "gmsh_size_mm": 2.5,
+      "gmsh_tetrahedra": 58194,
+      "netgen_pilot_tetrahedra": 53485,
+      "netgen_final_maxh_mm": 2.4,
+      "netgen_tetrahedra": 57340,
+      "mapping": {
+        "support": 0,
+        "load": 3
+      },
+      "face_count": 158,
+      "volume_relative_errors": {
+        "gmsh": 0.0015346180497890615,
+        "netgen": 0.0013123534550213752
+      },
+      "target_diffs_vs_gmsh": {
+        "scikit_targets": {
+          "load_mean_uz_mm": 0.0021345023622596194,
+          "max_displacement_mm": 0.01130172306285537
+        },
+        "calculix_targets": {
+          "load_mean_uz_mm": 0.00213450269390637,
+          "max_displacement_mm": 0.011301699793507858
+        }
+      },
+      "gmsh_targets": {
+        "load_mean_uz_mm": 3.795504314456579e-05,
+        "max_displacement_mm": 4.984992189403658e-05
+      },
+      "netgen_targets": {
+        "load_mean_uz_mm": 3.787402801531405e-05,
+        "max_displacement_mm": 5.041331190598795e-05
+      },
+      "generation_wall_time_s": {
+        "gmsh": 1.2772060000006604,
+        "netgen": 2.427735916000529
+      }
+    },
+    "ctc01": {
+      "passed": false,
+      "gmsh_size_attempts": [
+        {
+          "size_mm": 12.0,
+          "status": "passed"
+        }
+      ],
+      "gmsh_size_mm": 12.0,
+      "gmsh_tetrahedra": 46428,
+      "netgen_pilot_tetrahedra": 85121,
+      "netgen_final_maxh_mm": 14.7,
+      "netgen_tetrahedra": 76947,
+      "mapping": {
+        "support": 3,
+        "load": 68
+      },
+      "face_count": 139,
+      "volume_relative_errors": {
+        "gmsh": 0.002775984689839602,
+        "netgen": 0.0007718167747770727
+      },
+      "target_diffs_vs_gmsh": {
+        "scikit_targets": {
+          "load_mean_uz_mm": 0.021992880191561502,
+          "max_displacement_mm": 0.13617309952929194
+        },
+        "calculix_targets": {
+          "load_mean_uz_mm": 0.021992882382531012,
+          "max_displacement_mm": 0.13617292850159574
+        }
+      },
+      "gmsh_targets": {
+        "load_mean_uz_mm": 0.00019976054148601106,
+        "max_displacement_mm": 0.0003518804947164436
+      },
+      "netgen_targets": {
+        "load_mean_uz_mm": 0.00020415385114191435,
+        "max_displacement_mm": 0.00039979715234588235
+      },
+      "generation_wall_time_s": {
+        "gmsh": 0.5430712910001603,
+        "netgen": 3.243221958000504
+      }
+    }
+  },
+  "summary": {
+    "cases": [
+      "ftc07",
+      "ftc08",
+      "ftc09",
+      "ctc01"
+    ],
+    "passed_cases": [
+      "ftc09"
+    ],
+    "wall_time_s": 351.41979116699986
+  }
+}

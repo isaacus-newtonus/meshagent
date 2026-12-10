@@ -708,6 +708,14 @@
 - Tier C：snappyHexMesh 本机不可得（无二进制/容器/包管理器）且无六面体刚需，评估结案维持 NOT RUN；
 - 生成 [收尾报告](PHASE12_REMAINING2_REPORT.md)、冻结配置 `configs/phase12_remaining2.json`/`configs/phase12_ftc06_v2.json` 与证据包 `artifacts/phase12/wp2-netgen-v1/`、`ftc06-v1/`、`ftc06-v2/`。
 
+### P42：收尾批次（cap 默认采纳 / 分级剖面 / LLM-only / UI+MCP）与池案例逐案判定 — 已完成
+
+- Phase 11 cap 规则写入代码默认（`clip(5/r,1.0,1.25)` 单孔生效、symmetric 保持 1.0、环境变量可覆盖）；`parse_dat` stat 缓存合入（语义不变，两侧等量受益、不改变 symmetric 判定）；
+- Phase 12 池案例逐案：FTC-09 PASS；CTC-01 部分通过（端面均值差 2.2%、最大位移差 13.6%）；FTC-07/08 FAIL——收敛诊断证明为特征丰富几何上的离散化/密度语义差异（Gmsh 极限 ≈0.11 vs Netgen 饱和 ≈0.073，链内双求解器一致到 1e-8），非链路错误；分级过渡剖面逐 bin 差 ≤13.4%；
+- 真实 LLM-only 基线补齐：本地 Ollama qwen3:4b 在 Phase 4 八任务 8/8 通过，与脚本化逐任务结果一致（1–2 次调用/任务）；
+- Streamlit 最小应用与 MCP 服务器落地（可选依赖 `ui`/`mcp`，AppTest 与协议级调用冒烟通过）；
+- 生成 [项目收尾报告](PROJECT_CLOSURE_REPORT.md)；剩余未闭合项仅外部阻塞类（物理实验、CFD 环境、云端模型密钥）与未来触发项（新外部案例逐例准入、六面体刚需）。
+
 ### P35：Phase 11 自适应累计成本 pilot — 已完成（拆解完成，无变体全过 Gate）
 
 - 剖析定位：WP4 自适应 L1 层 6.94 s 中纯 Python traction-jump 循环占 3.14 s（45%）；向量化后 0.139 s（22.8×），与原实现最大相对差 1.5e-16，永久合入共享指示量代码；
