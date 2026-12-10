@@ -1,0 +1,33 @@
+{
+  "version": "v1",
+  "frozen_date": "2026-12-10",
+  "status": "PRE-REGISTERED (frozen before mesh/solve runs; size-matching procedure below is part of the freeze)",
+  "case": {
+    "case_id": "nist-ftc-10-ap203-geometry-only",
+    "file": "nist_ftc_10_asme1_rb.stp",
+    "file_sha256": "2bd726f9fe86aeb96ab517ce876e5696e7951310df5c4fbca36276d65879067b",
+    "file_bytes": 323601,
+    "archive_member": "NIST-PMI-STEP-Files/AP203 geometry only/nist_ftc_10_asme1_rb.stp",
+    "archive_sha256": "8fa78429e6d8d9b0d7681d223b6aa9ec98c3772185c55b1a0e3679b21c181911",
+    "retrieved_utc_date": "2026-12-10",
+    "geometry_reference": {"solid_count": 1, "surface_count": 214, "volume_mm3": 188318.0666989932, "surface_area_mm2": 48531.23308221567},
+    "semantics_frozen": {
+      "support": {"signature": "largest plane face at y=0 (Gmsh tag 173)", "area_mm2": 6965.005672440652, "center_mm": [10.390840215398182, 0.0, -0.18162224978585684], "bounding_box_mm": [-79.0, 0.0, -37.5, 79.0, 0.0, 37.5], "condition": "fix all translational DOFs"},
+      "load": {"signature": "top plane face at z=37.5 (Gmsh tag 109)", "area_mm2": 2482.156745306631, "center_mm": [-12.713628586944663, 12.18740550538389, 37.5], "bounding_box_mm": [-70.0, 0.0, 37.5, 40.0, 30.0, 37.5], "condition": "uniform +z pressure 1.0 MPa (smoke convention as FTC-06/11)"}
+    }
+  },
+  "matched_resolution_procedure": {
+    "step1": "Gmsh uniform mesh at size 3.0 mm; record tet count Ng (43545 measured). Amendment record: 5.0 mm was attempted first and Gmsh failed with 'Invalid boundary mesh (overlapping facets)' on this geometry; 3.0 mm is the largest tested size that meshes validly. This amendment was filed before any target comparison.",
+    "step2": "Netgen pilot mesh at maxh 3.0 mm; record tet count Nn (pilot mesh discarded).",
+    "step3": "Netgen final maxh = 3.0 * (Nn/Ng)^(1/3), rounded to 0.1 mm; regenerate. Target counts within factor 1.5 (report actual ratio; no iteration on targets).",
+    "rationale": "FTC-06 v1 showed nominal size labels are not comparable across backends on complex geometry (7x density ratio); matching tet count is the resolution criterion. Counts only (never targets) drive the adjustment."
+  },
+  "gates": {
+    "import": "1 solid, 214 faces both backends",
+    "binding": "support/load signatures uniquely matched both backends (area rel 1e-6, centre abs 1e-6, bbox abs 1e-4)",
+    "volume_relative_error_at_most": 0.01,
+    "determinants_one_sign": true,
+    "scikit_and_calculix_target_diff_at_most": 0.05,
+    "cross_solver_tolerance": 1e-5
+  }
+}
