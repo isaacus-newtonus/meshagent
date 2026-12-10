@@ -1,0 +1,48 @@
+{
+  "version": "v2",
+  "frozen_date": "2026-12-10",
+  "status": "PRE-REGISTERED (frozen before any v2 validation run)",
+  "supersedes": "radius_step_cap_v1 (configs/phase11_cap_validation.json) — rejected under its frozen gate because symmetric-r4 failed the cost check; single-hole cases all passed.",
+  "derivation_disclosure": "v1 frontier data (PHASE11_CAP_VALIDATION_REPORT) showed: plate-r5 passes accuracy+cost at cap=1.25 (-1.80s) contradicting the v1 prediction that r>4.5 needs cap=1.0; plate-r6 fails accuracy at cap=1.25 and passes at cap=1.0. The critical radius therefore lies in (5, 6], not (4.5, 5]. v2 revises the step to 5.5 based on v1 validation data — this revision is itself a hypothesis generated from v1 results, so v2 validation uses NEW radii (3.5, 5.5) never used in any cap experiment, plus r4/r6 regression. Symmetric topology is excluded from the v2 adoption gate (pre-registered scope change): v1 showed its adaptive cost failure is a level-overhead effect opposite in direction to single-hole cap effects, and no cap arm passed there; v2 makes no symmetric claim.",
+  "rule_under_test": {
+    "name": "radius_step_cap_v2",
+    "definition": "cap_mm = 1.25 if hole_radius_mm <= 5.5 else 1.0 (single-hole plates only)",
+    "table": {
+      "plate-r3.5": 1.25,
+      "plate-r4": 1.25,
+      "plate-r5.5": 1.0,
+      "plate-r6": 1.0
+    }
+  },
+  "cases": [
+    {"case": "plate-r3.5", "radius_mm": 3.5, "kind": "single-hole", "reference": "GENERATE (WP1 method)", "tolerances": {"end_mean_ux_mm": 0.01, "annulus_mean_sigma_xx_mpa": 0.02}},
+    {"case": "plate-r4", "radius_mm": 4.0, "kind": "single-hole", "reference": "REUSE artifacts/phase11/v1/report.json cases.plate-r4.summary", "tolerances": {"end_mean_ux_mm": 0.01, "annulus_mean_sigma_xx_mpa": 0.02}},
+    {"case": "plate-r5.5", "radius_mm": 5.5, "kind": "single-hole", "reference": "GENERATE (WP1 method)", "tolerances": {"end_mean_ux_mm": 0.01, "annulus_mean_sigma_xx_mpa": 0.02}},
+    {"case": "plate-r6", "radius_mm": 6.0, "kind": "single-hole", "reference": "REUSE artifacts/phase11/v1/report.json cases.plate-r6.summary", "tolerances": {"end_mean_ux_mm": 0.01, "annulus_mean_sigma_xx_mpa": 0.02}}
+  ],
+  "arms": {
+    "geometric": "WP4 geometric baseline sequence, 3 repeats, fresh in this session",
+    "adaptive_caps_single_hole_mm": [1.0, 1.125, 1.25],
+    "repeats": 3,
+    "cap_mechanism": "PHASE11_WP4_H_MAX_MM env var; vectorized traction-jump indicator (merged in P35) frozen for all arms. No further implementation changes during v2 execution."
+  },
+  "budgets_and_scoring": {
+    "max_levels": 4,
+    "wall_budget_s_per_run": 180,
+    "max_tetrahedra_per_mesh": 120000,
+    "solver_timeout_s_per_level": 120,
+    "accuracy": "WP4 score_record decision margins vs case tolerances (incl. reference uncertainty)",
+    "cost_metric": "Cumulative subprocess wall time to first passing level, paired by (case, repeat) vs fresh geometric rerun"
+  },
+  "gates": {
+    "primary_rule_gate_per_case": "Rule-selected cap arm: accuracy 3/3 AND paired cost mean diff < 0 with 95% t-interval upper bound < 0 vs geometric",
+    "rule_adoption": "Primary gate passes on ALL FOUR single-hole cases (r3.5, r4, r5.5, r6). Any failure rejects radius_step_cap_v2 as well; no further refit on these radii (a v3 would need new holdout radii).",
+    "frontier_reporting": "All cap arms x cases reported regardless of outcome.",
+    "deterministic_repeats_caveat": "Meshes are deterministic; repeats vary only wall-clock jitter. Paired CIs quantify timing noise only; per-case deterministic accuracy is primary evidence. (v1 showed a borderline arm flipping sign across sessions: plate-r4 cap=1.0 was +0.17s in P35 and -0.43s in v1 — near-zero cost diffs are session-sensitive and must not be over-interpreted.)"
+  },
+  "execution_notes": {
+    "reference_generation": "plate-r3.5/r5.5 references follow WP1 exactly (graded 1.25/0.85/0.75, CalculiX, summarize_reference incl. cross-solver check at fine level). Uncertainty above tolerance => case reference-infeasible, excluded from gating with reason recorded.",
+    "regression_cases": "r4/r6 arms are rerun fresh in this session for paired validity (deterministic meshes reproduce v1 accuracy outcomes; costs are session-paired).",
+    "deviations": "Any deviation requires a v3 amendment filed before affected results are used; gate changes after seeing v2 data invalidate the rule test."
+  }
+}

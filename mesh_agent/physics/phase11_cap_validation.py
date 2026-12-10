@@ -167,11 +167,14 @@ def _arm_summary(runs):
     }
 
 
-def run(output, wp1_report_path=WP1_REPORT, ccx=None, timeout=TIMEOUT_S):
+def run(output, wp1_report_path=WP1_REPORT, ccx=None, timeout=TIMEOUT_S,
+        config_path=CONFIG_PATH):
     output = Path(output)
     require(not output.exists(), "Output directory must not exist")
     output.mkdir(parents=True)
-    config = load_config()
+    config = load_config(config_path)
+    protocol_path = PROTOCOL_PATH if Path(config_path) == CONFIG_PATH else (
+        ROOT / "docs" / "PHASE11_CAP_V2_PROTOCOL.md")
     executable = find_ccx(ccx)
     wp1_report = json.loads(Path(wp1_report_path).read_text(encoding="utf-8"))
     symmetric_reference = json.loads(
@@ -180,8 +183,8 @@ def run(output, wp1_report_path=WP1_REPORT, ccx=None, timeout=TIMEOUT_S):
         "status": "failed",
         "phase": 11,
         "work_package": "WP6 case-dependent cap validation",
-        "protocol_sha256": digest(PROTOCOL_PATH),
-        "config_sha256": digest(CONFIG_PATH),
+        "protocol_sha256": digest(protocol_path),
+        "config_sha256": digest(config_path),
         "environment": {
             "platform": platform.platform(),
             "python": platform.python_version(),
@@ -299,11 +302,13 @@ def run(output, wp1_report_path=WP1_REPORT, ccx=None, timeout=TIMEOUT_S):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--config", type=Path, default=CONFIG_PATH)
     parser.add_argument("--ccx")
     parser.add_argument("--timeout", type=int, default=TIMEOUT_S)
     args = parser.parse_args()
     try:
-        report = run(args.output, ccx=args.ccx, timeout=args.timeout)
+        report = run(args.output, ccx=args.ccx, timeout=args.timeout,
+                     config_path=args.config)
     except (OSError, ValueError, RuntimeError) as error:
         parser.exit(1, f"{error}\n")
     print(json.dumps({
