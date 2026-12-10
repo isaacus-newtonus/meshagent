@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "design": {
+    "radius_mm": 4.578,
+    "thickness_mm": 5.76,
+    "volume_mm3": 5150.351446688345,
+    "mass_g": 40.43025885650352
+  },
+  "step_sha256": "2d2ffba951bf60fff4045dc72636580a07d9db097ddfe175e64acca9596e75f0",
+  "level": {
+    "targets": {
+      "end_mean_ux_mm": 0.002318654624683214,
+      "annulus_mean_sigma_xx_mpa": 11.84593090420883
+    },
+    "tetrahedra": 5268,
+    "mesh_sha256": "cea248abcae1d20c3705c60898b3180ebbc1a18de61def9f44e79f1dddac1697",
+    "cost": {
+      "total_wall_time_s": 0.2982099589999052
+    }
+  },
+  "raw_constraints_met": true,
+  "integration_gates_pass": true,
+  "mass_reduction_fraction": 0.056436915134167175,
+  "backend": "netgen-scikit"
+}

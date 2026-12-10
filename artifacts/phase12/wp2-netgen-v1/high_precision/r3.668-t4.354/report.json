@@ -1,0 +1,84 @@
+{
+  "status": "passed",
+  "design": {
+    "radius_mm": 3.668,
+    "thickness_mm": 4.354,
+    "volume_mm3": 3995.806472174929,
+    "mass_g": 31.3670808065732
+  },
+  "levels": [
+    {
+      "level": "fine",
+      "global_size_mm": 1.25,
+      "targets": {
+        "end_mean_ux_mm": 0.002153673035683404,
+        "annulus_mean_sigma_xx_mpa": 11.244124569853994
+      },
+      "tetrahedra": 12552,
+      "mesh_sha256": "5eef07181bd02d97f77f5d9c3f530443bf90253f20a085cef24fc6e1e75948df",
+      "cost": {
+        "total_wall_time_s": 0.644687958000759
+      }
+    },
+    {
+      "level": "finer",
+      "global_size_mm": 0.85,
+      "targets": {
+        "end_mean_ux_mm": 0.002162122573783803,
+        "annulus_mean_sigma_xx_mpa": 11.137025925047363
+      },
+      "tetrahedra": 28637,
+      "mesh_sha256": "ad601122be917face17ff7596dbb365cec1709d393aac77db0c23bd347c5456a",
+      "cost": {
+        "total_wall_time_s": 1.701831874999698
+      }
+    },
+    {
+      "level": "finest",
+      "global_size_mm": 0.75,
+      "targets": {
+        "end_mean_ux_mm": 0.0021635010745667295,
+        "annulus_mean_sigma_xx_mpa": 11.10559105046978
+      },
+      "tetrahedra": 32641,
+      "mesh_sha256": "a457101fc509e667e5f6123419be455f00d392a9b1750a44b75ad060d6e264bc",
+      "cost": {
+        "total_wall_time_s": 2.024261750999358
+      }
+    }
+  ],
+  "constraints": {
+    "end_mean_ux_mm": {
+      "limit": 0.0025,
+      "reference_value": 0.0021635010745667295,
+      "reference_uncertainty": 0.003905492906718705,
+      "integration_uncertainty": 0.0,
+      "conservative_upper_bound": 0.0021719506126671277,
+      "margin": 0.00032804938733287234,
+      "normalized_margin": 0.13121975493314894,
+      "feasible": true
+    },
+    "annulus_mean_sigma_xx_mpa": {
+      "limit": 12.0,
+      "reference_value": 11.10559105046978,
+      "reference_uncertainty": 0.00964366906001832,
+      "integration_uncertainty": 0.0,
+      "conservative_upper_bound": 11.212689695276412,
+      "margin": 0.7873103047235883,
+      "normalized_margin": 0.06560919206029903,
+      "feasible": true
+    }
+  },
+  "crosscheck": {
+    "status": "passed",
+    "relative_differences": {
+      "end_mean_ux_mm": 6.8658304517053484e-09,
+      "annulus_mean_sigma_xx_mpa": 1.8013599825153073e-09
+    },
+    "tolerance": 1e-06
+  },
+  "mass_reduction_fraction": 0.2679537463726828,
+  "minimum_mass_reduction_fraction": 0.02,
+  "feasible": true,
+  "recommendable": true
+}

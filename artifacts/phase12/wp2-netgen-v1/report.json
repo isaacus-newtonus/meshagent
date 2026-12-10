@@ -1,0 +1,2628 @@
+{
+  "status": "passed",
+  "phase": 12,
+  "work_package": "WP2-on-Netgen full search run",
+  "protocol": "configs/phase12_remaining2.json (Tier A)",
+  "environment": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "python": "3.13.13",
+    "calculix": "/Users/isac/.micromamba/envs/calculix/bin/ccx"
+  },
+  "spec": {
+    "schema_version": "1.0",
+    "phase": 13,
+    "work_package": "WP2",
+    "status": "protocol_frozen_not_run",
+    "problem_id": "perforated-plate-mass-minimization-v1",
+    "strategies": [
+      "grid_lhs",
+      "bayesian",
+      "scripted_constrained_agent"
+    ],
+    "repeats": 3,
+    "seeds": [
+      1,
+      7,
+      42
+    ],
+    "screening_evaluations_per_repeat": 12,
+    "screening_mesh_size_mm": 1.8,
+    "high_precision_finalists_per_repeat": 1,
+    "shared_baseline_high_precision": true,
+    "duplicate_policy": "counts_as_nominal_evaluation_without_new_solve",
+    "cache_policy": "no_cross_strategy_screening_cache; high_precision_cache_by_design",
+    "finalist_selection": "prefer raw feasible with at least 2 percent mass reduction, then lowest mass; otherwise lowest-mass successful screening result",
+    "metrics": [
+      "nominal_screening_evaluations",
+      "actual_screening_solves",
+      "screening_failures",
+      "raw_feasible_count",
+      "best_screening_mass_g",
+      "screening_wall_time_s",
+      "finalist_design",
+      "finalist_high_precision_status",
+      "finalist_feasible",
+      "finalist_mass_reduction_fraction",
+      "finalist_minimum_normalized_margin"
+    ],
+    "statistics": {
+      "per_repeat": true,
+      "aggregate": [
+        "mean",
+        "std",
+        "min",
+        "max"
+      ],
+      "paired_reference": "grid_lhs",
+      "paired_ci": "student_t_95"
+    },
+    "gate": [
+      "all strategies and repeats complete the frozen nominal screening budget",
+      "no strategy exceeds the screening budget",
+      "shared baseline high-precision rerun passes",
+      "finalist failures and numerical failures are retained and reported",
+      "evidence SHA256SUMS verifies"
+    ]
+  },
+  "strategies": {
+    "grid_lhs": {
+      "repeats": [
+        {
+          "seed": 1,
+          "metrics": {
+            "nominal_screening_evaluations": 12,
+            "actual_screening_solves": 12,
+            "duplicate_evaluations": 0,
+            "screening_failures": 0,
+            "raw_feasible_count": 8,
+            "best_screening_mass_g": 31.3670808065732,
+            "screening_wall_time_s": 3.6849523750006483,
+            "finalist_design": {
+              "radius_mm": 3.668,
+              "thickness_mm": 4.354,
+              "volume_mm3": 3995.806472174929,
+              "mass_g": 31.3670808065732
+            },
+            "finalist_high_precision_status": "passed",
+            "finalist_feasible": true,
+            "finalist_mass_reduction_fraction": 0.2679537463726828,
+            "finalist_minimum_normalized_margin": 0.06560919206029903
+          },
+          "history": [
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 4.0,
+                "thickness_mm": 6.0,
+                "volume_mm3": 5458.407105255379,
+                "mass_g": 42.84849577625473
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.0021950899682611426,
+                "annulus_mean_sigma_xx_mpa": 11.589560538687826
+              },
+              "raw_constraints_met": true,
+              "mass_reduction_fraction": 0.0,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.4241576249996797
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 3.951,
+                "thickness_mm": 6.927,
+                "volume_mm3": 6310.209383332051,
+                "mass_g": 49.53514365915661
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.002185120782948044,
+                "annulus_mean_sigma_xx_mpa": 11.55153546083792
+              },
+              "raw_constraints_met": true,
+              "mass_reduction_fraction": -0.15605327005685476,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.3308193749999191
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 4.597,
+                "thickness_mm": 5.837,
+                "volume_mm3": 5216.004950399001,
+                "mass_g": 40.945638860632165
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.0023237922708151744,
+                "annulus_mean_sigma_xx_mpa": 11.816783525789093
+              },
+              "raw_constraints_met": true,
+              "mass_reduction_fraction": 0.044408954880443365,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.2975104589995681
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 3.46,
+                "thickness_mm": 7.846,
+                "volume_mm3": 7237.072798260479,
+                "mass_g": 56.81102146634477
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.002099972073942598,
+                "annulus_mean_sigma_xx_mpa": 11.221881133450825
+              },
+              "raw_constraints_met": true,
+              "mass_reduction_fraction": -0.32585801291600125,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.3585832089993346
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 5.229,
+                "thickness_mm": 5.669,
+                "volume_mm3": 4955.27963603725,
+                "mass_g": 38.898945142892416
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.002494573916007429,
+                "annulus_mean_sigma_xx_mpa": 12.356918948445403
+              },
+              "raw_constraints_met": false,
+              "mass_reduction_fraction": 0.09217477910977284,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.2909185409998827
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 3.668,
+                "thickness_mm": 4.354,
+                "volume_mm3": 3995.806472174929,
+                "mass_g": 31.3670808065732
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.0021360802500183236,
+                "annulus_mean_sigma_xx_mpa": 11.448633571201164
+              },
+              "raw_constraints_met": true,
+              "mass_reduction_fraction": 0.2679537463726828,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.1785753330004809
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 5.794,
+                "thickness_mm": 6.713,
+                "volume_mm3": 5736.495904470277,
+                "mass_g": 45.03149285009168
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.002684809158492726,
+                "annulus_mean_sigma_xx_mpa": 12.718156474687884
+              },
+              "raw_constraints_met": false,
+              "mass_reduction_fraction": -0.05094687769755265,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.3291922500002329
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 4.274,
+                "thickness_mm": 6.259,
+                "volume_mm3": 5649.450312068083,
+                "mass_g": 44.34818494973446
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.002251838466490803,
+                "annulus_mean_sigma_xx_mpa": 11.626498178806662
+              },
+              "raw_constraints_met": true,
+              "mass_reduction_fraction": -0.03499980912540716,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.31705029199929413
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 3.19,
+                "thickness_mm": 4.562,
+                "volume_mm3": 4233.676687507987,
+                "mass_g": 33.23436199693769
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.002066751237337549,
+                "annulus_mean_sigma_xx_mpa": 11.101434343172842
+              },
+              "raw_constraints_met": true,
+              "mass_reduction_fraction": 0.22437505926742202,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.22398683300070843
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 5.691,
+                "thickness_mm": 4.944,
+                "volume_mm3": 4243.196541363766,
+                "mass_g": 33.309092849705564
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.0026453913453819613,
+                "annulus_mean_sigma_xx_mpa": 12.673234168914133
+              },
+              "raw_constraints_met": false,
+              "mass_reduction_fraction": 0.22263098747647517,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.23155066600065766
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 5.126,
+                "thickness_mm": 5.359,
+                "volume_mm3": 4702.264737414861,
+                "mass_g": 36.91277818870667
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.00246280663893015,
+                "annulus_mean_sigma_xx_mpa": 12.251438839291598
+              },
+              "raw_constraints_met": false,
+              "mass_reduction_fraction": 0.13852802718076856,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.2835917910006174
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 4.704,
+                "thickness_mm": 7.534,
+                "volume_mm3": 6708.9067884976,
+                "mass_g": 52.664918289706165
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.002348816029633667,
+                "annulus_mean_sigma_xx_mpa": 11.92214150754296
+              },
+              "raw_constraints_met": true,
+              "mass_reduction_fraction": -0.2290960822688059,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.3800673750001806
+            }
+          ]
+        },
+        {
+          "seed": 7,
+          "metrics": {
+            "nominal_screening_evaluations": 12,
+            "actual_screening_solves": 12,
+            "duplicate_evaluations": 0,
+            "screening_failures": 0,
+            "raw_feasible_count": 8,
+            "best_screening_mass_g": 30.17270979475471,
+            "screening_wall_time_s": 3.649777874999927,
+            "finalist_design": {
+              "radius_mm": 3.408,
+              "thickness_mm": 4.162,
+              "volume_mm3": 3843.6572986948668,
+              "mass_g": 30.17270979475471
+            },
+            "finalist_high_precision_status": "passed",
+            "finalist_feasible": true,
+            "finalist_mass_reduction_fraction": 0.2958280273755733,
+            "finalist_minimum_normalized_margin": 0.07021611382741903
+          },
+          "history": [
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 4.0,
+                "thickness_mm": 6.0,
+                "volume_mm3": 5458.407105255379,
+                "mass_g": 42.84849577625473
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.0021950899682611426,
+                "annulus_mean_sigma_xx_mpa": 11.589560538687826
+              },
+              "raw_constraints_met": true,
+              "mass_reduction_fraction": 0.0,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.3175133750000896
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 5.83,
+                "thickness_mm": 6.583,
+                "volume_mm3": 5616.752009347493,
+                "mass_g": 44.09150327337783
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.0026959902336197482,
+                "annulus_mean_sigma_xx_mpa": 12.767824784213365
+              },
+              "raw_constraints_met": false,
+              "mass_reduction_fraction": -0.029009361346400808,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.3167964589993062
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 3.607,
+                "thickness_mm": 7.191,
+                "volume_mm3": 6609.438438591191,
+                "mass_g": 51.88409174294085
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.0021259446624761875,
+                "annulus_mean_sigma_xx_mpa": 11.309643404203733
+              },
+              "raw_constraints_met": true,
+              "mass_reduction_fraction": -0.21087311941749337,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.35258141700069245
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 5.1,
+                "thickness_mm": 7.682,
+                "volume_mm3": 6747.0020789655555,
+                "mass_g": 52.96396631987962
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.0024543062704399155,
+                "annulus_mean_sigma_xx_mpa": 12.199520752069015
+              },
+              "raw_constraints_met": false,
+              "mass_reduction_fraction": -0.23607527779844628,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.38880320800035406
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 5.453,
+                "thickness_mm": 7.338,
+                "volume_mm3": 6358.994021986693,
+                "mass_g": 49.91810307259555
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.0025644655143753337,
+                "annulus_mean_sigma_xx_mpa": 12.439438707767374
+              },
+              "raw_constraints_met": false,
+              "mass_reduction_fraction": -0.16499079298504968,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.38700183299988566
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 3.874,
+                "thickness_mm": 5.284,
+                "volume_mm3": 4823.506623293592,
+                "mass_g": 37.86452699285471
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.002172782212441719,
+                "annulus_mean_sigma_xx_mpa": 11.525848412909745
+              },
+              "raw_constraints_met": true,
+              "mass_reduction_fraction": 0.11631607348424071,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.2906355840004835
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 5.645,
+                "thickness_mm": 6.081,
+                "volume_mm3": 5228.990664092181,
+                "mass_g": 41.047576713123625
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.002632854083469843,
+                "annulus_mean_sigma_xx_mpa": 12.63093767514518
+              },
+              "raw_constraints_met": false,
+              "mass_reduction_fraction": 0.042029924983483694,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.3113419999999678
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 3.203,
+                "thickness_mm": 4.565,
+                "volume_mm3": 4235.268883067117,
+                "mass_g": 33.246860732076875
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.0020681741433866054,
+                "annulus_mean_sigma_xx_mpa": 11.136187752774823
+              },
+              "raw_constraints_met": true,
+              "mass_reduction_fraction": 0.22408336326006512,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.22335120899970207
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 3.408,
+                "thickness_mm": 4.162,
+                "volume_mm3": 3843.6572986948668,
+                "mass_g": 30.17270979475471
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.0020944600894068554,
+                "annulus_mean_sigma_xx_mpa": 11.292565929335705
+              },
+              "raw_constraints_met": true,
+              "mass_reduction_fraction": 0.2958280273755733,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.17910095900060696
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 4.638,
+                "thickness_mm": 4.803,
+                "volume_mm3": 4286.29836173965,
+                "mass_g": 33.647442139656256
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.0023353667819975585,
+                "annulus_mean_sigma_xx_mpa": 11.919862493234685
+              },
+              "raw_constraints_met": true,
+              "mass_reduction_fraction": 0.21473457749005517,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.23841491700022743
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 4.194,
+                "thickness_mm": 6.186,
+                "volume_mm3": 5596.724910928422,
+                "mass_g": 43.93429055078812
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.002235179597292921,
+                "annulus_mean_sigma_xx_mpa": 11.593945511102516
+              },
+              "raw_constraints_met": true,
+              "mass_reduction_fraction": -0.02534032420188489,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.31189174999963143
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 4.578,
+                "thickness_mm": 5.76,
+                "volume_mm3": 5150.351446688345,
+                "mass_g": 40.43025885650352
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.002318654624683214,
+                "annulus_mean_sigma_xx_mpa": 11.84593090420883
+              },
+              "raw_constraints_met": true,
+              "mass_reduction_fraction": 0.056436915134167175,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.2982099589999052
+            }
+          ]
+        },
+        {
+          "seed": 42,
+          "metrics": {
+            "nominal_screening_evaluations": 12,
+            "actual_screening_solves": 12,
+            "duplicate_evaluations": 0,
+            "screening_failures": 0,
+            "raw_feasible_count": 7,
+            "best_screening_mass_g": 29.671000864440163,
+            "screening_wall_time_s": 3.6143177920002927,
+            "finalist_design": {
+              "radius_mm": 3.584,
+              "thickness_mm": 4.11,
+              "volume_mm3": 3779.745333049702,
+              "mass_g": 29.671000864440163
+            },
+            "finalist_high_precision_status": "passed",
+            "finalist_feasible": true,
+            "finalist_mass_reduction_fraction": 0.30753693153254436,
+            "finalist_minimum_normalized_margin": 0.0631812120230942
+          },
+          "history": [
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 4.0,
+                "thickness_mm": 6.0,
+                "volume_mm3": 5458.407105255379,
+                "mass_g": 42.84849577625473
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.0021950899682611426,
+                "annulus_mean_sigma_xx_mpa": 11.589560538687826
+              },
+              "raw_constraints_met": true,
+              "mass_reduction_fraction": 0.0,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.3202436250003302
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 3.88,
+                "thickness_mm": 6.022,
+                "volume_mm3": 5496.310759901015,
+                "mass_g": 43.14603946522298
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.002174255645720127,
+                "annulus_mean_sigma_xx_mpa": 11.481589805243594
+              },
+              "raw_constraints_met": true,
+              "mass_reduction_fraction": -0.006944087151202546,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.3232101250005144
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 3.584,
+                "thickness_mm": 4.11,
+                "volume_mm3": 3779.745333049702,
+                "mass_g": 29.671000864440163
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.002123975375334773,
+                "annulus_mean_sigma_xx_mpa": 11.358817499624767
+              },
+              "raw_constraints_met": true,
+              "mass_reduction_fraction": 0.30753693153254436,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.17377500000020518
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 4.883,
+                "thickness_mm": 7.282,
+                "volume_mm3": 6445.2460740103215,
+                "mass_g": 50.59518168098103
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.002394801889231167,
+                "annulus_mean_sigma_xx_mpa": 12.04851929103724
+              },
+              "raw_constraints_met": false,
+              "mass_reduction_fraction": -0.1807924820786653,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.3794139589999759
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 4.429,
+                "thickness_mm": 6.987,
+                "volume_mm3": 6276.941860847062,
+                "mass_g": 49.273993607649444
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.002282253806343427,
+                "annulus_mean_sigma_xx_mpa": 11.791323550313217
+              },
+              "raw_constraints_met": true,
+              "mass_reduction_fraction": -0.1499585391502943,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.34308162500019534
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 3.511,
+                "thickness_mm": 6.382,
+                "volume_mm3": 5879.565608519443,
+                "mass_g": 46.154590026877635
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.002109430142992105,
+                "annulus_mean_sigma_xx_mpa": 11.290107435324988
+              },
+              "raw_constraints_met": true,
+              "mass_reduction_fraction": -0.07715776693507727,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.3119398329999967
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 4.263,
+                "thickness_mm": 6.572,
+                "volume_mm3": 5933.906813567457,
+                "mass_g": 46.58116848650454
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.002247292430714893,
+                "annulus_mean_sigma_xx_mpa": 11.6279329438573
+              },
+              "raw_constraints_met": true,
+              "mass_reduction_fraction": -0.08711327300125052,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.31595062499945925
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 5.279,
+                "thickness_mm": 4.428,
+                "volume_mm3": 3863.2112366215665,
+                "mass_g": 30.3262082074793
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.0025078580076589724,
+                "annulus_mean_sigma_xx_mpa": 12.356383912917108
+              },
+              "raw_constraints_met": false,
+              "mass_reduction_fraction": 0.2922456749512052,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.1980849589999707
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 5.879,
+                "thickness_mm": 5.008,
+                "volume_mm3": 4263.90265081626,
+                "mass_g": 33.47163580890764
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.002717380602728446,
+                "annulus_mean_sigma_xx_mpa": 12.833374470866994
+              },
+              "raw_constraints_met": false,
+              "mass_reduction_fraction": 0.21883755304529137,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.24718191600004502
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 3.121,
+                "thickness_mm": 7.977,
+                "volume_mm3": 7413.814816247914,
+                "mass_g": 58.19844630754613
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.002052182407158322,
+                "annulus_mean_sigma_xx_mpa": 11.093077058677835
+              },
+              "raw_constraints_met": true,
+              "mass_reduction_fraction": -0.35823779232403885,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.37711708299957536
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 4.956,
+                "thickness_mm": 5.588,
+                "volume_mm3": 4933.2898160773075,
+                "mass_g": 38.72632505620687
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.0024146116112156255,
+                "annulus_mean_sigma_xx_mpa": 12.12308389808764
+              },
+              "raw_constraints_met": false,
+              "mass_reduction_fraction": 0.09620339396680146,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.2893471249999493
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 5.521,
+                "thickness_mm": 5.326,
+                "volume_mm3": 4602.94079603389,
+                "mass_g": 36.133085248866045
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.0025896752735999457,
+                "annulus_mean_sigma_xx_mpa": 12.491874908042805
+              },
+              "raw_constraints_met": false,
+              "mass_reduction_fraction": 0.15672453386590413,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.3007748750005703
+            }
+          ]
+        }
+      ],
+      "aggregate": {
+        "actual_screening_solves": {
+          "count": 3,
+          "mean": 12.0,
+          "std": 0.0,
+          "min": 12.0,
+          "max": 12.0
+        },
+        "duplicate_evaluations": {
+          "count": 3,
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "screening_failures": {
+          "count": 3,
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "raw_feasible_count": {
+          "count": 3,
+          "mean": 7.666666666666667,
+          "std": 0.5773502691896258,
+          "min": 7.0,
+          "max": 8.0
+        },
+        "best_screening_mass_g": {
+          "count": 3,
+          "mean": 30.403597155256023,
+          "std": 0.8712941652828559,
+          "min": 29.671000864440163,
+          "max": 31.3670808065732
+        },
+        "screening_wall_time_s": {
+          "count": 3,
+          "mean": 3.649682680666956,
+          "std": 0.03531738772020525,
+          "min": 3.6143177920002927,
+          "max": 3.6849523750006483
+        },
+        "finalist_mass_reduction_fraction": {
+          "count": 3,
+          "mean": 0.29043956842693347,
+          "std": 0.02033429994444984,
+          "min": 0.2679537463726828,
+          "max": 0.30753693153254436
+        },
+        "finalist_minimum_normalized_margin": {
+          "count": 3,
+          "mean": 0.06633550597027076,
+          "std": 0.0035732491896013955,
+          "min": 0.0631812120230942,
+          "max": 0.07021611382741903
+        },
+        "finalist_high_precision_passed": 3,
+        "finalist_feasible": 3
+      }
+    },
+    "bayesian": {
+      "repeats": [
+        {
+          "seed": 1,
+          "metrics": {
+            "nominal_screening_evaluations": 12,
+            "actual_screening_solves": 12,
+            "duplicate_evaluations": 0,
+            "screening_failures": 0,
+            "raw_feasible_count": 9,
+            "best_screening_mass_g": 28.29075802315144,
+            "screening_wall_time_s": 2.9207767080006306,
+            "finalist_design": {
+              "radius_mm": 4.2,
+              "thickness_mm": 4.0,
+              "volume_mm3": 3618.329222362704,
+              "mass_g": 28.40388439554723
+            },
+            "finalist_high_precision_status": "passed",
+            "finalist_feasible": true,
+            "finalist_mass_reduction_fraction": 0.33710894907802674,
+            "finalist_minimum_normalized_margin": 0.04235748954194533
+          },
+          "history": [
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 4.0,
+                "thickness_mm": 6.0,
+                "volume_mm3": 5458.407105255379,
+                "mass_g": 42.84849577625473
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.0021950899682611426,
+                "annulus_mean_sigma_xx_mpa": 11.589560538687826
+              },
+              "raw_constraints_met": true,
+              "mass_reduction_fraction": 0.0,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.3224658749995797
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 5.488,
+                "thickness_mm": 5.399,
+                "volume_mm3": 4672.192343317069,
+                "mass_g": 36.67670989503899
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.0025780429481229816,
+                "annulus_mean_sigma_xx_mpa": 12.43916572790584
+              },
+              "raw_constraints_met": false,
+              "mass_reduction_fraction": 0.14403739896596202,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.2955289999999877
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 4.856,
+                "thickness_mm": 4.068,
+                "volume_mm3": 3603.918219509737,
+                "mass_g": 28.29075802315144
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.0023895752264947736,
+                "annulus_mean_sigma_xx_mpa": 12.092072367200593
+              },
+              "raw_constraints_met": false,
+              "mass_reduction_fraction": 0.3397490971239817,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.18143599999984872
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 3.688,
+                "thickness_mm": 7.436,
+                "volume_mm3": 6820.820594552811,
+                "mass_g": 53.54344166723957
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.002138632095622504,
+                "annulus_mean_sigma_xx_mpa": 11.422590786106646
+              },
+              "raw_constraints_met": true,
+              "mass_reduction_fraction": -0.24959909787338763,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.3683722919995489
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 3.4,
+                "thickness_mm": 4.0,
+                "volume_mm3": 3694.732755698008,
+                "mass_g": 29.003652132229366
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.0020956082623451336,
+                "annulus_mean_sigma_xx_mpa": 11.313413427176064
+              },
+              "raw_constraints_met": true,
+              "mass_reduction_fraction": 0.3231115443659923,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.17518441599986545
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 4.0,
+                "thickness_mm": 4.0,
+                "volume_mm3": 3638.938070170253,
+                "mass_g": 28.56566385083649
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.002196547264955762,
+                "annulus_mean_sigma_xx_mpa": 11.708321934868502
+              },
+              "raw_constraints_met": true,
+              "mass_reduction_fraction": 0.33333333333333326,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.1739876669998921
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 3.0,
+                "thickness_mm": 4.8,
+                "volume_mm3": 4472.283197364921,
+                "mass_g": 35.10742309931463
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.0020390971340198596,
+                "annulus_mean_sigma_xx_mpa": 11.046027126590749
+              },
+              "raw_constraints_met": true,
+              "mass_reduction_fraction": 0.18066148033205767,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.24245191600039107
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 3.8,
+                "thickness_mm": 4.0,
+                "volume_mm3": 3658.5416083286536,
+                "mass_g": 28.719551625379935
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.0021582240806966527,
+                "annulus_mean_sigma_xx_mpa": 11.56308869800104
+              },
+              "raw_constraints_met": true,
+              "mass_reduction_fraction": 0.3297418939664296,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.17278650000025664
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 3.0,
+                "thickness_mm": 4.0,
+                "volume_mm3": 3726.9026644707674,
+                "mass_g": 29.256185916095525
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.0020392178269989744,
+                "annulus_mean_sigma_xx_mpa": 11.086936734054465
+              },
+              "raw_constraints_met": true,
+              "mass_reduction_fraction": 0.3172179002767147,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.1708141250001063
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 5.3,
+                "thickness_mm": 8.0,
+                "volume_mm3": 6974.021298885302,
+                "mass_g": 54.746067196249626
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.002513073223854051,
+                "annulus_mean_sigma_xx_mpa": 12.347839077647988
+              },
+              "raw_constraints_met": false,
+              "mass_reduction_fraction": -0.2776660231463283,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.3955802919999769
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 4.0,
+                "thickness_mm": 4.133,
+                "volume_mm3": 3759.932761003414,
+                "mass_g": 29.5154721738768
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.0021955727498618135,
+                "annulus_mean_sigma_xx_mpa": 11.62317429798063
+              },
+              "raw_constraints_met": true,
+              "mass_reduction_fraction": 0.3111666666666666,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.17779337499996473
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 4.2,
+                "thickness_mm": 4.0,
+                "volume_mm3": 3618.329222362704,
+                "mass_g": 28.40388439554723
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.0022388094514276835,
+                "annulus_mean_sigma_xx_mpa": 11.661683985902693
+              },
+              "raw_constraints_met": true,
+              "mass_reduction_fraction": 0.33710894907802674,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.18112004199974763
+            }
+          ]
+        },
+        {
+          "seed": 7,
+          "metrics": {
+            "nominal_screening_evaluations": 12,
+            "actual_screening_solves": 12,
+            "duplicate_evaluations": 0,
+            "screening_failures": 0,
+            "raw_feasible_count": 9,
+            "best_screening_mass_g": 27.159958217987736,
+            "screening_wall_time_s": 3.034764959000313,
+            "finalist_design": {
+              "radius_mm": 4.3,
+              "thickness_mm": 4.0,
+              "volume_mm3": 3607.6478073404987,
+              "mass_g": 28.320035287622918
+            },
+            "finalist_high_precision_status": "passed",
+            "finalist_feasible": true,
+            "finalist_mass_reduction_fraction": 0.3390658230920447,
+            "finalist_minimum_normalized_margin": 0.03597481452029353
+          },
+          "history": [
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 4.0,
+                "thickness_mm": 6.0,
+                "volume_mm3": 5458.407105255379,
+                "mass_g": 42.84849577625473
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.0021950899682611426,
+                "annulus_mean_sigma_xx_mpa": 11.589560538687826
+              },
+              "raw_constraints_met": true,
+              "mass_reduction_fraction": 0.0,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.3222647500006133
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 4.375,
+                "thickness_mm": 4.137,
+                "volume_mm3": 3722.75372203627,
+                "mass_g": 29.223616717984722
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.002272861342136343,
+                "annulus_mean_sigma_xx_mpa": 11.776530679690694
+              },
+              "raw_constraints_met": true,
+              "mass_reduction_fraction": 0.3179780015946436,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.17987712499962072
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 5.224,
+                "thickness_mm": 7.7,
+                "volume_mm3": 6731.843453436852,
+                "mass_g": 52.844971109479296
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.0024908381361793833,
+                "annulus_mean_sigma_xx_mpa": 12.281434562413207
+              },
+              "raw_constraints_met": false,
+              "mass_reduction_fraction": -0.23329816256383717,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.3991003749997617
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 3.7,
+                "thickness_mm": 5.502,
+                "volume_mm3": 5045.287764341101,
+                "mass_g": 39.60550895007765
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.002143425101436256,
+                "annulus_mean_sigma_xx_mpa": 11.364582776484381
+              },
+              "raw_constraints_met": true,
+              "mass_reduction_fraction": 0.07568496320410484,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.2849381670002913
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 5.5,
+                "thickness_mm": 4.0,
+                "volume_mm3": 3459.867288915635,
+                "mass_g": 27.159958217987736
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.002582319418220821,
+                "annulus_mean_sigma_xx_mpa": 12.510638806478841
+              },
+              "raw_constraints_met": false,
+              "mass_reduction_fraction": 0.3661397506271639,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.18280762499944103
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 4.0,
+                "thickness_mm": 4.0,
+                "volume_mm3": 3638.938070170253,
+                "mass_g": 28.56566385083649
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.002196547264955762,
+                "annulus_mean_sigma_xx_mpa": 11.708321934868502
+              },
+              "raw_constraints_met": true,
+              "mass_reduction_fraction": 0.33333333333333326,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.17638616600015666
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 4.2,
+                "thickness_mm": 4.0,
+                "volume_mm3": 3618.329222362704,
+                "mass_g": 28.40388439554723
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.0022388094514276835,
+                "annulus_mean_sigma_xx_mpa": 11.661683985902693
+              },
+              "raw_constraints_met": true,
+              "mass_reduction_fraction": 0.33710894907802674,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.1820852079999895
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 3.0,
+                "thickness_mm": 8.0,
+                "volume_mm3": 7453.805328941535,
+                "mass_g": 58.51237183219105
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.0020365191178110848,
+                "annulus_mean_sigma_xx_mpa": 11.093230322622793
+              },
+              "raw_constraints_met": true,
+              "mass_reduction_fraction": -0.3655641994465706,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.3771979580005791
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 3.0,
+                "thickness_mm": 4.0,
+                "volume_mm3": 3726.9026644707674,
+                "mass_g": 29.256185916095525
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.0020392178269989744,
+                "annulus_mean_sigma_xx_mpa": 11.086936734054465
+              },
+              "raw_constraints_met": true,
+              "mass_reduction_fraction": 0.3172179002767147,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.16999029199996585
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 6.0,
+                "thickness_mm": 6.267,
+                "volume_mm3": 5307.5389982383,
+                "mass_g": 41.66418113617066
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.00276353268321471,
+                "annulus_mean_sigma_xx_mpa": 12.950842878775017
+              },
+              "raw_constraints_met": false,
+              "mass_reduction_fraction": 0.027639584975591547,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.33169379200080584
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 4.3,
+                "thickness_mm": 4.0,
+                "volume_mm3": 3607.6478073404987,
+                "mass_g": 28.320035287622918
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.002258962963012108,
+                "annulus_mean_sigma_xx_mpa": 11.714752573020803
+              },
+              "raw_constraints_met": true,
+              "mass_reduction_fraction": 0.3390658230920447,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.17853912500049773
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 3.0,
+                "thickness_mm": 4.4,
+                "volume_mm3": 4099.592930917845,
+                "mass_g": 32.18180450770509
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.0020385735203680253,
+                "annulus_mean_sigma_xx_mpa": 11.064429923013774
+              },
+              "raw_constraints_met": true,
+              "mass_reduction_fraction": 0.24893969030438592,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.19456987499961542
+            }
+          ]
+        },
+        {
+          "seed": 42,
+          "metrics": {
+            "nominal_screening_evaluations": 12,
+            "actual_screening_solves": 12,
+            "duplicate_evaluations": 0,
+            "screening_failures": 0,
+            "raw_feasible_count": 8,
+            "best_screening_mass_g": 26.592743664382102,
+            "screening_wall_time_s": 2.992114208000203,
+            "finalist_design": {
+              "radius_mm": 4.2,
+              "thickness_mm": 4.0,
+              "volume_mm3": 3618.329222362704,
+              "mass_g": 28.40388439554723
+            },
+            "finalist_high_precision_status": "passed",
+            "finalist_feasible": true,
+            "finalist_mass_reduction_fraction": 0.33710894907802674,
+            "finalist_minimum_normalized_margin": 0.04235748954194533
+          },
+          "history": [
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 4.0,
+                "thickness_mm": 6.0,
+                "volume_mm3": 5458.407105255379,
+                "mass_g": 42.84849577625473
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.0021950899682611426,
+                "annulus_mean_sigma_xx_mpa": 11.589560538687826
+              },
+              "raw_constraints_met": true,
+              "mass_reduction_fraction": 0.0,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.3181118749998859
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 3.226,
+                "thickness_mm": 7.415,
+                "volume_mm3": 6875.968106145961,
+                "mass_g": 53.9763496332458
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.0020690782660596602,
+                "annulus_mean_sigma_xx_mpa": 11.111214904296745
+              },
+              "raw_constraints_met": true,
+              "mass_reduction_fraction": -0.25970232222615797,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.37176104199988913
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 5.141,
+                "thickness_mm": 5.737,
+                "volume_mm3": 5031.165875046901,
+                "mass_g": 39.49465211911818
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.002468245454998806,
+                "annulus_mean_sigma_xx_mpa": 12.205379146977863
+              },
+              "raw_constraints_met": false,
+              "mass_reduction_fraction": 0.0782721445963838,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.30263691599975573
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 4.906,
+                "thickness_mm": 4.033,
+                "volume_mm3": 3566.7268087819543,
+                "mass_g": 27.998805448938345
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.0024028312563784317,
+                "annulus_mean_sigma_xx_mpa": 12.128890587069787
+              },
+              "raw_constraints_met": false,
+              "mass_reduction_fraction": 0.34656269860342703,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.18659979099993507
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 3.5,
+                "thickness_mm": 4.0,
+                "volume_mm3": 3686.0619599741003,
+                "mass_g": 28.93558638579669
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.002110382202049942,
+                "annulus_mean_sigma_xx_mpa": 11.383245374747709
+              },
+              "raw_constraints_met": true,
+              "mass_reduction_fraction": 0.32470006562443043,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.17971208399922034
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 3.9,
+                "thickness_mm": 4.0,
+                "volume_mm3": 3648.865502955597,
+                "mass_g": 28.643594198201438
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.0021784838215892495,
+                "annulus_mean_sigma_xx_mpa": 11.599212442318066
+              },
+              "raw_constraints_met": true,
+              "mass_reduction_fraction": 0.3315145916026577,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.18204183299985743
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 3.8,
+                "thickness_mm": 4.133,
+                "volume_mm3": 3780.1881168055816,
+                "mass_g": 29.674476716923817
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.0021581807764064743,
+                "annulus_mean_sigma_xx_mpa": 11.45482601537088
+              },
+              "raw_constraints_met": true,
+              "mass_reduction_fraction": 0.30745581194081345,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.17605633299990586
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 6.0,
+                "thickness_mm": 8.0,
+                "volume_mm3": 6775.22131576614,
+                "mass_g": 53.185487328764204
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.002759450219043884,
+                "annulus_mean_sigma_xx_mpa": 12.951145598544668
+              },
+              "raw_constraints_met": false,
+              "mass_reduction_fraction": -0.24124514443837033,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.39803412499986734
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 3.0,
+                "thickness_mm": 4.0,
+                "volume_mm3": 3726.9026644707674,
+                "mass_g": 29.256185916095525
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.0020392178269989744,
+                "annulus_mean_sigma_xx_mpa": 11.086936734054465
+              },
+              "raw_constraints_met": true,
+              "mass_reduction_fraction": 0.3172179002767147,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.17307100000016362
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 3.0,
+                "thickness_mm": 5.467,
+                "volume_mm3": 5093.744216665421,
+                "mass_g": 39.985892100823555
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.002038700640289268,
+                "annulus_mean_sigma_xx_mpa": 11.082861725631552
+              },
+              "raw_constraints_met": true,
+              "mass_reduction_fraction": 0.06680756520319991,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.2823035829997025
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 6.0,
+                "thickness_mm": 4.0,
+                "volume_mm3": 3387.61065788307,
+                "mass_g": 26.592743664382102
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.002763477721957163,
+                "annulus_mean_sigma_xx_mpa": 12.994277989782892
+              },
+              "raw_constraints_met": false,
+              "mass_reduction_fraction": 0.37937742778081485,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.1807528330000423
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 4.2,
+                "thickness_mm": 4.0,
+                "volume_mm3": 3618.329222362704,
+                "mass_g": 28.40388439554723
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.0022388094514276835,
+                "annulus_mean_sigma_xx_mpa": 11.661683985902693
+              },
+              "raw_constraints_met": true,
+              "mass_reduction_fraction": 0.33710894907802674,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.18317291699986527
+            }
+          ]
+        }
+      ],
+      "aggregate": {
+        "actual_screening_solves": {
+          "count": 3,
+          "mean": 12.0,
+          "std": 0.0,
+          "min": 12.0,
+          "max": 12.0
+        },
+        "duplicate_evaluations": {
+          "count": 3,
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "screening_failures": {
+          "count": 3,
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "raw_feasible_count": {
+          "count": 3,
+          "mean": 8.666666666666666,
+          "std": 0.5773502691896257,
+          "min": 8.0,
+          "max": 9.0
+        },
+        "best_screening_mass_g": {
+          "count": 3,
+          "mean": 27.347819968507093,
+          "std": 0.8644548678952879,
+          "min": 26.592743664382102,
+          "max": 28.29075802315144
+        },
+        "screening_wall_time_s": {
+          "count": 3,
+          "mean": 2.9825519583337154,
+          "std": 0.05759260200325059,
+          "min": 2.9207767080006306,
+          "max": 3.034764959000313
+        },
+        "finalist_mass_reduction_fraction": {
+          "count": 3,
+          "mean": 0.3377612404160328,
+          "std": 0.0011298017387634475,
+          "min": 0.33710894907802674,
+          "max": 0.3390658230920447
+        },
+        "finalist_minimum_normalized_margin": {
+          "count": 3,
+          "mean": 0.04022993120139473,
+          "std": 0.003685039141900565,
+          "min": 0.03597481452029353,
+          "max": 0.04235748954194533
+        },
+        "finalist_high_precision_passed": 3,
+        "finalist_feasible": 3
+      }
+    },
+    "scripted_constrained_agent": {
+      "repeats": [
+        {
+          "seed": 1,
+          "metrics": {
+            "nominal_screening_evaluations": 12,
+            "actual_screening_solves": 12,
+            "duplicate_evaluations": 0,
+            "screening_failures": 0,
+            "raw_feasible_count": 6,
+            "best_screening_mass_g": 26.592743664382102,
+            "screening_wall_time_s": 2.44991624999966,
+            "finalist_design": {
+              "radius_mm": 4.5,
+              "thickness_mm": 4.0,
+              "volume_mm3": 3585.530995059227,
+              "mass_g": 28.146418311214934
+            },
+            "finalist_high_precision_status": "passed",
+            "finalist_feasible": true,
+            "finalist_mass_reduction_fraction": 0.34311770340342307,
+            "finalist_minimum_normalized_margin": 0.01904655315306636
+          },
+          "history": [
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 4.0,
+                "thickness_mm": 6.0,
+                "volume_mm3": 5458.407105255379,
+                "mass_g": 42.84849577625473
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.0021950899682611426,
+                "annulus_mean_sigma_xx_mpa": 11.589560538687826
+              },
+              "raw_constraints_met": true,
+              "mass_reduction_fraction": 0.0,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.31539841599987994
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 3.0,
+                "thickness_mm": 4.0,
+                "volume_mm3": 3726.9026644707674,
+                "mass_g": 29.256185916095525
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.0020392178269989744,
+                "annulus_mean_sigma_xx_mpa": 11.086936734054465
+              },
+              "raw_constraints_met": true,
+              "mass_reduction_fraction": 0.3172179002767147,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.18100704199969186
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 6.0,
+                "thickness_mm": 4.0,
+                "volume_mm3": 3387.61065788307,
+                "mass_g": 26.592743664382102
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.002763477721957163,
+                "annulus_mean_sigma_xx_mpa": 12.994277989782892
+              },
+              "raw_constraints_met": false,
+              "mass_reduction_fraction": 0.37937742778081485,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.17925204199946165
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 4.5,
+                "thickness_mm": 4.0,
+                "volume_mm3": 3585.530995059227,
+                "mass_g": 28.146418311214934
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.0023043401623619917,
+                "annulus_mean_sigma_xx_mpa": 11.817847920989928
+              },
+              "raw_constraints_met": true,
+              "mass_reduction_fraction": 0.34311770340342307,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.18163695799921697
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 5.0,
+                "thickness_mm": 4.0,
+                "volume_mm3": 3525.840734641021,
+                "mass_g": 27.677849766932017
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.0024277192227296477,
+                "annulus_mean_sigma_xx_mpa": 12.198254237201885
+              },
+              "raw_constraints_met": false,
+              "mass_reduction_fraction": 0.3540531758346999,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.1809040409998488
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 4.0,
+                "thickness_mm": 4.0,
+                "volume_mm3": 3638.938070170253,
+                "mass_g": 28.56566385083649
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.002196547264955762,
+                "annulus_mean_sigma_xx_mpa": 11.708321934868502
+              },
+              "raw_constraints_met": true,
+              "mass_reduction_fraction": 0.33333333333333326,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.1783544999998412
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 5.0,
+                "thickness_mm": 4.5,
+                "volume_mm3": 3966.5708264711484,
+                "mass_g": 31.13758098779852
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.002427872711346518,
+                "annulus_mean_sigma_xx_mpa": 12.14360938447479
+              },
+              "raw_constraints_met": false,
+              "mass_reduction_fraction": 0.27330982281403743,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.22705758400024934
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 4.5,
+                "thickness_mm": 4.5,
+                "volume_mm3": 4033.7223694416302,
+                "mass_g": 31.6647206001168
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.0023003287452517786,
+                "annulus_mean_sigma_xx_mpa": 11.86471819955593
+              },
+              "raw_constraints_met": true,
+              "mass_reduction_fraction": 0.26100741632885094,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.21335816600003454
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 4.0,
+                "thickness_mm": 4.5,
+                "volume_mm3": 4093.8053289415348,
+                "mass_g": 32.13637183219105
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.002195072298116916,
+                "annulus_mean_sigma_xx_mpa": 11.61974200444767
+              },
+              "raw_constraints_met": true,
+              "mass_reduction_fraction": 0.2499999999999999,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.21277616699990176
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 5.75,
+                "thickness_mm": 4.0,
+                "volume_mm3": 3424.52437156275,
+                "mass_g": 26.88251631676759
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.0026685909142285837,
+                "annulus_mean_sigma_xx_mpa": 12.809763971170186
+              },
+              "raw_constraints_met": false,
+              "mass_reduction_fraction": 0.372614701408841,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.18726033399980224
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 5.5,
+                "thickness_mm": 4.0,
+                "volume_mm3": 3459.867288915635,
+                "mass_g": 27.159958217987736
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.002582319418220821,
+                "annulus_mean_sigma_xx_mpa": 12.510638806478841
+              },
+              "raw_constraints_met": false,
+              "mass_reduction_fraction": 0.3661397506271639,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.1821732919997885
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 5.25,
+                "thickness_mm": 4.0,
+                "volume_mm3": 3493.6394099417253,
+                "mass_g": 27.425069368042546
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.0025029788255901933,
+                "annulus_mean_sigma_xx_mpa": 12.39061475757597
+              },
+              "raw_constraints_met": false,
+              "mass_reduction_fraction": 0.3599525754357836,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.18544345800000883
+            }
+          ]
+        },
+        {
+          "seed": 7,
+          "metrics": {
+            "nominal_screening_evaluations": 12,
+            "actual_screening_solves": 12,
+            "duplicate_evaluations": 0,
+            "screening_failures": 0,
+            "raw_feasible_count": 6,
+            "best_screening_mass_g": 26.592743664382102,
+            "screening_wall_time_s": 2.427468207999482,
+            "finalist_design": {
+              "radius_mm": 4.5,
+              "thickness_mm": 4.0,
+              "volume_mm3": 3585.530995059227,
+              "mass_g": 28.146418311214934
+            },
+            "finalist_high_precision_status": "passed",
+            "finalist_feasible": true,
+            "finalist_mass_reduction_fraction": 0.34311770340342307,
+            "finalist_minimum_normalized_margin": 0.01904655315306636
+          },
+          "history": [
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 4.0,
+                "thickness_mm": 6.0,
+                "volume_mm3": 5458.407105255379,
+                "mass_g": 42.84849577625473
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.0021950899682611426,
+                "annulus_mean_sigma_xx_mpa": 11.589560538687826
+              },
+              "raw_constraints_met": true,
+              "mass_reduction_fraction": 0.0,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.31946970900025917
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 3.0,
+                "thickness_mm": 4.0,
+                "volume_mm3": 3726.9026644707674,
+                "mass_g": 29.256185916095525
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.0020392178269989744,
+                "annulus_mean_sigma_xx_mpa": 11.086936734054465
+              },
+              "raw_constraints_met": true,
+              "mass_reduction_fraction": 0.3172179002767147,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.17243779199998244
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 6.0,
+                "thickness_mm": 4.0,
+                "volume_mm3": 3387.61065788307,
+                "mass_g": 26.592743664382102
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.002763477721957163,
+                "annulus_mean_sigma_xx_mpa": 12.994277989782892
+              },
+              "raw_constraints_met": false,
+              "mass_reduction_fraction": 0.37937742778081485,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.17957983399992372
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 4.5,
+                "thickness_mm": 4.0,
+                "volume_mm3": 3585.530995059227,
+                "mass_g": 28.146418311214934
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.0023043401623619917,
+                "annulus_mean_sigma_xx_mpa": 11.817847920989928
+              },
+              "raw_constraints_met": true,
+              "mass_reduction_fraction": 0.34311770340342307,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.17933220800023264
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 5.0,
+                "thickness_mm": 4.0,
+                "volume_mm3": 3525.840734641021,
+                "mass_g": 27.677849766932017
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.0024277192227296477,
+                "annulus_mean_sigma_xx_mpa": 12.198254237201885
+              },
+              "raw_constraints_met": false,
+              "mass_reduction_fraction": 0.3540531758346999,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.18097941700034426
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 4.0,
+                "thickness_mm": 4.0,
+                "volume_mm3": 3638.938070170253,
+                "mass_g": 28.56566385083649
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.002196547264955762,
+                "annulus_mean_sigma_xx_mpa": 11.708321934868502
+              },
+              "raw_constraints_met": true,
+              "mass_reduction_fraction": 0.33333333333333326,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.177312916000119
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 5.0,
+                "thickness_mm": 4.5,
+                "volume_mm3": 3966.5708264711484,
+                "mass_g": 31.13758098779852
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.002427872711346518,
+                "annulus_mean_sigma_xx_mpa": 12.14360938447479
+              },
+              "raw_constraints_met": false,
+              "mass_reduction_fraction": 0.27330982281403743,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.22842654199939716
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 4.5,
+                "thickness_mm": 4.5,
+                "volume_mm3": 4033.7223694416302,
+                "mass_g": 31.6647206001168
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.0023003287452517786,
+                "annulus_mean_sigma_xx_mpa": 11.86471819955593
+              },
+              "raw_constraints_met": true,
+              "mass_reduction_fraction": 0.26100741632885094,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.2145546669999021
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 4.0,
+                "thickness_mm": 4.5,
+                "volume_mm3": 4093.8053289415348,
+                "mass_g": 32.13637183219105
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.002195072298116916,
+                "annulus_mean_sigma_xx_mpa": 11.61974200444767
+              },
+              "raw_constraints_met": true,
+              "mass_reduction_fraction": 0.2499999999999999,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.21305395899980795
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 5.75,
+                "thickness_mm": 4.0,
+                "volume_mm3": 3424.52437156275,
+                "mass_g": 26.88251631676759
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.0026685909142285837,
+                "annulus_mean_sigma_xx_mpa": 12.809763971170186
+              },
+              "raw_constraints_met": false,
+              "mass_reduction_fraction": 0.372614701408841,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.18729491699923528
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 5.5,
+                "thickness_mm": 4.0,
+                "volume_mm3": 3459.867288915635,
+                "mass_g": 27.159958217987736
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.002582319418220821,
+                "annulus_mean_sigma_xx_mpa": 12.510638806478841
+              },
+              "raw_constraints_met": false,
+              "mass_reduction_fraction": 0.3661397506271639,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.18380558300032135
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 5.25,
+                "thickness_mm": 4.0,
+                "volume_mm3": 3493.6394099417253,
+                "mass_g": 27.425069368042546
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.0025029788255901933,
+                "annulus_mean_sigma_xx_mpa": 12.39061475757597
+              },
+              "raw_constraints_met": false,
+              "mass_reduction_fraction": 0.3599525754357836,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.18478150000009919
+            }
+          ]
+        },
+        {
+          "seed": 42,
+          "metrics": {
+            "nominal_screening_evaluations": 12,
+            "actual_screening_solves": 12,
+            "duplicate_evaluations": 0,
+            "screening_failures": 0,
+            "raw_feasible_count": 6,
+            "best_screening_mass_g": 26.592743664382102,
+            "screening_wall_time_s": 2.416383959000086,
+            "finalist_design": {
+              "radius_mm": 4.5,
+              "thickness_mm": 4.0,
+              "volume_mm3": 3585.530995059227,
+              "mass_g": 28.146418311214934
+            },
+            "finalist_high_precision_status": "passed",
+            "finalist_feasible": true,
+            "finalist_mass_reduction_fraction": 0.34311770340342307,
+            "finalist_minimum_normalized_margin": 0.01904655315306636
+          },
+          "history": [
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 4.0,
+                "thickness_mm": 6.0,
+                "volume_mm3": 5458.407105255379,
+                "mass_g": 42.84849577625473
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.0021950899682611426,
+                "annulus_mean_sigma_xx_mpa": 11.589560538687826
+              },
+              "raw_constraints_met": true,
+              "mass_reduction_fraction": 0.0,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.31134429200028535
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 3.0,
+                "thickness_mm": 4.0,
+                "volume_mm3": 3726.9026644707674,
+                "mass_g": 29.256185916095525
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.0020392178269989744,
+                "annulus_mean_sigma_xx_mpa": 11.086936734054465
+              },
+              "raw_constraints_met": true,
+              "mass_reduction_fraction": 0.3172179002767147,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.17126870799984317
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 6.0,
+                "thickness_mm": 4.0,
+                "volume_mm3": 3387.61065788307,
+                "mass_g": 26.592743664382102
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.002763477721957163,
+                "annulus_mean_sigma_xx_mpa": 12.994277989782892
+              },
+              "raw_constraints_met": false,
+              "mass_reduction_fraction": 0.37937742778081485,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.18191708299946185
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 4.5,
+                "thickness_mm": 4.0,
+                "volume_mm3": 3585.530995059227,
+                "mass_g": 28.146418311214934
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.0023043401623619917,
+                "annulus_mean_sigma_xx_mpa": 11.817847920989928
+              },
+              "raw_constraints_met": true,
+              "mass_reduction_fraction": 0.34311770340342307,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.17992458299977443
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 5.0,
+                "thickness_mm": 4.0,
+                "volume_mm3": 3525.840734641021,
+                "mass_g": 27.677849766932017
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.0024277192227296477,
+                "annulus_mean_sigma_xx_mpa": 12.198254237201885
+              },
+              "raw_constraints_met": false,
+              "mass_reduction_fraction": 0.3540531758346999,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.18151845800002775
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 4.0,
+                "thickness_mm": 4.0,
+                "volume_mm3": 3638.938070170253,
+                "mass_g": 28.56566385083649
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.002196547264955762,
+                "annulus_mean_sigma_xx_mpa": 11.708321934868502
+              },
+              "raw_constraints_met": true,
+              "mass_reduction_fraction": 0.33333333333333326,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.1791249580001022
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 5.0,
+                "thickness_mm": 4.5,
+                "volume_mm3": 3966.5708264711484,
+                "mass_g": 31.13758098779852
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.002427872711346518,
+                "annulus_mean_sigma_xx_mpa": 12.14360938447479
+              },
+              "raw_constraints_met": false,
+              "mass_reduction_fraction": 0.27330982281403743,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.22362249999969208
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 4.5,
+                "thickness_mm": 4.5,
+                "volume_mm3": 4033.7223694416302,
+                "mass_g": 31.6647206001168
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.0023003287452517786,
+                "annulus_mean_sigma_xx_mpa": 11.86471819955593
+              },
+              "raw_constraints_met": true,
+              "mass_reduction_fraction": 0.26100741632885094,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.21286420800061023
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 4.0,
+                "thickness_mm": 4.5,
+                "volume_mm3": 4093.8053289415348,
+                "mass_g": 32.13637183219105
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.002195072298116916,
+                "annulus_mean_sigma_xx_mpa": 11.61974200444767
+              },
+              "raw_constraints_met": true,
+              "mass_reduction_fraction": 0.2499999999999999,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.21041008300016983
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 5.75,
+                "thickness_mm": 4.0,
+                "volume_mm3": 3424.52437156275,
+                "mass_g": 26.88251631676759
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.0026685909142285837,
+                "annulus_mean_sigma_xx_mpa": 12.809763971170186
+              },
+              "raw_constraints_met": false,
+              "mass_reduction_fraction": 0.372614701408841,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.18588020900006086
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 5.5,
+                "thickness_mm": 4.0,
+                "volume_mm3": 3459.867288915635,
+                "mass_g": 27.159958217987736
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.002582319418220821,
+                "annulus_mean_sigma_xx_mpa": 12.510638806478841
+              },
+              "raw_constraints_met": false,
+              "mass_reduction_fraction": 0.3661397506271639,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.18648362499970972
+            },
+            {
+              "status": "passed",
+              "design": {
+                "radius_mm": 5.25,
+                "thickness_mm": 4.0,
+                "volume_mm3": 3493.6394099417253,
+                "mass_g": 27.425069368042546
+              },
+              "evaluated": true,
+              "targets": {
+                "end_mean_ux_mm": 0.0025029788255901933,
+                "annulus_mean_sigma_xx_mpa": 12.39061475757597
+              },
+              "raw_constraints_met": false,
+              "mass_reduction_fraction": 0.3599525754357836,
+              "integration_gates_pass": true,
+              "screening_wall_time_s": 0.1855546670003605
+            }
+          ]
+        }
+      ],
+      "aggregate": {
+        "actual_screening_solves": {
+          "count": 3,
+          "mean": 12.0,
+          "std": 0.0,
+          "min": 12.0,
+          "max": 12.0
+        },
+        "duplicate_evaluations": {
+          "count": 3,
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "screening_failures": {
+          "count": 3,
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "raw_feasible_count": {
+          "count": 3,
+          "mean": 6.0,
+          "std": 0.0,
+          "min": 6.0,
+          "max": 6.0
+        },
+        "best_screening_mass_g": {
+          "count": 3,
+          "mean": 26.592743664382102,
+          "std": 0.0,
+          "min": 26.592743664382102,
+          "max": 26.592743664382102
+        },
+        "screening_wall_time_s": {
+          "count": 3,
+          "mean": 2.4312561389997427,
+          "std": 0.017084055457270063,
+          "min": 2.416383959000086,
+          "max": 2.44991624999966
+        },
+        "finalist_mass_reduction_fraction": {
+          "count": 3,
+          "mean": 0.3431177034034231,
+          "std": 6.798699777552591e-17,
+          "min": 0.34311770340342307,
+          "max": 0.34311770340342307
+        },
+        "finalist_minimum_normalized_margin": {
+          "count": 3,
+          "mean": 0.01904655315306636,
+          "std": 0.0,
+          "min": 0.01904655315306636,
+          "max": 0.01904655315306636
+        },
+        "finalist_high_precision_passed": 3,
+        "finalist_feasible": 3
+      }
+    }
+  },
+  "comparison": {
+    "slots": [
+      {
+        "strategy": "grid_lhs",
+        "repeat": 1,
+        "netgen_finalist": {
+          "radius_mm": 3.668,
+          "thickness_mm": 4.354,
+          "volume_mm3": 3995.806472174929,
+          "mass_g": 31.3670808065732
+        },
+        "gmsh_finalist": {
+          "radius_mm": 3.668,
+          "thickness_mm": 4.354,
+          "volume_mm3": 3995.806472174929,
+          "mass_g": 31.3670808065732
+        },
+        "same_design": true,
+        "feasibility_agree": true,
+        "mass_relative_diff": 0.0
+      },
+      {
+        "strategy": "grid_lhs",
+        "repeat": 2,
+        "netgen_finalist": {
+          "radius_mm": 3.408,
+          "thickness_mm": 4.162,
+          "volume_mm3": 3843.6572986948668,
+          "mass_g": 30.17270979475471
+        },
+        "gmsh_finalist": {
+          "radius_mm": 3.408,
+          "thickness_mm": 4.162,
+          "volume_mm3": 3843.6572986948668,
+          "mass_g": 30.17270979475471
+        },
+        "same_design": true,
+        "feasibility_agree": true,
+        "mass_relative_diff": 0.0
+      },
+      {
+        "strategy": "grid_lhs",
+        "repeat": 3,
+        "netgen_finalist": {
+          "radius_mm": 3.584,
+          "thickness_mm": 4.11,
+          "volume_mm3": 3779.745333049702,
+          "mass_g": 29.671000864440163
+        },
+        "gmsh_finalist": {
+          "radius_mm": 3.584,
+          "thickness_mm": 4.11,
+          "volume_mm3": 3779.745333049702,
+          "mass_g": 29.671000864440163
+        },
+        "same_design": true,
+        "feasibility_agree": true,
+        "mass_relative_diff": 0.0
+      },
+      {
+        "strategy": "bayesian",
+        "repeat": 1,
+        "netgen_finalist": {
+          "radius_mm": 4.2,
+          "thickness_mm": 4.0,
+          "volume_mm3": 3618.329222362704,
+          "mass_g": 28.40388439554723
+        },
+        "gmsh_finalist": {
+          "radius_mm": 4.6,
+          "thickness_mm": 4.0,
+          "volume_mm3": 3574.09559780016,
+          "mass_g": 28.056650442731257
+        },
+        "same_design": false,
+        "feasibility_agree": true,
+        "mass_relative_diff": 0.012376172755359403
+      },
+      {
+        "strategy": "bayesian",
+        "repeat": 2,
+        "netgen_finalist": {
+          "radius_mm": 4.3,
+          "thickness_mm": 4.0,
+          "volume_mm3": 3607.6478073404987,
+          "mass_g": 28.320035287622918
+        },
+        "gmsh_finalist": {
+          "radius_mm": 4.3,
+          "thickness_mm": 4.0,
+          "volume_mm3": 3607.6478073404987,
+          "mass_g": 28.320035287622918
+        },
+        "same_design": true,
+        "feasibility_agree": true,
+        "mass_relative_diff": 0.0
+      },
+      {
+        "strategy": "bayesian",
+        "repeat": 3,
+        "netgen_finalist": {
+          "radius_mm": 4.2,
+          "thickness_mm": 4.0,
+          "volume_mm3": 3618.329222362704,
+          "mass_g": 28.40388439554723
+        },
+        "gmsh_finalist": {
+          "radius_mm": 4.8,
+          "thickness_mm": 4.0,
+          "volume_mm3": 3550.4708210451645,
+          "mass_g": 27.871195945204544
+        },
+        "same_design": false,
+        "feasibility_agree": true,
+        "mass_relative_diff": 0.01911250781595324
+      },
+      {
+        "strategy": "scripted_constrained_agent",
+        "repeat": 1,
+        "netgen_finalist": {
+          "radius_mm": 4.5,
+          "thickness_mm": 4.0,
+          "volume_mm3": 3585.530995059227,
+          "mass_g": 28.146418311214934
+        },
+        "gmsh_finalist": {
+          "radius_mm": 4.5,
+          "thickness_mm": 4.0,
+          "volume_mm3": 3585.530995059227,
+          "mass_g": 28.146418311214934
+        },
+        "same_design": true,
+        "feasibility_agree": true,
+        "mass_relative_diff": 0.0
+      },
+      {
+        "strategy": "scripted_constrained_agent",
+        "repeat": 2,
+        "netgen_finalist": {
+          "radius_mm": 4.5,
+          "thickness_mm": 4.0,
+          "volume_mm3": 3585.530995059227,
+          "mass_g": 28.146418311214934
+        },
+        "gmsh_finalist": {
+          "radius_mm": 4.5,
+          "thickness_mm": 4.0,
+          "volume_mm3": 3585.530995059227,
+          "mass_g": 28.146418311214934
+        },
+        "same_design": true,
+        "feasibility_agree": true,
+        "mass_relative_diff": 0.0
+      },
+      {
+        "strategy": "scripted_constrained_agent",
+        "repeat": 3,
+        "netgen_finalist": {
+          "radius_mm": 4.5,
+          "thickness_mm": 4.0,
+          "volume_mm3": 3585.530995059227,
+          "mass_g": 28.146418311214934
+        },
+        "gmsh_finalist": {
+          "radius_mm": 4.5,
+          "thickness_mm": 4.0,
+          "volume_mm3": 3585.530995059227,
+          "mass_g": 28.146418311214934
+        },
+        "same_design": true,
+        "feasibility_agree": true,
+        "mass_relative_diff": 0.0
+      }
+    ],
+    "feasibility_agreements": 9,
+    "slots_compared": 9,
+    "median_mass_relative_diff": 0.0,
+    "paired_vs_grid_lhs_mass_reduction": {
+      "bayesian": {
+        "count": 3,
+        "mean": 0.047321671989099236,
+        "std": 0.020105115540766483,
+        "ci95": [
+          -0.002622203724816412,
+          0.09726554770301488
+        ]
+      },
+      "scripted_constrained_agent": {
+        "count": 3,
+        "mean": 0.05267813497648958,
+        "std": 0.02033429994444984,
+        "ci95": [
+          0.002164933642439082,
+          0.10319133631054007
+        ]
+      }
+    }
+  },
+  "gates": {
+    "all_screening_pass": true,
+    "feasibility_agreement_at_least_8_of_9": true,
+    "median_mass_diff_at_most_10pct": true
+  },
+  "summary": {
+    "wall_time_s": 58.04786354099997,
+    "slots_compared": 9
+  }
+}
