@@ -3,6 +3,13 @@
 from .ablation import ABLATION_GROUPS, run_reward_state_ablation
 from .dqn import DQNConfig, QNetwork, ReplayBuffer, evaluate_policy, train_dqn
 from .env import CachedSkillEvaluator, MeshMeshEnv
+from .early_stopping import (
+    EARLY_STOPPING_VARIANTS,
+    EarlyStopRule,
+    evaluate_policy_with_stopping,
+    run_early_stopping_experiment,
+    should_stop,
+)
 from .experiment import ExperimentConfig, run_experiment
 from .local_size_experiment import LOCAL_SIZE_VARIANTS, run_local_size_experiment
 from .real_smoke import (
@@ -25,6 +32,7 @@ from .toy_experiment import run_toy_experiment
 
 __all__ = [
     "ABLATION_GROUPS",
+    "EARLY_STOPPING_VARIANTS",
     "CachedSkillEvaluator",
     "CONSTRAINED_RL_TASKS",
     "CURRICULUM_RL_TASKS",
@@ -32,6 +40,7 @@ __all__ = [
     "CURRICULUM_V2_RL_TASKS",
     "CURRICULUM_V3_RL_TASKS",
     "DQNConfig",
+    "EarlyStopRule",
     "ExperimentConfig",
     "LEGACY_REAL_SMOKE_TASKS",
     "LOCAL_SIZE_VARIANTS",
@@ -43,13 +52,16 @@ __all__ = [
     "TOY_TASKS",
     "ToyMeshEvaluator",
     "evaluate_policy",
+    "evaluate_policy_with_stopping",
     "run_best_candidate_experiment",
+    "run_early_stopping_experiment",
     "run_experiment",
     "run_local_size_experiment",
     "run_real_smoke_experiment",
     "run_reward_state_ablation",
     "run_toy_experiment",
     "run_training_stability_experiment",
+    "should_stop",
     "train_dqn",
     "verify_committed_meshes",
 ]

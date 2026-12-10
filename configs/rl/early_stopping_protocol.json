@@ -1,0 +1,95 @@
+{
+  "version": "v1",
+  "frozen_date": "2026-12-10",
+  "scope": "early stopping on the extended action grid: fixed 3 generations vs candidate-value / marginal-improvement stopping",
+  "parent_protocol": "configs/rl/extended_grid_protocol.json",
+  "seeds": [1, 7, 42, 123, 2024],
+  "episodes_per_seed": 1000,
+  "eval_episodes_per_task": 30,
+  "generation_budget": 3,
+  "base_config": {
+    "reward_mode": "incremental",
+    "include_best_state": true,
+    "terminate_on_pass": false,
+    "reward_profile": "quality",
+    "local_first": false,
+    "extended_action_grid": true
+  },
+  "dqn_variant": {
+    "name": "slow_target",
+    "target_update": 200,
+    "double_dqn": false,
+    "learning_rate_end": null
+  },
+  "design": {
+    "policy_training": "One quality_reward policy per seed is trained on the extended grid (1000 episodes, curriculum v3 stages, slow_target), exactly as in the extended-grid formal experiment.",
+    "stopping_evaluation": "All stopping variants are evaluated on the same trained policy per seed. The environment stop action (5) stays masked (terminate_on_pass=false); stopping is an external wrapper decision taken after each generation from the observed candidate trajectory. Parameter actions are greedy w.r.t. the trained Q-network.",
+    "common_rule": "A wrapper may stop only after a generation whose best-so-far candidate has passed; it never stops on a failing best candidate and never stops empty (no generation).",
+    "paired_comparison": "Variants are paired by (seed, task, repeat). Deterministic greedy evaluation makes repeats within (seed, task) identical, so the effective number of distinct trajectories is seeds x tasks; seed-level aggregates are reported alongside pooled ones."
+  },
+  "stopping_variants": {
+    "fixed_3": {
+      "stop_on_first_pass": false,
+      "value_threshold": null,
+      "marginal_epsilon": null,
+      "description": "Control: always use the full 3-generation budget; report best legal candidate."
+    },
+    "first_pass": {
+      "stop_on_first_pass": true,
+      "value_threshold": null,
+      "marginal_epsilon": null,
+      "description": "Stop immediately after the first passed candidate."
+    },
+    "marginal": {
+      "stop_on_first_pass": false,
+      "value_threshold": null,
+      "marginal_epsilon": 0.01,
+      "description": "From generation 2 on, stop if the best-so-far candidate passed at the previous generation as well and the best-candidate J improvement at this generation is < 0.01."
+    },
+    "value_marginal": {
+      "stop_on_first_pass": false,
+      "value_threshold": 0.65,
+      "marginal_epsilon": 0.01,
+      "description": "Stop if the best-so-far candidate has passed and (best J >= 0.65, checked from generation 1, or the marginal condition of the marginal variant holds)."
+    }
+  },
+  "threshold_basis": {
+    "source": "Validation-split trajectories of the already trained extended-grid quality_reward checkpoints (600 episodes: 4 validation tasks x 5 seeds x 30 repeats); test-split trajectories were not used for threshold selection.",
+    "observations": {
+      "first_pass_generation_distribution": {"1": 540, "2": 30, "3": 30},
+      "generation1_passed_candidate_j": {"min": 0.614, "median": 0.67, "max": 0.714},
+      "best_j_marginal_at_generation_2": {"share_above_0.01": 0.10, "max": 0.029},
+      "best_j_marginal_at_generation_3": {"share_above_0.01": 0.10, "max": 0.024}
+    },
+    "choices": "value_threshold tau=0.65 sits inside the observed passed-candidate J range; marginal epsilon=0.01 is well below the per-generation cost penalty (0.05) and below most realised improvements, so the marginal variant continues only while improvements are material."
+  },
+  "acceptance_gate": {
+    "description": "Drafted from FOLLOWUP_PROTOCOLS.md P4 and frozen here before the formal run. A stopping variant passes iff all checks hold on the test split (unseen v3) against fixed_3 trained/evaluated in the same run.",
+    "checks": {
+      "test_success_rate_not_below_fixed_3": true,
+      "test_mean_generations_at_most": 2.7,
+      "test_mean_min_shape_quality_at_least_fixed_3_minus": 0.01,
+      "test_mean_invalid_actions": 0.0,
+      "empty_stops": 0
+    },
+    "notes": "Generation saving >= 0.3/episode operationalises 'significantly below the fixed 3'; the quality allowance 0.01 operationalises 'quality essentially retained'. Pooled validation+test results and per-seed values are reported regardless of gate outcome."
+  },
+  "tasks": [
+    {"task_id": "double-hole-strict", "case": "double-hole", "refine": "left", "split": "validation", "difficulty": "hard", "max_triangles": 450, "min_shape_quality": 0.7},
+    {"task_id": "narrow-gap-validation-task", "case": "narrow-gap-validation", "refine": null, "split": "validation", "difficulty": "hard", "max_triangles": 500, "min_shape_quality": 0.75},
+    {"task_id": "narrow-gap-unseen-validation", "case": "narrow-gap-unseen", "refine": null, "split": "validation", "difficulty": "hard", "max_triangles": 500, "min_shape_quality": 0.75},
+    {"task_id": "narrow-gap-unseen-v2-validation", "case": "narrow-gap-unseen-v2", "refine": null, "split": "validation", "difficulty": "hard", "max_triangles": 500, "min_shape_quality": 0.75},
+    {"task_id": "narrow-gap-unseen-v3-task", "case": "narrow-gap-unseen-v3", "refine": null, "split": "test", "difficulty": "hard", "max_triangles": 500, "min_shape_quality": 0.75}
+  ],
+  "training_tasks_note": "Training uses the curriculum v3 stages from extended_grid_protocol.json (rectangle-tight, single-hole-constrained, narrow-gap-training-task, narrow-gap-hard-training); the unseen v3 threshold (500 triangles, min quality 0.75) is unchanged and frozen.",
+  "primary_metrics": [
+    "generations_used (mean and distribution over {1,2,3})",
+    "first_pass_generation (generation of first passed candidate in the underlying trajectory)",
+    "final success rate and mean min shape quality / triangles of the reported best candidate",
+    "paired deltas vs fixed_3 by (seed, task, repeat): generations, quality, triangles, success flips"
+  ],
+  "notes": [
+    "Wall-clock cost is secondary: variants share one evaluation cache evaluated sequentially, so cache-hit costs are 0 and mean reported cost is order-dependent; generations are the primary sample-efficiency metric.",
+    "Stopping thresholds were frozen from validation trajectories only; do not retune on test (v3) results. Any retuning requires a new protocol version."
+  ]
+}

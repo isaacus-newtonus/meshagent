@@ -292,6 +292,17 @@ C 组训练稳定性实验：
 
 该实验验证扩展尺寸网格的可行性，并在未见 v3 上比较 control 与质量加权策略。结果见 [扩展动作网格报告](docs/RL_EXTENDED_GRID_EXPERIMENT_REPORT.md)，完整步骤见 [RL 入门](docs/RL_GETTING_STARTED.md)。
 
+提前停止实验（同一训练策略上比较固定 3 次生成与候选价值/边际改善停止）：
+
+```sh
+.venv/bin/python -m mesh_agent.cli.train_real_rl \
+  --output demo-output/rl/early-stopping-formal \
+  --early-stopping --extended-grid --curriculum-v3 \
+  --seeds 1 7 42 123 2024 --episodes 1000 --eval-episodes 30
+```
+
+结果见 [提前停止实验报告](docs/RL_EARLY_STOPPING_REPORT.md)：`first_pass` 把平均生成次数降至 1.12 且保持 100% 成功，但未见 v3 质量下降超过冻结容忍，三种提前停止变体均未通过冻结 Gate（负结果保留）。
+
 ## Phase 6 物理感知网格
 
 Phase 6 接入 scikit-fem，实现二维 Poisson 制造解、L2/H1 误差、残差估计和自适应细化：

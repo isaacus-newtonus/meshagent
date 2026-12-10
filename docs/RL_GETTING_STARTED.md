@@ -213,6 +213,21 @@ DQN 使用状态相关动作屏蔽：尺寸参数到达边界后，对应增减�
 
 协议见 `configs/rl/extended_grid_protocol.json`，可行性与实验结果见 [扩展动作网格报告](RL_EXTENDED_GRID_EXPERIMENT_REPORT.md)。
 
+### 扩展网格提前停止对比
+
+在同一训练策略上比较固定 3 次生成与候选价值/边际改善提前停止（停止动作保持屏蔽，由评估端包装层按轨迹决策）：
+
+```sh
+.venv/bin/python -m mesh_agent.cli.train_real_rl \
+  --output demo-output/rl/early-stopping-formal \
+  --early-stopping --extended-grid --curriculum-v3 \
+  --seeds 1 7 42 123 2024 \
+  --episodes 1000 \
+  --eval-episodes 30
+```
+
+协议见 `configs/rl/early_stopping_protocol.json`，四种规则（`fixed_3`/`first_pass`/`marginal`/`value_marginal`）定义、冻结 Gate 与结果见 [提前停止实验报告](RL_EARLY_STOPPING_REPORT.md)。本轮三种提前停止变体均未通过冻结 Gate（负结果保留）。
+
 完整真实实验继续使用现有命令：
 
 ```sh

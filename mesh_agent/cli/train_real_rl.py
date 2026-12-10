@@ -6,6 +6,7 @@ from pathlib import Path
 import sys
 
 from mesh_agent.rl.ablation import run_reward_state_ablation
+from mesh_agent.rl.early_stopping import EARLY_STOPPING_VARIANTS, run_early_stopping_experiment
 from mesh_agent.rl.local_size_experiment import LOCAL_SIZE_VARIANTS, run_local_size_experiment
 from mesh_agent.rl.real_smoke import run_best_candidate_experiment, run_real_smoke_experiment
 from mesh_agent.rl.stability import STABILITY_VARIANTS, run_training_stability_experiment
@@ -39,6 +40,10 @@ def main():
                         help="run the narrow-gap local-size strategy ablation")
     parser.add_argument("--extended-grid", action="store_true",
                         help="use the optional extended global/local action grid")
+    parser.add_argument("--early-stopping", action="store_true",
+                        help="compare fixed 3 generations against candidate-value/marginal-improvement early stopping on the extended grid")
+    parser.add_argument("--stopping-variants", nargs="+", choices=sorted(EARLY_STOPPING_VARIANTS),
+                        default=list(EARLY_STOPPING_VARIANTS), help="early-stopping variants to run")
     parser.add_argument("--seeds", nargs="+", type=int, default=[1, 7, 42],
                         help="seeds used by multi-seed experiments")
     parser.add_argument("--variants", nargs="+", choices=sorted(STABILITY_VARIANTS),
@@ -46,7 +51,7 @@ def main():
     parser.add_argument("--local-variants", nargs="+", choices=sorted(LOCAL_SIZE_VARIANTS),
                         default=list(LOCAL_SIZE_VARIANTS), help="local-size variants to run")
     args = parser.parse_args()
-    if args.curriculum_v3:
+    if args.curriculum_v3 or args.early_stopping:
         tasks = CURRICULUM_V3_RL_TASKS
         curriculum_stages = CURRICULUM_STAGES
     elif args.curriculum:
@@ -56,8 +61,54 @@ def main():
         tasks = CONSTRAINED_RL_TASKS if args.constrained else None
         curriculum_stages = None
     try:
-        if args.curriculum and not args.stability:
+        if args.curriculum and not args.stability and not args.early_stopping:
             raise ValueError("--curriculum requires --stability")
+        if args.early_stopping and not args.extended_grid:
+            raise ValueError("--early-stopping requires --extended-grid")
+        if args.early_stopping and args.curriculum and not args.curriculum_v3:
+            raise ValueError("--early-stopping uses the curriculum-v3 task set; pass --curriculum-v3")
+        if args.early_stopping:
+            summary = run_early_stopping_experiment(
+                args.output,
+                seeds=tuple(args.seeds),
+                episodes=args.episodes,
+                eval_episodes=args.eval_episodes,
+                variants=tuple(args.stopping_variants),
+                extended_action_grid=args.extended_grid,
+                tasks=tasks,
+                curriculum_stages=curriculum_stages,
+            )
+            metric_keys = (
+                "runs",
+                "success_rate",
+                "mean_min_shape_quality",
+                "seed_quality_std",
+                "mean_triangles",
+                "mean_generations",
+                "generation_distribution",
+                "mean_first_pass_generation",
+                "early_stop_rate",
+                "empty_stops",
+                "mean_invalid_actions",
+                "action_counts",
+            )
+            print(f"Summary: {args.output / 'summary.json'}")
+            print(json.dumps({
+                "scope": summary["scope"],
+                "config": summary["config"],
+                "variants": {
+                    name: {key: data[key] for key in metric_keys}
+                    for name, data in summary["comparison"]["variants"].items()
+                },
+                "paired_vs_fixed_3": summary["comparison"]["paired_vs_fixed_3"],
+                "gate_results": summary["comparison"]["gate_results"],
+                "cache": summary["cache"],
+                "independent_acceptance": {
+                    key: value for key, value in summary["independent_acceptance"].items()
+                    if key != "records"
+                },
+            }, indent=2, ensure_ascii=False))
+            return 0
         if args.local_size_ablation:
             summary = run_local_size_experiment(
                 args.output,
