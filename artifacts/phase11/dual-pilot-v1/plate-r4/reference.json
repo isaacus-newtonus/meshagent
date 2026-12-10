@@ -1,0 +1,10 @@
+{
+  "level": "h0.75",
+  "size_mm": 0.75,
+  "tetrahedra_audit": 70010,
+  "elastic_end_mean_ux_mm": 0.002224578641410312,
+  "mesh_wall_time_s": 1.1222020830000474,
+  "end_mean_ux_mm": 0.0022245786414103116,
+  "tetrahedra": 70010,
+  "dofs": 44343
+}

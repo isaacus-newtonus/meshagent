@@ -1,0 +1,34 @@
+{
+  "version": "v1",
+  "frozen_date": "2026-12-10",
+  "scope": "Phase 11 dual-weighted residual prototype pilot (FOLLOWUP_PROTOCOLS P2 steps 1-2)",
+  "target_functional": "End-face mean axial displacement J(u) (WP1 target end_mean_ux_mm); adjoint load = dJ/du assembled independently (area weights over load-end ux DOFs, normalized). Copying the primal vector as the dual is prohibited and is checked via the proportionality diagnostic.",
+  "stage_a_bar": {
+    "purpose": "Machinery validation on the analytic bar (radius 0, exact affine solution, J_exact = TRACTION*LENGTH/E).",
+    "levels_mm": [2.6, 1.8, 1.25],
+    "expected_degeneracy": "The exact bar solution is affine, hence reproduced exactly by P1 elements on any mesh: J error, energy error and all residual indicators vanish up to roundoff at every level. Stage A therefore validates residuals/proportionality/DWR implementation (eta should vanish consistently) but cannot rank indicators. This was confirmed in the pre-protocol prototype sanity run at h=2.6 (relative J error 1.9e-15, DWR total 6e-32) before this freeze."
+  },
+  "stage_b_plate": {
+    "purpose": "Indicator discrimination on plate-r4 coarse meshes against the finest-mesh reference (non-affine solution; hole stress concentration).",
+    "levels_mm": [2.6, 1.8, 1.25],
+    "reference": "Fresh solve at h=0.75 on the same mesh family; cross-checked against the WP1 archived reference value end_mean_ux_mm=0.0022245786372793275 (artifacts/phase11/v1/plate-r4/report.json). Per-element true error = energy error against the reference field mapped by element centroid location.",
+    "indicators_compared": ["DWR (dual-weighted face jumps, refined-dual weights)", "WP3 stress recovery", "WP4 combined stress-residual"]
+  },
+  "gates": {
+    "primal_free_residual_rel_at_most": 1e-8,
+    "dual_free_residual_rel_at_most": 1e-8,
+    "reference_crosscheck_rel_at_most": 1e-6,
+    "effectivity_band": [0.5, 2.0],
+    "effectivity_applies_where_rel_true_error_above": 0.01,
+    "spearman_dwr_not_below_wp4_at_each_plate_level": true,
+    "notes": "Effectivity = signed DWR total / (J_reference - J_h). The 1% true-error floor avoids dividing by reference-uncertainty-level errors (WP1 reference uncertainty is 0.48%). Spearman is per-level between |eta_K| (resp. indicator_K) and true per-element energy error. Bar levels are exempt from effectivity/correlation gates by the documented degeneracy (true error ~1e-15)."
+  },
+  "out_of_scope": [
+    "Adaptive marking/remeshing loop and cumulative wall-clock cost comparison against the geometric baseline (FOLLOWUP P2 step 4, draft gate item 3): only pursued if Stage B gates pass, under a follow-up protocol.",
+    "Extension to plate-r4 with a second target (annulus mean stress): explicitly deferred per FOLLOWUP_PROTOCOLS."
+  ],
+  "consequences": {
+    "pass": "DWR machinery validated and indicator quality at least WP4 on a non-affine case; proceed to design the adaptive-loop cost pilot.",
+    "fail": "Record which gate failed; DWR not pursued further on this benchmark family without a new protocol."
+  }
+}
