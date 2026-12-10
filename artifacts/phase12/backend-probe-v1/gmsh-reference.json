@@ -1,0 +1,32 @@
+{
+  "backend": "Gmsh (uniform, via phase11_baseline.generate_uniform_mesh)",
+  "size_mm": 2.6,
+  "wall_time_s": 0.028038978576660156,
+  "tetrahedra": 1881,
+  "points": 624,
+  "volume_mm3": 5473.502885601658,
+  "analytic_volume_mm3": 5458.407105255379,
+  "volume_relative_error": 0.0027656017690114317,
+  "min_det": 2.5820563576658078,
+  "negative_dets": 0,
+  "region_areas_mm2": {
+    "fixed_end": 144.00000000000003,
+    "load_end": 144.00000000000003,
+    "y_min": 240.0,
+    "y_max": 240.0,
+    "z_min": 912.9771798166022,
+    "z_max": 912.9771798166021,
+    "bore": 149.0749210986943
+  },
+  "region_area_relative_error": {
+    "fixed_end": 1.9737298215558337e-16,
+    "load_end": 1.9737298215558337e-16,
+    "y_min": 0.0,
+    "y_max": 0.0,
+    "z_min": 0.0035644050121328083,
+    "z_max": 0.0035644050121326834,
+    "bore": 0.01141622567118842
+  },
+  "mesh_sha256": "2c8b5b43cc9a3549dabeb1a743f31d31a56b88d990a4f9bc304d732dff03dae8",
+  "step_sha256": "853e5b03b91a260b7eafaab672b33e9f75f94487e8cf43bbfa98d7d71a68fce4"
+}

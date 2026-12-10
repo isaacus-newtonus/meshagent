@@ -1,0 +1,236 @@
+{
+  "status": "passed",
+  "backend": "NGSolve/netgen-mesher (isolated venv)",
+  "versions": {
+    "ngsolve": {
+      "version": "6.2.2608",
+      "license": null,
+      "license_expression": "LGPL-2.1-only",
+      "home_page": null
+    },
+    "netgen-mesher": {
+      "version": "6.2.2608",
+      "license": null,
+      "license_expression": "LGPL-2.1-only",
+      "home_page": null
+    },
+    "netgen-occt": {
+      "version": "7.8.1",
+      "license": null,
+      "license_expression": null,
+      "home_page": null
+    }
+  },
+  "environment": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "python": "3.13.13"
+  },
+  "step_path": "/Users/isac/PycharmProjects/MeshAgent/artifacts/phase11/v1/plate-r4/geometry.step",
+  "step_sha256": "853e5b03b91a260b7eafaab672b33e9f75f94487e8cf43bbfa98d7d71a68fce4",
+  "maxh_mm": 2.6,
+  "steps": {
+    "P1_step_import": {
+      "passed": true,
+      "solids": 1,
+      "faces": [
+        {
+          "region": "fixed_end",
+          "center_mm": [
+            0.0,
+            12.0,
+            3.0
+          ],
+          "area_mm2": 143.99999999999997
+        },
+        {
+          "region": "y_min",
+          "center_mm": [
+            20.0,
+            0.0,
+            3.0
+          ],
+          "area_mm2": 239.99999999999997
+        },
+        {
+          "region": "z_max",
+          "center_mm": [
+            20.0,
+            12.0,
+            6.0
+          ],
+          "area_mm2": 909.7345175425634
+        },
+        {
+          "region": "y_max",
+          "center_mm": [
+            20.0,
+            24.0,
+            3.0
+          ],
+          "area_mm2": 239.99999999999997
+        },
+        {
+          "region": "z_min",
+          "center_mm": [
+            20.0,
+            12.0,
+            0.0
+          ],
+          "area_mm2": 909.7345175425634
+        },
+        {
+          "region": "load_end",
+          "center_mm": [
+            40.0,
+            12.0,
+            3.0
+          ],
+          "area_mm2": 143.99999999999997
+        },
+        {
+          "region": "bore",
+          "center_mm": [
+            20.0,
+            12.0,
+            3.0
+          ],
+          "area_mm2": 150.79644737231004
+        }
+      ]
+    },
+    "P2_physical_groups": {
+      "passed": true,
+      "bc_names_by_index": {
+        "1": "fixed_end",
+        "2": "y_min",
+        "3": "z_max",
+        "4": "y_max",
+        "5": "z_min",
+        "6": "load_end",
+        "7": "bore"
+      },
+      "region_triangle_counts": {
+        "fixed_end": 34,
+        "y_min": 58,
+        "z_max": 306,
+        "bore": 69,
+        "y_max": 58,
+        "z_min": 325,
+        "load_end": 34
+      },
+      "region_areas_mm2": {
+        "fixed_end": 143.99999999999997,
+        "y_min": 239.99999999999997,
+        "z_max": 912.0023414962249,
+        "bore": 149.30946816400987,
+        "y_max": 239.99999999999997,
+        "z_min": 912.424664799985,
+        "load_end": 143.99999999999997
+      },
+      "region_area_relative_error": {
+        "bore": 0.009860837136493735,
+        "fixed_end": 1.9737298215558337e-16,
+        "load_end": 1.9737298215558337e-16,
+        "y_max": 1.1842378929335003e-16,
+        "y_min": 1.1842378929335003e-16,
+        "z_max": 0.0024928414937883253,
+        "z_min": 0.0029570684694788852
+      }
+    },
+    "P3_tet_validity": {
+      "passed": true,
+      "points": 630,
+      "tetrahedra": 2258,
+      "surface_triangles": 884,
+      "min_signed_det": -33.20878578409365,
+      "max_signed_det": -5.248390600164896,
+      "volume_mm3": 5469.82149556204,
+      "analytic_volume_mm3": 5458.407105255379,
+      "volume_relative_error": 0.002091157747407807,
+      "generation_wall_time_s": 0.06320462500002577
+    },
+    "P4_illegal_input": {
+      "passed": true,
+      "cases": {
+        "nonexistent": {
+          "rejected": true,
+          "exception": "NgException",
+          "message": "Couldn't load OCC geometry"
+        },
+        "garbage": {
+          "rejected": true,
+          "exception": "NgException",
+          "message": "Couldn't load OCC geometry"
+        },
+        "empty": {
+          "rejected": true,
+          "exception": "NgException",
+          "message": "Couldn't load OCC geometry"
+        }
+      }
+    },
+    "P5_determinism": {
+      "passed": true,
+      "counts_run1": [
+        630,
+        2258,
+        884
+      ],
+      "counts_run2": [
+        630,
+        2258,
+        884
+      ],
+      "volume_run1_mm3": 5469.82149556204,
+      "volume_run2_mm3": 5469.82149556204,
+      "coordinates_sha256_run1": "583b42b24a7b31923848f1e0719a1b2d796d30390b76cb0ea9648956817a659b",
+      "coordinates_sha256_run2": "583b42b24a7b31923848f1e0719a1b2d796d30390b76cb0ea9648956817a659b",
+      "coordinates_identical": true,
+      "generation_wall_time_s_run2": 0.06137270800013539
+    },
+    "P6_gmsh_comparison": {
+      "passed": true,
+      "netgen": {
+        "tetrahedra": 2258,
+        "volume_relative_error": 0.002091157747407807,
+        "generation_wall_time_s": 0.06320462500002577
+      },
+      "gmsh_uniform_reference": {
+        "backend": "Gmsh (uniform, via phase11_baseline.generate_uniform_mesh)",
+        "size_mm": 2.6,
+        "wall_time_s": 0.028038978576660156,
+        "tetrahedra": 1881,
+        "points": 624,
+        "volume_mm3": 5473.502885601658,
+        "analytic_volume_mm3": 5458.407105255379,
+        "volume_relative_error": 0.0027656017690114317,
+        "min_det": 2.5820563576658078,
+        "negative_dets": 0,
+        "region_areas_mm2": {
+          "fixed_end": 144.00000000000003,
+          "load_end": 144.00000000000003,
+          "y_min": 240.0,
+          "y_max": 240.0,
+          "z_min": 912.9771798166022,
+          "z_max": 912.9771798166021,
+          "bore": 149.0749210986943
+        },
+        "region_area_relative_error": {
+          "fixed_end": 1.9737298215558337e-16,
+          "load_end": 1.9737298215558337e-16,
+          "y_min": 0.0,
+          "y_max": 0.0,
+          "z_min": 0.0035644050121328083,
+          "z_max": 0.0035644050121326834,
+          "bore": 0.01141622567118842
+        },
+        "mesh_sha256": "2c8b5b43cc9a3549dabeb1a743f31d31a56b88d990a4f9bc304d732dff03dae8",
+        "step_sha256": "853e5b03b91a260b7eafaab672b33e9f75f94487e8cf43bbfa98d7d71a68fce4"
+      },
+      "note": "Different sizing intent (uniform maxh vs Gmsh uniform at same nominal size in the reference file); capability-level comparison only, no mixed quality claims."
+    }
+  },
+  "gates": {
+    "all_probe_steps_pass": true
+  }
+}

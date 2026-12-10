@@ -1,0 +1,39 @@
+{
+  "version": "v1",
+  "frozen_date": "2026-12-10",
+  "scope": "Phase 12 second-backend capability probe (Netgen/NGSolve): STEP import, physical groups, tet generation, illegal-input rejection, determinism, and capability-level comparison with Gmsh on the same frozen case. Cross-backend policy/binding migration is out of scope and is only unlocked if this probe passes.",
+  "backend": {
+    "candidate": "NGSolve (netgen mesher + OCC kernel) installed from PyPI into an isolated venv",
+    "install_record_required": ["pip version", "package versions (ngsolve, netgen-mesher, netgen-occt)", "wheel filenames/source index", "python version", "license metadata as reported by pip (may be empty; record verbatim)"],
+    "excluded_lookalike": "The pre-existing PyPI package named 'netgen' 0.3.0 in the main repository venv is a network-generation tool package, not the Netgen FEM mesher, and must never be recorded as backend availability. Availability requires importing netgen.occ.OCCGeometry from netgen-mesher.",
+    "snappyhexmesh": "NOT RUN: binary absent and NOT required by this probe; hex-dominant flow is not an established need (FOLLOWUP P3)."
+  },
+  "frozen_case": {
+    "name": "plate-r4 (Phase 11 WP1 geometry)",
+    "step_path": "artifacts/phase11/v1/plate-r4/geometry.step",
+    "analytic_volume_mm3": 5458.407105255379,
+    "expected_face_areas_mm2": {
+      "fixed_end": 144.0, "load_end": 144.0, "y_min": 240.0, "y_max": 240.0,
+      "z_min": 909.7345175916995, "z_max": 909.7345175916995, "bore": 150.79644737231007
+    },
+    "mesh_size_mm": 2.6,
+    "note": "Same frozen STEP and nominal size parameter as the WP2 coarse level; sizing intent differs between backends (Netgen uniform maxh vs Gmsh graded field), so the comparison is capability-level only."
+  },
+  "probe_steps": [
+    {"id": "P1_step_import", "checks": ["exactly 1 solid", "exactly 7 faces", "face areas match analytic expected areas (rel tol 1e-6)"]},
+    {"id": "P2_physical_groups", "checks": ["deterministic semantic naming by plane position (bore by centre/area) assigns all 7 region names", "generated surface elements carry exactly those 7 BC names, each non-empty", "per-region surface area from mesh triangles within verified_mesh tolerances (1e-6 planar rectangles, 2.5% for z_min/z_max/bore curved boundaries)"]},
+    {"id": "P3_tet_validity", "checks": ["tetrahedra > 0", "no zero-volume tetrahedra (min |det| > 0 with all determinants of one sign)", "summed volume within 1% of analytic volume"]},
+    {"id": "P4_illegal_input", "checks": ["nonexistent path rejected", "garbage-content file rejected", "empty file rejected"], "note": "Rejection = exception raised by OCCGeometry construction; a silent empty geometry counts as failure."},
+    {"id": "P5_determinism", "checks": ["two fresh imports + generations at same maxh give equal point/tet/surface counts", "summed volumes equal to 1e-12 relative", "coordinate bytes hash equality reported"]},
+    {"id": "P6_gmsh_comparison", "checks": ["same STEP, uniform size 2.6 mm Gmsh reference mesh generated in the main venv", "report tet counts, volume error, region areas and generation wall times side by side", "no mixed quality-metric claims: each backend reported in its own terms"]}
+  ],
+  "gates": {
+    "all_probe_steps_pass": true,
+    "volume_relative_error_at_most": 0.01,
+    "determinism_counts_equal": true
+  },
+  "consequences": {
+    "pass": "Capability contract satisfied: a follow-up cross-backend binding/migration assessment may be designed (separate protocol). This probe alone does not evaluate migration.",
+    "fail": "Record the failing step; second backend remains NOT RUN for migration purposes."
+  }
+}

@@ -1,0 +1,12 @@
+gmsh==4.15.2
+markdown-it-py==4.3.0
+mdurl==0.1.2
+meshio==5.3.5
+netgen-mesher==6.2.2608
+netgen_occt==7.8.1
+ngsolve==6.2.2608
+numpy==2.5.5
+Pygments==2.21.0
+rich==15.0.0
+scikit-fem==12.0.2
+scipy==1.18.1
