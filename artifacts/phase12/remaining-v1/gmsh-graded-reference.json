@@ -1,0 +1,20 @@
+{
+  "backend": "Gmsh graded (phase13_design.generate_mesh)",
+  "size_mm": 1.8,
+  "local_size_mm": 0.936,
+  "wall_time_s": 0.2114098072052002,
+  "tetrahedra": 6188,
+  "generation": {
+    "tetrahedra": 6188,
+    "min_det_jac": 0.29921186241443265,
+    "min_sicn": 0.30339915529838046,
+    "global_size_mm": 1.8,
+    "local_size_mm": 0.936
+  },
+  "near_median_edge_mm": 1.444370028839152,
+  "far_median_edge_mm": 2.1711637898740435,
+  "near_far_ratio": 0.6652515280401508,
+  "near_count": 1310,
+  "far_count": 1646,
+  "mesh_sha256": "c8e63b93df64ba6be58c31957f52caf8e70f22e5fb8c605d4e3af17349579e3f"
+}

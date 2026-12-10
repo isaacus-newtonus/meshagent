@@ -1,7 +1,7 @@
 # MeshAgent 后续研究协议与阻塞评估
 
 - 评估日期：2026-12-09
-- 状态：**协议草案 / 阻塞已核实；P2（对偶加权残差 pilot）、P3（第二后端能力探针，通过）、P4 第 1 项（RL 提前停止）与决定性迁移测试已按冻结协议完成（见文末 P2/P3/P4 更新，RL 主线已关闭），其余各项未启动正式实验，不标记 PASS**
+- 状态：**协议草案 / 阻塞已核实；P2（对偶加权残差 pilot，Gate FAIL）、P3（第二后端探针+迁移+剩余评估，均 PASS）、P4 第 1 项（RL 提前停止）与决定性迁移测试已按冻结协议完成（见文末 P2/P3/P4 更新，RL 主线已关闭），其余各项未启动正式实验，不标记 PASS**
 - 位置：Phase 13 WP3 pilot 已完成（数值 PASS、稳健性负结果，见 [WP3 pilot 报告](PHASE13_WP3_REPORT.md)）之后按优先级依次推进；本文件只冻结下一轮 pilot 的问题、Gate 与入口条件，不宣称结果。
 
 ## P2：Phase 11 对偶加权残差 pilot
@@ -63,6 +63,10 @@ bar 原型与 plate-r4 判别已按冻结协议 `configs/phase11_dual_pilot.json
 ### P3 迁移评估更新（2026-12-10 已完成，PASS）
 
 跨后端迁移评估已按冻结协议 `configs/phase12_migration.json` 在 plate-r4 冻结用例、名义尺寸 2.6 mm 下完成三层评估，见 [Phase 12 迁移评估报告](PHASE12_MIGRATION_REPORT.md)：T1 绑定迁移 PASS（Netgen 侧决定量唯一恢复 7 语义区；Gmsh2 导出不带物理组名，迁移在内存层完成）；T2 目标量迁移 PASS（同尺寸差位移 1.04%、应力 1.50%，门槛 3%）；T3 CalculiX 链迁移 PASS（同网格双求解器差 ≤4e-8）。结论限于冻结用例与均匀尺寸意图；分级尺寸场对应、WP2 策略后端运行与 FTC-11 双后端对照未覆盖，须另行协议。`snappyHexMesh` 继续 NOT RUN。
+
+### P3 剩余评估更新（2026-12-10 已完成，PASS）
+
+三项剩余评估已按冻结协议 `configs/phase12_remaining_assessment.json` 完成，见 [Phase 12 剩余评估报告](PHASE12_REMAINING_REPORT.md)：T1 FTC-11 双后端生成 PASS（Netgen 44,842 四面体，体积误差 0.58%，六区签名绑定唯一全覆盖）；T2 分级尺寸场对应 PASS（近/远边长比 Netgen 0.661 对 Gmsh 0.665）；T3 WP1 筛选等价 PASS（24/24 判定一致，目标中位差 0.14%/0.32%）。Phase 12 第二后端主题在冻结用例范围内闭合；未覆盖：WP2 顺序搜索完整运行、新外部 CAD（逐例冻结准入）、`snappyHexMesh`。
 
 ### 更广泛外部 CAD
 

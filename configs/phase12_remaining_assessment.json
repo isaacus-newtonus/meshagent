@@ -1,0 +1,37 @@
+{
+  "version": "v1",
+  "frozen_date": "2026-12-10",
+  "scope": "Phase 12 remaining assessments after capability probe and frozen-case migration: (T1) FTC-11 external CAD dual-backend mesh generation, (T2) graded size-field correspondence on plate-r4, (T3) WP1 screening-chain equivalence on the Netgen backend.",
+  "tier1_ftc11": {
+    "case": "examples/external/nist/nist_ftc_11_asme1_rb.stp (sha256 a5abfea460499dc31bc812aca68917948a117265fea4f5a080e36eb32f39650d)",
+    "reference": "artifacts/phase12/external-nist-ftc11-v1/cad-binding.json signatures (6 regions) and provenance geometry_reference (volume 5129.38613642268 mm3, area 5474.478682976481 mm2); Gmsh mesh-generation.json (33032 tets, global 1.2, local 0.6 on torus tags 5/6)",
+    "binding_rule": "Classify Netgen OCC faces by signature match against cad-binding regions: area (rel 1e-6), centre (abs 1e-6), bounding box (abs 1e-4); planar vs curved by sampled normal variation. Exactly one candidate per region, full coverage; ambiguity fails.",
+    "meshing": "BC-tagged Sew rebuild; global maxh 1.2 mm; torus faces (outer_torus, inner_torus) face-maxh 0.6 mm via SetFaceMeshsize, mirroring the Gmsh refined surfaces.",
+    "gates": {
+      "solids": 1, "faces": 6,
+      "volume_relative_error_at_most": 0.01,
+      "total_surface_area_relative_error_at_most": 0.025,
+      "region_area_relative_error_at_most": {"planar": 0.01, "curved": 0.05},
+      "determinants_one_sign": true
+    }
+  },
+  "tier2_graded_field": {
+    "case": "plate-r4 STEP (artifacts/phase11/v1/plate-r4/geometry.step), nominal size 1.8 mm",
+    "gmsh_reference": "phase13_design.generate_mesh graded mesh (local 0.936 mm at bore, transition 2 mm band), generated in the main venv before the Netgen run; near/far ratio computed identically from meshio data.",
+    "netgen": "bore face maxh 0.936 mm via SetFaceMeshsize, global maxh 1.8 mm.",
+    "metric": "Ratio of median per-tet mean edge length: near elements (centroid radial distance from hole axis in [4,6] mm) over far elements (radial > 16 mm).",
+    "gates": {"both_ratios_below": 0.9, "ratio_difference_at_most": 0.25}
+  },
+  "tier3_screening_equivalence": {
+    "question": "Does the WP1 screening evaluation (mesh -> elastic targets -> raw feasibility verdict) reproduce on the Netgen backend for the 24 WP1 screening designs?",
+    "designs": "The exact (radius, thickness) list recorded in artifacts/phase13/wp1-v1/report.json screening records (6 radii x 4 thicknesses).",
+    "netgen_screening": "Per design: Gmsh-OCC STEP export (phase13_design.export_step, geometry only, backend-neutral), Netgen graded mesh (global 1.8, bore 0.936), scikit-fem elastic_solve plate targets with Netgen-side binding.",
+    "gmsh_reference": "WP1 screening level targets and raw_constraints_met from wp1-v1/report.json (CalculiX chain).",
+    "gates": {"verdict_agreement_at_least": "22/24", "median_relative_diff_per_target_at_most": 0.05}
+  },
+  "exclusions": [
+    "snappyHexMesh (no hex-dominant need established)",
+    "WP2 sequential search strategies executed on Netgen (T3 covers the screening evaluation primitive they consume; full strategy runs need the WP2 runner ported, separate protocol)",
+    "New external CAD cases (provenance freezing required first)"
+  ]
+}

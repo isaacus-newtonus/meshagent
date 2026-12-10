@@ -1,0 +1,582 @@
+{
+  "status": "passed",
+  "protocol": "configs/phase12_remaining_assessment.json",
+  "environment": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "python": "3.13.13"
+  },
+  "step_sha256": "a5abfea460499dc31bc812aca68917948a117565fea4f5a080e36eb32f39650d",
+  "tiers": {
+    "T1_ftc11": {
+      "passed": true,
+      "mapping": {
+        "support": 1,
+        "load": 3,
+        "inner_cylinder": 0,
+        "outer_cylinder": 2,
+        "outer_torus": 4,
+        "inner_torus": 5
+      },
+      "errors": [],
+      "face_records": [
+        {
+          "center_mm": [
+            -1.554937844271053e-15,
+            3.552713678800501e-15,
+            -0.7499999999999996
+          ],
+          "area_mm2": 150.79644737230993,
+          "normal_mean": [
+            0.3858401360011558,
+            -0.9117439005406623,
+            0.0
+          ],
+          "normal_variation": 0.29887626494719843,
+          "bounding_box": [
+            -16.0000001,
+            -16.0000001,
+            -1.500000099999999,
+            16.0000001,
+            16.0000001,
+            1e-07
+          ]
+        },
+        {
+          "center_mm": [
+            -5.504945562085464e-15,
+            3.552713678800501e-15,
+            -1.5
+          ],
+          "area_mm2": 2312.997591205484,
+          "normal_mean": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "normal_variation": 0.0,
+          "bounding_box": [
+            -31.5000001,
+            -31.5000001,
+            -1.5000001000000012,
+            31.5000001,
+            31.5000001,
+            -1.4999998999999988
+          ]
+        },
+        {
+          "center_mm": [
+            -2.5848317411259064e-15,
+            1.0658141036401503e-14,
+            -0.7500000000000006
+          ],
+          "area_mm2": 296.8805057642356,
+          "normal_mean": [
+            0.3858401360011557,
+            -0.9117439005406623,
+            0.0
+          ],
+          "normal_variation": 0.29887626494719843,
+          "bounding_box": [
+            -31.5000001,
+            -31.5000001,
+            -1.5000001000000012,
+            31.5000001,
+            31.5000001,
+            1e-07
+          ]
+        },
+        {
+          "center_mm": [
+            -3.552713678800501e-15,
+            -1.7763568394002505e-15,
+            0.425
+          ],
+          "area_mm2": 1435.9888185135678,
+          "normal_mean": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "normal_variation": 0.0,
+          "bounding_box": [
+            -28.56146786191842,
+            -28.56146786191842,
+            0.4249999,
+            28.56146786191842,
+            28.56146786191842,
+            0.4250001
+          ]
+        },
+        {
+          "center_mm": [
+            3.270595199111881e-07,
+            -3.270595065885118e-07,
+            1.0254668490377432
+          ],
+          "area_mm2": 811.0467854465165,
+          "normal_mean": [
+            0.7472193833380713,
+            0.3097010740233502,
+            0.5587357227026429
+          ],
+          "normal_variation": 0.29887626494719843,
+          "bounding_box": [
+            -34.095354409210415,
+            -34.095354409210415,
+            -1e-07,
+            34.095354409210415,
+            34.095354409210415,
+            1.5000001
+          ]
+        },
+        {
+          "center_mm": [
+            1.8864312911759384e-07,
+            -1.886431135744715e-07,
+            1.0365128143896185
+          ],
+          "area_mm2": 466.76853467436666,
+          "normal_mean": [
+            0.7472193833380714,
+            0.30970107402335023,
+            0.5587357227026429
+          ],
+          "normal_variation": 0.2988762649471985,
+          "bounding_box": [
+            -20.565451905555488,
+            -20.565451905555488,
+            -1.0650001,
+            20.565451905555488,
+            20.565451905555488,
+            1.5000001
+          ]
+        }
+      ],
+      "tetrahedra": 44842,
+      "points": 11853,
+      "volume_mm3": 5099.790558885461,
+      "analytic_volume_mm3": 5129.38613642268,
+      "volume_relative_error": 0.005769808852382288,
+      "total_surface_area_mm2": 5464.489071000386,
+      "analytic_surface_area_mm2": 5474.478682976481,
+      "region_areas_mm2": {
+        "inner_cylinder": 150.78011745427997,
+        "support": 2312.9940232558215,
+        "inner_torus": 464.3273198326305,
+        "outer_cylinder": 296.8722981031464,
+        "outer_torus": 803.5101365848568,
+        "load": 1436.005175769645
+      },
+      "region_area_relative_error": {
+        "support": 1.5425652310290806e-06,
+        "load": 1.1390935547056058e-05,
+        "inner_cylinder": 0.00010829113228154348,
+        "outer_cylinder": 2.7646345684248983e-05,
+        "outer_torus": 0.00929249581762458,
+        "inner_torus": 0.0052300330043439725
+      },
+      "determinants_one_sign": true,
+      "generation_wall_time_s": 1.8259804170002099
+    },
+    "T2_graded_field": {
+      "passed": true,
+      "netgen": {
+        "near_median_edge_mm": 1.5089221295436868,
+        "far_median_edge_mm": 2.2834499786911766,
+        "ratio": 0.6608080508111537,
+        "near_count": 1053,
+        "far_count": 1339
+      },
+      "gmsh_reference": {
+        "backend": "Gmsh graded (phase13_design.generate_mesh)",
+        "size_mm": 1.8,
+        "local_size_mm": 0.936,
+        "wall_time_s": 0.2114098072052002,
+        "tetrahedra": 6188,
+        "generation": {
+          "tetrahedra": 6188,
+          "min_det_jac": 0.29921186241443265,
+          "min_sicn": 0.30339915529838046,
+          "global_size_mm": 1.8,
+          "local_size_mm": 0.936
+        },
+        "near_median_edge_mm": 1.444370028839152,
+        "far_median_edge_mm": 2.1711637898740435,
+        "near_far_ratio": 0.6652515280401508,
+        "near_count": 1310,
+        "far_count": 1646,
+        "mesh_sha256": "c8e63b93df64ba6be58c31957f52caf8e70f22e5fb8c605d4e3af17349579e3f"
+      },
+      "tetrahedra": 5435,
+      "generation_wall_time_s": 0.13617079100004048
+    },
+    "T3_screening": {
+      "passed": true,
+      "agreement": {
+        "compared": 24,
+        "agreements": 24,
+        "median_relative_diff": {
+          "end_mean_ux_mm": 0.0013766302431777243,
+          "annulus_mean_sigma_xx_mpa": 0.003192157062761691
+        }
+      },
+      "records": [
+        {
+          "status": "passed",
+          "design": {
+            "radius_mm": 3.0,
+            "thickness_mm": 4.5,
+            "volume_mm3": 4192.765497529614,
+            "mass_g": 32.91320915560747
+          },
+          "targets": {
+            "end_mean_ux_mm": 0.002039490257984077,
+            "annulus_mean_sigma_xx_mpa": 11.051714282120091
+          },
+          "tetrahedra": 3515
+        },
+        {
+          "status": "passed",
+          "design": {
+            "radius_mm": 3.0,
+            "thickness_mm": 5.0,
+            "volume_mm3": 4658.628330588459,
+            "mass_g": 36.570232395119405
+          },
+          "targets": {
+            "end_mean_ux_mm": 0.00203873061937934,
+            "annulus_mean_sigma_xx_mpa": 11.098695288844226
+          },
+          "tetrahedra": 3835
+        },
+        {
+          "status": "passed",
+          "design": {
+            "radius_mm": 3.0,
+            "thickness_mm": 5.5,
+            "volume_mm3": 5124.491163647305,
+            "mass_g": 40.22725563463135
+          },
+          "targets": {
+            "end_mean_ux_mm": 0.0020391408154200722,
+            "annulus_mean_sigma_xx_mpa": 11.097162765433847
+          },
+          "tetrahedra": 4969
+        },
+        {
+          "status": "passed",
+          "design": {
+            "radius_mm": 3.0,
+            "thickness_mm": 6.0,
+            "volume_mm3": 5590.3539967061515,
+            "mass_g": 43.8842788741433
+          },
+          "targets": {
+            "end_mean_ux_mm": 0.0020384775486048056,
+            "annulus_mean_sigma_xx_mpa": 11.05872306947385
+          },
+          "tetrahedra": 5368
+        },
+        {
+          "status": "passed",
+          "design": {
+            "radius_mm": 3.5,
+            "thickness_mm": 4.5,
+            "volume_mm3": 4146.819704970863,
+            "mass_g": 32.552534684021275
+          },
+          "targets": {
+            "end_mean_ux_mm": 0.0021097634636534504,
+            "annulus_mean_sigma_xx_mpa": 11.268981903999148
+          },
+          "tetrahedra": 3692
+        },
+        {
+          "status": "passed",
+          "design": {
+            "radius_mm": 3.5,
+            "thickness_mm": 5.0,
+            "volume_mm3": 4607.577449967625,
+            "mass_g": 36.16948298224587
+          },
+          "targets": {
+            "end_mean_ux_mm": 0.002108416197549998,
+            "annulus_mean_sigma_xx_mpa": 11.34186724045866
+          },
+          "tetrahedra": 3774
+        },
+        {
+          "status": "passed",
+          "design": {
+            "radius_mm": 3.5,
+            "thickness_mm": 5.5,
+            "volume_mm3": 5068.3351949643875,
+            "mass_g": 39.786431280470445
+          },
+          "targets": {
+            "end_mean_ux_mm": 0.0021088881888711606,
+            "annulus_mean_sigma_xx_mpa": 11.287133404166818
+          },
+          "tetrahedra": 5073
+        },
+        {
+          "status": "passed",
+          "design": {
+            "radius_mm": 3.5,
+            "thickness_mm": 6.0,
+            "volume_mm3": 5529.0929399611505,
+            "mass_g": 43.40337957869504
+          },
+          "targets": {
+            "end_mean_ux_mm": 0.0021093553767362622,
+            "annulus_mean_sigma_xx_mpa": 11.282320960793733
+          },
+          "tetrahedra": 5364
+        },
+        {
+          "status": "passed",
+          "design": {
+            "radius_mm": 4.0,
+            "thickness_mm": 4.5,
+            "volume_mm3": 4093.8053289415348,
+            "mass_g": 32.13637183219105
+          },
+          "targets": {
+            "end_mean_ux_mm": 0.002195072298116916,
+            "annulus_mean_sigma_xx_mpa": 11.61974200444767
+          },
+          "tetrahedra": 3474
+        },
+        {
+          "status": "passed",
+          "design": {
+            "radius_mm": 4.0,
+            "thickness_mm": 5.0,
+            "volume_mm3": 4548.6725877128165,
+            "mass_g": 35.70707981354561
+          },
+          "targets": {
+            "end_mean_ux_mm": 0.0021934845191303584,
+            "annulus_mean_sigma_xx_mpa": 11.600671466785329
+          },
+          "tetrahedra": 3773
+        },
+        {
+          "status": "passed",
+          "design": {
+            "radius_mm": 4.0,
+            "thickness_mm": 5.5,
+            "volume_mm3": 5003.539846484098,
+            "mass_g": 39.27778779490017
+          },
+          "targets": {
+            "end_mean_ux_mm": 0.0021958837715668343,
+            "annulus_mean_sigma_xx_mpa": 11.557104535640994
+          },
+          "tetrahedra": 5078
+        },
+        {
+          "status": "passed",
+          "design": {
+            "radius_mm": 4.0,
+            "thickness_mm": 6.0,
+            "volume_mm3": 5458.407105255379,
+            "mass_g": 42.84849577625473
+          },
+          "targets": {
+            "end_mean_ux_mm": 0.0021950899682611426,
+            "annulus_mean_sigma_xx_mpa": 11.589560538687826
+          },
+          "tetrahedra": 5435
+        },
+        {
+          "status": "passed",
+          "design": {
+            "radius_mm": 4.5,
+            "thickness_mm": 4.5,
+            "volume_mm3": 4033.7223694416302,
+            "mass_g": 31.6647206001168
+          },
+          "targets": {
+            "end_mean_ux_mm": 0.0023003287452517786,
+            "annulus_mean_sigma_xx_mpa": 11.86471819955593
+          },
+          "tetrahedra": 3503
+        },
+        {
+          "status": "passed",
+          "design": {
+            "radius_mm": 4.5,
+            "thickness_mm": 5.0,
+            "volume_mm3": 4481.913743824033,
+            "mass_g": 35.18302288901866
+          },
+          "targets": {
+            "end_mean_ux_mm": 0.0023006538733872485,
+            "annulus_mean_sigma_xx_mpa": 11.839248575705714
+          },
+          "tetrahedra": 3930
+        },
+        {
+          "status": "passed",
+          "design": {
+            "radius_mm": 4.5,
+            "thickness_mm": 5.5,
+            "volume_mm3": 4930.105118206437,
+            "mass_g": 38.70132517792054
+          },
+          "targets": {
+            "end_mean_ux_mm": 0.002301838521357471,
+            "annulus_mean_sigma_xx_mpa": 11.75464473592029
+          },
+          "tetrahedra": 5106
+        },
+        {
+          "status": "passed",
+          "design": {
+            "radius_mm": 4.5,
+            "thickness_mm": 6.0,
+            "volume_mm3": 5378.29649258884,
+            "mass_g": 42.2196274668224
+          },
+          "targets": {
+            "end_mean_ux_mm": 0.0023011921435844743,
+            "annulus_mean_sigma_xx_mpa": 11.82156478687494
+          },
+          "tetrahedra": 5520
+        },
+        {
+          "status": "passed",
+          "design": {
+            "radius_mm": 5.0,
+            "thickness_mm": 4.5,
+            "volume_mm3": 3966.5708264711484,
+            "mass_g": 31.13758098779852
+          },
+          "targets": {
+            "end_mean_ux_mm": 0.002427872711346518,
+            "annulus_mean_sigma_xx_mpa": 12.14360938447479
+          },
+          "tetrahedra": 3645
+        },
+        {
+          "status": "passed",
+          "design": {
+            "radius_mm": 5.0,
+            "thickness_mm": 5.0,
+            "volume_mm3": 4407.300918301276,
+            "mass_g": 34.59731220866502
+          },
+          "targets": {
+            "end_mean_ux_mm": 0.002425722362291891,
+            "annulus_mean_sigma_xx_mpa": 12.095802075532827
+          },
+          "tetrahedra": 3867
+        },
+        {
+          "status": "passed",
+          "design": {
+            "radius_mm": 5.0,
+            "thickness_mm": 5.5,
+            "volume_mm3": 4848.0310101314035,
+            "mass_g": 38.05704342953152
+          },
+          "targets": {
+            "end_mean_ux_mm": 0.00242697012288573,
+            "annulus_mean_sigma_xx_mpa": 12.15419065967295
+          },
+          "tetrahedra": 5059
+        },
+        {
+          "status": "passed",
+          "design": {
+            "radius_mm": 5.0,
+            "thickness_mm": 6.0,
+            "volume_mm3": 5288.7611019615315,
+            "mass_g": 41.51677465039803
+          },
+          "targets": {
+            "end_mean_ux_mm": 0.002427290890462734,
+            "annulus_mean_sigma_xx_mpa": 12.13919315546516
+          },
+          "tetrahedra": 5494
+        },
+        {
+          "status": "passed",
+          "design": {
+            "radius_mm": 5.5,
+            "thickness_mm": 4.5,
+            "volume_mm3": 3892.3507000300897,
+            "mass_g": 30.554952995236206
+          },
+          "targets": {
+            "end_mean_ux_mm": 0.002582244046908814,
+            "annulus_mean_sigma_xx_mpa": 12.48789855231251
+          },
+          "tetrahedra": 3760
+        },
+        {
+          "status": "passed",
+          "design": {
+            "radius_mm": 5.5,
+            "thickness_mm": 5.0,
+            "volume_mm3": 4324.834111144544,
+            "mass_g": 33.94994777248468
+          },
+          "targets": {
+            "end_mean_ux_mm": 0.0025780951657088814,
+            "annulus_mean_sigma_xx_mpa": 12.543333848454504
+          },
+          "tetrahedra": 3947
+        },
+        {
+          "status": "passed",
+          "design": {
+            "radius_mm": 5.5,
+            "thickness_mm": 5.5,
+            "volume_mm3": 4757.317522258998,
+            "mass_g": 37.34494254973314
+          },
+          "targets": {
+            "end_mean_ux_mm": 0.0025820108906713943,
+            "annulus_mean_sigma_xx_mpa": 12.449715846238314
+          },
+          "tetrahedra": 5201
+        },
+        {
+          "status": "passed",
+          "design": {
+            "radius_mm": 5.5,
+            "thickness_mm": 6.0,
+            "volume_mm3": 5189.800933373453,
+            "mass_g": 40.739937326981604
+          },
+          "targets": {
+            "end_mean_ux_mm": 0.0025822286594555386,
+            "annulus_mean_sigma_xx_mpa": 12.502716926800904
+          },
+          "tetrahedra": 5647
+        }
+      ]
+    }
+  },
+  "versions": {
+    "ngsolve": {
+      "version": "6.2.2608",
+      "license_expression": "LGPL-2.1-only"
+    },
+    "netgen-mesher": {
+      "version": "6.2.2608",
+      "license_expression": "LGPL-2.1-only"
+    },
+    "netgen-occt": {
+      "version": "7.8.1",
+      "license_expression": null
+    }
+  },
+  "gates": {
+    "T1_ftc11": true,
+    "T2_graded_field": true,
+    "T3_screening": true
+  }
+}
