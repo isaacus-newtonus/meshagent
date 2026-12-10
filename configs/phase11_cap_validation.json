@@ -1,0 +1,52 @@
+{
+  "version": "v1",
+  "frozen_date": "2026-12-10",
+  "status": "PRE-REGISTERED (frozen before any validation run; execution pending)",
+  "scope": "Validate a case-dependent size-field cap rule for Phase 11 adaptive-combined meshing across radii/geometries not used to derive the rule.",
+  "derivation_disclosure": "The rule below was derived from exactly two observations in the Phase 11 cost pilot (P35): plate-r4 passes accuracy+cost at cap=1.25mm but only ties cost at cap=1.0mm; plate-r6 passes accuracy only at cap<=1.0mm. Fitting a radius rule to two points is hypothesis generation, not evidence. This protocol therefore treats the rule as a candidate to be falsified on r=3 and r=5 (new references), with r=4/r=6/symmetric-r4 as regression cases. Refitting the rule to validation outcomes is prohibited; a revised rule needs fresh holdout radii (e.g. 3.5/5.5) under a new protocol version.",
+  "rule_under_test": {
+    "name": "radius_step_cap_v1",
+    "definition": "cap_mm = 1.25 if hole_radius_mm <= 4.5 else 1.0 (equivalently clip(5/radius, 1.0, 1.25) on the validation radii)",
+    "table": {
+      "plate-r3": 1.25,
+      "plate-r4": 1.25,
+      "plate-r5": 1.0,
+      "plate-r6": 1.0,
+      "symmetric-r4": 1.25
+    },
+    "fixed_comparators": [1.0, 1.25]
+  },
+  "cases": [
+    {"case": "plate-r3", "radius_mm": 3.0, "kind": "single-hole", "reference": "GENERATE (WP1 method: graded sizes 1.25/0.85/0.75, CalculiX, summarize_reference; uncertainty must be <= tolerances)", "tolerances": {"end_mean_ux_mm": 0.01, "annulus_mean_sigma_xx_mpa": 0.02}},
+    {"case": "plate-r4", "radius_mm": 4.0, "kind": "single-hole", "reference": "REUSE artifacts/phase11/v1/report.json cases.plate-r4.summary", "tolerances": {"end_mean_ux_mm": 0.01, "annulus_mean_sigma_xx_mpa": 0.02}},
+    {"case": "plate-r5", "radius_mm": 5.0, "kind": "single-hole", "reference": "GENERATE (WP1 method as plate-r3)", "tolerances": {"end_mean_ux_mm": 0.01, "annulus_mean_sigma_xx_mpa": 0.02}},
+    {"case": "plate-r6", "radius_mm": 6.0, "kind": "single-hole", "reference": "REUSE artifacts/phase11/v1/report.json cases.plate-r6.summary", "tolerances": {"end_mean_ux_mm": 0.01, "annulus_mean_sigma_xx_mpa": 0.02}},
+    {"case": "symmetric-r4", "radius_mm": 4.0, "kind": "symmetric-double-hole", "reference": "REUSE artifacts/phase11/wp4-v1/symmetric-r4/reference/report.json summary", "tolerances": {"end_mean_ux_mm": 0.01, "left_annulus_sigma_xx_mpa": 0.02, "right_annulus_sigma_xx_mpa": 0.02}}
+  ],
+  "arms": {
+    "geometric": "WP4 geometric baseline sequence (1.8/1.25/0.85/0.75 stop at first pass), 3 repeats",
+    "adaptive_caps_single_hole_mm": [1.0, 1.125, 1.25],
+    "adaptive_caps_symmetric_mm": [1.0, 1.25],
+    "repeats": 3,
+    "cap_mechanism": "PHASE11_WP4_H_MAX_MM env var read by phase11_wp4 worker (size_field_from_indicator h_max); vectorized traction-jump indicator (merged in P35) is the frozen implementation for all arms."
+  },
+  "budgets_and_scoring": {
+    "max_levels": 4,
+    "wall_budget_s_per_run": 180,
+    "max_tetrahedra_per_mesh": 120000,
+    "solver_timeout_s_per_level": 120,
+    "accuracy": "WP4 score_record/evaluate_accuracy decision margins vs case tolerances (incl. reference uncertainty); accuracy_met requires all targets and integration gates",
+    "cost_metric": "Cumulative subprocess wall time to first passing level (WP4 cost_to_pass_s), paired by (case, repeat) vs the fresh geometric rerun in the same execution session"
+  },
+  "gates": {
+    "primary_rule_gate_per_case": "Rule-selected cap arm: accuracy 3/3 AND paired cost mean diff < 0 with 95% t-interval upper bound < 0 vs geometric",
+    "rule_adoption": "Primary gate passes on ALL five cases. Any single case failure rejects radius_step_cap_v1 as a general rule (per-case results still reported).",
+    "frontier_reporting": "All cap arms x cases reported regardless of outcome (accuracy, cost, passing tetrahedra); no arm may be dropped from the report.",
+    "deterministic_repeats_caveat": "Meshes are deterministic; repeats vary only wall-clock jitter. Paired CIs therefore quantify timing noise, not mesh/outcome variability; per-case deterministic accuracy outcomes are the primary evidence."
+  },
+  "execution_notes": {
+    "reference_generation": "plate-r3/r5 references follow WP1 exactly (static_milestone generate_mesh graded sizes 1.25/0.85/0.75, CalculiX solve_level, summarize_reference); if a generated reference uncertainty exceeds tolerance, that case is reported as reference-infeasible and excluded from rule gating with the reason recorded (not retuned).",
+    "symmetric_case": "Reuse WP4 symmetric template/cad-binding assets and run_baseline/run_adaptive machinery (template path), tolerances left/right annulus as in WP4.",
+    "deviations": "Any deviation from this protocol during execution requires a v2 amendment filed before the affected results are used; gate changes after seeing validation data invalidate the rule test."
+  }
+}
