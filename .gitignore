@@ -85,3 +85,10 @@ artifacts/phase11/cap-validation-v2/**/result.json
 artifacts/phase11/cap-validation-v2/**/worker.json
 artifacts/phase11/cap-validation-v2/**/design.json
 artifacts/phase11/cap-validation-v2/**/cad-binding.json
+artifacts/phase12/ftc-solve-v1/**/*.msh
+artifacts/phase12/ftc-solve-v1/**/*.sta
+artifacts/phase12/ftc-solve-v1/**/*.cvg
+artifacts/phase12/ftc-solve-v1/**/*.12d
+artifacts/phase12/ftc-solve-v1/**/*.frd
+artifacts/phase12/ftc-solve-v1/**/*.out
+artifacts/phase12/ftc-solve-v1/**/*.log

@@ -1,0 +1,182 @@
+{
+  "status": "passed",
+  "phase": 12,
+  "work_package": "FTC-11 Netgen solve-chain comparison",
+  "protocol_sha256": "6c09221299d42f6341fbb50c57b799ccdc17b3aca35910c79df263c6cdb9cf81",
+  "config": {
+    "version": "v1",
+    "frozen_date": "2026-12-10",
+    "scope": "Phase 12 FTC-11 Netgen solve-chain comparison: scikit-fem targets and CalculiX chain transfer on the Netgen-generated FTC-11 mesh, against the archived Gmsh-chain values.",
+    "case": {
+      "step": "examples/external/nist/nist_ftc_11_asme1_rb.stp",
+      "mesh_intent": "global maxh 1.2 mm, torus faces maxh 0.6 mm (mirrors Gmsh global 1.2 / local 0.6 on torus tags 5/6)",
+      "gmsh_reference": "artifacts/phase12/external-nist-ftc11-v1/report.json scikit_result/calculix_result (33,032 tets)"
+    },
+    "tiers": {
+      "S1_mesh_determinism": "Two fresh Netgen generations: equal point/tet/surface counts and volumes to 1e-9 relative.",
+      "S2_scikit_targets": "phase12_external.solve_scikit on the Netgen mesh with BC-group binding; gates: load_mean_uz_mm and max_displacement_mm each within 5% of archived Gmsh scikit values. Rationale: same nominal size intent across backends; plate migration same-size diffs were 1.0-1.5%, FTC torus curvature motivates a 5% bound, still far below discretization-error scale vs any finer reference (none exists for FTC-11).",
+      "S3_calculix_chain": "phase12_external write/validate/run/extract chain on in-memory meshio data built from the Netgen mesh (tet node order flipped when median determinant < 0, per C3D4 convention). Gates: cross-solver vs same-mesh scikit <= 1e-5 (FTC spec tolerance); Netgen ccx targets within 5% of archived Gmsh ccx targets."
+    },
+    "exclusions": [
+      "FTC-11 mesh convergence study (single nominal size intent, as in the Gmsh smoke test)",
+      "New external CAD cases"
+    ]
+  },
+  "environment": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "python": "3.13.13",
+    "scikit_fem": "12.0.2",
+    "calculix": "/Users/isac/.micromamba/envs/calculix/bin/ccx"
+  },
+  "gmsh_reference": {
+    "scikit_targets": {
+      "load_mean_uz_mm": 6.393742799310713e-06,
+      "max_displacement_mm": 7.036322019083119e-06
+    },
+    "calculix_targets": {
+      "load_mean_uz_mm": 6.393742801221639e-06,
+      "max_displacement_mm": 7.0363217564407625e-06
+    },
+    "tetrahedra": 33032
+  },
+  "tiers": {
+    "S1_mesh_determinism": {
+      "passed": true,
+      "counts_run1": [
+        11853,
+        44842,
+        16104
+      ],
+      "counts_run2": [
+        11853,
+        44842,
+        16104
+      ],
+      "volumes_mm3": [
+        5099.790558885461,
+        5099.790558885461
+      ],
+      "generation_wall_time_s": 1.8404194579998148,
+      "mapping": {
+        "support": 1,
+        "load": 3,
+        "inner_cylinder": 0,
+        "outer_cylinder": 2,
+        "outer_torus": 4,
+        "inner_torus": 5
+      }
+    },
+    "S2_scikit_targets": {
+      "passed": true,
+      "netgen_targets": {
+        "load_mean_uz_mm": 6.4007074459514494e-06,
+        "max_displacement_mm": 6.9546319263731005e-06
+      },
+      "relative_diffs_vs_gmsh": {
+        "load_mean_uz_mm": 0.0010892910239503506,
+        "max_displacement_mm": 0.011609771765485942
+      },
+      "gate": 0.05,
+      "tetrahedra": 44842,
+      "scikit_result": {
+        "solver": "scikit-fem P1 tetrahedra",
+        "dofs": 35559,
+        "applied_force_n": [
+          0.0,
+          0.0,
+          1436.005175769655
+        ],
+        "reaction_force_n": [
+          2.1186177812104745e-14,
+          2.769312557049375e-14,
+          -1436.005175769653
+        ],
+        "reaction_force_z_n": -1436.005175769653,
+        "relative_force_residual": 2.3752225114582657e-15,
+        "relative_moment_residual": 3.944260761678236e-17,
+        "relative_free_dof_residual": 5.184578571883072e-18,
+        "load_mean_uz_mm": 6.4007074459514494e-06,
+        "max_displacement_mm": 6.9546319263731005e-06,
+        "load_area_mm2": 1436.0051757696515
+      }
+    },
+    "S3_calculix_chain": {
+      "passed": true,
+      "tetrahedra_orientation_flipped": true,
+      "ccx_targets": {
+        "load_mean_uz_mm": 6.400707444739543e-06,
+        "max_displacement_mm": 6.954632291230609e-06
+      },
+      "relative_diffs_vs_gmsh_ccx": {
+        "load_mean_uz_mm": 0.0010892905352046737,
+        "max_displacement_mm": 0.011609683018741794
+      },
+      "cross_solver": {
+        "relative_differences": {
+          "load_mean_uz_mm": 1.893395064651399e-10,
+          "max_displacement_mm": 5.246251880994191e-08,
+          "reaction_force_z_n": 3.1299719834869247e-09
+        },
+        "tolerance": 1e-05,
+        "status": "passed"
+      },
+      "input_metadata": {
+        "support_nodes": 1776,
+        "applied_force_n": 1436.0051757696515,
+        "load_area_mm2": 1436.0051757696515,
+        "pressure_mpa": 1.0,
+        "constraints": {
+          "SUPPORT": [
+            1,
+            3
+          ]
+        },
+        "input_validation": {
+          "node_set_counts": {
+            "support": 1776,
+            "load": 3422,
+            "inner_cylinder": 322,
+            "outer_cylinder": 634,
+            "outer_torus": 1685,
+            "inner_torus": 1206,
+            "SUPPORT": 1776
+          },
+          "youngs_modulus_mpa": 210000.0,
+          "poisson_ratio": 0.3,
+          "applied_force_n": 1436.0051757696665,
+          "constraints": {
+            "SUPPORT": [
+              1,
+              3
+            ]
+          }
+        }
+      },
+      "ccx_result": {
+        "solver": "CalculiX C3D4",
+        "dofs": 35559,
+        "applied_force_n": [
+          0.0,
+          0.0,
+          1436.0051757696556
+        ],
+        "reaction_force_n": [
+          -4.0353829481622194e-07,
+          6.346400008702333e-07,
+          -1436.005171274997
+        ],
+        "reaction_force_z_n": -1436.005171274997,
+        "relative_force_residual": 3.1734830778993647e-09,
+        "relative_moment_residual": 1.296798970743883e-09,
+        "load_mean_uz_mm": 6.400707444739543e-06,
+        "max_displacement_mm": 6.954632291230609e-06,
+        "load_area_mm2": 1436.0051757696515
+      }
+    }
+  },
+  "gates": {
+    "S1_mesh_determinism": true,
+    "S2_scikit_targets": true,
+    "S3_calculix_chain": true
+  }
+}

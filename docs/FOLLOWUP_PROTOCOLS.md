@@ -68,6 +68,10 @@ bar 原型与 plate-r4 判别已按冻结协议 `configs/phase11_dual_pilot.json
 
 三项剩余评估已按冻结协议 `configs/phase12_remaining_assessment.json` 完成，见 [Phase 12 剩余评估报告](PHASE12_REMAINING_REPORT.md)：T1 FTC-11 双后端生成 PASS（Netgen 44,842 四面体，体积误差 0.58%，六区签名绑定唯一全覆盖）；T2 分级尺寸场对应 PASS（近/远边长比 Netgen 0.661 对 Gmsh 0.665）；T3 WP1 筛选等价 PASS（24/24 判定一致，目标中位差 0.14%/0.32%）。Phase 12 第二后端主题在冻结用例范围内闭合；未覆盖：WP2 顺序搜索完整运行、新外部 CAD（逐例冻结准入）、`snappyHexMesh`。
 
+### P3 FTC 求解链对照更新（2026-12-10 已完成，PASS）
+
+FTC-11 Netgen 求解链已按冻结协议 `configs/phase12_ftc_solve.json` 完成，见 [Phase 12 FTC 求解链报告](PHASE12_FTC_SOLVE_REPORT.md)：S1 两次生成计数/体积全等；S2 scikit 目标对 Gmsh 差 0.11%/1.16%（Gate 5%）；S3 CalculiX 链同网格双求解器差 ≤5.2e-8 且对 Gmsh ccx 同量级一致。外部算例双后端闭环（生成→绑定→双求解器）成立。迁移适配知识已记录（坐标视图须拷贝防悬空、ccx 朝向翻转、BC 组 facets 重建）。
+
 ### 更广泛外部 CAD
 
 - 在新增任何外部文件前，先冻结来源、许可、SHA-256、单位、实体数量和几何参考量；

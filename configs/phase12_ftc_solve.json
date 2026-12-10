@@ -1,0 +1,19 @@
+{
+  "version": "v1",
+  "frozen_date": "2026-12-10",
+  "scope": "Phase 12 FTC-11 Netgen solve-chain comparison: scikit-fem targets and CalculiX chain transfer on the Netgen-generated FTC-11 mesh, against the archived Gmsh-chain values.",
+  "case": {
+    "step": "examples/external/nist/nist_ftc_11_asme1_rb.stp",
+    "mesh_intent": "global maxh 1.2 mm, torus faces maxh 0.6 mm (mirrors Gmsh global 1.2 / local 0.6 on torus tags 5/6)",
+    "gmsh_reference": "artifacts/phase12/external-nist-ftc11-v1/report.json scikit_result/calculix_result (33,032 tets)"
+  },
+  "tiers": {
+    "S1_mesh_determinism": "Two fresh Netgen generations: equal point/tet/surface counts and volumes to 1e-9 relative.",
+    "S2_scikit_targets": "phase12_external.solve_scikit on the Netgen mesh with BC-group binding; gates: load_mean_uz_mm and max_displacement_mm each within 5% of archived Gmsh scikit values. Rationale: same nominal size intent across backends; plate migration same-size diffs were 1.0-1.5%, FTC torus curvature motivates a 5% bound, still far below discretization-error scale vs any finer reference (none exists for FTC-11).",
+    "S3_calculix_chain": "phase12_external write/validate/run/extract chain on in-memory meshio data built from the Netgen mesh (tet node order flipped when median determinant < 0, per C3D4 convention). Gates: cross-solver vs same-mesh scikit <= 1e-5 (FTC spec tolerance); Netgen ccx targets within 5% of archived Gmsh ccx targets."
+  },
+  "exclusions": [
+    "FTC-11 mesh convergence study (single nominal size intent, as in the Gmsh smoke test)",
+    "New external CAD cases"
+  ]
+}

@@ -90,7 +90,10 @@ def _point_id(value):
 
 
 def _mesh_arrays(mesh):
-    coordinates = np.asarray(mesh.Coordinates(), dtype=float)
+    # Copy: Coordinates() may be a view into NGMesh-owned memory that is
+    # freed/reused once the mesh object is released (observed as garbage
+    # rows on the FTC-11 mesh when the NGMesh object went out of scope).
+    coordinates = np.array(mesh.Coordinates(), dtype=float)
     tets = np.array(
         [[_point_id(v) for v in element.vertices] for element in mesh.Elements3D()],
         dtype=int,
