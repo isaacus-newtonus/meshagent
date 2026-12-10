@@ -37,3 +37,17 @@ artifacts/phase13/**/*.cvg
 artifacts/phase13/**/*.12d
 artifacts/phase13/**/*.out
 artifacts/phase13/**/*.log
+artifacts/phase11/cost-pilot-v1/**/*.msh
+artifacts/phase11/cost-pilot-v1/**/*.inp
+artifacts/phase11/cost-pilot-v1/**/*.dat
+artifacts/phase11/cost-pilot-v1/**/*.frd
+artifacts/phase11/cost-pilot-v1/**/*.sta
+artifacts/phase11/cost-pilot-v1/**/*.cvg
+artifacts/phase11/cost-pilot-v1/**/*.12d
+artifacts/phase11/cost-pilot-v1/**/*.out
+artifacts/phase11/cost-pilot-v1/**/*.log
+artifacts/phase11/cost-pilot-v1/**/next-size-field.json
+artifacts/phase11/cost-pilot-v1/**/worker.stdout
+artifacts/phase11/cost-pilot-v1/**/worker.stderr
+artifacts/phase11/cost-pilot-v1/**/result.json
+artifacts/phase11/cost-pilot-v1/**/worker.json

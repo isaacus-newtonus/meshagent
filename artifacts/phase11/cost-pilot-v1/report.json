@@ -1,0 +1,255 @@
+{
+  "status": "failed",
+  "phase": 11,
+  "work_package": "WP5 adaptive cumulative-cost pilot",
+  "protocol_sha256": "931480829314e82b6177a631b2aec82af9ef7e4044328d1a023b9391d04cc6ce",
+  "config": {
+    "version": "v1",
+    "frozen_date": "2026-12-10",
+    "scope": "Phase 11 adaptive cumulative-cost problem: decompose WP4 adaptive-vs-geometric cost gap and test whether implementation overhead and/or the 1.0mm size-field cap explain it, under paired repeats.",
+    "background": "WP4 (PHASE11_WP4_REPORT): adaptive-combined reaches accuracy at L1 but cumulative cost 8.734s/7.796s vs geometric 5.753s/5.725s (paired +2.98s/+2.07s, CI excluding 0); adaptive L1 meshes hold 63,227/54,392 tetrahedra vs geometric passing 48,753/48,347. Profiling the archived WP4 plate-r4 L1 level (63,227 tets) before this freeze: traction-jump indicator (pure-Python face loop) 3.14s of the 6.94s level total; CalculiX solve 1.82s; integration diagnostics 0.64s; mesh generation 0.69s; stress recovery 0.014s. The traction-jump loop is therefore the prime overhead suspect; the 1.0mm global cap is the prime mesh-size suspect.",
+    "interventions": {
+      "implementation": "Vectorized traction_jump_indicator (numpy face assembly) replacing the dict-loop implementation in phase11_indicator.py. Semantics preserved: equivalence on archived WP4 L1 data must show max abs diff <= 1e-9 relative to the reference loop implementation (recorded in the pilot report).",
+      "variants": [
+        {
+          "name": "geometric",
+          "description": "WP4 geometric baseline rerun fresh (paired comparator, same machine/session conditions)."
+        },
+        {
+          "name": "adaptive_cap10",
+          "description": "WP4 adaptive-combined exactly as frozen, with only the vectorized indicator (cap h_max=1.0mm via PHASE11_WP4_H_MAX_MM=1.0)."
+        },
+        {
+          "name": "adaptive_cap125",
+          "description": "Same as adaptive_cap10 but size-field cap h_max=1.25mm (env PHASE11_WP4_H_MAX_MM=1.25), testing whether the 1.0mm cap inflates the L1 mesh beyond need."
+        }
+      ],
+      "not_in_scope": "Deduplication of dat parsing/integration between solve_static and extract_case_targets (~0.7s/level) and write_static_input's internal re-verification are quantified in profiling but intentionally NOT changed in this pilot, to isolate the two frozen interventions."
+    },
+    "experiment": {
+      "cases": [
+        "plate-r4",
+        "plate-r6"
+      ],
+      "repeats": 3,
+      "reference": "WP1 archived reference summaries (artifacts/phase11/v1/report.json), same accuracy scoring as WP4 (score_record).",
+      "cost_metric": "Cumulative subprocess wall time to first passing level (WP4 cost_to_pass_s definition), paired by (case, repeat) against the fresh geometric rerun."
+    },
+    "gates": {
+      "equivalence_max_rel_diff_at_most": 1e-09,
+      "accuracy_required": "3/3 repeats accuracy_met on both cases for a variant to claim cost advantage",
+      "cost_gate": "Paired mean diff (adaptive - geometric) < 0 AND 95% CI upper bound < 0, per case",
+      "claim_rule": "A variant claims a cost advantage only if accuracy and cost gates both pass on both cases. Otherwise the result is negative for that variant and recorded as such."
+    }
+  },
+  "environment": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "python": "3.13.13",
+    "calculix": "/Users/isac/.micromamba/envs/calculix/bin/ccx"
+  },
+  "equivalence": {
+    "status": "passed",
+    "max_rel_diff": 1.5360438977299344e-16,
+    "reference_time_s": 3.16564308299985,
+    "vectorized_time_s": 0.1389663340005427,
+    "speedup": 22.77992800031328,
+    "reference_summary": {
+      "global_indicator": 158.16729990615192,
+      "max_cell_indicator": 5.782246334318525,
+      "marked_fraction_top_30pct": 0.30001423442516645,
+      "interior_face_count": 121122
+    },
+    "vectorized_summary": {
+      "global_indicator": 158.16729990615192,
+      "max_cell_indicator": 5.782246334318525,
+      "marked_fraction_top_30pct": 0.30001423442516645,
+      "interior_face_count": 121122
+    },
+    "tetrahedra": 63227
+  },
+  "variants": {
+    "geometric": {
+      "plate-r4": {
+        "accuracy_successes": 3,
+        "cost_to_pass_s": {
+          "count": 3,
+          "mean": 5.680423805666275,
+          "std": 0.032017334076820364,
+          "min": 5.6474528329999885,
+          "max": 5.7113936249998005
+        },
+        "first_passing_levels": [
+          "h0p85",
+          "h0p85",
+          "h0p85"
+        ],
+        "passing_tetrahedra": [
+          48753,
+          48753,
+          48753
+        ]
+      },
+      "plate-r6": {
+        "accuracy_successes": 3,
+        "cost_to_pass_s": {
+          "count": 3,
+          "mean": 5.812271513667231,
+          "std": 0.0987739378227334,
+          "min": 5.698501748999661,
+          "max": 5.876129292000769
+        },
+        "first_passing_levels": [
+          "h0p85",
+          "h0p85",
+          "h0p85"
+        ],
+        "passing_tetrahedra": [
+          48347,
+          48347,
+          48347
+        ]
+      }
+    },
+    "adaptive_cap10": {
+      "plate-r4": {
+        "accuracy_successes": 3,
+        "cost_to_pass_s": {
+          "count": 3,
+          "mean": 5.853580639332904,
+          "std": 0.27197994176246937,
+          "min": 5.594129707999855,
+          "max": 6.136560792999262
+        },
+        "first_passing_levels": [
+          "L1",
+          "L1",
+          "L1"
+        ],
+        "passing_tetrahedra": [
+          63218,
+          63218,
+          63218
+        ],
+        "paired_adaptive_minus_geometric_s": {
+          "count": 3,
+          "mean": 0.173156833666629,
+          "std": 0.25686139047742673,
+          "ci95": [
+            -0.4649222331109739,
+            0.811235900444232
+          ]
+        },
+        "cost_gate_pass": false,
+        "accuracy_gate_pass": true
+      },
+      "plate-r6": {
+        "accuracy_successes": 3,
+        "cost_to_pass_s": {
+          "count": 3,
+          "mean": 4.866160708333155,
+          "std": 0.08198821694291625,
+          "min": 4.7728470000001835,
+          "max": 4.926655249999385
+        },
+        "first_passing_levels": [
+          "L1",
+          "L1",
+          "L1"
+        ],
+        "passing_tetrahedra": [
+          54320,
+          54320,
+          54320
+        ],
+        "paired_adaptive_minus_geometric_s": {
+          "count": 3,
+          "mean": -0.9461108053340771,
+          "std": 0.02732980179516061,
+          "ci95": [
+            -1.0140017966280974,
+            -0.8782198140400568
+          ]
+        },
+        "cost_gate_pass": true,
+        "accuracy_gate_pass": true
+      }
+    },
+    "adaptive_cap125": {
+      "plate-r4": {
+        "accuracy_successes": 3,
+        "cost_to_pass_s": {
+          "count": 3,
+          "mean": 4.229227166666836,
+          "std": 0.00445719436452663,
+          "min": 4.224127374999625,
+          "max": 4.232377625000481
+        },
+        "first_passing_levels": [
+          "L1",
+          "L1",
+          "L1"
+        ],
+        "passing_tetrahedra": [
+          45820,
+          45820,
+          45820
+        ],
+        "paired_adaptive_minus_geometric_s": {
+          "count": 3,
+          "mean": -1.4511966389994388,
+          "std": 0.027845307163301556,
+          "ci95": [
+            -1.520368216619068,
+            -1.3820250613798097
+          ]
+        },
+        "cost_gate_pass": true,
+        "accuracy_gate_pass": true
+      },
+      "plate-r6": {
+        "accuracy_successes": 0,
+        "cost_to_pass_s": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "first_passing_levels": [
+          "L3",
+          "L3",
+          "L3"
+        ],
+        "passing_tetrahedra": [
+          null,
+          null,
+          null
+        ],
+        "paired_adaptive_minus_geometric_s": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "ci95": null
+        },
+        "cost_gate_pass": false,
+        "accuracy_gate_pass": false
+      }
+    }
+  },
+  "gates": {
+    "equivalence_pass": true,
+    "adaptive_cap10_plate-r4_accuracy": true,
+    "adaptive_cap10_plate-r4_cost": false,
+    "adaptive_cap10_plate-r6_accuracy": true,
+    "adaptive_cap10_plate-r6_cost": true,
+    "adaptive_cap125_plate-r4_accuracy": true,
+    "adaptive_cap125_plate-r4_cost": true,
+    "adaptive_cap125_plate-r6_accuracy": false,
+    "adaptive_cap125_plate-r6_cost": false
+  },
+  "cost_advantage_variants": [],
+  "summary": {
+    "wall_time_s": 111.37486391699986,
+    "any_cost_advantage": false
+  }
+}

@@ -85,8 +85,8 @@ def _stress_matrices(stress):
     return matrices
 
 
-def traction_jump_indicator(points, tetrahedra, stress):
-    """Return cell indicators from inter-element normal-traction jumps."""
+def _traction_jump_indicator_reference(points, tetrahedra, stress):
+    """Original loop implementation, kept for equivalence validation."""
     points = np.asarray(points, dtype=float)
     tetrahedra = np.asarray(tetrahedra, dtype=int)
     stress = np.asarray(stress, dtype=float)
@@ -140,6 +140,78 @@ def traction_jump_indicator(points, tetrahedra, stress):
         "max_cell_indicator": float(np.sqrt(indicator_squared.max())),
         "marked_fraction_top_30pct": marked_fraction,
         "interior_face_count": int(interior_faces),
+    }
+    return np.sqrt(indicator_squared), summary
+
+
+def traction_jump_indicator(points, tetrahedra, stress):
+    """Vectorized cell indicators from inter-element normal-traction jumps.
+
+    Numerically equivalent to _traction_jump_indicator_reference (validated
+    to roundoff); face assembly via sorted node triples instead of per-face
+    Python dict loops.
+    """
+    points = np.asarray(points, dtype=float)
+    tetrahedra = np.asarray(tetrahedra, dtype=int)
+    stress = np.asarray(stress, dtype=float)
+    require(points.ndim == 2 and points.shape[1] == 3, "Expected points with shape (nodes, 3)")
+    require(tetrahedra.ndim == 2 and tetrahedra.shape[1] == 4,
+            "Expected tetrahedra with shape (cells, 4)")
+    require(len(tetrahedra) > 0 and tetrahedra.min() >= 0 and tetrahedra.max() < len(points),
+            "Tetrahedron connectivity is empty or out of range")
+    require(stress.shape == (len(tetrahedra), 6), "Stress arrays must match tetrahedron count")
+    require(np.all(np.isfinite(stress)), "Traction-jump indicator received nonfinite stress")
+
+    n_cells = len(tetrahedra)
+    instances = []
+    owners = []
+    for opposite in range(4):
+        instances.append(np.sort(np.delete(tetrahedra, opposite, axis=1), axis=1))
+        owners.append(np.arange(n_cells))
+    instances = np.concatenate(instances)
+    owners = np.concatenate(owners)
+    unique_faces, inverse, counts = np.unique(
+        instances, axis=0, return_inverse=True, return_counts=True
+    )
+    require(int(counts.max(initial=0)) <= 2, "Traction-jump indicator found a nonmanifold face")
+    triangles = points[unique_faces]
+    normals = np.cross(triangles[:, 1] - triangles[:, 0], triangles[:, 2] - triangles[:, 0])
+    twice_areas = np.linalg.norm(normals, axis=1)
+    require(np.all(np.isfinite(twice_areas) & (twice_areas > 0)),
+            "Traction-jump indicator found a degenerate face")
+    unit_normals = normals / twice_areas[:, None]
+    areas = twice_areas / 2.0
+
+    order = np.argsort(inverse, kind="stable")
+    sorted_inverse = inverse[order]
+    sorted_owners = owners[order]
+    interior_starts = np.flatnonzero(counts == 2)
+    offsets = np.concatenate(([0], np.cumsum(counts)))
+    first = offsets[interior_starts]
+    cell_a = sorted_owners[first]
+    cell_b = sorted_owners[first + 1]
+    matrices = _stress_matrices(stress)
+    jump = np.einsum("fij,fj->fi", matrices[cell_a] - matrices[cell_b],
+                     unit_normals[interior_starts])
+    contributions = 0.5 * np.sqrt(areas[interior_starts]) * areas[interior_starts] \
+        * np.einsum("fi,fi->f", jump, jump)
+    indicator_squared = np.zeros(n_cells, dtype=float)
+    np.add.at(indicator_squared, cell_a, contributions)
+    np.add.at(indicator_squared, cell_b, contributions)
+
+    global_indicator = float(np.sqrt(indicator_squared.sum()))
+    if global_indicator > 0:
+        marked_count = max(1, math.ceil(0.30 * len(indicator_squared)))
+        marked = np.zeros(len(indicator_squared), dtype=bool)
+        marked[np.argsort(indicator_squared, kind="stable")[-marked_count:]] = True
+        marked_fraction = float(marked.mean())
+    else:
+        marked_fraction = 0.0
+    summary = {
+        "global_indicator": global_indicator,
+        "max_cell_indicator": float(np.sqrt(indicator_squared.max())),
+        "marked_fraction_top_30pct": marked_fraction,
+        "interior_face_count": int(len(interior_starts)),
     }
     return np.sqrt(indicator_squared), summary
 

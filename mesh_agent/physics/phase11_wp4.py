@@ -3,6 +3,7 @@
 import argparse
 import json
 import math
+import os
 from pathlib import Path
 import platform
 import subprocess
@@ -41,7 +42,7 @@ SINGLE_CASES = ("plate-r4", "plate-r6")
 SYMMETRIC_CASE = "symmetric-r4"
 REPEATS = 3
 BASELINE_SIZES_MM = (1.8, 1.25, 0.85, 0.75)
-WP4_H_MAX_MM = 1.0
+WP4_H_MAX_MM = float(os.environ.get("PHASE11_WP4_H_MAX_MM", "1.0"))
 SYMMETRIC_TOLERANCES = {
     "end_mean_ux_mm": 0.01,
     "left_annulus_sigma_xx_mpa": 0.02,
